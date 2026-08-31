@@ -1,0 +1,68 @@
+{
+  "entity_type": "alexsmobs:capuchin_monkey",
+  "small_prey": [
+    "naturalist:caterpillar",
+    "naturalist:butterfly",
+    "naturalist:snail",
+    "alexsmobs:cockroach",
+    "alexsmobs:banana_slug",
+    "minecraft:frog",
+    "naturalist:lizard",
+    "alexsmobs:hummingbird",
+    "quark:crab"
+  ],
+  "large_prey": [
+    "minecraft:chicken",
+    "minecraft:rabbit",
+    "twilightforest:squirrel"
+  ],
+  "threats": [],
+  "young_threats": [
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake",
+    "alexsmobs:anaconda"
+  ],
+  "neutral": [
+    "alexsmobs:capuchin_monkey",
+    "alexsmobs:gorilla",
+    "alexsmobs:gelada_monkey",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "alexsmobs:bald_eagle",
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard",
+    "naturalist:lion",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:caiman",
+    "alexsmobs:dropbear"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:sweet_berry_bush",
+      "minecraft:melon",
+      "minecraft:cocoa"
+    ],
+    "tags": [],
+    "animation": "eat",
+    "consume_behavior": "eat",
+    "cooldown_ticks": 300,
+    "heal_amount": 2
+  },
+  "doc": {
+    "habitat": "tropical forest / jungle canopy. Source-verified: canCapuchinSpawn gates on #alexsmobs:capuchin_monkey_spawns (or air), brightness > 8; LEAVES malus 0, setMaxUpStep(2), no fall damage (causeFallDamage returns false) — a nimble arboreal climber. Single BB entity type (no Naturalist capuchin twin).",
+    "diet": "omnivore / tool-user. Source-verified: getAllFoods() = #alexsmobs:capuchin_monkey_breedables (=#alexsmobs:insect_items) + #alexsmobs:capuchin_monkey_foodstuffs (=#forge:eggs); tameables = #alexsmobs:bananas; onGetItem heals 5 and drops a banana_peel from #alexsmobs:bananas. The insect-items breedable and egg foodstuff directly confirm the real capuchin's insectivore/egg-raiding omnivory. Native ranged attack throws items/ancient darts (EntityTossedItem, CapuchinAIRangedAttack).",
+    "prey_notes": "capuchins are opportunistic omnivores that hunt invertebrates and small vertebrates and raid nests. small_prey = defenseless invertebrates + tiny vertebrates a capuchin readily takes: caterpillar/butterfly (already the exact targets of the hardcoded AlexsMobsCapuchinMonkeyPreyMixin — see consumer_status), snail, cockroach, banana_slug, frog, lizard, hummingbird, and quark:crab (capuchins are documented shellfish/crab crackers — the archetypal tool-use). large_prey = bolder catches: chicken (nestling/bird raiding + eggs, which native foodstuffs already model), rabbit, squirrel (small mammals capuchin troops do kill). Native capuchin has NO wild-species hunt goal of its own (targetSelector is CreatureAITargetItems + OwnerHurt*/HurtByTarget + CapuchinAITargetBalloons only), so these lists are the ecological layer over a stock that only fights back or hunts item-balloons.",
+    "young_threats_note": "capuchins famously MOB and harass snakes near the troop — a well-documented anti-predator behaviour distinct from fleeing. Modelled as young_threats (aggro while infants nearby): the Naturalist snake trio + alexsmobs:rattlesnake (suppressed-twin rule) + anaconda (boa/constrictor, a genuine capuchin nest predator they collectively drive off). Larger cats/raptors are NOT here — those go in fears (a 10 HP monkey flees them).",
+    "neutral_note": "own id first; fellow PRIMATES apes (gorilla, gelada) as allied non-competitors. creeper + enderman under the 'refuses to pick fights with' convention, since capuchin now carries BB hunt lists (bitey) and should not turn on either.",
+    "fears_note": "as a 10 HP prey-sized monkey its main defence is flight. Real capuchin predators map as: alexsmobs:bald_eagle (harpy-eagle analogue — the single biggest wild capuchin killer), arboreal/large cats (tiger, snow_leopard, lion), komodo_dragon, riverine reptiles it forages beside (crocodile/alligator/caiman), and dropbear (arboreal ambush). Snakes are deliberately in young_threats (mobbed) not fears.",
+    "herbivore_food_notes": "capuchins are heavily frugivorous; this small DATA-ONLY fruit-browse (sweet_berry_bush, melon, cocoa) rounds out the omnivore diet the item-foodstuff pipeline (eggs/insects) already covers. consume_behavior 'eat' (destroy, no drop, +2 HP, 300t cooldown, animation 'eat'), scaled small for a 10 HP body. Immature CropBlocks are never matched by the loader.",
+    "native_audit": "Read EntityCapuchinMonkey.java in full: TamableAnimal + IFollower + ITargetsDroppedItems; 10 HP, ATK 2, MOVEMENT_SPEED 0.4; registerGoals has no NearestAttackableTargetGoal on any wild species. Read capuchin_monkey_foodstuffs.json (#forge:eggs), capuchin_monkey_breedables.json (#alexsmobs:insect_items), capuchin_monkey_tameables.json (#alexsmobs:bananas). Read the repo's AlexsMobsCapuchinMonkeyPreyMixin.",
+    "consumer_status": "DATA ONLY — no EcosystemLoader-driven BuildingBridges goal consumes this file yet (rhinoceros.json precedent). A HARDCODED prey mixin already exists and is left untouched: AlexsMobsCapuchinMonkeyPreyMixin (mixin/compat/) adds NearestAttackableTargetGoal against naturalist:caterpillar (targetSelector 4) and naturalist:butterfly (5), gated !isOrderedToSit. Those two ids are echoed in small_prey above for documentation; the mixin — not this file — is what makes them actually huntable today."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "canonical":               "naturalist:rattlesnake",
+  "suppressed":              "alexsmobs:rattlesnake",
+  "suppress_natural_spawns": true,
+  "inherit_loot_table":      "alexsmobs:entities/rattlesnake",
+
+  "mirror_advancements": ["alexsmobs:alexsmobs/rattlesnake"],
+
+  "sound_overrides": {
+    "hurt":  "alexsmobs:rattlesnake_hurt",
+    "death": "alexsmobs:rattlesnake_hurt"
+  },
+
+  "grafts": [
+    {
+      "feature": "ecosystem_targeting_rebuild",
+      "from":    "alexsmobs:rattlesnake",
+      "to":      "naturalist:rattlesnake",
+      "impl":    "NaturalistSnakeCockroachPredationMixin (canRattle target-stomp neutralized, rattle-sound cadence fix, data-driven prey via ecosystem/rattlesnake.json, close-range player strike goal)"
+    },
+    {
+      "feature": "spawn_backfill",
+      "from":    "alexsmobs:rattlesnake",
+      "to":      "naturalist:rattlesnake",
+      "impl":    "data/buildingbridges/forge/biome_modifier/add_rattlesnake_spawns.json — Naturalist 1.20.1's own Forge biome modifier never registers the rattlesnake despite shipping its has_rattlesnake biome tag, config weight and spawn placement; without this backfill, suppressing AM would make rattlesnakes extinct"
+    },
+    {
+      "feature": "serious_venom",
+      "from":    "alexsmobs:rattlesnake",
+      "to":      "naturalist:rattlesnake",
+      "impl":    "NaturalistSnakeCockroachPredationMixin doHurtTarget RETURN — Poison 300t/amp2 (amp4 from babies) replaces Nat's token 2s/amp0; AM's baby damage-doubling half of the joke deliberately not grafted"
+    },
+    {
+      "feature": "poison_immunity",
+      "from":    "alexsmobs:rattlesnake",
+      "to":      "naturalist:rattlesnake",
+      "impl":    "NaturalistSnakeCockroachPredationMixin canBeAffected merged override (rattlesnake only)"
+    },
+    {
+      "feature": "warning_display",
+      "from":    "alexsmobs:rattlesnake",
+      "to":      "naturalist:rattlesnake",
+      "impl":    "SnakeWarnThreatGoal (goal 2, 5-block radius, players + roadrunners) — AM's WarnPredatorsGoal minus the curl pose (no curl anim in Nat's set); rattle display extended to roadrunners; GameEvent.ENTITY_ROAR on the 2s rattle cadence (sculk parity); strike radius tightened 4 -> 3 blocks"
+    },
+    {
+      "feature": "roadrunner_rivalry",
+      "from":    "alexsmobs:rattlesnake",
+      "to":      "naturalist:rattlesnake",
+      "impl":    "both directions: AlexsMobsRoadrunnerPreyMixin re-points AM's dead class-hardcoded target goal at naturalist:rattlesnake; the meepMeep courtesy (flat 1.0 dmg, no poison vs roadrunners) lives in the doHurtTarget HEAD cancel"
+    },
+    {
+      "feature": "breeding",
+      "from":    "alexsmobs:rattlesnake",
+      "to":      "naturalist:rattlesnake",
+      "impl":    "all three Nat snake variants: getBreedOffspring inject (same-type offspring) + BreedGoal/FollowParentGoal + canMate same-EntityType gate (variants share the Snake class); breed food = Nat tempt items; baby render scale via NaturalistSnakeBabyScaleMixin"
+    },
+    {
+      "feature": "adult_fear_baby_hunt",
+      "from":    "buildingbridges (new, not an AM port)",
+      "to":      "naturalist:rattlesnake",
+      "impl":    "all three Nat snake variants: SnakeYoungHuntGoal (goal 2) reads the fears list from ecosystem/{snake,coral_snake,rattlesnake}.json — big herbivores (elephant/rhino) and apex predators are avoided as adults but their babies are opportunistic prey; the snake keeps biting the same target every 20 ticks until it's actually dead (a single non-lethal bite is not a finished hunt). 'Noticed' (2026-07-07 fix) requires the adult being genuinely aggroed onto this snake (getTarget()==snake, within 16 blocks — the meaningful signal, e.g. an elephant/rhino calf-defense reaction) OR being within a tight 5-block self-preservation radius regardless of aggro; plain proximity to a calm parent (the normal state for any baby with its herd) does NOT trigger a flee, since the original 10-block-proximity-only rule made the snake break off after one bite and never land a second, timing out the whole session looking like it 'gave up'. A genuine notice breaks off into a flee (DefaultRandomPos-based, vanilla AvoidEntityGoal style) until 14 blocks clear, then resumes; capped at 5 flee interruptions or 600 ticks total before giving up for 400 ticks. If that same adult lands a hit mid-flee (detected via getLastHurtByMob/Timestamp, with native HurtByTargetGoal's auto-set target reclaimed back to null so it can never escalate into a stand-and-fight), the snake answers with one reflexive doHurtTarget bite back and keeps fleeing — it never stops moving to trade blows. Bites go through the normal doHurtTarget path so per-variant venom already applies. young_threats in elephant.json/rhinoceros.json now lists all three snake variants for the reverse direction (calf defense/shelter goals react to a hunting snake same as any other young_threat — elephant's defense goal is itself widened past AM's tusked-only rule for this, see elephant.json's young_threats_note; rhino never had that restriction)"
+    },
+    {
+      "feature": "step_on_snake_retaliation",
+      "from":    "buildingbridges (new, not an AM port)",
+      "to":      "naturalist:rattlesnake",
+      "impl":    "all three Nat snake variants: NaturalistSnakeCockroachPredationMixin's buildingbridges$tickStepOnSnake (aiStep TAIL, separate inject from the cockroach-hold tick) scans a snake-box+0.3/0.4/0.3 region every tick (throttled to once per 20 ticks) for the nearest alive LivingEntity that is onGround(), has getBbHeight() >= 0.6, isn't a creative/spectator player, and isn't in this snake's own ecosystem neutral list. A qualifying stepper deals the snake a flat 0.5 (quarter-heart) chip hit via hurt(mobAttack(stepper)) and the snake answers with a single doHurtTarget bite back through the normal path (so per-variant venom/poison-immunity/roadrunner-courtesy grafts apply unchanged). Floating/flying mobs (bats, parrots/bees in flight, phantoms, ghasts) and legless/low-profile ones (slimes, silverfish, endermites, another snake) are excluded structurally by the onGround()+height check rather than a hardcoded species list, so it applies to any current or future mob automatically; this is a passive reflex independent of any goal, so it fires whether the snake is hunting, fleeing, sleeping, or idle. minecraft:creeper and minecraft:enderman are excluded too (2026-07-07, per user feedback) — via the same neutral-list check rather than a special case, since ecosystem/{snake,coral_snake,rattlesnake}.json's neutral now lists both, mirroring bear.json's own 'mobs this entity refuses to pick fights with' convention."
+    }
+  ],
+
+  "item_interactions": []
+}

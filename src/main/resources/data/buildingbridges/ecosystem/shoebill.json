@@ -1,0 +1,50 @@
+{
+  "entity_type": "alexsmobs:shoebill",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [
+    "minecraft:salmon",
+    "minecraft:tadpole",
+    "minecraft:frog",
+    "naturalist:bass",
+    "naturalist:duck",
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "alexsmobs:mudskipper",
+    "alexsmobs:triops",
+    "alexsmobs:terrapin"
+  ],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:shoebill",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "naturalist:hippo",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "naturalist:alligator",
+    "alexsmobs:crocodile",
+    "alexsmobs:caiman",
+    "alexsmobs:bald_eagle"
+  ],
+  "juvenile_prey": [
+    "alexsmobs:crocodile",
+    "alexsmobs:caiman",
+    "alexsmobs:alligator_snapping_turtle",
+    "minecraft:turtle"
+  ],
+  "doc": {
+    "habitat": "freshwater marsh / swamp shallows — a semi-aquatic ambush wader (native switches to a wide ground navigator on land, wades and fishes in water). Hunting happens in/at water, so prey lives in water_prey rather than small/large_prey.",
+    "diet": "piscivore + opportunist: real shoebills eat lungfish, catfish, tilapia, water snakes, frogs, turtles and — famously — baby crocodilians.",
+    "water_prey_note": "Native targets ALL AbstractFish indiscriminately; the listed fish set is the freshwater-marsh-plausible subset (minecraft:salmon, naturalist:bass, alexsmobs:mudskipper/triops, minecraft:tadpole) rather than dumping ocean fish (cod/pufferfish/blobfish deliberately excluded for habitat realism). alexsmobs:catfish RECIPROCATES catfish_small.json's fears listing of shoebill; the hardcoded AlexsMobsShoebillPreyMixin gates it to getCatfishSize()==0 (small only) — naturalist:catfish is its collision-suppressed twin, listed per convention though it never spawns. naturalist:duck + naturalist:bass are the mixin's other two added targets. BABY-ONLY catches (native TARGET_BABY predicate) — minecraft:turtle, alexsmobs:alligator_snapping_turtle, alexsmobs:crocodile, alexsmobs:caiman — now live in the first-class juvenile_prey field and have been REMOVED from this list; alexsmobs:terrapin is caught at any age (native EntityAINearestTarget3D), so it stays here. Note crocodile + caiman appear in BOTH juvenile_prey (as babies it hunts) and fears (as adults it flees) — that age asymmetry is intentional and real.",
+    "fears_note": "naturalist:alligator RECIPROCATES alligator.json, which lists alexsmobs:shoebill as its own small_prey (a full-grown gator eats a shoebill). alexsmobs:crocodile + alexsmobs:caiman are the ADULT form of the same crocodilians whose BABIES the shoebill hunts — an adult turns the tables. alexsmobs:bald_eagle is the large raptor that would harass one. Kept short: an adult shoebill has few predators.",
+    "neutral_note": "own id first; alexsmobs:elephant+naturalist:elephant and alexsmobs:rhinoceros+naturalist:rhino RECIPROCATE elephant.json/rhinoceros.json which list alexsmobs:shoebill in their neutral (both twins per convention). naturalist:hippo shares the same marsh water and is mutually ignored. minecraft:creeper + minecraft:enderman per the predatory/bitey convention — the shoebill is a 4-damage active hunter.",
+    "consumer_status": "DATA ONLY — no EcosystemLoader-driven goal consumes this file. The HARDCODED AlexsMobsShoebillPreyMixin (Duck/Bass/size-0-Catfish target goals) plus the native baby-crocodilian/fish targeting are not EcosystemLoader-driven and are left untouched.",
+    "tag_approval_2026_07_10": "Added juvenile_prey (crocodile/caiman/alligator_snapping_turtle/turtle — hunted ONLY while isBaby(), native TARGET_BABY parity) and removed those four from water_prey, per the user-greenlit 2026-07-10 tag proposals."
+  }
+}

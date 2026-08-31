@@ -1,0 +1,18 @@
+{
+  "entity_type": "minecraft:tadpole",
+  "fears": [
+    "alexsmobs:mimic_octopus",
+    "alexsmobs:platypus",
+    "alexsmobs:raccoon",
+    "alexsmobs:shoebill",
+    "alexsmobs:terrapin"
+  ],
+  "neutral": [
+    "minecraft:tadpole"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "Aquatic juvenile stage of frog; primary food source for multiple aquatic predators lacking reactive prey behavior",
+    "design_note": "ADDED beyond the original candidate list: minecraft:tadpole is a distinct EntityType from minecraft:frog (the pre-metamorphosis juvenile stage) and is the single most heavily-referenced 'orphan' vanilla id in the crossref data — 5 separate aquatic predators already claim it as water_prey (mimic_octopus, platypus, raccoon, shoebill, terrapin) with zero reactive behavior today. This is the clearest possible instance of the gap this whole task exists to close."
+  }
+}

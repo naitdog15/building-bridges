@@ -1,0 +1,13 @@
+{
+  "__comment": "BuildingBridges LSO bridge (WS-B4). Bridge-owned, consumed by the Serene Seasons coverage audit (LsoBridgeConfig sereneseasons.coverageAudit) — Serene Seasons itself never reads this tag. The modded biomes the bridge ships LSO temperature data for that should get the ordinary summer/autumn/winter/spring cycle: Overworld-like, neither tropical nor blacklisted. A biome present here AND in sereneseasons:tropical_biomes or sereneseasons:blacklisted_biomes is a classification conflict the audit should report.",
+  "replace": false,
+  "values": [
+    { "id": "climaterivers:cold_river",         "required": false },
+    { "id": "climaterivers:lukewarm_river",     "required": false },
+
+    { "id": "goodending:marshy_swamp",          "required": false },
+    { "id": "goodending:oak_hammock_forest",    "required": false },
+
+    { "id": "palegardenbackport:pale_garden",   "required": false }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "canonical":               "naturalist:deer",
+  "suppressed":              "twilightforest:deer",
+  "require_mods":            ["twilightforest", "naturalist"],
+  "suppress_natural_spawns": true,
+  "replace_spawns":          true,
+  "inherit_loot_table":      "twilightforest:entities/deer",
+  "replace_loot_table":      true,
+  "canonical_spawn_dimensions": ["twilightforest:twilight_forest"],
+
+  "mirror_advancements": ["twilightforest:twilight_hunter"],
+
+  "sound_overrides": {},
+
+  "grafts": [
+    {
+      "feature": "tf_exclusive_spawning",
+      "from":    "twilightforest:deer",
+      "to":      "naturalist:deer",
+      "impl":    "replace_spawns + canonical_spawn_dimensions (CollisionBridgeHandler, no per-mob Java) — Nat deer takes over TF deer's 11-biome spawn distribution; Naturalist's own overworld add_animals spawns are cancelled outside twilightforest:twilight_forest"
+    }
+  ],
+
+  "item_interactions": []
+}

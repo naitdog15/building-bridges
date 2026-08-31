@@ -1,0 +1,67 @@
+{
+  "entity_type": "alexsmobs:moose",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [
+    "minecraft:wolf",
+    "alexsmobs:grizzly_bear",
+    "naturalist:bear",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:orca",
+    "minecraft:zombie",
+    "minecraft:skeleton",
+    "minecraft:stray"
+  ],
+  "neutral": [
+    "alexsmobs:moose",
+    "naturalist:moose",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "naturalist:deer",
+    "twilightforest:deer",
+    "naturalist:boar",
+    "twilightforest:boar",
+    "minecraft:goat",
+    "minecraft:rabbit",
+    "minecraft:fox",
+    "minecraft:cow",
+    "minecraft:sheep",
+    "minecraft:horse",
+    "alexsmobs:bison"
+  ],
+  "fears": [],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:grass",
+      "minecraft:tall_grass",
+      "minecraft:fern",
+      "minecraft:large_fern",
+      "minecraft:lily_pad",
+      "minecraft:kelp",
+      "minecraft:kelp_plant"
+    ],
+    "tags": [
+      "minecraft:leaves"
+    ],
+    "animation": "eat",
+    "consume_behavior": "eat",
+    "cooldown_ticks": 250,
+    "heal_amount": 3
+  },
+  "doc": {
+    "collision_status": "PENDING per docs/mob-collision-guide.md (Moose row: canonical/suppressed/tier all TBD, status Pending). BOTH alexsmobs:moose and naturalist:moose are currently live in-world; no collision/moose.json exists yet. This file is the AM-side profile; moose_naturalist.json is its mirror. naturalist:moose is cross-listed FIRST-after-self in neutral (defensive both-live twin listing) so that whichever way the collision decision lands, the two never treat each other as prey/target.",
+    "habitat": "boreal / snowy: canMooseSpawn requires grass_block, snow, or snow_block beneath with light > 8 (source-verified). A cold-climate solitary browser -- no savanna relationships (lion/tiger/crocodile/anaconda roster deliberately NOT reused here; those are the elephant/rhino savanna-calf set and do not share biomes with moose).",
+    "diet": "herbivore browser. Native AM behaviour only grazes GRASS_BLOCK (ANIMATION_EAT_GRASS). Real moose browse woody leaves and wade for aquatic plants -- mapped onto herbivore_food_targets as the #minecraft:leaves tag plus lily_pad/kelp/kelp_plant and ground browse (grass/tall_grass/fern/large_fern). breeding_food: minecraft:dandelion only (source-verified moose_breedables.json), consumed 1-in-5 while age==0 -- unrelated to foraging and left native.",
+    "prey_notes": "NONE. Source-verified: EntityMoose has zero prey/attack targeting goals -- its only targetSelector entry is AnimalAIHurtByTargetNotBaby (retaliate-when-hit, adults only). small_prey/large_prey are empty by design; a moose is not a predator.",
+    "threats_note": "empty. A bull is aggressive during the rut, but AM models that as MooseAIJostle -- an antler-shoving contest against ANOTHER MOOSE (own species), not sight-aggro toward any other entity type. There is no unconditional on-sight aggression to express here, so threats stays empty (the field is reserved for genuine hippo-vs-crocodile dispositions).",
+    "young_threats_note": "cows defend calves violently -- this is the real defensive list. Roster is habitat-realistic cold-climate calf predators: minecraft:wolf and alexsmobs:orca are CANONICAL per AM's own hurt() (source-verified: damage from Wolf/EntityOrca is multiplied *3, and doHurtTarget deals only 2 back to them -- AM devs explicitly treat wolf + orca as the moose's predators). Bears added as real boreal calf predators (naturalist:bear + alexsmobs:grizzly_bear -- both listed defensively since Bear is itself a collision pair, and bear.json already lists alexsmobs:moose in its large_prey, so this reciprocates that). alexsmobs:snow_leopard is a cold-mountain predator that ALSO hunts moose via AlexsMobsSnowLeopardPreyMixin. minecraft:zombie/skeleton follow the elephant.json/rhinoceros.json calf-defense convention (unconditional aggro toward humanoid undead near young); minecraft:stray substitutes for the savanna roster's husk as the snow-biome skeleton variant that actually shares moose habitat. Savanna big-cats/reptiles from the elephant/rhino roster are intentionally excluded (no biome overlap).",
+    "fears_note": "empty, and this is deliberate + source-verified: EntityMoose has NO AvoidEntityGoal -- an adult moose never flees. It stands and fights via AnimalAIHurtByTargetNotBaby, taking (and its calves being defended against) predators through young_threats instead. The wolf/orca *3 damage vulnerability is a hurt()-multiplier, not a flee trigger, so it is documented here rather than mapped to a fears entry that no native behaviour backs.",
+    "neutral_note": "own id first, then the live twin naturalist:moose. Reciprocates elephant.json.neutral and rhinoceros.json.neutral (both list alexsmobs:moose) by listing BOTH elephant ids and BOTH rhino ids defensively. Remaining entries are boreal/temperate herbivores a moose peacefully coexists with (deer/boar both mods + TF, goat, rabbit, fox, cow/sheep/horse, bison). No minecraft:creeper/enderman entries: that convention is for proactively bitey PREDATORS (bear.json/rattlesnake.json), and a moose has no prey/step-reflex goal to exclude them from -- same as the herbivore precedents elephant.json/rhinoceros.json, which also omit them.",
+    "herbivore_food_notes": "DATA ONLY -- no BuildingBridges foraging goal consumes this yet (same status as rhinoceros.json's herbivore_food_targets). Declared with consume_behavior 'eat' (destroy block, no drop, +heal) to match AM's own destructive ANIMATION_EAT_GRASS graze, and 'eat' animation since AM already has the ANIMATION_EAT_GRASS pose. cooldown 250t / heal 3.0 scaled between elephant (200t/5.0, larger) and rhino graze (400t/2.0) for a 55 HP body. sugar_cane/bamboo excluded (column-break litter, per elephant.json precedent); immature CropBlocks are never matched by the loader anyway.",
+    "consumer_status": "DATA ONLY -- no EcosystemLoader-driven goal reads moose.json yet. The moose's ecosystem role in-repo today is entirely as PREY on OTHER species' hardcoded (non-EcosystemLoader) mixins, which are left untouched: AlexsMobsSnowLeopardPreyMixin and AlexsMobsTigerPreyMixin each add a NearestAttackableTargetGoal for both naturalist Moose.class and alexsmobs:moose (via AlexsMobsPreyClassHelper.getMooseClass()); NaturalistLionPreyMixin does the same. bear.json lists alexsmobs:moose in large_prey (NaturalistBearPreyMixin land-hunt). AM's own MooseAIJostle, snowy-coat and antler-drop mechanics are native and untouched.",
+    "native_audit": "EntityMoose.java read in full: HP55/atk7.5/KBresist0.5, retaliation-only targetSelector (AnimalAIHurtByTargetNotBaby), wolf/orca *3 hurt multiplier + 2-damage return, MooseAIJostle bull contest, dandelion breeding via moose_breedables.json, grass_block spawn/graze. See prey_notes/young_threats_note/fears_note for the specific lines each claim rests on."
+  }
+}

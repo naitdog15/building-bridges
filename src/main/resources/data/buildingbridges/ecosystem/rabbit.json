@@ -1,0 +1,28 @@
+{
+  "entity_type": "minecraft:rabbit",
+  "fears": [
+    "alexsmobs:capuchin_monkey",
+    "alexsmobs:centipede_head",
+    "alexsmobs:seagull",
+    "alexsmobs:anaconda",
+    "alexsmobs:bald_eagle",
+    "alexsmobs:caiman",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:tasmanian_devil",
+    "alexsmobs:tiger",
+    "naturalist:bear",
+    "naturalist:coral_snake",
+    "naturalist:lion",
+    "naturalist:rattlesnake",
+    "naturalist:snake"
+  ],
+  "neutral": [
+    "minecraft:rabbit"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "note": "Most-hunted vanilla mob in the corpus (16 distinct predators across the 87 files). Vanilla Rabbit has no proactive predator-avoidance beyond hurt-panic — pure gap closure, no native AI to duplicate."
+  }
+}

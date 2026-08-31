@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "eggs=1,hatch=0": { "model": "buildingbridges:block/cockroach_ootheca" },
+    "eggs=1,hatch=1": { "model": "buildingbridges:block/cockroach_ootheca" },
+    "eggs=1,hatch=2": { "model": "buildingbridges:block/cockroach_ootheca" },
+    "eggs=2,hatch=0": { "model": "buildingbridges:block/two_cockroach_oothecas" },
+    "eggs=2,hatch=1": { "model": "buildingbridges:block/two_cockroach_oothecas" },
+    "eggs=2,hatch=2": { "model": "buildingbridges:block/two_cockroach_oothecas" },
+    "eggs=3,hatch=0": { "model": "buildingbridges:block/three_cockroach_oothecas" },
+    "eggs=3,hatch=1": { "model": "buildingbridges:block/three_cockroach_oothecas" },
+    "eggs=3,hatch=2": { "model": "buildingbridges:block/three_cockroach_oothecas" }
+  }
+}

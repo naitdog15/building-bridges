@@ -1,0 +1,33 @@
+{
+  "entity_type": "naturalist:bass",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "naturalist:bass"
+  ],
+  "fears": [
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear",
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "alexsmobs:frilled_shark",
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:bald_eagle",
+    "alexsmobs:seagull",
+    "naturalist:alligator",
+    "alexsmobs:alligator_snapping_turtle",
+    "alexsmobs:shoebill"
+  ],
+  "doc": {
+    "habitat": "Temperate/subtropical freshwater - rivers, lakes, swamps. naturalist:bass is a schooling fish (AbstractSchoolingFish, max school 5).",
+    "diet": "Real largemouth bass is an apex freshwater ambush PREDATOR (smaller fish, tadpoles, frogs, crayfish, insects). In-game naturalist:bass has ZERO predation AI (see native_audit) and BuildingBridges has no bass-predator mixin/goal to consume a water_prey list - registerGoals is declared on vanilla AbstractFish (shared with Cod/Salmon/TropicalFish/Pufferfish), so a real hunt goal needs a broad instanceof-gated mixin, not a bass-only pass. water_prey is left empty (2026-07-12) rather than authored as unconsumed dead data - see prey_notes for the candidate list if a hunt goal is ever built.",
+    "prey_notes": "2026-07-12: emptied - was populated with minecraft:tadpole/alexsmobs:triops but nothing in buildingbridges reads a bass water_prey list (dead data). If a hunt goal is built, those two remain the right freshwater-consistent picks: alexsmobs:devils_hole_pupfish was considered and rejected (native pupfish confined to isolated cave-spring chunks - habitat overlap with a river bass is effectively nil, convention 5), as were ocean fish (cod/tropical_fish/salmon, salinity/range mismatches for a temperate freshwater bass).",
+    "fears_note": "Reciprocates every ecosystem file that lists naturalist:bass as prey: bear.json water_prey (-> naturalist:bear, + defensively the suppressed twin alexsmobs:grizzly_bear), catfish_large.json water_prey (-> alexsmobs:catfish, + suppressed twin naturalist:catfish), frilled_shark.json, hammerhead_shark.json, bald_eagle.json, seagull.json. frilled/hammerhead are real saltwater sharks but the game applies no salinity gate (hammerhead_shark.json's own habitat note explicitly documents freshwater overlap with bass/catfish/pupfish), so their bass-predation is a genuine in-game possibility and is reciprocated. Added beyond reciprocation as realistic North-American freshwater predators of bass: naturalist:alligator and alexsmobs:alligator_snapping_turtle (both range-overlap bass perfectly) and alexsmobs:shoebill (the codebase's only tall wading fish-hunter, standing in for herons - no heron entity exists).",
+    "neutral_note": "Own species only. Bass is a passive schooling fish natively with no combat disposition, so it does NOT get the minecraft:creeper/minecraft:enderman 'refuses to pick fights' entries (reserved for genuinely bitey predators per the 2026-07-07 convention).",
+    "native_audit": "Read Bass.java this session. extends AbstractSchoolingFish; no registerGoals override; only overrides school size, bucket, sounds and a GeckoLib SWIM/FLOP predicate. No target/attack goals -> passive prey fish.",
+    "consumer_status": "DATA ONLY - no EcosystemLoader-driven BuildingBridges goal consumes bass.json yet (rhinoceros.json herbivore precedent). No hardcoded per-species mixin exists for bass. On the PREDATOR side, live consumers bear's NaturalistBearFishHuntGoal (via bear.json water_prey) and AMCatfishBridgeMixin's hunt goal (via catfish_large.json water_prey) already reference naturalist:bass, so bass is already catchable by those two even though this file itself drives nothing."
+  }
+}

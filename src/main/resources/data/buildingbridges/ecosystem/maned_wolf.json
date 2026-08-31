@@ -1,0 +1,67 @@
+{
+  "entity_type": "alexsmobs:maned_wolf",
+  "small_prey": [
+    "minecraft:rabbit",
+    "alexsmobs:jerboa",
+    "minecraft:chicken",
+    "minecraft:frog",
+    "alexsmobs:sugar_glider",
+    "alexsmobs:mudskipper",
+    "naturalist:duck",
+    "naturalist:lizard",
+    "naturalist:snail",
+    "naturalist:caterpillar",
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake"
+  ],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:maned_wolf",
+    "minecraft:creeper",
+    "minecraft:enderman",
+    "capybara_uam:capybara",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino"
+  ],
+  "fears": [
+    "naturalist:lion",
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:anaconda",
+    "alexsmobs:caiman",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "minecraft:wolf",
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:sweet_berry_bush",
+      "minecraft:melon"
+    ],
+    "tags": [],
+    "animation": "none",
+    "consume_behavior": "eat",
+    "cooldown_ticks": 300,
+    "heal_amount": 2
+  },
+  "doc": {
+    "habitat": "South American grassland / cerrado; in-game rides AM's own spawn placement (AMConfig.manedWolfSpawnRolls).",
+    "diet": "omnivore - native breedables rabbit/cooked_rabbit/chicken/cooked_chicken (MANED_WOLF_BREEDABLES) plus the apple 'stench food' (MANED_WOLF_STENCH_FOODS) whose scent-shake lures nearby Animals and pollinates leafcutter anthills; real-life diet is ~50% fruit (wolf-apple), mapped to sweet_berry_bush/melon.",
+    "prey_notes": "Native targetSelector has NO attack goal - only CreatureAITargetItems dropped-item pickup (verified EntityManedWolf.registerGoals). ALL hunting comes from the pre-existing hardcoded AlexsMobsManedWolfPreyMixin (adds a MeleeAttackGoal + NearestAttackableTargetGoal on Rabbit, Naturalist Caterpillar, Naturalist Snail and reflected Jerboa). small_prey here documents the fuller rodent/small-bird/reptile forage set; the snake entries reciprocate snake.json / coral_snake.json / rattlesnake.json fears (maned wolves genuinely eat snakes) and twin-list naturalist:rattlesnake + alexsmobs:rattlesnake.",
+    "large_prey_note": "Intentionally empty - a solitary 16-HP small-prey specialist (AM MAX_HEALTH 16, ATTACK_DAMAGE 2), never a big-game hunter.",
+    "fears_note": "Native PanicGoal flees on being hurt; there is no native AvoidEntityGoal. fears encodes the real predator set: jaguar/puma via the big-cat roster (lion/tiger/snow_leopard), the South American constrictor anaconda, caiman + crocodilians, feral dogs (minecraft:wolf), and bears twin-listed naturalist:bear + alexsmobs:grizzly_bear.",
+    "young_threats_note": "Empty - solitary canid with no in-game parental-defense behaviour; native PanicGoal is self-preservation, not pup defense.",
+    "neutral_note": "Own id first; creeper + enderman per the predator 'won't pick fights' convention; capybara_uam:capybara for shared South American range; elephant/rhino megafauna adults are never attacked (those files list maned_wolf only as a calf-specific young_threat, not mutual sight-aggro).",
+    "herbivore_food_notes": "DATA ONLY - no maned-wolf forage goal consumes this. consume_behavior 'eat' (destroy + heal 2.0, animation 'none' - the maned wolf has no eat animation, only the scent-shake) is used over 'break_and_drop' because sweet berries / melon are not in MANED_WOLF_BREEDABLES or MANED_WOLF_STENCH_FOODS, so a dropped item would never enter its CreatureAITargetItems pipeline.",
+    "native_audit": "Read EntityManedWolf.java (registerGoals, isFood, canTargetItem, mobInteract, tick/attractAnimals/pollinateAnthill), maned_wolf_breedables.json (rabbit, cooked_rabbit, chicken, cooked_chicken), maned_wolf_stench_foods.json (apple), and this repo's AlexsMobsManedWolfPreyMixin.java.",
+    "consumer_status": "DATA ONLY - no EcosystemLoader goal consumes maned_wolf.json. Hunting is handled entirely by the pre-existing hardcoded AlexsMobsManedWolfPreyMixin, which is NOT EcosystemLoader-driven and is left untouched."
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "entity_type": "alexsmobs:rhinoceros",
+
+  "small_prey": [],
+  "large_prey": [],
+
+  "threats": [],
+
+  "young_threats": [
+    "naturalist:lion",
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:anaconda",
+    "alexsmobs:dropbear",
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:tasmanian_devil",
+    "naturalist:vulture",
+    "alexsmobs:caiman",
+    "minecraft:zombie",
+    "minecraft:skeleton",
+    "minecraft:piglin",
+    "minecraft:villager",
+    "minecraft:vindicator",
+    "minecraft:pillager",
+    "minecraft:evoker",
+    "minecraft:vex",
+    "minecraft:illusioner",
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake"
+  ],
+
+  "neutral": [
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "naturalist:giraffe",
+    "naturalist:zebra",
+    "naturalist:hippo",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "naturalist:deer",
+    "naturalist:boar",
+    "naturalist:catfish",
+    "alexsmobs:catfish",
+    "twilightforest:deer",
+    "twilightforest:boar",
+    "minecraft:cow",
+    "minecraft:sheep",
+    "minecraft:horse",
+    "minecraft:donkey",
+    "alexsmobs:bison",
+    "alexsmobs:gazelle",
+    "alexsmobs:moose",
+    "naturalist:moose",
+    "alexsmobs:kangaroo",
+    "alexsmobs:capybara",
+    "capybara_uam:capybara",
+    "alexsmobs:raccoon",
+    "alexsmobs:seagull",
+    "alexsmobs:blue_jay",
+    "naturalist:bluejay",
+    "alexsmobs:roadrunner",
+    "alexsmobs:toucan",
+    "alexsmobs:potoo",
+    "alexsmobs:shoebill",
+    "alexsmobs:crow",
+    "naturalist:canary",
+    "naturalist:cardinal",
+    "naturalist:robin",
+    "naturalist:finch",
+    "naturalist:sparrow",
+    "naturalist:duck",
+    "alexsmobs:emu",
+    "alexsmobs:warped_toad",
+    "alexsmobs:seal",
+    "aether:phyg",
+    "aether:sheepuff",
+    "aether:flying_cow"
+  ],
+
+  "fears": [],
+
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:grass_block",
+      "minecraft:grass",
+      "minecraft:tall_grass",
+      "minecraft:fern",
+      "minecraft:large_fern"
+    ],
+    "tags": [],
+    "animation": "none",
+    "consume_behavior": "graze",
+    "cooldown_ticks": 400,
+    "heal_amount": 2.0
+  },
+
+  "symbiotes": [
+    "naturalist:sparrow",
+    "naturalist:finch",
+    "alexsmobs:crow"
+  ],
+
+  "doc": {
+    "expansion_2026_07_10": "All additions UNCONSUMED doc-tier (rhino neutral has no live consumer; no rhino forage goal exists yet — herbivore_food_targets stays DATA ONLY per the note below): neutral += capybara_uam:capybara (DEAD-ID FIX beside the alexsmobs:capybara tombstone), alexsmobs:catfish + naturalist:bluejay + naturalist:moose (twin completion of present naturalist:catfish/alexsmobs:blue_jay/alexsmobs:moose), and savanna/waterhole neighbours naturalist:{zebra,hippo,canary,cardinal,robin,finch,sparrow,duck} + alexsmobs:emu (parity with elephant.json's roster). herbivore_food_targets.blocks += minecraft:fern/large_fern keeps the two megaherbivore ground-flora lists consistent (still zero runtime effect — no consumer). alexsmobs:capybara tombstone left in place.",
+    "herbivore_food_notes": "DATA ONLY for now — no rhino foraging goal consumes this yet. Declared to validate the shared herbivore_food_targets schema and reserve the rhino's grass-grazing defaults; 'graze' is the reserved sheep-style surface conversion (grass_block -> dirt) a future consumer should implement rather than destroying the block outright.",
+    "young_threats_note": "all three Naturalist snake variants (+ the suppressed alexsmobs:rattlesnake, defensive against pre-collision worlds) added alongside the existing predator/raider roster — venomous and opportunistic toward newborn calves per SnakeYoungHuntGoal (see rattlesnake.json's fears_note); consumed the same way as elephant.json's identical addition, by AMRhinocerosCalfDefenseGoal/AMRhinocerosCalfShelterGoal.",
+    "tag_approval_2026_07_10": "Added symbiotes (sparrow/finch/crow — oxpecker-style groomers a future sleep-goal patch may whitelist from wake disturbance) per the user-greenlit 2026-07-10 tag proposals."
+  }
+}

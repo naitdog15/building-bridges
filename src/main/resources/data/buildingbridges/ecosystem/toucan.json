@@ -1,0 +1,54 @@
+{
+  "entity_type": "alexsmobs:toucan",
+  "small_prey": [
+    "naturalist:caterpillar",
+    "naturalist:butterfly",
+    "naturalist:dragonfly",
+    "twilightforest:tiny_bird"
+  ],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:toucan",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "alexsmobs:caiman",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:anaconda",
+    "alexsmobs:capuchin_monkey",
+    "alexsmobs:bald_eagle",
+    "alexsmobs:tiger",
+    "minecraft:ocelot",
+    "naturalist:snake",
+    "naturalist:coral_snake"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:sweet_berry_bush",
+      "minecraft:melon",
+      "minecraft:cocoa"
+    ],
+    "tags": [],
+    "animation": "eat",
+    "consume_behavior": "eat",
+    "cooldown_ticks": 200,
+    "heal_amount": 2
+  },
+  "doc": {
+    "habitat": "jungle canopy and leaf blocks (native checkSpawnObstruction requires grass_block or #minecraft:leaves below; getWalkTargetValue prefers leaves) — a purely arboreal/land bird, so water_prey is omitted.",
+    "diet": "real toucans are frugivore-leaning omnivores that also take insects, eggs and nestlings. Native diet is fruit as DROPPED ITEMS (AMConfig.toucanFruitMatches: apple/banana), which it plants as saplings; toucan_breedables is #forge:eggs. There is no native block-grazing; the herbivore_food_targets below is a NEW data-only extension.",
+    "prey_notes": "small_prey documents the insect-and-nestling opportunism. naturalist:caterpillar + naturalist:butterfly are exactly the two the hardcoded AlexsMobsToucanPreyMixin already targets (with its added MeleeAttackGoal); naturalist:dragonfly is an honest ecological addition (a flying insect a toucan would snap). twilightforest:tiny_bird stands in for the nestling-raiding half of the real diet — there is no egg/nestling entity, so a tiny songbird is the closest live analogue (the #forge:eggs in toucan_breedables is a BREEDING food, not prey, and is deliberately not mapped here).",
+    "fears_note": "jungle-river and jungle-canopy predators only (habitat-overlap realism): caiman RECIPROCATES caiman.json's small_prey listing of alexsmobs:toucan; crocodile/alligator are the other big ambush reptiles of tropical water edges; anaconda + naturalist:snake/coral_snake are tropical constrictors/venomous snakes that meet toucans; capuchin_monkey raids nests and takes small birds; bald_eagle/tiger/ocelot are canopy-and-clearing hunters. Desert/savanna reptiles (rattlesnake) were deliberately excluded — a jungle toucan and a desert rattlesnake never meet.",
+    "neutral_note": "own id first. alexsmobs:elephant+naturalist:elephant and alexsmobs:rhinoceros+naturalist:rhino RECIPROCATE elephant.json/rhinoceros.json which already list alexsmobs:toucan in their own neutral (both suppressed twins listed per the collision-pair defensive convention). minecraft:creeper + minecraft:enderman follow the predatory/bitey convention — the toucan carries Monster ATTACK_DAMAGE and gets a MeleeAttackGoal via its mixin, so it is a small predator that should still refuse to pick fights with those two.",
+    "herbivore_food_notes": "DATA ONLY, and a genuine behaviour ADDITION rather than a mirror of anything native — the native toucan only eats fruit as dropped items and plants saplings. sweet_berry_bush/melon/cocoa are the fruit-block analogues from the block whitelist (all three are BushBlock/full-block/CocoaBlock, not CropBlock, so the loader's immature-CropBlock skip does not apply to them). consume_behavior=eat destroys the block with no drop and heals 2.0 (small body), cooldown 200t. No consumer reads this yet.",
+    "consumer_status": "DATA ONLY — no EcosystemLoader-driven BuildingBridges goal consumes any field of this file yet (same posture as rhinoceros.json). The species already has a HARDCODED, non-EcosystemLoader prey mixin, AlexsMobsToucanPreyMixin (adds a MeleeAttackGoal + Caterpillar/Butterfly target goals), which is left completely untouched by this data file."
+  }
+}

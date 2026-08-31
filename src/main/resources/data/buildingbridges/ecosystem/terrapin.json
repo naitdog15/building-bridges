@@ -1,0 +1,58 @@
+{
+  "entity_type": "alexsmobs:terrapin",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [
+    "minecraft:tadpole",
+    "alexsmobs:triops"
+  ],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:terrapin",
+    "minecraft:turtle",
+    "naturalist:tortoise"
+  ],
+  "fears": [
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "alexsmobs:caiman",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:alligator_snapping_turtle",
+    "alexsmobs:raccoon",
+    "alexsmobs:bald_eagle",
+    "alexsmobs:shoebill",
+    "alexsmobs:seagull",
+    "alexsmobs:crow",
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear",
+    "minecraft:fox"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:seagrass",
+      "minecraft:tall_seagrass",
+      "minecraft:kelp",
+      "minecraft:kelp_plant"
+    ],
+    "tags": [],
+    "animation": "none",
+    "consume_behavior": "eat",
+    "cooldown_ticks": 300,
+    "heal_amount": 1
+  },
+  "defense_response": "withdraw",
+  "doc": {
+    "habitat": "Semi-aquatic (ISemiAquatic, MobType.WATER); canTerrapinSpawn requires a water block. Brackish/coastal-marsh analogue — lives in and around freshwater. Basks and lays eggs on land, forages in water.",
+    "diet": "Omnivore. Native breedable/food tag terrapin_breedables (verified) = minecraft:seagrass, so the in-game terrapin leans on aquatic vegetation; real diamondback terrapins also take snails, small crustaceans and worms. Both sides are captured: herbivore_food_targets for the seagrass/kelp plant side, a minimal water_prey for the tiny-invertebrate side.",
+    "prey_notes": "water_prey (not small/large_prey) because a terrapin forages IN water and the land-prey fields are documented land-hunting slots. Kept to the two most defenseless pond items a small omnivore realistically takes: minecraft:tadpole and alexsmobs:triops. IMPORTANT native caveat: EntityTerrapin has ZERO attack/target goals (its only offense is the reactive anti-jump spin) — this water_prey list is purely ecological documentation of the omnivore's animal diet, with no native or BB goal that acts on it.",
+    "herbivore_food_notes": "DATA ONLY — no consumer (rhinoceros.json precedent). Seagrass is taken directly from the verified terrapin_breedables tag; tall_seagrass/kelp/kelp_plant added as the same submerged-vegetation family. consume_behavior 'eat' (destroy, no drop), heal 1.0 (10 HP body), 300t cooldown, animation 'none' (no eat clip exposed on the terrapin renderer).",
+    "fears_note": "Real terrapin predators that can reach it in/around water — reciprocates every file that already lists it as prey: alexsmobs:catfish (catfish_medium.json + catfish_large.json water_prey both list terrapin; naturalist:catfish added as the suppressed twin) and alexsmobs:caiman (caiman.json small_prey lists terrapin). Rounded out with the other documented turtle-eaters: alexsmobs:crocodile/naturalist:alligator, the indiscriminate alexsmobs:alligator_snapping_turtle, egg-and-hatchling raiders (alexsmobs:raccoon, minecraft:fox), diving/wading birds (alexsmobs:bald_eagle/shoebill/seagull/crow), and naturalist:bear + its suppressed twin alexsmobs:grizzly_bear (bears flip and eat turtles). Native EntityTerrapin has only PanicGoal (no AvoidEntityGoal), so this is DATA-ONLY documentation — its real in-game defense stays the shell retreat + spin.",
+    "young_threats_note": "Empty. Terrapins lay eggs (LayEggGoal) and leave — no parental defense.",
+    "neutral_note": "Own id first, plus fellow chelonians it ignores (minecraft:turtle, naturalist:tortoise). The native spin attack already spares other terrapins and allied entities (isAlliedTo || instanceof EntityTerrapin). No creeper/enderman: defensive tank, not a bitey aggressor.",
+    "native_audit": "See structured native_audit field: no target/attack goal, shell retreat + spin defense, seagrass breedable, no parental care, 10 HP + 10 ARMOR.",
+    "consumer_status": "CONSUMED (2026-07-11) — AMTerrapinWithdrawMixin now consumes defense_response + fears: the terrapin shell-retreats (native RETREATED flag + hideInShellTimer top-up, decaying ~1s after the threat leaves) whenever a fears-listed species is within 10 blocks, in addition to the native player-jump trigger; suppressed mid spin-launch. The terrapin is also referenced as prey inside other species' files (catfish_medium/large water_prey, caiman small_prey).",
+    "tag_approval_2026_07_10": "Added defense_response 'withdraw' per the user-greenlit 2026-07-10 tag proposals — future fears-consumers should shell-withdraw in place (native shell retreat + spin) instead of fleeing; an absent field means flee. Realized 2026-07-11 by AMTerrapinWithdrawMixin."
+  }
+}

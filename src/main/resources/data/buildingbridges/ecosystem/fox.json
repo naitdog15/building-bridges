@@ -1,0 +1,33 @@
+{
+  "entity_type": "minecraft:fox",
+  "fears": [
+    "alexsmobs:bald_eagle",
+    "alexsmobs:tiger",
+    "naturalist:lion"
+  ],
+  "neutral": [
+    "minecraft:fox"
+  ],
+  "defense_response": "flee",
+  "small_prey": [
+    "alexsmobs:crow",
+    "alexsmobs:jerboa",
+    "alexsmobs:raccoon",
+    "alexsmobs:roadrunner",
+    "alexsmobs:sugar_glider",
+    "naturalist:canary",
+    "naturalist:cardinal",
+    "naturalist:finch",
+    "naturalist:lizard",
+    "naturalist:robin",
+    "naturalist:sparrow"
+  ],
+  "water_prey": [
+    "alexsmobs:terrapin",
+    "alexsmobs:platypus"
+  ],
+  "doc": {
+    "note": "Fox expanded with modded predators (bald_eagle, tiger, lion) and prey (birds, critters, semi-aquatic); needs custom hunt goal for unlisted modded prey types.",
+    "design_note": "fears: bald_eagle (large_prey) + lion/tiger (small_prey) are new unconditional predators of fox; the young_threats entries from emu/kangaroo/boar/seagull are defensive-parent-only and excluded, per the same reasoning as wolf. Native 'fox flees wolf/polar bear' and 'fox hunts rabbit/chicken/fish' are untouched, not duplicated. Also gains needs_hunt_goal=true: 13 modded small birds/critters already document fearing fox (fox has no native goal for any of them) — the literal 'fox hunting a small modded critter' example from the task's ground rules. terrapin/platypus routed to water_prey as semi-aquatic; the rest to small_prey."
+  }
+}

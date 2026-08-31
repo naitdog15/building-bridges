@@ -1,0 +1,576 @@
+package com.temog.notminelegacy.buildingbridges.mixin;
+
+import com.temog.notminelegacy.compat.EarlyModCheck;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.objectweb.asm.tree.ClassNode;
+import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
+import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
+
+import java.lang.reflect.Method;
+import java.util.List;
+import java.util.Set;
+
+public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
+
+    private static final Logger LOGGER = LogManager.getLogger("BuildingBridges");
+
+    private static final String QUARK_MODID          = "quark";
+    private static final String VANILLABACKPORT_MODID = "vanillabackport";
+    private static final String ALEXSMOBS_MODID       = "alexsmobs";
+    private static final String TWILIGHTFOREST_MODID  = "twilightforest";
+    private static final String NATURALIST_MODID      = "naturalist";
+    private static final String AETHER_MODID          = "aether";
+    private static final String AETHER_II_MODID        = "aether_ii";
+    private static final String AETHER_II_ALT_MODID    = "aetherii";
+    /** Mirrors ParticleEffectsBridge.PARTICLE_EFFECTS_MODID as a private literal — mixin plugins
+     *  run before mod classes are safely loadable, so nothing here may touch that class. */
+    private static final String PARTICLE_EFFECTS_MODID = "particle_effects";
+    /** Mirrors MixedBlessings.MODID as a private literal — mixin plugins run before mod classes
+     *  are safely loadable, so nothing here may touch that class. */
+    private static final String MIXEDBLESSINGS_MODID = "mixedblessings";
+    private static final String NOADDEDSUGAR_MODID   = "noaddedsugar";
+    /** Mirrors remnantstars' own modid as a private literal — mixin plugins run before mod classes
+     *  are safely loadable, so nothing here may touch that class. */
+    private static final String REMNANTSTARS_MODID   = "remnantstars";
+    /** Mirrors LsoBridge.LSO_MODID as a private literal — mixin plugins run before mod classes
+     *  are safely loadable, so nothing here may touch that class. */
+    private static final String LSO_MODID            = "legendarysurvivaloverhaul";
+    private static final String SERENESEASONS_MODID  = "sereneseasons";
+    private static final String OCULUS_MODID         = "oculus";
+    private static final String IRIS_MODID           = "iris";
+    /** The one LSO build the LSO mixins below are ABI-matched against. LSO declares its version as
+     *  "1.20.1-2.4.6" (its build.gradle prefixes mod_version with the MC version), so the match
+     *  accepts the bare number and that prefixed form. Mirrors the pinned versionRange in both
+     *  mods.toml files; enforced here as well because a mixin plugin runs long before Forge's own
+     *  dependency resolution is observable. */
+    private static final String LSO_SUPPORTED_VERSION = "2.4.6";
+
+    private static final String SHIBA_ARMOR_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.common.ShibaArmorMixin";
+    private static final String SHIBA_RENDERER_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.ShibaRendererMixin";
+    private static final String AM_ELDER_GUARDIAN_GIANT_SQUID_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.ElderGuardianGiantSquidMixin";
+    private static final String ALEXSMOBS_COCKROACH_GAP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsCockroachGapMixin";
+    private static final String ALEXSMOBS_COCKROACH_PLAYER_AVOID_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsCockroachPlayerAvoidMixin";
+    private static final String ALEXSMOBS_COCKROACH_RENDERER_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AlexsMobsCockroachRendererMixin";
+    private static final String ALEXSMOBS_ANIMAL_EGG_ITEM_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsAnimalEggItemMixin";
+    private static final String SPIDER_COCKROACH_PREDATION_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.common.SpiderCockroachPredationMixin";
+    private static final String COCKROACH_OOTHECA_ITEM_ENTITY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.common.CockroachOothecaItemEntityMixin";
+    private static final String TWILIGHTFOREST_FIREFLY_RENDERER_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.TwilightForestFireflyRendererMixin";
+    private static final String TWILIGHTFOREST_FIREFLY_RENDER_SHAPE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.common.TwilightForestFireflyRenderShapeMixin";
+    private static final String TWILIGHTFOREST_FIREFLY_BLOCK_ENTITY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.common.TwilightForestFireflyBlockEntityMixin";
+    private static final String NATURALIST_FIREFLY_HIDE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistFireflyHideMixin";
+    private static final String NATURALIST_FIREFLY_HIDE_CANUSE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistFireflyHideCanUseMixin";
+    private static final String NATURALIST_LIZARD_COCKROACH_PREDATION_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistLizardCockroachPredationMixin";
+    private static final String NATURALIST_SNAKE_COCKROACH_PREDATION_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistSnakeCockroachPredationMixin";
+    private static final String NATURALIST_SNAKE_BABY_SCALE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.NaturalistSnakeBabyScaleMixin";
+    private static final String NATURALIST_LION_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistLionPreyMixin";
+    private static final String NATURALIST_ALLIGATOR_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistAlligatorPreyMixin";
+    private static final String NATURALIST_BEAR_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistBearPreyMixin";
+    private static final String NATURALIST_BEAR_TAMING_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistBearTamingMixin";
+    private static final String NATURALIST_SLEEP_GOAL_FORCE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistSleepGoalForceMixin";
+    /** Targets vanilla Potion#getEffects() but only ever matches Naturalist's own three Forest
+     *  Dasher potion registry ids (HEIGHTENED_SENSES_PLAN.md §7) — pointless to apply at all
+     *  without Naturalist present, so it's gated the same as every other Naturalist-only mixin
+     *  below rather than left ungated. It's separately null-safe for MixedBlessings being absent
+     *  (falls through to vanilla's effects if the heightened_senses id doesn't resolve), so no
+     *  MixedBlessings gate is needed here — unlike AM_GIANT_SQUID_GRIP_MIXIN below, which needs a
+     *  hard dependency on MixedBlessings-owned behavior and so gates on both mods. */
+    private static final String NATURALIST_FOREST_DASHER_POTION_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.common.NaturalistForestDasherPotionMixin";
+    private static final String WEBBLOCK_BEAR_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.common.WebBlockBearMixin";
+    private static final String NATURALIST_BEAR_RENDERER_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.NaturalistBearRendererMixin";
+    private static final String NATURALIST_BEAR_MODEL_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.NaturalistBearModelMixin";
+    private static final String NATURALIST_BEAR_SCAVENGE_MODEL_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.NaturalistBearScavengeModelMixin";
+    private static final String NATURALIST_VULTURE_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistVulturePreyMixin";
+    private static final String NATURALIST_VULTURE_CORPSE_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistVultureCorpseStateMixin";
+    private static final String NATURALIST_VULTURE_TICKS_SINCE_EATEN_ACCESSOR =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.VultureTicksSinceEatenAccessor";
+    private static final String NATURALIST_VULTURE_ANIMATION_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistVultureAnimationMixin";
+    private static final String NATURALIST_VULTURE_ANIMATION_RESOURCE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.NaturalistVultureAnimationResourceMixin";
+    private static final String NATURALIST_VULTURE_BEAK_GUARD_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistVultureBeakGuardMixin";
+    private static final String AM_CROCODILE_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsCrocodilePreyMixin";
+    private static final String AM_TIGER_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsTigerPreyMixin";
+    private static final String AM_SNOW_LEOPARD_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsSnowLeopardPreyMixin";
+    private static final String AM_RATTLESNAKE_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsRattlesnakePreyMixin";
+    private static final String AM_ANACONDA_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsAnacondaPreyMixin";
+    private static final String AM_BALD_EAGLE_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsBaldEaglePreyMixin";
+    private static final String AM_CROW_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsCrowPreyMixin";
+    private static final String AM_KOMODO_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsKomodoDragonPreyMixin";
+    private static final String AM_CAIMAN_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsCaimanPreyMixin";
+    private static final String AM_ROADRUNNER_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsRoadrunnerPreyMixin";
+    private static final String AM_SHOEBILL_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsShoebillPreyMixin";
+    private static final String AM_SEAGULL_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsSeagullPreyMixin";
+    private static final String AM_SEAL_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsSealPreyMixin";
+    private static final String AM_WARPED_TOAD_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsWarpedToadPreyMixin";
+    private static final String AM_RACCOON_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsRaccoonPreyMixin";
+    private static final String AM_CAPUCHIN_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsCapuchinMonkeyPreyMixin";
+    private static final String AM_BLUEJAY_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsBluejayPreyMixin";
+    private static final String AM_POTOO_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsPotooPreyMixin";
+    private static final String AM_TOUCAN_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsToucanPreyMixin";
+    private static final String AM_MANED_WOLF_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsManedWolfPreyMixin";
+    private static final String AM_TASMANIAN_DEVIL_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsTasmanianDevilPreyMixin";
+    private static final String AM_DROP_BEAR_PREY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsDropBearPreyMixin";
+    private static final String VANILLABACKPORT_FIREFLY_BUSH_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.VanillaBackportFireflyBushMixin";
+    private static final String AERBUNNY_MODEL_SWAP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AerbunnyModelSwapMixin";
+    private static final String AERBUNNY_PHYSICS_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.common.AerbunnyPhysicsMixin";
+    private static final String AERBUNNY_TEXTURE_VARIANT_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AerbunnyTextureVariantMixin";
+    private static final String AERBUNNY_AMBIENT_SOUND_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.common.AerbunnyAmbientSoundMixin";
+    private static final String AM_RHINOCEROS_BRIDGE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMRhinocerosBridgeMixin";
+    private static final String AM_CATFISH_BRIDGE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMCatfishBridgeMixin";
+    private static final String AM_RHINOCEROS_SLEEP_MODEL_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.ModelRhinocerosSleepMixin";
+    private static final String AM_RHINOCEROS_PREPARE_CHARGE_MODEL_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.ModelRhinocerosPrepareChargeMixin";
+    private static final String AM_RHINOCEROS_SLEEP_TEXTURE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.RenderRhinocerosSleepTextureMixin";
+    private static final String AM_ELEPHANT_BRIDGE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMElephantBridgeMixin";
+    private static final String AM_KANGAROO_BRIDGE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMKangarooBridgeMixin";
+    private static final String AM_GELADA_MONKEY_BRIDGE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMGeladaMonkeyBridgeMixin";
+    private static final String AM_ELEPHANT_CARAVAN_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMElephantCaravanMixin";
+    private static final String AM_ELEPHANT_MUD_SINK_RENDER_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMElephantMudSinkRenderMixin";
+    private static final String AM_ELEPHANT_SLEEP_TEXTURE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.RenderElephantSleepTextureMixin";
+    private static final String AM_BLUEJAY_BRIDGE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMBlueJayBridgeMixin";
+    private static final String AM_BLUEJAY_RENDERER_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMBlueJayRendererMixin";
+    private static final String AM_RACCOON_BRIDGE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMRaccoonBridgeMixin";
+    private static final String AM_CROCODILE_NEST_DEFENSE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMCrocodileNestDefenseMixin";
+    private static final String AM_BISON_CALF_DEFENSE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMBisonCalfDefenseMixin";
+    private static final String AM_CAIMAN_NEST_DEFENSE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMCaimanNestDefenseMixin";
+    private static final String AM_CAIMAN_BELLOW_MOVE_FIX_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMCaimanBellowMoveFixMixin";
+    private static final String AM_CAIMAN_PLAIN_BITE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMCaimanPlainBiteMixin";
+    private static final String AM_CROCODILE_GRIP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMCrocodileGripStateMixin";
+    private static final String AM_GIANT_SQUID_GRIP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMGiantSquidGripMixin";
+    private static final String CROCODILE_DEATH_ROLL_SPIN_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.CrocodileDeathRollSpinMixin";
+    private static final String NATURALIST_ALLIGATOR_BRIDGE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistAlligatorBridgeMixin";
+    private static final String NATURALIST_ALLIGATOR_EGG_IMPRINT_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistAlligatorEggImprintMixin";
+    private static final String NATURALIST_ALLIGATOR_TAME_INTERACT_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistAlligatorTameInteractMixin";
+    private static final String NATURALIST_ALLIGATOR_NEST_TARGET_VETO_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistAlligatorNestTargetVetoMixin";
+    private static final String NATURALIST_ALLIGATOR_SWIM_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistAlligatorSwimMixin";
+    private static final String NATURALIST_ALLIGATOR_MODEL_ANIMATION_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.NaturalistAlligatorModelAnimationMixin";
+    private static final String NATURALIST_ALLIGATOR_COMBAT_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistAlligatorCombatMixin";
+    private static final String NATURALIST_ALLIGATOR_TARGET_OVERHAUL_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistAlligatorTargetOverhaulMixin";
+    private static final String ALLIGATOR_GRAB_ATTACK_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlligatorGrabAttackMixin";
+    private static final String ALLIGATOR_LIVING_ENTITY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlligatorLivingEntityMixin";
+    private static final String ALLIGATOR_GRAB_RIDER_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlligatorGrabRiderMixin";
+    private static final String CROCODILIAN_GRIP_STEAL_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.CrocodilianGripStealMixin";
+    private static final String NATURALIST_ALLIGATOR_NEST_RAIDER_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistAlligatorNestRaiderMixin";
+    private static final String NATURALIST_TORTOISE_WITHDRAW_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistTortoiseWithdrawMixin";
+    private static final String AM_TERRAPIN_WITHDRAW_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMTerrapinWithdrawMixin";
+    private static final String AM_HUMMINGBIRD_POLLINATE_HEAL_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMHummingbirdPollinateHealMixin";
+    private static final String AM_FLY_LANDED_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMFlyLandedStateMixin";
+    private static final String AM_FLY_LANDED_FLUTTER_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMFlyLandedFlutterMixin";
+    private static final String AM_FLY_HIT_PANIC_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMFlyHitPanicMixin";
+    private static final String PARTICLE_EFFECTS_MULTI_EFFECT_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.ParticleEffectsMultiEffectParticleMixin";
+    private static final String QUARK_PICKARANG_CHARGE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.QuarkPickarangChargeMixin";
+    private static final String ENDER_WATCHER_STARDUST_BRIDGE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.EnderWatcherStardustBridgeMixin";
+    private static final String LSO_SERENE_SEASONS_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoSereneSeasonsMixin";
+    private static final String LSO_BLOCK_MODIFIER_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoBlockModifierMixin";
+    private static final String LSO_SPREAD_POINT_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoSpreadPointMixin";
+    private static final String LSO_TEMPERATURE_CAPABILITY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoTemperatureCapabilityMixin";
+    private static final String LSO_TEMPERATURE_BLOCK_LISTENER_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoTemperatureBlockListenerMixin";
+    private static final String LSO_GAMERULE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoGameruleMixin";
+    private static final String LSO_CONFIG_PATCH_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoConfigPatchMixin";
+    private static final String LSO_WORLD_UTIL_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoWorldUtilMixin";
+    private static final String LSO_CONFIG_VALIDATOR_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoConfigValidatorMixin";
+    private static final String LSO_RENDER_BLUR_OVERLAY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.lso.LsoRenderBlurOverlayMixin";
+
+    @Override
+    public void onLoad(String mixinPackage) {
+    }
+
+    @Override
+    public String getRefMapperConfig() {
+        return null;
+    }
+
+    @Override
+    public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        // Patches the >1-simultaneous-effect fallback to vanilla's blended swirl. Must not touch
+        // LivingEntity#tickEffects at all when Particle Effects isn't installed — with the mod
+        // absent there is nothing to swap to and vanilla's single blended particle is correct.
+        if (PARTICLE_EFFECTS_MULTI_EFFECT_MIXIN.equals(mixinClassName)) {
+            return EarlyModCheck.isModLoadedEarlySafe(PARTICLE_EFFECTS_MODID);
+        }
+        if (SHIBA_ARMOR_MIXIN.equals(mixinClassName) || SHIBA_RENDERER_MIXIN.equals(mixinClassName)) {
+            return EarlyModCheck.isModLoadedEarlySafe(QUARK_MODID)
+                && EarlyModCheck.isModLoadedEarlySafe(VANILLABACKPORT_MODID);
+        }
+        if (ALEXSMOBS_COCKROACH_GAP_MIXIN.equals(mixinClassName)
+                || ALEXSMOBS_COCKROACH_PLAYER_AVOID_MIXIN.equals(mixinClassName)
+                || ALEXSMOBS_COCKROACH_RENDERER_MIXIN.equals(mixinClassName)
+                || ALEXSMOBS_ANIMAL_EGG_ITEM_MIXIN.equals(mixinClassName)
+                || SPIDER_COCKROACH_PREDATION_MIXIN.equals(mixinClassName)
+                || COCKROACH_OOTHECA_ITEM_ENTITY_MIXIN.equals(mixinClassName)
+                || AM_ELDER_GUARDIAN_GIANT_SQUID_MIXIN.equals(mixinClassName)) {
+            return EarlyModCheck.isModLoadedEarlySafe(ALEXSMOBS_MODID);
+        }
+        if (TWILIGHTFOREST_FIREFLY_RENDERER_MIXIN.equals(mixinClassName)
+                || TWILIGHTFOREST_FIREFLY_RENDER_SHAPE_MIXIN.equals(mixinClassName)
+                || TWILIGHTFOREST_FIREFLY_BLOCK_ENTITY_MIXIN.equals(mixinClassName)) {
+            return EarlyModCheck.isModLoadedEarlySafe(TWILIGHTFOREST_MODID);
+        }
+        if (NATURALIST_FIREFLY_HIDE_MIXIN.equals(mixinClassName)
+                || NATURALIST_FIREFLY_HIDE_CANUSE_MIXIN.equals(mixinClassName)
+                || NATURALIST_LIZARD_COCKROACH_PREDATION_MIXIN.equals(mixinClassName)
+                || NATURALIST_SNAKE_COCKROACH_PREDATION_MIXIN.equals(mixinClassName)
+                || NATURALIST_SNAKE_BABY_SCALE_MIXIN.equals(mixinClassName)
+                || NATURALIST_LION_PREY_MIXIN.equals(mixinClassName)
+                || NATURALIST_ALLIGATOR_PREY_MIXIN.equals(mixinClassName)
+                || NATURALIST_BEAR_PREY_MIXIN.equals(mixinClassName)
+                || NATURALIST_BEAR_TAMING_MIXIN.equals(mixinClassName)
+                || NATURALIST_SLEEP_GOAL_FORCE_MIXIN.equals(mixinClassName)
+                || WEBBLOCK_BEAR_MIXIN.equals(mixinClassName)
+                || NATURALIST_BEAR_RENDERER_MIXIN.equals(mixinClassName)
+                || NATURALIST_BEAR_MODEL_MIXIN.equals(mixinClassName)
+                || NATURALIST_BEAR_SCAVENGE_MODEL_MIXIN.equals(mixinClassName)
+                || NATURALIST_VULTURE_PREY_MIXIN.equals(mixinClassName)
+                || NATURALIST_VULTURE_CORPSE_STATE_MIXIN.equals(mixinClassName)
+                || NATURALIST_VULTURE_TICKS_SINCE_EATEN_ACCESSOR.equals(mixinClassName)
+                || NATURALIST_VULTURE_ANIMATION_MIXIN.equals(mixinClassName)
+                || NATURALIST_VULTURE_ANIMATION_RESOURCE_MIXIN.equals(mixinClassName)
+                || NATURALIST_VULTURE_BEAK_GUARD_MIXIN.equals(mixinClassName)
+                || NATURALIST_ALLIGATOR_BRIDGE_MIXIN.equals(mixinClassName)
+                || NATURALIST_ALLIGATOR_EGG_IMPRINT_MIXIN.equals(mixinClassName)
+                || NATURALIST_ALLIGATOR_TAME_INTERACT_MIXIN.equals(mixinClassName)
+                || NATURALIST_ALLIGATOR_NEST_TARGET_VETO_MIXIN.equals(mixinClassName)
+                || NATURALIST_ALLIGATOR_SWIM_MIXIN.equals(mixinClassName)
+                || NATURALIST_ALLIGATOR_MODEL_ANIMATION_MIXIN.equals(mixinClassName)
+                || NATURALIST_ALLIGATOR_COMBAT_MIXIN.equals(mixinClassName)
+                || NATURALIST_ALLIGATOR_TARGET_OVERHAUL_MIXIN.equals(mixinClassName)
+                || NATURALIST_ALLIGATOR_NEST_RAIDER_MIXIN.equals(mixinClassName)
+                || NATURALIST_TORTOISE_WITHDRAW_MIXIN.equals(mixinClassName)
+                || ALLIGATOR_GRAB_ATTACK_MIXIN.equals(mixinClassName)
+                || ALLIGATOR_LIVING_ENTITY_MIXIN.equals(mixinClassName)
+                || ALLIGATOR_GRAB_RIDER_MIXIN.equals(mixinClassName)
+                || NATURALIST_FOREST_DASHER_POTION_MIXIN.equals(mixinClassName)) {
+            return EarlyModCheck.isModLoadedEarlySafe(NATURALIST_MODID);
+        }
+        if (CROCODILIAN_GRIP_STEAL_MIXIN.equals(mixinClassName)) {
+            return EarlyModCheck.isModLoadedEarlySafe(NATURALIST_MODID)
+                || EarlyModCheck.isModLoadedEarlySafe(ALEXSMOBS_MODID);
+        }
+        if (AM_CROCODILE_PREY_MIXIN.equals(mixinClassName)
+                || AM_TIGER_PREY_MIXIN.equals(mixinClassName)
+                || AM_SNOW_LEOPARD_PREY_MIXIN.equals(mixinClassName)
+                || AM_RATTLESNAKE_PREY_MIXIN.equals(mixinClassName)
+                || AM_ANACONDA_PREY_MIXIN.equals(mixinClassName)
+                || AM_BALD_EAGLE_PREY_MIXIN.equals(mixinClassName)
+                || AM_CROW_PREY_MIXIN.equals(mixinClassName)
+                || AM_KOMODO_PREY_MIXIN.equals(mixinClassName)
+                || AM_CAIMAN_PREY_MIXIN.equals(mixinClassName)
+                || AM_ROADRUNNER_PREY_MIXIN.equals(mixinClassName)
+                || AM_SHOEBILL_PREY_MIXIN.equals(mixinClassName)
+                || AM_SEAGULL_PREY_MIXIN.equals(mixinClassName)
+                || AM_SEAL_PREY_MIXIN.equals(mixinClassName)
+                || AM_WARPED_TOAD_PREY_MIXIN.equals(mixinClassName)
+                || AM_RACCOON_PREY_MIXIN.equals(mixinClassName)
+                || AM_CAPUCHIN_PREY_MIXIN.equals(mixinClassName)
+                || AM_BLUEJAY_PREY_MIXIN.equals(mixinClassName)
+                || AM_POTOO_PREY_MIXIN.equals(mixinClassName)
+                || AM_TOUCAN_PREY_MIXIN.equals(mixinClassName)
+                || AM_MANED_WOLF_PREY_MIXIN.equals(mixinClassName)
+                || AM_TASMANIAN_DEVIL_PREY_MIXIN.equals(mixinClassName)
+                || AM_DROP_BEAR_PREY_MIXIN.equals(mixinClassName)
+                || AM_BLUEJAY_BRIDGE_MIXIN.equals(mixinClassName)
+                || AM_BLUEJAY_RENDERER_MIXIN.equals(mixinClassName)
+                || AM_RACCOON_BRIDGE_MIXIN.equals(mixinClassName)) {
+            return EarlyModCheck.isModLoadedEarlySafe(ALEXSMOBS_MODID)
+                && EarlyModCheck.isModLoadedEarlySafe(NATURALIST_MODID);
+        }
+        if (VANILLABACKPORT_FIREFLY_BUSH_MIXIN.equals(mixinClassName)) {
+            return EarlyModCheck.isModLoadedEarlySafe(VANILLABACKPORT_MODID);
+        }
+        if (QUARK_PICKARANG_CHARGE_MIXIN.equals(mixinClassName)) {
+            return EarlyModCheck.isModLoadedEarlySafe(QUARK_MODID);
+        }
+        if (ENDER_WATCHER_STARDUST_BRIDGE_MIXIN.equals(mixinClassName)) {
+            // References remnantstars' IStardustSelectionSource directly, in addition to Quark's
+            // EnderWatcherBlockEntity, so both must be present.
+            return EarlyModCheck.isModLoadedEarlySafe(QUARK_MODID)
+                && EarlyModCheck.isModLoadedEarlySafe(REMNANTSTARS_MODID);
+        }
+        if (AERBUNNY_MODEL_SWAP_MIXIN.equals(mixinClassName)
+                || AERBUNNY_PHYSICS_MIXIN.equals(mixinClassName)
+                || AERBUNNY_TEXTURE_VARIANT_MIXIN.equals(mixinClassName)
+                || AERBUNNY_AMBIENT_SOUND_MIXIN.equals(mixinClassName)) {
+            // Needs NoAddedSugar as well as Aether: these mixins reference
+            // noaddedsugar.compat.aether.NasAerbunnyVariantAccess and noaddedsugar.config
+            // .NoAddedSugarConfig, so applying them without NoAddedSugar installed would fail with
+            // NoClassDefFoundError on first use. Modules ship as separate jars — see CLAUDE.md's
+            // inter-module dependency rule.
+            return buildingbridges$isAetherPresent()
+                && EarlyModCheck.isModLoadedEarlySafe(NOADDEDSUGAR_MODID);
+        }
+        if (AM_GIANT_SQUID_GRIP_MIXIN.equals(mixinClassName)) {
+            // Its immobilize top-up is MixedBlessings-owned (see MixedBlessingsEffectBridge), so
+            // this mixin needs both Alex's Mobs (the target class) and MixedBlessings present —
+            // previously this was gated on Alex's Mobs alone, same as the rest of this AM group.
+            return EarlyModCheck.isModLoadedEarlySafe(ALEXSMOBS_MODID)
+                && EarlyModCheck.isModLoadedEarlySafe(MIXEDBLESSINGS_MODID);
+        }
+        if (AM_RHINOCEROS_BRIDGE_MIXIN.equals(mixinClassName)
+                || AM_RHINOCEROS_SLEEP_MODEL_MIXIN.equals(mixinClassName)
+                || AM_RHINOCEROS_PREPARE_CHARGE_MODEL_MIXIN.equals(mixinClassName)
+                || AM_RHINOCEROS_SLEEP_TEXTURE_MIXIN.equals(mixinClassName)
+                || AM_CATFISH_BRIDGE_MIXIN.equals(mixinClassName)
+                || AM_ELEPHANT_BRIDGE_MIXIN.equals(mixinClassName)
+                || AM_KANGAROO_BRIDGE_MIXIN.equals(mixinClassName)
+                || AM_GELADA_MONKEY_BRIDGE_MIXIN.equals(mixinClassName)
+                || AM_ELEPHANT_CARAVAN_MIXIN.equals(mixinClassName)
+                || AM_ELEPHANT_MUD_SINK_RENDER_MIXIN.equals(mixinClassName)
+                || AM_ELEPHANT_SLEEP_TEXTURE_MIXIN.equals(mixinClassName)
+                || AM_CROCODILE_NEST_DEFENSE_MIXIN.equals(mixinClassName)
+                || AM_BISON_CALF_DEFENSE_MIXIN.equals(mixinClassName)
+                || AM_CAIMAN_NEST_DEFENSE_MIXIN.equals(mixinClassName)
+                || AM_CAIMAN_BELLOW_MOVE_FIX_MIXIN.equals(mixinClassName)
+                || AM_CAIMAN_PLAIN_BITE_MIXIN.equals(mixinClassName)
+                || AM_CROCODILE_GRIP_STATE_MIXIN.equals(mixinClassName)
+                || AM_TERRAPIN_WITHDRAW_MIXIN.equals(mixinClassName)
+                || AM_HUMMINGBIRD_POLLINATE_HEAL_MIXIN.equals(mixinClassName)
+                || CROCODILE_DEATH_ROLL_SPIN_MIXIN.equals(mixinClassName)
+                || AM_FLY_LANDED_STATE_MIXIN.equals(mixinClassName)
+                || AM_FLY_LANDED_FLUTTER_MIXIN.equals(mixinClassName)
+                || AM_FLY_HIT_PANIC_MIXIN.equals(mixinClassName)) {
+            return EarlyModCheck.isModLoadedEarlySafe(ALEXSMOBS_MODID);
+        }
+        // LSO_CONFIG_PATCH_MIXIN, LSO_WORLD_UTIL_MIXIN and LSO_CONFIG_VALIDATOR_MIXIN join
+        // LSO_BLOCK_MODIFIER_MIXIN, LSO_SPREAD_POINT_MIXIN, LSO_TEMPERATURE_BLOCK_LISTENER_MIXIN,
+        // LSO_TEMPERATURE_CAPABILITY_MIXIN and LSO_GAMERULE_MIXIN on the recorded, deliberate
+        // exception list to the double-sided init rule: they gate on LSO presence + the 2.4.6 pin
+        // ONLY. All three patch LSO against ITSELF (its own duplicated config key, its own shipped
+        // defaults, its own shared static memo, its own over-strict id validators), so there is no
+        // second modid to gate on and inventing one would be theatre. See
+        // buildingbridges-lso-bridge.md.
+        if (LSO_SERENE_SEASONS_MIXIN.equals(mixinClassName)
+                || LSO_BLOCK_MODIFIER_MIXIN.equals(mixinClassName)
+                || LSO_SPREAD_POINT_MIXIN.equals(mixinClassName)
+                || LSO_TEMPERATURE_CAPABILITY_MIXIN.equals(mixinClassName)
+                || LSO_TEMPERATURE_BLOCK_LISTENER_MIXIN.equals(mixinClassName)
+                || LSO_GAMERULE_MIXIN.equals(mixinClassName)
+                || LSO_CONFIG_PATCH_MIXIN.equals(mixinClassName)
+                || LSO_WORLD_UTIL_MIXIN.equals(mixinClassName)
+                || LSO_CONFIG_VALIDATOR_MIXIN.equals(mixinClassName)
+                || LSO_RENDER_BLUR_OVERLAY_MIXIN.equals(mixinClassName)) {
+            if (!EarlyModCheck.isModLoadedEarlySafe(LSO_MODID)
+                    || !buildingbridges$isSupportedLsoVersion()) {
+                return false;
+            }
+            if (LSO_SERENE_SEASONS_MIXIN.equals(mixinClassName)) {
+                return EarlyModCheck.isModLoadedEarlySafe(SERENESEASONS_MODID);
+            }
+            if (LSO_RENDER_BLUR_OVERLAY_MIXIN.equals(mixinClassName)) {
+                // Oculus and Iris are alternative modids for the same shader capability; the blur
+                // guard has nothing to guard against unless one of them is installed.
+                return EarlyModCheck.isModLoadedEarlySafe(OCULUS_MODID)
+                    || EarlyModCheck.isModLoadedEarlySafe(IRIS_MODID);
+            }
+            return true;
+        }
+        return true;
+    }
+
+    /**
+     * Whether the LSO on the classpath is the exact build the LSO mixins are ABI-matched against.
+     * Only reached once LSO's presence is already established.
+     *
+     * <p>Refuses on positive evidence of a different version only. If the version genuinely cannot
+     * be read this early the gate degrades to presence-only with a single WARN, because failing
+     * closed there would silently disable the whole bridge on a correct install — the opposite of
+     * the "loud, deliberate ABI review" this pin exists to force.
+     */
+    private static boolean buildingbridges$isSupportedLsoVersion() {
+        Boolean cached = lsoVersionSupported;
+        if (cached != null) {
+            return cached;
+        }
+        String found = buildingbridges$readModVersionEarlySafe(LSO_MODID);
+        boolean supported;
+        if (found == null) {
+            LOGGER.warn("[BuildingBridges] Could not read the installed Legendary Survival Overhaul version this early; "
+                    + "applying the LSO bridge mixins on presence alone. They are ABI-matched to {} — verify manually if LSO was updated.",
+                    LSO_SUPPORTED_VERSION);
+            supported = true;
+        } else if (found.equals(LSO_SUPPORTED_VERSION) || found.endsWith("-" + LSO_SUPPORTED_VERSION)) {
+            supported = true;
+        } else {
+            LOGGER.error("[BuildingBridges] Legendary Survival Overhaul {} is installed, but the LSO bridge mixins are exact-ABI patches for {}. "
+                    + "Every LSO bridge mixin is DISABLED. Re-review the injection points against the new LSO source before widening the pin "
+                    + "in BuildingBridgesMixinPlugin and in both mods.toml files.",
+                    found, LSO_SUPPORTED_VERSION);
+            supported = false;
+        }
+        lsoVersionSupported = supported;
+        return supported;
+    }
+
+    private static volatile Boolean lsoVersionSupported;
+
+    /**
+     * Reads a loaded mod's declared version at mixin-apply time, mirroring
+     * {@code EarlyModCheck.isModLoadedEarlySafe}'s reflective LoadingModList fallback because
+     * {@code ModList} is not guaranteed to be populated yet. Returns null when the version cannot
+     * be determined. Methods are resolved off the forgespi INTERFACES so a non-public
+     * implementation class can never make them inaccessible.
+     */
+    private static String buildingbridges$readModVersionEarlySafe(String modId) {
+        try {
+            Class<?> loadingModListClass = Class.forName("net.minecraftforge.fml.loading.LoadingModList");
+            Object loadingModList = loadingModListClass.getMethod("get").invoke(null);
+            if (loadingModList == null) {
+                return null;
+            }
+            Object modFileInfo = loadingModListClass.getMethod("getModFileById", String.class)
+                    .invoke(loadingModList, modId);
+            if (modFileInfo == null) {
+                return null;
+            }
+            Class<?> modFileInfoInterface = Class.forName("net.minecraftforge.forgespi.language.IModFileInfo");
+            Class<?> modInfoInterface = Class.forName("net.minecraftforge.forgespi.language.IModInfo");
+            Method getModId = modInfoInterface.getMethod("getModId");
+            Method getVersion = modInfoInterface.getMethod("getVersion");
+            Object mods = modFileInfoInterface.getMethod("getMods").invoke(modFileInfo);
+            if (!(mods instanceof List<?> modList)) {
+                return null;
+            }
+            for (Object mod : modList) {
+                if (modId.equals(getModId.invoke(mod))) {
+                    Object version = getVersion.invoke(mod);
+                    return version == null ? null : version.toString();
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    private static boolean buildingbridges$isAetherPresent() {
+        return EarlyModCheck.isModLoadedEarlySafe(AETHER_MODID)
+            || EarlyModCheck.isModLoadedEarlySafe(AETHER_II_MODID)
+            || EarlyModCheck.isModLoadedEarlySafe(AETHER_II_ALT_MODID);
+    }
+
+    @Override
+    public void acceptTargets(Set<String> myTargets, Set<String> otherTargets) {
+    }
+
+    @Override
+    public List<String> getMixins() {
+        return null;
+    }
+
+    @Override
+    public void preApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+    }
+
+    @Override
+    public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+    }
+}

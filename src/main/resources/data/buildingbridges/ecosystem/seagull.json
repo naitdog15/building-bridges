@@ -1,0 +1,62 @@
+{
+  "entity_type": "alexsmobs:seagull",
+  "small_prey": [
+    "naturalist:duck",
+    "quark:crab",
+    "twilightforest:helmet_crab",
+    "alexsmobs:cockroach",
+    "naturalist:snail",
+    "alexsmobs:banana_slug"
+  ],
+  "large_prey": [
+    "minecraft:rabbit"
+  ],
+  "water_prey": [
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "naturalist:bass",
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "alexsmobs:flying_fish",
+    "alexsmobs:mudskipper",
+    "alexsmobs:lobster",
+    "minecraft:tadpole"
+  ],
+  "threats": [],
+  "young_threats": [
+    "minecraft:fox",
+    "minecraft:cat",
+    "minecraft:ocelot",
+    "alexsmobs:raccoon"
+  ],
+  "neutral": [
+    "alexsmobs:seagull",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "alexsmobs:bald_eagle",
+    "alexsmobs:orca",
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:seal"
+  ],
+  "doc": {
+    "habitat": "coast / shoreline / open water surface and beaches, ranging inland to lakes and farmland. AM spawns it above non-fluid ground in bright light (EntitySeagull.canSeagullSpawn). Single-mod species — no Naturalist seagull twin — so canonical/suppressed pairing does not apply to the seagull itself.",
+    "diet": "opportunistic coastal omnivore/scavenger: fish and crustaceans snatched from the surface (water_prey), crabs/mollusks/insects and other birds' chicks on the beach (small_prey), the occasional larger catch like a rabbit (large_prey), plus carrion and stolen scraps handled by native goals.",
+    "native_audit": "Read reference EntitySeagull.java: extends Animal implements ITargetsDroppedItems (MAX_HEALTH 8.0, ATTACK_DAMAGE 1.0). registerGoals() has NO native prey targetSelector — kleptoparasitism is the native food mechanic: SeagullAIStealFromPlayers (targetSelector 2) steals held food from players, SeagullAIRevealTreasure reads treasure maps, AITargetItems picks up dropped edibles (canTargetItem = stack.isEdible() only), TemptGoal follows #alexsmobs:seagull_breedables (verified = minecraft:cod) + #alexsmobs:seagull_offerings (verified = lobster_tail / cooked_lobster_tail). AIScatter flees the #alexsmobs:scatters_crows tag (neutral_land_animals) + non-creative players. hurt() drops any held item and sets a stealCooldown.",
+    "prey_notes": "DATA ONLY — no EcosystemLoader goal reads these arrays for the seagull. The seagull's live hunting is the pre-existing hardcoded AlexsMobsSeagullPreyMixin, which (source-verified this pass) adds a MeleeAttackGoal plus NearestAttackableTargetGoal vs naturalist:bass, vs alexsmobs:catfish CAPPED to getCatfishSize() == 0 (small only — the very cap catfish_small.json's fears_note documents), and vs naturalist:duck. Those three are re-listed here (bass/catfish in water_prey, duck in small_prey) so the data superset documents them; the mixin is not EcosystemLoader-driven and is left untouched.",
+    "water_prey_note": "surface-snatched fish and crustaceans; used water_prey rather than small/large_prey because those two are the documented LAND-hunting fields (see EcosystemLoader javadoc) and a gull takes these IN the water. alexsmobs:catfish is paired with its suppressed twin naturalist:catfish per convention 3 (the live cap to size 0 lives in the mixin, not the data). Habitat-trimmed: alexsmobs:devils_hole_pupfish (desert spring) and alexsmobs:triops (ephemeral freshwater pools) were considered and left out for poor overlap with a coastal scavenger; minecraft:tadpole and freshwater bass/catfish are kept because gulls range onto inland fresh water freely.",
+    "small_prey_note": "beach-and-land foraging: quark:crab and twilightforest:helmet_crab (gulls famously crack crabs by dropping them), naturalist:duck (ducklings — the mixin's Duck target), plus cockroach / snail / banana_slug as the mollusk-and-insect scavenging a gull does on the strand.",
+    "large_prey_note": "minecraft:rabbit only — large gulls are documented to kill and eat rabbits, the one land catch big enough to sit above the small_prey line; a temper/boldness-gated consumer would restrict it to bold individuals.",
+    "young_threats_note": "gull colonies aggressively dive-bomb ground predators near their nests: minecraft:fox / minecraft:cat / minecraft:ocelot and the egg-raider alexsmobs:raccoon. This is the field whose 'protective parents chase off predators' semantics fits gull nest-mobbing best — DATA ONLY, no native seagull chick-defense goal exists.",
+    "neutral_note": "own id first (alexsmobs:seagull); alexsmobs:elephant + naturalist:elephant and alexsmobs:rhinoceros + naturalist:rhino are the reciprocation of elephant.json/rhinoceros.json (which both list alexsmobs:seagull in their own neutral), each with its suppressed twin per convention 3. minecraft:creeper + minecraft:enderman per the 'predator refuses to pick fights' convention, since the seagull is a hunter here.",
+    "fears_note": "predators that overpower a gull: alexsmobs:bald_eagle (raptor — verified active bird hunter via AlexsMobsBaldEaglePreyMixin), and the water-surface hunters alexsmobs:orca / alexsmobs:hammerhead_shark / alexsmobs:seal that can take a floating or diving gull (alexsmobs:seal source-verified as an active fish-hunter in catfish_small.json's fears_note). alexsmobs:bald_eagle deliberately appears in fears (an actively hunting eagle) and NOT young_threats even though a colony would mob it — kept single-listed to avoid over-claiming a behaviour with no consumer. The reciprocation of catfish_small.json (which fears alexsmobs:seagull) is the seagull's own alexsmobs:catfish water_prey entry above.",
+    "herbivore_food_targets_omitted": "intentionally omitted — the seagull is a carnivore/scavenger, not a block-grazer. Its plant/scrap intake is dropped items via the native ITargetsDroppedItems pipeline and SeagullAIStealFromPlayers, not standing-block food, so herbivore_food_targets would misrepresent it.",
+    "consumer_status": "DATA ONLY — no EcosystemLoader-driven goal consumes this profile. The live seagull hunting is the hardcoded (non-EcosystemLoader) AlexsMobsSeagullPreyMixin (MeleeAttackGoal + Bass + small EntityCatfish + Duck), left untouched — same posture as blue_jay.json / crow.json."
+  }
+}

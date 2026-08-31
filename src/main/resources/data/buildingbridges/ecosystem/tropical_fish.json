@@ -1,0 +1,27 @@
+{
+  "entity_type": "minecraft:tropical_fish",
+  "fears": [
+    "alexsmobs:alligator_snapping_turtle",
+    "alexsmobs:anaconda",
+    "alexsmobs:bald_eagle",
+    "alexsmobs:caiman",
+    "alexsmobs:catfish",
+    "alexsmobs:frilled_shark",
+    "alexsmobs:giant_squid",
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:mantis_shrimp",
+    "alexsmobs:mimic_octopus",
+    "alexsmobs:orca",
+    "alexsmobs:seagull",
+    "alexsmobs:seal",
+    "naturalist:bear"
+  ],
+  "neutral": [
+    "minecraft:tropical_fish"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "note": "Small aquatic prey with diverse predators across water and air; flees from all threats.",
+    "design_note": "15 predators."
+  }
+}

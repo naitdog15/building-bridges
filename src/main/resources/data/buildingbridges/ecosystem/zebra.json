@@ -1,0 +1,76 @@
+{
+  "entity_type": "naturalist:zebra",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "naturalist:zebra",
+    "minecraft:horse",
+    "minecraft:donkey",
+    "minecraft:mule",
+    "minecraft:camel",
+    "minecraft:llama",
+    "minecraft:trader_llama",
+    "alexsmobs:gazelle",
+    "naturalist:giraffe",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "naturalist:hippo",
+    "alexsmobs:bison",
+    "alexsmobs:moose",
+    "minecraft:cow",
+    "minecraft:sheep",
+    "naturalist:deer",
+    "naturalist:boar"
+  ],
+  "fears": [
+    "naturalist:lion",
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:caiman",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:anaconda",
+    "alexsmobs:dropbear",
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:tasmanian_devil",
+    "naturalist:vulture",
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:grass_block",
+      "minecraft:grass",
+      "minecraft:tall_grass"
+    ],
+    "tags": [],
+    "animation": "none",
+    "consume_behavior": "graze",
+    "cooldown_ticks": 300,
+    "heal_amount": 2
+  },
+  "defensive_kick": {
+    "targets": "fears",
+    "damage": 4.0,
+    "knockback": 1.2,
+    "cooldown_ticks": 40,
+    "pursue": false
+  },
+  "doc": {
+    "habitat": "savanna herd grazer; SAVANNA-GRAZERS guild. naturalist:zebra is a live (non-collision) species — no suppressed twin exists. Spawns in has_zebra biomes (data/naturalist/tags/worldgen/biome/has_zebra.json).",
+    "diet": "grazer. Native has no block-grazing goal (Zebra.registerGoals has no eat-grass goal), but real zebras are bulk grass grazers, so herbivore_food_targets reserves the same graze defaults as rhinoceros.json (grass_block/grass/tall_grass, consume_behavior 'graze' = reserved sheep-style surface conversion, animation 'none', 300t / 2.0 HP scaled to its ~15-30 HP body). Native food/breeding items (Zebra.FOOD_ITEMS: wheat, sugar, hay_block, apple, golden_carrot, golden_apple, enchanted_golden_apple, driven by ZebraTemptGoal) are hand-fed items, not block-food, so they are documented here but NOT placed in herbivore_food_targets.",
+    "prey_notes": "None. Zebra extends AbstractChestedHorse and its registerGoals() has ZERO targetSelector goals — pure prey. small_prey/large_prey empty.",
+    "fears_note": "Herd grazer that flees rather than fights. Native defense is flight/scatter: PanicGoal@1 and RunAroundLikeCrazyGoal@1 (the untamed buck-off), plus ZebraAvoidPlayersGoal (AvoidEntityGoal<Player>, 16-block, untamed-only). The real-life 'kicks back when cornered' rear-kick is NOT implemented natively (no melee/retaliation goal exists) — now expressed first-class by the defensive_kick field for a future consumer. fears reuses the same savanna big-cat / crocodilian / canid apex roster as gazelle.json; young are the ones taken by lions and crocodiles but the whole species flees these on sight. Bear collision pair listed (both naturalist:bear + alexsmobs:grizzly_bear) as the codebase's apex-predator profile a zebra would flee, per the suppressed-twin listing rule.",
+    "young_threats_note": "Empty. Zebra defense is reactive/flight only; there is no native goal for a mare or stallion to proactively aggro a predator near a foal.",
+    "neutral_note": "Own id first, then equine kin (horse, donkey, mule, camel, llama, trader_llama — Zebra IS an AbstractChestedHorse and breeds only with its own kind per canMate) and fellow savanna herbivores (gazelle, giraffe, the elephant + rhino collision pairs with both twin ids each, hippo, bison, moose, cow, sheep, deer, boar). No creeper/enderman — that convention is for predatory species with target goals; zebra has none. Reciprocates elephant.json.neutral, which lists naturalist:zebra.",
+    "native_audit": "Read Zebra.java (registerGoals: FloatGoal, PanicGoal 1.6, RunAroundLikeCrazyGoal, BreedGoal, ZebraTemptGoal FOOD_ITEMS, ZebraAvoidPlayersGoal 16-block untamed-only, FollowParentGoal, WaterAvoidingRandomStrollGoal, LookAtPlayerGoal, RandomLookAroundGoal; FOOD_ITEMS ingredient list; generateRandomMaxHealth = 15 + rnd(8) + rnd(9) = 15-30; no targetSelector). Confirmed no kick/retaliation goal and no block-food goal.",
+    "consumer_status": "DATA ONLY — no BuildingBridges goal consumes this file yet (same status as rhinoceros.json's herbivore block). No hardcoded per-species prey mixin exists for zebra in this repo — it is purely prey/forage data, nothing left untouched.",
+    "tag_approval_2026_07_10": "Added defensive_kick (targets 'fears', damage 4.0, knockback 1.2, cooldown 40t, pursue false — the cornered rear-kick, no chasing) per the user-greenlit 2026-07-10 tag proposals."
+  }
+}

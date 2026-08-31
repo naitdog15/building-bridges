@@ -1,0 +1,67 @@
+{
+  "entity_type": "naturalist:moose",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [
+    "minecraft:wolf",
+    "alexsmobs:grizzly_bear",
+    "naturalist:bear",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:orca",
+    "minecraft:zombie",
+    "minecraft:skeleton",
+    "minecraft:stray"
+  ],
+  "neutral": [
+    "naturalist:moose",
+    "alexsmobs:moose",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "naturalist:deer",
+    "twilightforest:deer",
+    "naturalist:boar",
+    "twilightforest:boar",
+    "minecraft:goat",
+    "minecraft:rabbit",
+    "minecraft:fox",
+    "minecraft:cow",
+    "minecraft:sheep",
+    "minecraft:horse",
+    "alexsmobs:bison"
+  ],
+  "fears": [],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:grass",
+      "minecraft:tall_grass",
+      "minecraft:fern",
+      "minecraft:large_fern",
+      "minecraft:lily_pad",
+      "minecraft:kelp",
+      "minecraft:kelp_plant"
+    ],
+    "tags": [
+      "minecraft:leaves"
+    ],
+    "animation": "eat",
+    "consume_behavior": "eat",
+    "cooldown_ticks": 250,
+    "heal_amount": 3
+  },
+  "doc": {
+    "collision_status": "PENDING per docs/mob-collision-guide.md (Moose row: canonical/suppressed/tier all TBD, status Pending). BOTH naturalist:moose and alexsmobs:moose are currently live in-world; no collision/moose.json exists yet. This file is the Naturalist-side profile; moose.json is its mirror. alexsmobs:moose is cross-listed FIRST-after-self in neutral (defensive both-live twin listing) so neither treats the other as prey/target regardless of how the collision lands.",
+    "habitat": "boreal / snowy forest. Cold-adapted: source-verified isInvulnerableTo covers the freeze damage type (never harmed by powder snow / cold) and sweetBerryBush (browses berry thickets unharmed). Solitary browser -- no savanna relationships reused (see moose.json).",
+    "diet": "herbivore browser. Native isFood is minecraft:wheat ONLY (source-verified -- the isFood override checks Items.WHEAT and nothing else). NOTE the moose_food data tag (moose_food.json = apple, sweet_berries) is registered in NaturalistTags.MOOSE_FOOD but the Moose entity never references it, so those items are inert in-game today -- documented as a native gap, not mapped to any relationship. Real-moose browse mapped onto herbivore_food_targets: #minecraft:leaves + lily_pad/kelp/kelp_plant (aquatic) + grass/tall_grass/fern/large_fern (ground browse).",
+    "prey_notes": "NONE. Source-verified: registerGoals adds no NearestAttackableTargetGoal or prey goal of any kind -- only FloatGoal, HurtByTargetGoal.setAlertOthers(), TemptGoal(wheat), stroll and look goals. small_prey/large_prey empty by design.",
+    "threats_note": "empty. NeutralMob is implemented but every anger method is a no-op stub (getRemainingPersistentAngerTime returns 0, target null) -- verified in source -- so there is no on-sight or persistent aggression to express. Retaliation is purely reactive (HurtByTargetGoal), and it alerts nearby moose (setAlertOthers) rather than initiating.",
+    "young_threats_note": "identical roster to moose.json (the two profiles mirror each other): cold-climate calf predators. minecraft:wolf + alexsmobs:orca are the canonical moose predators per AM's EntityMoose hurt() (*3 damage) -- carried across for cross-mod consistency so a naturalist:moose cow reacts to the same predator set as an AM one. Bears (naturalist:bear + alexsmobs:grizzly_bear) are real boreal calf predators and reciprocate bear.json (which lists alexsmobs:moose in large_prey -- the twin naturalist:moose is the suppressed-pair partner, listed defensively). alexsmobs:snow_leopard hunts moose via AlexsMobsSnowLeopardPreyMixin. minecraft:zombie/skeleton per the elephant/rhino calf-defense convention; minecraft:stray as the snow-biome skeleton that shares moose habitat. Savanna predators excluded (no biome overlap).",
+    "fears_note": "empty, source-verified: Moose.registerGoals has NO AvoidEntityGoal -- it never flees, it retaliates in a herd (HurtByTargetGoal.setAlertOthers). Predator pressure is expressed through young_threats (calf defense), not a flee list nothing native backs.",
+    "neutral_note": "own id first, then the live twin alexsmobs:moose. Reciprocates elephant.json.neutral and rhinoceros.json.neutral (both list alexsmobs:moose, and by extension the collision pair) by listing BOTH elephant ids and BOTH rhino ids. Remaining entries are boreal/temperate herbivores it coexists with. No creeper/enderman: herbivore precedent (elephant.json/rhinoceros.json omit them); the convention is reserved for proactively bitey predators, which a moose is not.",
+    "herbivore_food_notes": "DATA ONLY -- no BuildingBridges foraging goal consumes this yet (rhinoceros.json precedent). Values mirror moose.json exactly: consume_behavior 'eat' (destroy, no drop, +heal), animation 'eat', cooldown 250t / heal 3.0 scaled for a 40 HP body between elephant (200t/5.0) and rhino graze (400t/2.0). sugar_cane/bamboo excluded (column-break litter); immature crops never matched by the loader.",
+    "consumer_status": "DATA ONLY -- no EcosystemLoader-driven goal reads moose_naturalist.json yet. As with moose.json, the moose's live in-repo ecosystem role is as PREY on OTHER species' hardcoded (non-EcosystemLoader) mixins, left untouched: AlexsMobsSnowLeopardPreyMixin, AlexsMobsTigerPreyMixin and NaturalistLionPreyMixin each add a NearestAttackableTargetGoal targeting naturalist Moose.class (and alexsmobs:moose via AlexsMobsPreyClassHelper). No hardcoded mixin drives naturalist:moose's OWN behaviour -- its jostle-less, retaliation-only AI is entirely native.",
+    "native_audit": "Moose.java read in full: HP40/atk6/speed0.2, NeutralMob with no-op anger stubs, registerGoals = Float/HurtByTarget(setAlertOthers)/Tempt(wheat)/RandomStroll/LookAt/RandomLookAround (no prey goal), isFood=wheat-only (moose_food tag unused), isInvulnerableTo freeze+sweetBerryBush, isPushable false. See per-field notes for the specific source lines."
+  }
+}

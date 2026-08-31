@@ -1,0 +1,18 @@
+{
+  "entity_type": "minecraft:axolotl",
+  "fears": [
+    "alexsmobs:caiman",
+    "alexsmobs:raccoon",
+    "alexsmobs:catfish",
+    "alexsmobs:alligator_snapping_turtle",
+    "alexsmobs:anaconda"
+  ],
+  "neutral": [
+    "minecraft:axolotl"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "Freshwater cave/amphibian predator avoidance; flees from larger aquatic predators that would consume it.",
+    "design_note": "Completely absent from all 87 existing files despite being the textbook freshwater cave/amphibian ecosystem participant (the corpus tracks far more obscure realism elsewhere, e.g. dragonfly.json explicitly reasoning about bee predation) — reads as an oversight, not a deliberate exclusion. This fears list assumes the 6 paired existing_file_edits (caiman/raccoon/catfish_medium/catfish_large/alligator_snapping_turtle/anaconda water_prey additions) are applied; without them axolotl has zero documented predators and this entry is a no-op. Vanilla Axolotl's own native attack goal (targets drowned/guardian/elder_guardian/squid/glow_squid/fish) is a separate, already-native mechanic and is untouched."
+  }
+}

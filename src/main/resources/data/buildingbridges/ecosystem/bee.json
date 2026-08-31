@@ -1,0 +1,13 @@
+{
+  "entity_type": "minecraft:bee",
+  "neutral": [
+    "minecraft:bee",
+    "naturalist:butterfly",
+    "alexsmobs:hummingbird"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "Pollinator; no modded predator claims bee as prey anywhere in the corpus.",
+    "design_note": "No predator claims to hunt bee anywhere in the 87-file corpus — dragonfly.json explicitly considered and REJECTED bee as air_prey (sting-defense, hive-aggro nuisance) and elephant.json's own bee entry runs the OTHER direction (elephant fears bee, not the reverse). fears is empty and this entry is a structural no-op; kept in the roster only for completeness, mirroring butterfly.json/hummingbird.json's existing neutral co-pollinator framing."
+  }
+}

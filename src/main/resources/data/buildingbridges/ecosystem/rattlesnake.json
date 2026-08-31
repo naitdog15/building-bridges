@@ -1,0 +1,72 @@
+{
+  "entity_type": "naturalist:rattlesnake",
+
+  "small_prey": [
+    "minecraft:rabbit",
+    "minecraft:chicken",
+    "minecraft:silverfish",
+    "naturalist:snail",
+    "naturalist:canary",
+    "naturalist:cardinal",
+    "naturalist:robin",
+    "naturalist:finch",
+    "naturalist:sparrow",
+    "naturalist:bluejay",
+    "alexsmobs:blue_jay",
+    "alexsmobs:jerboa",
+    "alexsmobs:roadrunner",
+    "naturalist:lizard",
+    "alexsmobs:rain_frog",
+    "alexsmobs:hummingbird",
+    "alexsmobs:sugar_glider",
+    "alexsmobs:banana_slug"
+  ],
+  "large_prey": [],
+
+  "threats": [],
+  "young_threats": [],
+
+  "neutral": [
+    "naturalist:rattlesnake",
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "alexsmobs:rattlesnake",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+
+  "fears": [
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "naturalist:lion",
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:anaconda",
+    "alexsmobs:dropbear",
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:tasmanian_devil",
+    "naturalist:vulture",
+    "alexsmobs:caiman",
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear",
+    "alexsmobs:bald_eagle",
+    "alexsmobs:raccoon",
+    "alexsmobs:skunk",
+    "naturalist:boar"
+  ],
+
+  "doc": {
+    "fx07f_note": "FX-07f canonical rattlesnake (Naturalist model wins). AM's alexsmobs:rattlesnake is spawn-suppressed via data/buildingbridges/collision/rattlesnake.json; this spec drives the ecosystem prey goal added by NaturalistSnakeCockroachPredationMixin.",
+    "prey_notes": "rabbit/chicken/silverfish/snail mirror Naturalist's own snake_hostiles tag (the native tag goal still runs at target priority 3 — overlap is intentional, this file is the self-documenting superset). Bird species + jerboa carry over the old hardcoded goals. roadrunner is the AM rivalry: AM's rattlesnake targeted roadrunners at short range; AM also dealt them reduced damage and no poison (the 'meepMeep' courtesy) — that courtesy is an unported graft candidate.",
+    "not_in_data": "Cockroach predation stays in the bespoke held-prey pipeline (grab/pin/poison), and tiny-slime targeting stays in Naturalist's native goal (an 'isTiny' size check cannot be expressed as an entity-type entry). Close-range player aggression is a behaviour goal, not diet data.",
+    "fears_note": "Adult-only roster of big herbivores (elephant, rhino — both canonical + suppressed variant, defensive against pre-collision worlds) and apex predators, reused verbatim from elephant.json/rhinoceros.json's own young_threats roster (already curated for exactly this 'dangerous adult' purpose) plus bear/grizzly, the other major apex-predator profile in this codebase. Consumed by SnakeYoungHuntGoal, the only consumer that splits this list by age: an adult of any listed type is avoided (never targeted, triggers a flee if it gets close while hunting), but a baby of the same type is opportunistic prey. Undead/humanoid raiders (zombie, skeleton, pillager, etc. — present in elephant/rhino's young_threats for a different reason, unconditional calf-defense aggro) are deliberately excluded here: they aren't animal predators with a huntable baby form.",
+    "neutral_note": "minecraft:creeper and minecraft:enderman added per explicit user feedback (2026-07-07) — mobs the snake refuses to pick fights with, same convention as bear.json's own neutral list. Functionally this excludes them from buildingbridges$findStepper's 'step on a snake, get bitten' retaliation (both are tall/grounded enough to otherwise qualify), not just from prey/target goals.",
+    "tag_approval_2026_07_10": "User-greenlit 2026-07-10 deferred deltas applied (identically to all three snake variants): small_prey += naturalist:lizard, alexsmobs:rain_frog, alexsmobs:hummingbird, alexsmobs:sugar_glider, alexsmobs:banana_slug (live — ecosystem prey goal in NaturalistSnakeCockroachPredationMixin); fears += alexsmobs:bald_eagle, alexsmobs:raccoon, alexsmobs:skunk, naturalist:boar (live — SnakeYoungHuntGoal adult-avoid/baby-hunt split)."
+  }
+}

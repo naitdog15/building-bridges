@@ -1,0 +1,45 @@
+{
+  "entity_type": "alexsmobs:platypus",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [
+    "minecraft:tadpole",
+    "alexsmobs:triops"
+  ],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:platypus"
+  ],
+  "fears": [
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:caiman",
+    "alexsmobs:alligator_snapping_turtle",
+    "alexsmobs:anaconda",
+    "naturalist:snake",
+    "minecraft:fox",
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear"
+  ],
+  "defensive_contact_effect": {
+    "effect": "minecraft:poison",
+    "duration_ticks": 100,
+    "amplifier": 0,
+    "trigger": "on_hurt_by_living"
+  },
+  "doc": {
+    "habitat": "ICE_FREE_RIVER (source-verified: BiomeConfig.platypus = DefaultBiomes.ICE_FREE_RIVER; AMWorldRegistry adds it as a CREATURE spawner group 1-2, spawn block #alexsmobs:platypus_spawns -> #alexsmobs:am_spawns, and canPlatypusSpawn requires pos.getY() < seaLevel + 4). Semi-aquatic freshwater riverine - ISemiAquatic, dives and holds air (getMaxAirSupply 4800), switches between land and SemiAquaticPathNavigator. Freshwater ONLY: never relate it to ocean mobs.",
+    "diet": "semi-aquatic benthic INVERTEBRATE hunter. Real-life: insect larvae, worms, freshwater shrimp/crayfish, and other bottom-dwelling invertebrates located by electroreception (the bill-sensing modelled as the SENSING/SENSING_VISUAL flags + PLATYPUS_SENSE particles, source-verified). HONEST GAP: this real benthic-larvae/worm diet has almost NO in-game analogue - the universe has no aquatic-insect-larva or worm entity. water_prey is therefore a best-effort of the only two fitting freshwater critters: minecraft:tadpole and alexsmobs:triops (a small freshwater crustacean). alexsmobs:lobster is the platypus's real crayfish analogue AND its breeding food (#alexsmobs:platypus_breedables = alexsmobs:lobster_tail, source-verified) but is DELIBERATELY EXCLUDED from water_prey because AM's lobster spawns in oceans, not freshwater rivers - a habitat mismatch (per the habitat-overlap-realism rule).",
+    "prey_notes": "small_prey/large_prey empty because the platypus is 100% aquatic (water_prey is the correct field for an aquatic hunter). Even water_prey is DOCUMENTARY: AM's EntityPlatypus does NOT hunt live prey at all. It is ITargetsDroppedItems - its only feeding target goal is CreatureAITargetItems / PlatypusAIDigForItems picking up DROPPED items in #alexsmobs:platypus_foodstuffs (breedables + chargeables + #alexsmobs:insect_items + #minecraft:fishes), and digging up buried items when fed redstone (#alexsmobs:platypus_chargeables). No live-entity target goal exists (source-verified registerGoals). No BB goal consumes water_prey either.",
+    "threats_note": "empty. The platypus is a small (10 HP) prey animal that flees via PanicGoal (source-verified). Its venomous ankle spur is purely DEFENSIVE, not an aggression: EntityPlatypus.hurt() applies MobEffects.POISON (100 ticks) to a LivingEntity that damages it (source-verified) - a retaliation-on-hurt, so it earns no threats/on-sight-aggro entries. The venom spur is now expressed first-class by the defensive_contact_effect field (native parity).",
+    "young_threats_note": "empty and honest: the platypus is not a defender of young. It lays eggs in a riverbank burrow (LayEggGoal digs on land, HAS_EGG flag; MateGoal, source-verified) and guards nothing in the open - no protective-parent aggro to model.",
+    "neutral_note": "own id only. No suppressed twin exists for platypus. No minecraft:creeper/enderman: that convention is for broad-target predators, and the platypus has zero live-entity target goal (it targets dropped items, never mobs).",
+    "fears_note": "documentary (AM platypus flees generically via PanicGoal - it has no AvoidEntityGoal keyed to species). Scoped to FRESHWATER/riverbank predators that a small semi-aquatic mammal actually faces: crocodilians sharing rivers (alexsmobs:crocodile, naturalist:alligator, alexsmobs:caiman, alexsmobs:alligator_snapping_turtle), the semi-aquatic constrictor alexsmobs:anaconda, an aquatic-tolerant snake (naturalist:snake), riverbank land predators (minecraft:fox, minecraft:wolf, alexsmobs:maned_wolf - real platypus land predators are foxes and dogs), and river-fishing bears (naturalist:bear + alexsmobs:grizzly_bear, both twin ids; a bear's fish-hunt goal reaches into water). Ocean apex predators (sharks, orca) intentionally omitted - wrong water body.",
+    "consumer_status": "DATA ONLY - no BuildingBridges EcosystemLoader-driven goal consumes platypus.json yet (rhinoceros.json precedent). Platypus has NO hardcoded prey mixin in this repo, and no other species' hardcoded mixin targets it. Its native feeding (dropped-item pickup / dig) and its defensive venom are entirely AM's own, untouched.",
+    "native_audit": "Read EntityPlatypus.java in full (registerGoals, hurt, tick, mobInteract, isFood, canTargetItem/onGetItem, MateGoal + LayEggGoal inner classes, ISemiAquatic overrides), the item tags platypus_breedables/platypus_chargeables/platypus_foodstuffs/platypus_super_chargeables, the block tag platypus_spawns, and BiomeConfig/AMWorldRegistry for the ICE_FREE_RIVER spawn placement + group size.",
+    "tag_approval_2026_07_10": "Added defensive_contact_effect (minecraft:poison, 100 ticks, amplifier 0, trigger on_hurt_by_living — native venom-spur parity with EntityPlatypus.hurt()) per the user-greenlit 2026-07-10 tag proposals."
+  }
+}

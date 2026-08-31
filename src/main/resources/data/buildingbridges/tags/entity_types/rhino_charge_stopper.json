@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:wither",
+    "minecraft:ender_dragon",
+    { "id": "naturalist:elephant", "required": false },
+    { "id": "alexsmobs:elephant", "required": false }
+  ]
+}

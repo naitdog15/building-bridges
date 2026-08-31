@@ -1,0 +1,59 @@
+{
+  "entity_type": "alexsmobs:gorilla",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [
+    "naturalist:lion",
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:anaconda",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:caiman",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:dropbear",
+    "minecraft:zombie",
+    "minecraft:skeleton",
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake"
+  ],
+  "neutral": [
+    "alexsmobs:gorilla",
+    "alexsmobs:capuchin_monkey",
+    "alexsmobs:gelada_monkey",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:sweet_berry_bush",
+      "minecraft:melon",
+      "minecraft:cocoa",
+      "minecraft:big_dripleaf",
+      "minecraft:small_dripleaf",
+      "minecraft:vine",
+      "minecraft:flowering_azalea",
+      "minecraft:azalea"
+    ],
+    "tags": [],
+    "animation": "eat",
+    "consume_behavior": "eat",
+    "cooldown_ticks": 200,
+    "heal_amount": 4
+  },
+  "doc": {
+    "habitat": "tropical forest / jungle. Source-verified: EntityGorilla.canGorillaSpawn gates on #alexsmobs:gorilla_spawns (or air) with brightness > 8; no water pathfinding (setPathfindingMalus WATER -1.0), LEAVES malus 0 (arboreal-canopy forager). A single BB entity type (no Naturalist gorilla twin exists).",
+    "diet": "herbivorous folivore/frugivore. Source-verified native food set: GorillaAIForageLeaves + AIBreakBlock forage #alexsmobs:gorilla_breakables blocks (#minecraft:leaves + minecraft:bamboo); canTargetItem accepts #alexsmobs:gorilla_foodstuffs dropped items (gorilla_tameables=#alexsmobs:bananas, gorilla_breedables=#alexsmobs:bananas, #minecraft:leaves, sugar_cane, apple, bamboo); eating heals 4 HP (tick() eatingTime>100). Tames on a thrown banana (1-in-3, onGetItem/tick bananaThrowerID roll).",
+    "prey_notes": "small_prey/large_prey intentionally EMPTY. Gorilla is a peaceful forager: its registerGoals has NO NearestAttackableTargetGoal against any species and no ITargetsDroppedItems hunting of live mobs. Its only offensive goals are MeleeAttackGoal + GorillaAIChargeLooker (charges whatever stares at it) and targetSelector HurtByTargetGoal(setAlertOthers)/OwnerHurt* (retaliation only). Real gorillas eat effectively no vertebrate prey (rare insects/termites, no in-game analogue) — modelling any hunt list would be false.",
+    "young_threats_note": "silverback troop defence: an adult (esp. silverback, 50 HP / 10 ATK after tick() attribute swap) drives off predators of infants. Roster is the savanna calf-predator set (elephant.json / rhinoceros.json) ADAPTED to jungle: leopard-analogue big cats (snow_leopard, tiger, lion), jungle constrictor (anaconda), riverine reptiles (crocodile/alligator/caiman/komodo_dragon), arboreal ambusher (dropbear), night hostiles (zombie/skeleton), and the newborn-menacing snake set. Real gorilla infants are killed chiefly by leopards — the big-cat entries carry that. Suppressed-twin rule: naturalist:rattlesnake listed alongside alexsmobs:rattlesnake.",
+    "neutral_note": "own id first; the other two PRIMATES-guild apes (capuchin, gelada) as allied non-competitors. minecraft:creeper + minecraft:enderman added under the 'refuses to pick fights with' convention because GorillaAIChargeLooker would otherwise let a gorilla charge either on eye contact (a native goal left untouched; this list documents the intent for any future BB consumer).",
+    "fears_note": "EMPTY. An adult/silverback gorilla is imposing (30-50 HP, KB resistance 0.5) and stands its ground rather than fleeing; native AI has no AvoidEntityGoal. Real adult silverbacks have essentially no non-human predator, so no flee list is modelled.",
+    "herbivore_food_notes": "DATA-ONLY complement to the native forager, NOT the native leaves/bamboo path. Native GorillaAIForageLeaves/AIBreakBlock already own #minecraft:leaves + bamboo (deliberately omitted here to avoid double-claiming). The added blocks are jungle fruit/foliage a gorilla realistically browses — sweet_berry_bush, melon, cocoa, big/small dripleaf, vine, azalea/flowering_azalea — grazed directly (consume_behavior 'eat': destroy, no drop, +4 HP, 200t cooldown, animation 'eat'), scaled to a 30-50 HP body. No column-litter blocks (sugar_cane/bamboo excluded, elephant.json precedent). Immature CropBlocks are never matched by the loader.",
+    "native_audit": "Read EntityGorilla.java in full (reference/AlexsMobs-1.20): TamableAnimal + IAnimatedEntity + ITargetsDroppedItems; 30 HP base / silverback 50, ATK 7 / 10; registerGoals target side is HurtByTargetGoal(setAlertOthers)+OwnerHurt*+CreatureAITargetItems only (no species hunting). Read gorilla_foodstuffs.json, gorilla_breedables.json (#alexsmobs:bananas), gorilla_breakables.json (#minecraft:leaves + bamboo).",
+    "consumer_status": "DATA ONLY — no BuildingBridges goal consumes this file yet (rhinoceros.json herbivore precedent). No hardcoded per-species prey mixin exists for gorilla in mixin/compat/ (grep-verified: none of the AlexsMobs*PreyMixin classes target EntityGorilla). Native GorillaAIChargeLooker / forage / taming are untouched."
+  }
+}

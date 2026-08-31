@@ -1,0 +1,32 @@
+{
+  "entity_type": "alexsmobs:cachalot_whale",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [
+    "minecraft:squid",
+    "minecraft:glow_squid",
+    "alexsmobs:mimic_octopus",
+    "alexsmobs:giant_squid"
+  ],
+  "threats": [],
+  "young_threats": [
+    "alexsmobs:orca"
+  ],
+  "neutral": [
+    "alexsmobs:cachalot_whale",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [],
+  "doc": {
+    "habitat": "Deep open ocean; a multi-part boss-scale mob (headPart/bodyFrontPart/bodyPart/tail1-3). MobType.WATER, air-breathing (spouts on surfacing), 160 HP / 30 attack (albino variant 230 HP / 45, 1-in-100 spawn). Sleeps vertically at night (isSleepTime 18000-22812). Non-tameable gentle giant that rewards players who free a beached whale with ambergris.",
+    "diet": "Sperm-whale / cachalot: the deepest-diving cephalopod specialist. Real sperm whales feed almost exclusively on squid and octopus, famously battling the giant squid in the deep — battle scars from those fights are documented in reality. Mapped as an entirely cephalopod water_prey list.",
+    "native_audit": "Read reference/AlexsMobs-1.20/.../entity/EntityCachalotWhale.java + data/alexsmobs/tags/entity_types/cachalot_whale_targets.json. registerGoals targetSelector: (1) AnimalAIHurtByTargetNotBaby.setAlertOthers (retaliation, adults only), (2) EntityAINearestTarget3D vs LivingEntity range 30 filtered by buildPredicateFromTag(CACHALOT_WHALE_TARGETS), gated off while sleeping/beached. CACHALOT_WHALE_TARGETS tag = alexsmobs:mimic_octopus, alexsmobs:giant_squid, minecraft:squid, minecraft:glow_squid — cephalopods only, nothing else. The giant-squid engagement is special: aiStep sets GRABBING and physically holds the squid at the mouth (EntityGiantSquid.tickCaptured), dealing 4-8 damage every 20 ticks for up to 300 ticks — the signature deep-sea battle. No isFood override (default Animal.isFood == false; BreedGoal present but no breeding item). Charging ram attack (setCharging) launches/damages anything in the head hitbox that isn't allied. NOTE: this corrects catfish_small.json's doc paraphrase that the cachalot 'only preys on squid/glow squid' — it also targets mimic_octopus and giant_squid; 'cephalopods only' is the precise statement.",
+    "prey_notes": "water_prey mirrors CACHALOT_WHALE_TARGETS verbatim (all four are native + real): minecraft:squid, minecraft:glow_squid, alexsmobs:mimic_octopus, alexsmobs:giant_squid. alexsmobs:giant_squid is the legendary rival/prey — reciprocated in giant_squid.json where the squid lists alexsmobs:cachalot_whale under .fears (its native AIAvoidWhales flee behaviour). No real-ecology additions were made: sperm whales are cephalopod specialists in reality too, so native and reality agree and the list stays tight. Land fields (small_prey/large_prey) empty — fully aquatic.",
+    "threats_note": "Empty. The cachalot is not aggressive on sight toward anything outside its cephalopod prey tag (it only otherwise retaliates when hurt, via AnimalAIHurtByTargetNotBaby) — it does not qualify for the sight-aggro 'threats' field, which is reserved for genuinely aggressive dispositions.",
+    "young_threats_note": "alexsmobs:orca — verified reciprocal: EntityOrca.registerGoals adds EntityAINearestTarget3D vs EntityCachalotWhale range 25 gated by the TARGET_BABY (isBaby) predicate, i.e. the orca natively hunts cachalot-whale CALVES specifically. A protective mother defending her calf against orcas is both this native mechanic and real killer-whale-vs-sperm-whale-calf ecology. Only alexsmobs:orca is listed (no other allowed mob threatens a whale calf).",
+    "neutral_note": "Own id alexsmobs:cachalot_whale first (house convention 4). minecraft:creeper + minecraft:enderman under the predator 'refuses to pick fights' convention. alexsmobs:orca is NOT listed as neutral (it is the calf's young_threat) and is NOT a threat to an adult (orca native targeting is calf-gated), so an adult whale simply ignores an orca — no relationship entry is needed for that, and adding orca to neutral would wrongly imply the calf ignores it too.",
+    "fears_note": "Empty. A healthy adult cachalot is 160-230 HP and flees nothing — it is the deep's apex, the hunter in every predator/prey pair it appears in. (Its calves' vulnerability is expressed through young_threats on the parent, not through a species-wide fears entry.)",
+    "consumer_status": "DATA ONLY — no BuildingBridges/EcosystemLoader goal consumes alexsmobs:cachalot_whale yet (rhinoceros.json data-only precedent). NO hardcoded cachalot prey mixin exists in this repo (grep of buildingbridges/mixin/compat confirms none), so Alex's Mobs' native cachalot AI (native_audit above) is untouched. Related but NOT a consumer of this file: ElderGuardianGiantSquidMixin acts on the giant squid, not the whale."
+  }
+}

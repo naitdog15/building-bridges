@@ -1,0 +1,39 @@
+{
+  "canonical":               "alexsmobs:elephant",
+  "suppressed":              "naturalist:elephant",
+  "suppress_natural_spawns": true,
+  "inherit_loot_table":      "naturalist:entities/elephant",
+
+  "mirror_advancements": [],
+
+  "grafts": [
+    {
+      "feature": "ecosystem_herbivore_foraging",
+      "from":    "buildingbridges:ecosystem",
+      "to":      "alexsmobs:elephant",
+      "impl":    "AMElephantEcosystemForageGoal, AMElephantBridgeMixin"
+    },
+    {
+      "feature": "tusk_hp_load_fix",
+      "from":    "alexsmobs:elephant",
+      "to":      "alexsmobs:elephant",
+      "impl":    "AMElephantBridgeMixin"
+    },
+    {
+      "feature": "water_drinking",
+      "from":    "naturalist:elephant",
+      "to":      "alexsmobs:elephant",
+      "impl":    "AMElephantMoveToWaterGoal, AMElephantDrinkWaterGoal, AMElephantBridgeMixin",
+      "note":    "port of Naturalist's never-shipped commented-out ElephantMoveToWaterGoal/ElephantDrinkWaterGoal scaffold (dead-code stuck-waterPos bug fixed); sip visual reuses AM's Citadel ANIMATION_EAT"
+    },
+    {
+      "feature": "mud_wallow",
+      "from":    "naturalist:elephant",
+      "to":      "alexsmobs:elephant",
+      "impl":    "AMElephantBridgeMixin (BB_IS_DIRTY), ElephantMudOverlayLayer",
+      "note":    "port of Naturalist's never-shipped commented-out DIRTY_TICKS scaffold (raw-getDayTime bug fixed); its unshipped elephant_dirt.png texture swap becomes a generated mud decal over AM's own skin"
+    }
+  ],
+
+  "item_interactions": []
+}

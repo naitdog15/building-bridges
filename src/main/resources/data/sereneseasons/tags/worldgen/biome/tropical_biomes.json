@@ -1,0 +1,7 @@
+{
+  "__comment": "BuildingBridges LSO bridge (WS-B4). ADDS to Serene Seasons' own shipped list — replace:false is load-bearing, replacing it would drop SS's own jungle/desert/savanna entries. Only genuinely hot equatorial-style biomes among the modded biomes the bridge ships LSO temperature data for. Serene Seasons already treats minecraft:warm_ocean as tropical, so the warm river variant that generates through desert/savanna/jungle is the consistent classification. Every entry is optional so an absent mod is not a datapack load error.",
+  "replace": false,
+  "values": [
+    { "id": "climaterivers:warm_river", "required": false }
+  ]
+}

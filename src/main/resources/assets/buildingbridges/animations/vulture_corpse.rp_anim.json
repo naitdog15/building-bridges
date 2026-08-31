@@ -1,0 +1,270 @@
+{
+	"format_version": "1.8.0",
+	"__comment": "BuildingBridges-owned replacement for naturalist:animations/vulture.rp_anim.json, returned by NaturalistVultureAnimationResourceMixin (VultureModel#getAnimationResource). Shipped under our OWN namespace rather than shadowing the upstream path, because resource-pack merge order between two mod jars is not a guarantee worth betting the feature on. Upstream clip NAMES are preserved verbatim (Vulture.predicate() hardcodes 'animation.sf_nba.vulture.fly' and would break if it vanished). The rig has exactly 8 bones - body, tail, head, held_item, right_wing, right_wing_tip, left_wing, left_wing_tip - see vulture.geo.json. Upstream's own clips reference three bones that DO NOT EXIST on this rig (tailtip, wings, neck) plus a dead rightItem; GeckoLib ignores unknown bones silently, so those lines were repaired here rather than copied. Sign convention, derived from the fly clip and VultureModel#setCustomAnimations: left_wing +Z raises the tip, right_wing -Z raises it (mirrored); head +X pitches the head DOWN (setRotX is fed the entity's xRot, where positive = looking down).",
+
+	"animations": {
+
+		"animation.sf_nba.vulture.fly": {
+			"__comment": "Upstream, unmodified - all 7 referenced bones are real. Do not rename: Vulture.predicate() hardcodes this exact string.",
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"body": { "rotation": ["Math.sin((query.anim_time - 0.6) * 360) * 4", 0, 0] },
+				"right_wing": { "rotation": [0, 0, "-(Math.sin((query.anim_time - 0.0) * 360 ) * 30)"] },
+				"right_wing_tip": { "rotation": [0, 0, "-(Math.sin((query.anim_time - 0.1) * 360 ) * 30)"] },
+				"tail": { "rotation": ["-5.0 * Math.cos(360 * query.anim_time) - 5.0", 0, 0] },
+				"left_wing": { "rotation": [0, 0, "Math.sin((query.anim_time - 0.0) * 360 ) * 30"] },
+				"left_wing_tip": { "rotation": [0, 0, "Math.sin((query.anim_time - 0.1) * 360 ) * 30"] },
+				"head": { "rotation": ["Math.sin((query.anim_time - 0.6) * 360) * -4", 0, 0] }
+			}
+		},
+
+		"animation.sf_nba.vulture.glide": {
+			"__comment": "Upstream clip, REPAIRED: its 'tailtip' bone does not exist on this rig, so that line now drives the real 'tail' bone (merged with upstream's own separate tail line, which was a much smaller motion). Used for the corpse-circling orbit - a soaring vulture holds its wings almost still.",
+			"loop": true,
+			"animation_length": 2,
+			"bones": {
+				"right_wing": { "rotation": [0, 0, "-(Math.sin((query.anim_time - 0.0) * 180 ) * 2)"] },
+				"right_wing_tip": { "rotation": [0, 0, "-(Math.sin((query.anim_time - 0.2) * 180 ) * 5)"] },
+				"tail": { "rotation": ["-5.0 * Math.cos(180 * query.anim_time) - 5.0", 0, 0] },
+				"left_wing": { "rotation": [0, 0, "-(Math.sin((query.anim_time - 0.0) * 180 ) * -2)"] },
+				"left_wing_tip": { "rotation": [0, 0, "-(Math.sin((query.anim_time - 0.4) * 180 ) * -5)"] },
+				"body": { "rotation": ["Math.sin((query.anim_time - 0.6) * 180) * 0.5", 0, 0] },
+				"head": { "rotation": ["Math.sin((query.anim_time - 0.6) * 180) * -1", 0, 0] }
+			}
+		},
+
+		"animation.buildingbridges.vulture.perched": {
+			"__comment": "Perched idle. Derived from upstream's never-wired 'idle' clip, REPAIRED: its 'wings' bone (rotation [-30,0,0], position [0,3,-2] - meant to tuck BOTH wings back and up) and its 'neck' bone do not exist, so that intent is re-expressed directly on left_wing/right_wing and on head/body. Wings folded high against the back, slow breathing bob, occasional head cant. 4s loop, so a full cosine cycle is anim_time * 90 degrees. 2026-08-25: wing fold tightened ~20% (parent X/Z) and ~30% (tips) per playtest feedback - see left_wing/right_wing/*_tip comments.",
+			"loop": true,
+			"animation_length": 4,
+			"bones": {
+				"body": {
+					"rotation": ["2 + math.cos(query.anim_time * 90) * 1.5", 0, 0],
+					"position": [0, -1, 0]
+				},
+				"head": {
+					"rotation": [
+						"-2 + math.cos((query.anim_time - 0.4) * 90) * -1.5",
+						"math.sin(query.anim_time * 45) * 6",
+						0
+					],
+					"position": [0, 1, 0]
+				},
+				"tail": { "rotation": ["-35 + math.cos((query.anim_time - 0.8) * 90) * 2", 0, 0] },
+				"left_wing": {
+					"__comment": "X -30->-36, Z 20->24 (both *1.2): folds the wing further back-and-up against the flank per user feedback ('bend the wings slight more inwards'). Y breathing oscillation left untouched.",
+					"rotation": [-36, "-5.4 + math.cos(query.anim_time * 90) * 2", 24],
+					"position": [0, 3, -2]
+				},
+				"right_wing": {
+					"rotation": [-36, "5.4 + math.cos(query.anim_time * 90) * -2", -24],
+					"position": [0, 3, -2]
+				},
+				"left_wing_tip": { "rotation": [0, 0, -22.75] },
+				"right_wing_tip": { "rotation": [0, 0, 22.75] }
+			}
+		},
+
+		"animation.buildingbridges.vulture.land": {
+			"__comment": "One-shot flare-and-settle, ~0.9s. Wings sweep high and wide to brake, body pitches nose-up, tail fans down as an airbrake, then everything settles into exactly the perched pose so the transition into 'perched' has no pop. Play with RawAnimation.thenPlayAndHold so the final frame holds until the controller moves on.",
+			"loop": false,
+			"animation_length": 0.9,
+			"bones": {
+				"body": {
+					"rotation": { "0.0": [-25, 0, 0], "0.45": [-12, 0, 0], "0.9": [2, 0, 0] },
+					"position": { "0.0": [0, 2, 0], "0.45": [0, 0.5, 0], "0.9": [0, -1, 0] }
+				},
+				"head": {
+					"rotation": { "0.0": [10, 0, 0], "0.45": [4, 0, 0], "0.9": [-2, 0, 0] },
+					"position": { "0.9": [0, 1, 0] }
+				},
+				"tail": {
+					"rotation": { "0.0": [-45, 0, 0], "0.45": [-42, 0, 0], "0.9": [-35, 0, 0] }
+				},
+				"left_wing": {
+					"__comment": "0.0/0.45 stay spread wide for braking; only the 0.9 settled frame is tucked to match the new perched pose so land->perched has no pop.",
+					"rotation": { "0.0": [-10, 0, 55], "0.45": [-20, 0, 40], "0.9": [-36, -5.4, 24] },
+					"position": { "0.0": [0, 0, 0], "0.9": [0, 3, -2] }
+				},
+				"right_wing": {
+					"rotation": { "0.0": [-10, 0, -55], "0.45": [-20, 0, -40], "0.9": [-36, 5.4, -24] },
+					"position": { "0.0": [0, 0, 0], "0.9": [0, 3, -2] }
+				},
+				"left_wing_tip": {
+					"rotation": { "0.0": [0, 0, -30], "0.45": [0, 0, -24], "0.9": [0, 0, -22.75] }
+				},
+				"right_wing_tip": {
+					"rotation": { "0.0": [0, 0, 30], "0.45": [0, 0, 24], "0.9": [0, 0, 22.75] }
+				}
+			}
+		},
+
+		"animation.buildingbridges.vulture.feed": {
+			"__comment": "Feeding loop, ~1.6s. Head drives DOWN into the carcass (+X = down, per VultureModel#setCustomAnimations feeding entity xRot into head.setRotX) then tears back and up with an alternating side twist on Y. Body counter-rocks and dips, tail lifts as a counterweight, wings mantle slightly open from the folded perched pose. Starts and ends on the perched wing angles so looping in and out of 'perched' is seamless.",
+			"loop": true,
+			"animation_length": 1.6,
+			"bones": {
+				"head": {
+					"rotation": {
+						"0.0": [15, 0, 0],
+						"0.4": [55, 0, 0],
+						"0.7": [30, 0, -8],
+						"1.0": [50, 0, 6],
+						"1.3": [28, 0, 0],
+						"1.6": [15, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 1, 0],
+						"0.4": [0, 0, -1],
+						"1.0": [0, 0.2, -0.8],
+						"1.6": [0, 1, 0]
+					}
+				},
+				"body": {
+					"rotation": { "0.0": [2, 0, 0], "0.4": [10, 0, 0], "1.0": [8, 0, 0], "1.6": [2, 0, 0] },
+					"position": { "0.0": [0, -1, 0], "0.4": [0, -1.5, 0.5], "1.0": [0, -1.4, 0.4], "1.6": [0, -1, 0] }
+				},
+				"tail": {
+					"rotation": { "0.0": [-35, 0, 0], "0.4": [-28, 0, 0], "1.0": [-30, 0, 0], "1.6": [-35, 0, 0] }
+				},
+				"left_wing": {
+					"__comment": "All four keyframes scaled *1.2 on X/Z (mirroring the perched tuck) so the mantle-open swing still returns to the new tucked baseline at the 0.0/1.6 loop points.",
+					"rotation": { "0.0": [-36, -5.4, 24], "0.4": [-31.2, -8, 33.6], "1.0": [-32.4, -7, 31.2], "1.6": [-36, -5.4, 24] },
+					"position": [0, 3, -2]
+				},
+				"right_wing": {
+					"rotation": { "0.0": [-36, 5.4, -24], "0.4": [-31.2, 8, -33.6], "1.0": [-32.4, 7, -31.2], "1.6": [-36, 5.4, -24] },
+					"position": [0, 3, -2]
+				},
+				"left_wing_tip": { "rotation": [0, 0, -22.75] },
+				"right_wing_tip": { "rotation": [0, 0, 22.75] }
+			}
+		},
+
+		"animation.buildingbridges.vulture.eat": {
+			"__comment": "Swallow/tear loop, 1.3s. Distinct from 'feed': feed reaches DOWN into the carcass, eat processes meat already gripped in the beak - a lateral tearing wrench (head Y) then a hard up-and-back gulp (head -X, since +X pitches the head DOWN per the file header). held_item (the meat) is animated on top of head's inherited motion so it visibly tracks the wrench/gulp instead of drifting independently; its rest rotation [0,90,0] matches carrying_block's beak-hold orientation. Wings hold the new tucked landed pose from perched, with a small Y counter-sway opposite the head wrench for balance. Tail counterbalances the head throw. Loops on both this entity and back into perched/feed, so 0.0 and 1.3 are identical on every bone.",
+			"loop": true,
+			"animation_length": 1.3,
+			"bones": {
+				"body": {
+					"rotation": { "0.0": [2, 0, 0], "0.25": [4, 0, -3], "0.45": [4, 0, 3], "0.7": [0, 0, 0], "1.0": [-2, 0, 0], "1.3": [2, 0, 0] },
+					"position": [0, -1, 0]
+				},
+				"head": {
+					"rotation": {
+						"0.0": [-8, 0, 0],
+						"0.25": [8, 32, -8],
+						"0.45": [6, -28, 8],
+						"0.7": [-30, 0, 3],
+						"1.0": [-38, 0, 0],
+						"1.3": [-8, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 1, 0],
+						"0.25": [0, 0.4, -0.8],
+						"0.45": [0, 0.5, -0.6],
+						"0.7": [0, 1.6, 0.6],
+						"1.0": [0, 2, 0.9],
+						"1.3": [0, 1, 0]
+					}
+				},
+				"tail": {
+					"rotation": { "0.0": [-35, 0, 0], "0.25": [-30, 0, 4], "0.45": [-30, 0, -4], "0.7": [-40, 0, 0], "1.0": [-44, 0, 0], "1.3": [-35, 0, 0] }
+				},
+				"left_wing": {
+					"rotation": { "0.0": [-36, -5.4, 24], "0.25": [-34, -5.4, 22], "0.45": [-38, -5.4, 26], "0.7": [-36, -5.4, 24], "1.0": [-36, -5.4, 24], "1.3": [-36, -5.4, 24] },
+					"position": [0, 3, -2]
+				},
+				"right_wing": {
+					"rotation": { "0.0": [-36, 5.4, -24], "0.25": [-38, 5.4, -26], "0.45": [-34, 5.4, -22], "0.7": [-36, 5.4, -24], "1.0": [-36, 5.4, -24], "1.3": [-36, 5.4, -24] },
+					"position": [0, 3, -2]
+				},
+				"left_wing_tip": { "rotation": [0, 0, -22.75] },
+				"right_wing_tip": { "rotation": [0, 0, 22.75] },
+				"held_item": {
+					"rotation": {
+						"0.0": [0, 90, 0],
+						"0.25": [10, 102, -10],
+						"0.45": [8, 76, 10],
+						"0.7": [-16, 90, 4],
+						"1.0": [-22, 90, 0],
+						"1.3": [0, 90, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.25": [0.3, 0, -0.3],
+						"0.45": [-0.3, 0, 0.3],
+						"0.7": [0, 0.4, 0.5],
+						"1.0": [0, 0.6, 0.7],
+						"1.3": [0, 0, 0]
+					}
+				}
+			}
+		},
+
+		"animation.buildingbridges.vulture.takeoff": {
+			"__comment": "One-shot burst, ~0.7s. Crouch to load the legs, one hard downstroke (wings swept below the body - note the sign flip to negative Z on the left wing), then the body lifts and pitches forward with the wings recovering upward so the final frame reads as frame 0 of the fly cycle. Frame 0.0 deliberately mirrors the tucked landed rotation used by perched/feed (-36,+-5.4,+-24 parent, +-22.75 tip) so liftoff continues the settled pose instead of popping; wing position untucks from the perched [0,3,-2] back to neutral. Play with thenPlayAndHold, then let the controller cross-fade into fly/glide.",
+			"loop": false,
+			"animation_length": 0.7,
+			"bones": {
+				"body": {
+					"rotation": { "0.0": [2, 0, 0], "0.2": [8, 0, 0], "0.45": [-10, 0, 0], "0.7": [-15, 0, 0] },
+					"position": { "0.0": [0, -1, 0], "0.2": [0, -2.5, 0], "0.45": [0, 1, 0], "0.7": [0, 3, 0] }
+				},
+				"head": {
+					"rotation": { "0.0": [-2, 0, 0], "0.2": [4, 0, 0], "0.7": [-8, 0, 0] },
+					"position": { "0.0": [0, 1, 0], "0.7": [0, 0, 0] }
+				},
+				"tail": {
+					"rotation": { "0.0": [-35, 0, 0], "0.2": [-38, 0, 0], "0.45": [-15, 0, 0], "0.7": [-5, 0, 0] }
+				},
+				"left_wing": {
+					"rotation": { "0.0": [-36, -5.4, 24], "0.2": [-20, 0, 35], "0.45": [0, 0, -35], "0.7": [0, 0, 25] },
+					"position": { "0.0": [0, 3, -2], "0.2": [0, 2, -1.5], "0.45": [0, 0, 0], "0.7": [0, 0, 0] }
+				},
+				"right_wing": {
+					"rotation": { "0.0": [-36, 5.4, -24], "0.2": [-20, 0, -35], "0.45": [0, 0, 35], "0.7": [0, 0, -25] },
+					"position": { "0.0": [0, 3, -2], "0.2": [0, 2, -1.5], "0.45": [0, 0, 0], "0.7": [0, 0, 0] }
+				},
+				"left_wing_tip": {
+					"rotation": { "0.0": [0, 0, -22.75], "0.2": [0, 0, -25], "0.45": [0, 0, -20], "0.7": [0, 0, 20] }
+				},
+				"right_wing_tip": {
+					"rotation": { "0.0": [0, 0, 22.75], "0.2": [0, 0, 25], "0.45": [0, 0, 20], "0.7": [0, 0, -20] }
+				}
+			}
+		},
+
+		"animation.sf_nba.vulture.idle": {
+			"__comment": "Upstream's never-wired idle, carried over VERBATIM (dead 'wings'/'neck' lines included) purely so the clip name still resolves. Nothing in Naturalist or this bridge plays it - use animation.buildingbridges.vulture.perched instead, which is this clip repaired. Kept only because GeckoLib throws if a RawAnimation names a clip this file does not contain, and this file is now the single animation resource for the entity.",
+			"loop": true,
+			"animation_length": 2,
+			"bones": {
+				"tail": { "rotation": ["-35 + math.cos((q.anim_time - 0.8) * 180) * 2", 0, 0] },
+				"left_wing": { "rotation": [-0.51313, "-5.4095 + math.cos((q.anim_time - 0.0) * 180) * 4", 20.00631], "position": [0, 0, 0.25] },
+				"right_wing": { "rotation": [-0.51313, "5.4095 + math.cos((q.anim_time - 0.0) * 180) * -4", -20.00631], "position": [0, 0, 0.25] },
+				"body": { "position": [0, -1, 0] },
+				"head": { "position": [0, 1, 0] },
+				"right_wing_tip": { "rotation": [0, 0, 17.5] },
+				"left_wing_tip": { "rotation": [0, 0, -17.5] }
+			}
+		},
+
+		"animation.sf_nba.vulture.carrying_block": {
+			"__comment": "Upstream clip, REPAIRED: its 'rightItem' bone does not exist on this rig (the real held-item bone is 'held_item', which VultureRenderer#renderRecursively special-cases), so it never did anything upstream. Retained and fixed for name-resolution safety.",
+			"loop": true,
+			"bones": {
+				"held_item": { "scale": 0.8, "position": [0, 0, 0], "rotation": [0, 90, 0] }
+			}
+		},
+
+		"animation.sf_nba.vulture.baby_transform": {
+			"__comment": "Upstream clip, unmodified. Moot in practice - Vulture.isBaby() is hardcoded false - but retained for name-resolution safety.",
+			"loop": true,
+			"bones": {
+				"head": { "scale": 1.5 }
+			}
+		}
+	}
+}

@@ -1,0 +1,78 @@
+{
+  "entity_type": "alexsmobs:raccoon",
+  "small_prey": [
+    "naturalist:caterpillar",
+    "naturalist:firefly",
+    "naturalist:butterfly",
+    "naturalist:snail",
+    "alexsmobs:cockroach",
+    "minecraft:frog",
+    "naturalist:lizard",
+    "minecraft:chicken",
+    "alexsmobs:banana_slug"
+  ],
+  "large_prey": [],
+  "water_prey": [
+    "alexsmobs:lobster",
+    "alexsmobs:triops",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tadpole",
+    "minecraft:axolotl",
+    "alexsmobs:mudskipper",
+    "alexsmobs:catfish",
+    "naturalist:catfish"
+  ],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:raccoon",
+    "minecraft:creeper",
+    "minecraft:enderman",
+    "alexsmobs:blue_jay",
+    "naturalist:bluejay",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "minecraft:iron_golem"
+  ],
+  "fears": [
+    "minecraft:wolf",
+    "minecraft:fox",
+    "naturalist:lion",
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard",
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear",
+    "naturalist:alligator",
+    "alexsmobs:crocodile",
+    "alexsmobs:caiman",
+    "alexsmobs:bald_eagle"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:sweet_berry_bush",
+      "minecraft:melon",
+      "minecraft:pumpkin"
+    ],
+    "tags": [
+      "minecraft:crops"
+    ],
+    "animation": "none",
+    "consume_behavior": "break_and_drop",
+    "cooldown_ticks": 200,
+    "heal_amount": 2
+  },
+  "doc": {
+    "habitat": "North American woodland / wetland / urban fringe; in-game rides AM's own spawn placement (AMConfig.raccoonSpawnRolls).",
+    "diet": "omnivorous opportunist - native breedable bread (RACCOON_BREEDABLES), foodstuffs #forge:eggs + sugar (RACCOON_FOODSTUFFS), teaming food glow_berries (RACCOON_TEAMING_FOODS, blue-jay bond), tameable #forge:eggs (RACCOON_TAMEABLES - tames after WASHING an egg in water, 30% roll). isRaccoonFood = any edible + foodstuffs; washes food before eating (RaccoonAIWash), loots chests (AnimalAILootChests), steals from villagers (AIStealFromVillagers, aborts near an iron golem), and destroys turtle eggs (TameableAIDestroyTurtleEggs).",
+    "prey_notes": "Native targetSelector has NO prey-hunt goal - only CreatureAITargetItems, AnimalAIHurtByTargetNotBaby and owner-defense (verified EntityRaccoon.registerGoals). The pre-existing hardcoded AlexsMobsRaccoonPreyMixin adds hunting of Naturalist Caterpillar/Firefly/Butterfly/Snail, each gated !isOrderedToSit. small_prey documents the fuller insect/small-vertebrate/poultry forage set; water_prey covers the semi-aquatic crayfish (lobster)/small-fish/tadpole foraging that fits the native RaccoonAIWash water affinity (catfish twin-listed alexsmobs:catfish + naturalist:catfish). minecraft:turtle is deliberately NOT listed - the native DestroyTurtleEggs targets the EGG BLOCK, not the turtle mob.",
+    "large_prey_note": "Empty - a 9-HP opportunist (AM MAX_HEALTH 9), no large catches.",
+    "neutral_note": "Own id first; creeper + enderman per the predator convention; blue jay twin-listed (alexsmobs:blue_jay + naturalist:bluejay) as the AM team-bond ally (native isAlliedTo + AMRaccoonBridgeMixin mutual defense); elephant/rhino pairs are mutual with those files' neutral lists; iron_golem never fought (the native steal goal aborts near one).",
+    "fears_note": "Real predators - coyote/dog (minecraft:wolf), fox, the big-cat roster (bobcat/cougar via lion/tiger/snow_leopard), bears twin-listed naturalist:bear + alexsmobs:grizzly_bear (reciprocates bear.json small_prey, which lists raccoon), alligator/caiman/crocodile, and eagle/owl raptors (alexsmobs:bald_eagle). The raccoon has no native AvoidEntityGoal, so this is ecology for a future flee consumer; AMRaccoonBridgeMixin already handles the special-case blue-jay team defense + glow-berry trust/pacify, which is a targeting behaviour, not a flee.",
+    "herbivore_food_notes": "DATA ONLY - no raccoon forage goal consumes this. consume_behavior 'break_and_drop' (immature CropBlocks are never matched by the loader) because the raccoon's native CreatureAITargetItems / isRaccoonFood pipeline already picks up and washes dropped edible crop items; heal 2.0 / 200t scaled to its small body.",
+    "native_audit": "Read EntityRaccoon.java (registerGoals, mobInteract, isRaccoonFood, tick, onEatItem, AIStealFromVillagers, isAlliedTo), raccoon_breedables.json (bread), raccoon_foodstuffs.json (#forge:eggs, sugar), raccoon_tameables.json (#forge:eggs), raccoon_teaming_foods.json (glow_berries), and this repo's AlexsMobsRaccoonPreyMixin.java + AMRaccoonBridgeMixin.java.",
+    "consumer_status": "DATA ONLY - no EcosystemLoader goal consumes raccoon.json. Hunting = the hardcoded AlexsMobsRaccoonPreyMixin; blue-jay bond / glow-berry trust = AMRaccoonBridgeMixin. Both are NOT EcosystemLoader-driven and are left untouched."
+  }
+}

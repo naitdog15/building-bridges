@@ -1,0 +1,24 @@
+{
+  "entity_type": "minecraft:cat",
+  "fears": [],
+  "neutral": [
+    "minecraft:cat"
+  ],
+  "defense_response": "flee",
+  "small_prey": [
+    "alexsmobs:blue_jay",
+    "alexsmobs:crow",
+    "alexsmobs:hummingbird",
+    "alexsmobs:jerboa",
+    "alexsmobs:sugar_glider",
+    "naturalist:canary",
+    "naturalist:cardinal",
+    "naturalist:finch",
+    "naturalist:lizard",
+    "naturalist:robin",
+    "naturalist:sparrow"
+  ],
+  "doc": {
+    "note": "No unconditional predator of cat exists in the corpus (seagull's only hit is young_threats/nest-defense, excluded); native 'cat flees creeper' is untouched. fears is empty so the flee goal is a structural no-op for cat, but needs_hunt_goal=true: 11 small birds/critters already document fearing cat, and vanilla Cat has ZERO native hunting AI — a clean new consumer goal mirroring the fox case exactly."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "entity_type": "alexsmobs:leafcutter_ant",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:leafcutter_ant"
+  ],
+  "fears": [
+    "alexsmobs:anteater"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [],
+    "tags": [
+      "minecraft:leaves"
+    ],
+    "animation": "eat",
+    "consume_behavior": "break_and_drop",
+    "cooldown_ticks": 200,
+    "heal_amount": 1
+  },
+  "doc": {
+    "habitat": "jungle / forest floor; native leafcutter ants live around an anthill economy (TileEntityLeafcutterAnthill, AMPointOfInterestRegistry.LEAFCUTTER_ANT_HILL). Source-verified in EntityLeafcutterAnt.ReturnToHiveGoal.",
+    "diet": "fungus-farming herbivore. Native: it cuts LEAF blocks (LeafcutterAntAIForageLeaves, goalSelector 5) and carries them home (HAS_LEAF synced flag, addAdditionalSaveData 'Leaf'); the block set it can cut is data/alexsmobs/tags/blocks/leafcutter_ant_breakables.json = #minecraft:leaves (source-verified). Its own food/heal item is alexsmobs:gongylidia (leafcutter_ant_foodstuffs, source-verified) — the cultivated fungus, fed to the queen to spawn babies (mobInteract).",
+    "prey_notes": "NONE. EntityLeafcutterAnt is an Animal implements NeutralMob — its targetSelector is only AngerGoal (a HurtByTargetGoal that also alerts other ants via setAlertOthers) + ResetUniversalAngerTargetGoal (source-verified registerGoals). It has a MeleeAttackGoal and ANIMATION_BITE (8 HP / 2 attack, queen 36 HP / 6 attack) but bites ONLY in retaliation once angered — there is no proactive prey/hunt target goal. small_prey/large_prey are therefore empty: a fungus-farming ant hunts nothing.",
+    "threats_note": "empty. Colony defense is reactive, not sight-aggro: being hurt fires AngerGoal, which swarm-alerts nearby EntityLeafcutterAnt within 20x6x20 (pacifyAllNearby / alertOther, source-verified). That eusocial swarm-retaliation cannot be expressed as a static threats list (it keys off who dealt damage, not a species), so it is left to the untouched native AngerGoal. See proposals.",
+    "young_threats_note": "empty. There is no per-larva/pupa defense goal — the hive protects brood only through the same reactive AngerGoal swarm, not a proximity-to-young aggro like elephant/rhino calf defense.",
+    "neutral_note": "own id only. Not added to the creeper/enderman 'refuses to pick fights' convention because the ant is NOT a proactive predator (no sight-aggro target goal) — that convention is reserved for hunters that would otherwise bite anything.",
+    "fears_note": "alexsmobs:anteater — the ant's natural predator. Source-verified native relationship: EntityLeafcutterAnt.canCollideWith and .push both special-case EntityAnteater (the ant neither collides with nor pushes an anteater, i.e. it is swept up and eaten), and real leafcutter ants are a staple anteater prey. DATA ONLY / by-analogy: the ant has NO native AvoidEntityGoal, so nothing consumes this flee entry yet — it documents the anteater predation the native collision special-case implies. Other real predators (insectivorous birds, armadillos) have no in-repo hunter and are omitted to avoid dumping.",
+    "herbivore_food_notes": "DATA ONLY — no BuildingBridges foraging goal consumes this (rhinoceros.json herbivore precedent). The native LeafcutterAntAIForageLeaves already owns actual leaf-cutting (harvest + carry to hive), keyed off the same #minecraft:leaves set mirrored here from leafcutter_ant_breakables.json. consume_behavior 'break_and_drop' is the closest schema analogue to the native cut-and-carry (the native goal stashes the leaf as HAS_LEAF rather than dropping an item, but there is no cut-and-store behaviour in the schema); animation 'eat' maps onto the ANIMATION_BITE cut pose. Tiny heal (1.0) / 200t scaled to the ant's 8 HP body.",
+    "native_audit": "Read EntityLeafcutterAnt.java in full (registerGoals, tick, mobInteract, ReturnToHiveGoal, AngerGoal), leafcutter_ant_breakables.json (#minecraft:leaves), leafcutter_ant_foodstuffs.json (alexsmobs:gongylidia).",
+    "consumer_status": "DATA ONLY — no consuming goal yet. No hardcoded per-species prey mixin exists for the leafcutter ant in this repo (grep of buildingbridges/mixin/compat found none). Its native AngerGoal swarm-defense and LeafcutterAntAIForageLeaves are untouched."
+  }
+}

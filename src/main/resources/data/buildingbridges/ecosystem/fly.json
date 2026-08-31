@@ -1,0 +1,39 @@
+{
+  "entity_type": "alexsmobs:fly",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:fly"
+  ],
+  "fears": [
+    "minecraft:spider",
+    "minecraft:cave_spider",
+    "naturalist:dragonfly",
+    "minecraft:frog",
+    "alexsmobs:rain_frog",
+    "naturalist:lizard",
+    "alexsmobs:potoo",
+    "alexsmobs:roadrunner",
+    "alexsmobs:crow",
+    "alexsmobs:toucan",
+    "alexsmobs:blue_jay",
+    "naturalist:bluejay",
+    "naturalist:robin",
+    "naturalist:cardinal",
+    "naturalist:sparrow",
+    "naturalist:finch",
+    "naturalist:canary",
+    "naturalist:duck"
+  ],
+  "doc": {
+    "habitat": "open air above y63 in light (EntityFly.canFlySpawn: y>63, rawBrightness>8, over a #alexsmobs:fly_spawns block which delegates to #alexsmobs:am_spawns) — a flying Animal (implements FlyingAnimal, FlyingMoveControl). Nether flies convert to a crimson_mosquito after 300 ticks (EntityFly.tick), source-verified.",
+    "diet": "decomposer/scavenger — no diet expressible as entity prey. Native heal item is minecraft:sugar (alexsmobs:fly_foodstuffs, '__comment: Heals when given'); breeds on minecraft:rotten_flesh (alexsmobs:fly_breedables). No block food, so no herbivore_food_targets. Source-verified by reading both tag files + EntityFly.mobInteract/isFood.",
+    "prey_notes": "hunts NOTHING — small_prey/large_prey intentionally empty. The fly's only offensive behaviour is the comedic AnnoyZombieGoal (EntityFly inner class): it paths to and pokes entities in the fly target tags for 1 generic damage on a 100-tick cooldown, only versus living targets with >2 HP. I read alexsmobs:tags/entity_types/fly_annoy_targets.json (#alexsmobs:villagers + minecraft:player) and fly_hurt_targets.json (drowned, husk, zombie_villager, zombie). This is a pester mechanic, not predation or real aggression, so it is documented here rather than forced into threats (which is reserved for genuinely aggressive dispositions).",
+    "fears_note": "prey species — this is the fly's main list. Native flee is only AvoidEntityGoal(this, Spider.class, 6 blocks) — that covers minecraft:spider AND minecraft:cave_spider (a Spider subclass), both source-verified in EntityFly.registerGoals. The remaining entries are the data-modelled real fly predators present in this universe: the aerial hunter naturalist:dragonfly (its honest predator — see dragonfly.json), amphibians (frog, rain_frog), naturalist:lizard, and the insectivorous birds (potoo/roadrunner are aerial-insect specialists; the songbird roster + crow/toucan all glean flying insects). Deliberately NOT every predator — fish and large mammals that would never chase a single housefly are omitted. Suppressed-twin pair listed both ways: alexsmobs:blue_jay + naturalist:bluejay.",
+    "neutral_note": "own id only. The fly is prey, not a predator/bitey species, so minecraft:creeper/minecraft:enderman are NOT added (that convention is reserved for mobs that would otherwise bite anything).",
+    "consumer_status": "DATA ONLY for prey/fears relationships — no BuildingBridges goal consumes those fields (the fly is a leaf prey node); its native AvoidEntityGoal<Spider> and AnnoyZombieGoal are untouched AM behaviour. The corpse-attraction half of FX-27 is LIVE but data-independent of this file: WhatRemainsFlyCorpseEvents (buildingbridges/events/) wires AMFlyCorpseAttractionGoal (buildingbridges/compat/alexsmobs/) onto every fly on join and separately rolls a decay-stage-weighted chance every 100 ticks to spawn a fly near each tracked whatremains:corpse — both keyed directly off CorpseEntity.getDecayStage() (whatremains is a first-party module bundled in this jar, not resolved through ecosystem JSON), not through this file's schema. See that events class's javadoc for the full design.",
+    "native_audit": "Read EntityFly.java in full: FlyingAnimal Animal, registerGoals (BreedGoal, TemptGoal on fly_breedables+fly_foodstuffs, FollowParentGoal, AvoidEntityGoal<Spider> 6 blocks, AnnoyZombieGoal, WanderGoal, FloatGoal), MobType.ARTHROPOD, 2 HP, nether->mosquito conversion. Read fly_annoy_targets.json, fly_hurt_targets.json, fly_foodstuffs.json, fly_breedables.json, fly_spawns.json."
+  }
+}

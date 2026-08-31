@@ -1,0 +1,30 @@
+{
+  "entity_type": "alexsmobs:tarantula_hawk",
+  "small_prey": [
+    "minecraft:spider",
+    "minecraft:cave_spider"
+  ],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:tarantula_hawk",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "alexsmobs:roadrunner"
+  ],
+  "doc": {
+    "habitat": "warm/desert surfaces (spawns on TARANTULA_HAWK_SPAWNS blocks in bright light) and the Nether (SPAWNS_NETHER_TARANTULA_HAWKS biomes → fireproof nether variant). Source-verified canTarantulaHawkSpawn / isBiomeNether.",
+    "diet": "predatory wasp (larvae provisioned on paralyzed spiders); adults are nectar/flower feeders. Native heal item when tamed is #minecraft:flowers (tarantula_hawk_foodstuffs, source-verified); tamed by feeding minecraft:spider_eye (tarantula_hawk_tameables); bred with minecraft:brown_mushroom (tarantula_hawk_breedables).",
+    "prey_notes": "minecraft:spider + minecraft:cave_spider — placed in small_prey because the native hunt is UNCONDITIONAL (not boldness/temper-gated), matching the 'hunts even at low boldness' definition. Source-verified: targetSelector priority 4 is EntityAINearestTarget3D(Spider.class, 15, ...) with canUse() gated only on !isBaby() && !isSitting(). CaveSpider extends Spider so both resolve. These are dangerous Monsters, but the hawk's identity is spider-hunting and its AIMelee sting applies DEBILITATING_STING (2400t paralysis on arthropods) then drags/buries them in sand — the paralytic neutralizes the danger, so they are not treated as large_prey.",
+    "threats_note": "empty. The hawk stings any entity handed to it by retaliation goals (AnimalAIHurtByTargetNotBaby, OwnerHurt*), but its only PROACTIVE sight-target is Spider.class (its prey). It has no on-sight aggro toward a non-prey species, so threats stays empty.",
+    "young_threats_note": "empty. The AIBury goal buries a paralyzed spider with an egg (provisioning), but there is no proximity-to-offspring defense aggro like elephant/rhino calf defense.",
+    "neutral_note": "own id first, plus minecraft:creeper + minecraft:enderman per the 'predator that refuses to pick fights' convention (2026-07-07 user feedback) — the tarantula hawk IS a proactive hunter (Spider target goal), so it qualifies for that convention unlike the passive inverts in this guild.",
+    "fears_note": "alexsmobs:roadrunner — source-verified native flee. goalSelector priority 3 is the inner AIFleeRoadrunners goal: it scans a 15x32x15 box for EntityRoadrunner and sets SCARED, fleeing via getBlockInViewAway (source-verified). Real roadrunners are among the few animals that prey on tarantula hawks. This is the one genuinely native flee; no other predator is added.",
+    "herbivore_food_note": "OMITTED deliberately. Adult tarantula hawks are real nectarivores and the native tamed-heal item is #minecraft:flowers, but that is an ITEM-based hand-feed heal (mobInteract), not in-world block grazing, and this species is fundamentally a predator. Expressing flower-nectar block grazing would have no consumer and no native precedent, so the field is left off and the nectar diet is documented here as a real-diet gap rather than faked.",
+    "native_audit": "Read EntityTarantulaHawk.java in full (registerGoals targetSelector, AIMelee sting/drag/bury, AIFleeRoadrunners, mobInteract taming/feeding), tarantula_hawk_foodstuffs.json (#minecraft:flowers), tarantula_hawk_tameables.json (minecraft:spider_eye), tarantula_hawk_breedables.json (minecraft:brown_mushroom).",
+    "consumer_status": "DATA ONLY — no consuming goal yet. No hardcoded per-species prey mixin exists for the tarantula hawk in this repo (grep found none). Its native Spider-hunt, sting/paralysis, spider-burial and roadrunner-flee are all untouched."
+  }
+}

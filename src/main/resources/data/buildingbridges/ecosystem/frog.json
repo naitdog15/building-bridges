@@ -1,0 +1,50 @@
+{
+  "entity_type": "minecraft:frog",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "minecraft:frog",
+    "alexsmobs:rain_frog"
+  ],
+  "fears": [
+    "alexsmobs:centipede_head",
+    "alexsmobs:caiman",
+    "alexsmobs:capuchin_monkey",
+    "alexsmobs:crow",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:raccoon",
+    "alexsmobs:skunk",
+    "alexsmobs:tasmanian_devil",
+    "alexsmobs:tiger",
+    "naturalist:alligator",
+    "alexsmobs:alligator_snapping_turtle",
+    "alexsmobs:anaconda",
+    "alexsmobs:shoebill"
+  ],
+  "defense_response": "flee",
+  "air_prey": [
+    "alexsmobs:fly",
+    "alexsmobs:hummingbird",
+    "naturalist:butterfly",
+    "naturalist:dragonfly",
+    "naturalist:firefly",
+    "alexsmobs:crimson_mosquito"
+  ],
+  "toxic_prey": [
+    "naturalist:firefly"
+  ],
+  "doc": {
+    "habitat": "vanilla Frog — Brain-driven amphibian (net.minecraft.world.entity.animal.frog.Frog/FrogAi). Native diet is entirely tag-driven: Frog.canEat() checks #minecraft:frog_food (slime-size-1/magma-cube by default). Small, aquatic, no defensive capabilities — prey to dozens of predators.",
+    "diet": "AM's own data/minecraft/tags/entity_types/frog_food.json ALREADY adds alexsmobs:fly to #minecraft:frog_food (source-verified in reference/AlexsMobs-1.20), so the native FrogAttackablesSensor (10-block NearestVisibleLivingEntitySensor) already senses flies as valid prey and StartAttacking will happily set ATTACK_TARGET on one. Modelled here as air_prey (not small_prey) since the fly is hunted on the wing, mirroring dragonfly.json's own use of the field.",
+    "prey_notes": "the real gap isn't detection, it's the catch. ShootTongue#checkExtraStartConditions requires AmphibiousPathNavigation to compute a ground path ending within 1.75 blocks of the target (ShootTongue#canPathfindToTarget) — a fly hovering above ground is normally outside that reach, so native catch attempts almost always fail, and a failed attempt benches the fly on UNREACHABLE_TONGUE_TARGETS for 100 ticks. FrogFlyHuntGoal (buildingbridges/compat/alexsmobs) is a supplemental goalSelector entry that actively hunts nearby air_prey with a wider 3D tongue-strike range built for airborne targets, reusing Pose.USING_TONGUE + FROG_TONGUE/FROG_EAT for the catch. It never touches Brain memory (guards off ATTACK_TARGET being present) so it can't fight ShootTongue/StartAttacking if the native path ever does succeed.",
+    "firefly_note": "naturalist:firefly added to air_prey 2026-07-15 (FrogFlyHuntGoal already generically hunts anything in air_prey, so this needed no new Java) — user request. firefly.json's OWN doc previously documented a deliberate decision to keep frog OFF firefly's predator roster because real fireflies are chemically defended (lucibufagin) and toxic/often fatal to real frogs that eat them. User's call on revisiting that (2026-07-15): the frog doesn't 'know' any better and should still catch/eat fireflies exactly like flies (no avoidance, no behavior change), but eating one should cost the frog a harmless Poison tick as the in-game consequence of that toxicity rather than erasing the fact entirely. Modelled via the new toxic_prey field (see EcosystemSpec#isToxicPrey) rather than a hardcoded species check in FrogFlyHuntGoal, so any future toxic-prey/predator pairing reuses the same data-driven field instead of new Java. See firefly.json's updated fears_note for the other side of this.",
+    "fears": "13 documented predators from AM (centipede/caiman/capuchin/crow/maned_wolf/raccoon/skunk/tasmanian_devil/tiger/alligator_snapping_turtle/anaconda/shoebill) plus naturalist:alligator. Frogs are defenceless prey: aquatic, slow, easy to catch. All carnivores/insectivores with appropriate prey filters will pursue. defense_response=flee + attach_priority=6 (low, processed early) lets these threats drive urgent avoidance behavior before less-threatening stimuli.",
+    "neutral_note": "own id plus alexsmobs:rain_frog — fellow amphibian, reciprocates rain_frog.json's own neutral entry for minecraft:frog.",
+    "consumer_status": "LIVE — FrogFlyHuntGoal, wired onto every Frog by AlexsMobsFrogPredationEvents (EntityJoinLevelEvent), registered only when alexsmobs is loaded. Fears system is ambient (ecosystem-driven AI via FleePredatorGoal and predator sensing). toxic_prey is also LIVE as of 2026-07-15: FrogFlyHuntGoal.catchTarget() checks EcosystemSpec#isToxicPrey on the just-eaten target's type and applies a brief vanilla Poison effect to the frog when true — non-lethal (vanilla Poison never drops a mob below 1 HP), just a flavour deterrent-that-doesn't-actually-deter.",
+    "native_audit": "Read Frog.java, FrogAi.java, ShootTongue.java, FrogAttackablesSensor.java in full. Frog has no registerGoals() override — goalSelector/targetSelector are unused by vanilla Frog (all AI is Brain-driven), so adding to goalSelector directly is safe with no mixin needed (avoids the inherited-method @Inject pitfall entirely).",
+    "airborne_check_fix_2026_07_15": "BUG FOUND AND FIXED while auditing whether any other insects belonged in air_prey: FrogFlyHuntGoal.findTarget originally required `instanceof FlyingAnimal && isFlying()`, but naturalist:dragonfly (Dragonfly.java: plain PathfinderMob, no FlyingAnimal — source-verified) and alexsmobs:hummingbird (EntityHummingbird.java: plain Animal, no FlyingAnimal — source-verified) BOTH fail that interface check despite being listed here since before this session. They were silently never hunted — only alexsmobs:fly/naturalist:firefly/naturalist:butterfly (which genuinely implement FlyingAnimal) ever actually worked. Fixed by a new isAirborne(LivingEntity) helper: prefers FlyingAnimal#isFlying() where implemented, falls back to !onGround() otherwise — confirmed correct by reading EntityHummingbird.java's OWN native AI, which already uses !this.onGround() as its internal flying check. All 5 air_prey entries are now genuinely live.",
+    "mosquito_note": "alexsmobs:crimson_mosquito added to air_prey 2026-07-15 (user follow-up, same session as the isAirborne fix above) — zero new Java needed. EntityCrimsonMosquito extends Monster and never implements FlyingAnimal (same situation as dragonfly/hummingbird), but the existing isAirborne() fallback (!onGround()) already reads its real flight state correctly: its own tick() explicitly calls setOnGround(false) the instant it takes off and only applies noGravity while isFlying(), so the fallback isn't a guess, it mirrors the entity's own internal state transition. Frog's ATTACK_DAMAGE (10.0, source-verified in Frog.createAttributes) exactly one-shots the mosquito's 10 HP / 0 armor body (EntityCrimsonMosquito.bakeAttributes) — same clean-kill pattern as every other air_prey catch. Catches only happen while the mosquito is actually airborne (matches air_prey's documented 'hunted on the wing' contract) — it spends real time walking on the ground between flights (its own tick() only takes off on a 1-in-5 per-tick roll while idle, or whenever it acquires a target), and during that window this goal simply won't see it as a valid target; that's accepted behavior; catching it while grounded too would need new goal logic, not requested. Not added to toxic_prey — nothing about eating a mosquito is harmful to a frog, unlike firefly. See crimson_mosquito.json's updated doc for the native mosquito-targets-frog tension this creates (mosquito's own AI already wants to bite frog for blood; the fear-goal from the previous session already wins that priority fight, so this predation addition doesn't introduce new double-jeopardy risk)."
+  }
+}

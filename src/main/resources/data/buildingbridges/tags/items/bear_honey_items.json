@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:honeycomb",
+    "minecraft:honey_bottle",
+    { "id": "buzzier_bees:honey_apple",            "required": false },
+    { "id": "buzzier_bees:honey_bread",             "required": false },
+    { "id": "buzzier_bees:crystallized_honey_block","required": false }
+  ]
+}

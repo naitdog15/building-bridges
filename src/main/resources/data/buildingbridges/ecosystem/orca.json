@@ -1,0 +1,52 @@
+{
+  "entity_type": "alexsmobs:orca",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [
+    "alexsmobs:seal",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "alexsmobs:blobfish",
+    "alexsmobs:flying_fish",
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:frilled_shark",
+    "minecraft:squid",
+    "minecraft:glow_squid",
+    "alexsmobs:mimic_octopus",
+    "minecraft:turtle",
+    "minecraft:dolphin",
+    "minecraft:polar_bear",
+    "alexsmobs:moose",
+    "naturalist:moose"
+  ],
+  "threats": [
+    "minecraft:drowned",
+    "minecraft:guardian",
+    "minecraft:elder_guardian"
+  ],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:orca",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [],
+  "juvenile_prey": [
+    "alexsmobs:cachalot_whale"
+  ],
+  "doc": {
+    "habitat": "Open ocean, full-depth. MobType.WATER, breathes air (drowns/dries out — MOISTNESS timer), 60 HP / 10 attack, KNOCKBACK_RESISTANCE 0.7, FOLLOW_RANGE 64. The undisputed marine apex of the allowed universe.",
+    "diet": "Generalist macro-predator. Real orcas are ecotype-specialised but as a species eat fish, squid/octopus, seals & sea lions (signature prey), sharks (documented hammerhead/great-white predation), sea turtles, dolphins, seabirds, and the calves of larger whales. Mapped here onto the aquatic universe as water_prey.",
+    "native_audit": "Read reference/AlexsMobs-1.20/.../entity/EntityOrca.java + data/alexsmobs/tags/entity_types/orca_targets.json. registerGoals targetSelector: (1) HurtByTargetGoal.setAlertOthers, (2) EntityAINearestTarget3D vs EntityCachalotWhale range 25 gated by TARGET_BABY predicate (isBaby) — orca natively hunts ONLY cachalot-whale CALVES, never adults, (3) EntityAINearestTarget3D vs LivingEntity range 200 filtered by buildPredicateFromTag(ORCA_TARGETS). ORCA_TARGETS tag = alexsmobs:moose, alexsmobs:seal, minecraft:polar_bear, minecraft:turtle, minecraft:drowned, minecraft:guardian, minecraft:elder_guardian. tick() deals DOUBLE bite/tailswing damage when the target instanceof Drowned || Guardian. isFood == Items.SALMON (breeding item, not a prey signal). Tameable (TamableAnimal) — SwimWithPlayerGoal grants swimming players the ORCAS_MIGHT effect. OrcaAIJump/OrcaAIMeleeJump give the breach attack.",
+    "prey_notes": "water_prey (not small/large_prey) because the orca is 100% aquatic — small_prey/large_prey are documented LAND-hunting fields (see EcosystemLoader javadoc + catfish precedent). Source-native members: alexsmobs:seal, minecraft:turtle, minecraft:polar_bear, alexsmobs:moose (all in ORCA_TARGETS); alexsmobs:cachalot_whale is native but CALF-ONLY via TARGET_BABY and now lives in the first-class juvenile_prey field (age-gated by definition), no longer parked here — no consumer can be sent at a 160 HP adult whale. naturalist:moose added as the both-live twin of alexsmobs:moose (per house convention 3). Reciprocity: alexsmobs:catfish already lists alexsmobs:orca in its .fears (catfish_small/medium/large) — reciprocated here with alexsmobs:catfish + its suppressed twin naturalist:catfish. Real-ecology additions BEYOND the native tag (house convention 6, real-first — no native goal hunts these, data-only): minecraft:cod/salmon/tropical_fish, alexsmobs:blobfish/flying_fish (fish), alexsmobs:hammerhead_shark/frilled_shark (shark predation is documented real orca behaviour per orchestrator note), minecraft:squid/glow_squid + alexsmobs:mimic_octopus (cephalopods), minecraft:dolphin (real orcas hunt dolphins — in-game dolphin is friendly, so this is a deliberate real-ecology call). Deliberately EXCLUDED: alexsmobs:giant_squid (the giant squid is the CACHALOT WHALE's signature rival/prey — AIAvoidWhales makes the squid flee cachalots specifically, not orcas; orcas do not hunt giant squid in reality, so the deep-sea squid niche is left to the sperm whale).",
+    "threats_note": "minecraft:drowned, minecraft:guardian, minecraft:elder_guardian are in ORCA_TARGETS as NearestAttackable (aggro-on-sight) AND take double orca damage, but they are hostile MONSTERS the orca fights rather than food — filed under threats (sight-aggro on an aggressive disposition) rather than water_prey, matching the double-damage combat flavour. This is a genuine aggressive disposition (an apex predator clearing hostiles), the rare case threats is reserved for.",
+    "young_threats_note": "Empty. Orcas are pod animals that fiercely defend calves in reality, but the allowed universe has no mob that hunts orca calves (nothing out-classes the marine apex), so there is no protective-aggro relationship to encode. No established aquatic calf-predator roster exists (the savanna roster in elephant.json is land-only and does not fit).",
+    "neutral_note": "Own id alexsmobs:orca first (house convention 4). minecraft:creeper + minecraft:enderman added under the 'predatory/bitey refuses to pick fights' convention — the orca is the clearest apex bitey species here. No allied species: the marine apex keeps no company (its would-be companions are all prey).",
+    "fears_note": "Empty — the orca is the marine apex predator and has no natural predator in reality or in the allowed universe. It flees nothing.",
+    "consumer_status": "DATA ONLY — no BuildingBridges/EcosystemLoader goal consumes alexsmobs:orca yet (rhinoceros.json data-only precedent). There is NO hardcoded orca prey mixin in this repo (grep of buildingbridges/mixin/compat confirms none of the AlexsMobs*PreyMixin classes target the orca), so Alex's Mobs' native orca AI described in native_audit is left entirely untouched. This profile is authored ahead of a future consuming goal.",
+    "tag_approval_2026_07_10": "Added juvenile_prey (alexsmobs:cachalot_whale — the native TARGET_BABY calf-only hunt is now first-class instead of a water_prey caveat) and removed cachalot_whale from water_prey, per the user-greenlit 2026-07-10 tag proposals."
+  }
+}

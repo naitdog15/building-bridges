@@ -1,0 +1,46 @@
+{
+  "entity_type": "alexsmobs:bald_eagle",
+  "small_prey": [
+    "minecraft:rabbit",
+    "alexsmobs:jerboa",
+    "naturalist:duck"
+  ],
+  "large_prey": [
+    "alexsmobs:raccoon",
+    "alexsmobs:seagull",
+    "minecraft:fox"
+  ],
+  "water_prey": [
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "naturalist:bass",
+    "alexsmobs:flying_fish",
+    "alexsmobs:triops",
+    "minecraft:salmon",
+    "minecraft:cod",
+    "minecraft:tropical_fish"
+  ],
+  "threats": [],
+  "young_threats": [
+    "alexsmobs:crow",
+    "alexsmobs:raccoon",
+    "naturalist:vulture"
+  ],
+  "neutral": [
+    "alexsmobs:bald_eagle",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [],
+  "doc": {
+    "habitat": "North-American forests, mountains and shorelines near open freshwater/coast. AM spawn is config-gated (EntityBaldEagle.checkSpawnRules -> AMEntityRegistry.rollSpawn(AMConfig.baldEagleSpawnRolls); canEagleSpawn requires raw brightness > 8). I did NOT read AM's biome placement JSON, so the exact spawn biomes are stated from real-life range, not source.",
+    "diet": "opportunistic raptor: fish snatched from open water (its staple), small ground mammals and waterfowl, larger bold catches, plus kleptoparasitism/carrion in real life. Mapped here onto AM's own bald_eagle_targets tag plus this repo's hardcoded prey mixin.",
+    "native_audit": "Read EntityBaldEagle.java (source-verified): targetSelector priority 4 is EntityAINearestTarget3D over LivingEntity filtered by the alexsmobs:bald_eagle_targets tag (range 55, only when !isLaunched() && getCommand()==0). Read tags/entity_types/bald_eagle_targets.json — its members are minecraft:rabbit, minecraft:salmon, alexsmobs:raccoon, alexsmobs:jerboa, alexsmobs:catfish, alexsmobs:flying_fish, alexsmobs:triops. The AITackle inner goal (source lines ~1112-1179) splits targets by hitbox: 'smallPrey' (bbHeight < 1 && bbWidth < 0.7, or any AbstractFish, excluding another bald eagle) is grabbed and carried as a passenger; anything larger is struck for 5 damage. tags/items/bald_eagle_foodstuffs.json = #minecraft:fishes (heal item), bald_eagle_breedables/tameables read for completeness (fish_oil / rotten_flesh feed & tame). No native AvoidEntityGoal exists — the eagle never flees, hence fears is empty.",
+    "prey_notes": "small_prey = the grab-and-carry class (rabbit/chicken/jerboa/duck are within AITackle's small-hitbox grab threshold and are real bald-eagle ground/waterfowl prey). large_prey = bold strike-only catches: alexsmobs:raccoon (in the native bald_eagle_targets tag; adult raccoons exceed the grab hitbox so they are struck, not carried), alexsmobs:seagull (real kleptoparasitism + predation on gulls) and minecraft:fox (documented but occasional real bald-eagle prey, mapped to the 'bold individual only' field). The small/large split here is documentation of AM's own hitbox-driven grab-vs-strike behaviour, NOT a temper gate (bald eagle has no temper stat — it is a TamableAnimal/falconry bird).",
+    "water_prey_note": "Fish are hunted specifically in water (water_prey rather than small/large_prey, matching the catfish files' convention). alexsmobs:catfish is the canonical entity (naturalist:catfish is collision-suppressed) so BOTH ids are listed defensively; the hardcoded AlexsMobsBaldEaglePreyMixin caps its live catfish target to getCatfishSize()==0 (small only) — reciprocates catfish_small.json's fears entry for alexsmobs:bald_eagle. naturalist:bass, alexsmobs:flying_fish, alexsmobs:triops and minecraft:salmon are the mixin-added / native-tagged aquatic targets; minecraft:cod and minecraft:tropical_fish are an ecosystem extension beyond AM's native tag (real bald eagles take many coastal/marine fish) and are not in bald_eagle_targets.",
+    "young_threats_note": "Bald eagles are fierce nest defenders. Listed the realistic nest raiders/robbers in the allowed universe — alexsmobs:crow (corvid egg/chick thief), alexsmobs:raccoon (climbs to raid nests; note it is also large_prey — an adult eagle both hunts raccoons and drives them off the nest) and naturalist:vulture (carrion bird that would harass a nest). DATA ONLY — no goal reads this; native nest defense is not modelled by AM either.",
+    "neutral_note": "own id first per house convention; minecraft:creeper + minecraft:enderman added per the predatory 'refuses to pick fights with' convention (2026-07-07 user feedback) since the eagle is an active hunter that would otherwise strike almost anything in its target scan.",
+    "fears_note": "empty and intentional — adult bald eagles are near-apex with no documented flee response, and EntityBaldEagle has no AvoidEntityGoal in source. Nothing in the allowed universe is listed as fled.",
+    "consumer_status": "DATA ONLY — no EcosystemLoader-driven BuildingBridges goal consumes bald_eagle.json (rhinoceros.json herbivore precedent). The species already has a HARDCODED, non-EcosystemLoader prey mixin left untouched: AlexsMobsBaldEaglePreyMixin (adds targetSelector goals vs Naturalist Duck, vanilla Rabbit, Naturalist Bass, AM EntityCatfish capped to size==0, and reflected jerboa). Native diet also runs via the alexsmobs:bald_eagle_targets tag + AITackle grab/strike. This file documents the full ecological profile for future tooling; it does not change runtime behaviour."
+  }
+}

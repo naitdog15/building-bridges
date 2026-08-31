@@ -1,0 +1,59 @@
+{
+  "entity_type": "naturalist:snail",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "naturalist:snail"
+  ],
+  "fears": [
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake",
+    "alexsmobs:blue_jay",
+    "naturalist:bluejay",
+    "alexsmobs:roadrunner",
+    "alexsmobs:raccoon",
+    "alexsmobs:maned_wolf"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:moss_carpet",
+      "minecraft:moss_block",
+      "minecraft:glow_lichen",
+      "minecraft:brown_mushroom",
+      "minecraft:red_mushroom",
+      "minecraft:fern"
+    ],
+    "tags": [
+      "minecraft:leaves"
+    ],
+    "animation": "none",
+    "consume_behavior": "eat",
+    "cooldown_ticks": 400,
+    "heal_amount": 1
+  },
+  "scavenge_items": {
+    "items": [
+      "minecraft:rotten_flesh"
+    ],
+    "tags": [],
+    "heal_amount": 1.0,
+    "cooldown_ticks": 400,
+    "triggers_breeding": false
+  },
+  "doc": {
+    "habitat": "damp forest floor / gardens. 2 HP, movement 0.1 (createAttributes, source-verified) — a slow, defenseless decomposer that climbs (ClimbingAnimal) and retracts into its shell when threatened.",
+    "diet": "herbivore / decomposer. Native isFood is minecraft:beetroot only (FOOD_ITEMS = Items.BEETROOT, source-verified); real snails rasp moss, lichen, fungi, leaves and detritus, mapped here onto whitelisted blocks.",
+    "prey_notes": "NONE. Snail extends ClimbingAnimal implements HidingAnimal/EggLayingAnimal/Bucketable; registerGoals is only EggLayingBreedGoal, LayEggGoal, SnailStrollGoal, LookAtPlayer, RandomLookAround — no targetSelector, no attack (source-verified). It hunts nothing.",
+    "fears_note": "This is the primary list for a prey species — its real in-repo predators, all cross-checked against actual hunt code, not dumped. Snake trio (naturalist:snake / coral_snake / rattlesnake) RECIPROCATE their own small_prey which already lists naturalist:snail, consumed by NaturalistSnakeCockroachPredationMixin's SnakeYoungHuntGoal; alexsmobs:rattlesnake added as the suppressed twin of naturalist:rattlesnake (defensive listing, collision pair). alexsmobs:blue_jay, alexsmobs:roadrunner, alexsmobs:raccoon and alexsmobs:maned_wolf each have a HARDCODED prey mixin in this repo that targets Snail.class directly (AlexsMobsBluejayPreyMixin / AlexsMobsRoadrunnerPreyMixin / AlexsMobsRaccoonPreyMixin / AlexsMobsManedWolfPreyMixin, all verified: NearestAttackableTargetGoal<>(this, Snail.class, 5, ...)). naturalist:bluejay added as the suppressed twin of alexsmobs:blue_jay (collision pair). Real thrush/robin snail-cracking predation (naturalist:robin et al.) has no in-repo hunter and is omitted rather than dumped.",
+    "hiding_note": "Native defense is HidingAnimal, not flight: canHide() when a non-creative player is within 5 blocks; it retracts (travel zeroes horizontal movement, knockback/4, damage*0.8 — source-verified). The fears list here is not consumed by any flee goal (the snail has none); it documents predation for future consumers and mirrors the reciprocal predator files.",
+    "neutral_note": "own id only. Not added to the creeper/enderman convention — a defenseless decomposer is not a predator.",
+    "herbivore_food_notes": "DATA ONLY — no snail foraging goal consumes this (rhinoceros.json precedent). Documents the real snail diet: moss, glow lichen, mushrooms, fern and leaves grazed directly (consume_behavior 'eat', destroy-no-drop). animation 'none' because the snail's GeckoLib controller has NO eat clip — only idle/crawl/climb/hide (registerControllers, source-verified). heal 1.0 / 400t scaled to its 2 HP body and slow pace.",
+    "native_audit": "Read Snail.java in full (createAttributes, registerGoals, isFood=BEETROOT, canHide/hurt/travel hiding, registerControllers animation set), and the four repo mixins that target Snail.class (Bluejay/Roadrunner/Raccoon/ManedWolf PreyMixin).",
+    "consumer_status": "DATA ONLY for this file — no EcosystemLoader goal reads naturalist:snail's own spec yet. HARDCODED, left untouched: AlexsMobsBluejayPreyMixin, AlexsMobsRoadrunnerPreyMixin, AlexsMobsRaccoonPreyMixin, AlexsMobsManedWolfPreyMixin all make their mob hunt Snail.class independently of this data; the snake trio hunts it via NaturalistSnakeCockroachPredationMixin (EcosystemLoader-driven off the snakes' own files).",
+    "tag_approval_2026_07_10": "Added scavenge_items (rotten_flesh, heal 1.0, 400t, no breeding trigger — the decomposer's dropped-organic-matter diet, sitting between block-food and entity-prey) per the user-greenlit 2026-07-10 tag proposals."
+  }
+}

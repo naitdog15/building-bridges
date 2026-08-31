@@ -1,0 +1,77 @@
+{
+  "entity_type": "naturalist:hippo",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [],
+  "threats": [
+    { "id": "alexsmobs:crocodile", "condition": "target_in_water", "range": 16 },
+    { "id": "naturalist:alligator", "condition": "target_in_water", "range": 16 },
+    { "id": "alexsmobs:caiman", "condition": "target_in_water", "range": 16 }
+  ],
+  "young_threats": [
+    "naturalist:lion",
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:anaconda",
+    "alexsmobs:dropbear",
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:tasmanian_devil",
+    "naturalist:vulture",
+    "minecraft:zombie",
+    "minecraft:skeleton",
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake"
+  ],
+  "neutral": [
+    "naturalist:hippo",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "naturalist:giraffe",
+    "naturalist:zebra",
+    "naturalist:deer",
+    "naturalist:boar",
+    "minecraft:cow",
+    "minecraft:sheep",
+    "minecraft:horse",
+    "minecraft:donkey",
+    "alexsmobs:bison",
+    "alexsmobs:gazelle",
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:grass_block",
+      "minecraft:grass",
+      "minecraft:tall_grass"
+    ],
+    "tags": [],
+    "animation": "none",
+    "consume_behavior": "graze",
+    "cooldown_ticks": 400,
+    "heal_amount": 3
+  },
+  "doc": {
+    "habitat": "river/lake water in warm biomes -- source-verified via Hippo.checkHippoSpawnRules (requires WATER fluid within a 16-block radius over ANIMALS_SPAWNABLE_ON, bright enough). Semi-aquatic: canBreatheUnderwater()=true, canMate requires both parents in water, getWaterSlowDown 0.98 (near-frictionless swimmer). Grazes on land, retreats to water.",
+    "diet": "mega-herbivore. Native isFood = melon ITEM only (Ingredient.of(Blocks.MELON.asItem())) -- that is the hand-fed breeding/tempt food (goalSelector[2] TemptGoal), NOT a foraged block. Real hippos are nocturnal grass grazers; herbivore_food_targets encodes that as a rhino-style graze on grass blocks. No native block-foraging goal exists.",
+    "herbivore_food_notes": "DATA ONLY -- no hippo foraging goal consumes this yet (identical status to rhinoceros.json's herbivore_food_targets). consume_behavior 'graze' is the reserved sheep-style surface conversion (grass_block -> dirt) a future consumer should implement rather than destroying the block; blocks/animation/cooldown mirror rhinoceros.json's grazing defaults. cooldown 400t and heal 3.0 scale to the hippo's 40-HP bulk (between rhino graze 400t/2.0 and elephant eat 200t/5.0). minecraft:melon block deliberately NOT listed -- the native melon interaction is the hand-fed breeding item, not world foraging.",
+    "threats_note": "RARE legitimate use of the sight-aggro threats field, explicitly endorsed for hippo-vs-crocodile. Real hippos are the most aggressive large land animal and unconditionally attack crocodilians sharing their water. Listed the three in-universe crocodilians: alexsmobs:crocodile (as a CONDITIONAL OBJECT entry — condition target_in_water, range 16, since native hippo territoriality is water-gated and the condition scopes the sight-aggro to targets in water within range), naturalist:alligator, alexsmobs:caiman (plain strings). This is a BB ecosystem-data extension: NATIVE hippo targeting (source-read) is only BabyHurtByTargetGoal + NearestAttackableTargetGoal<Player in-water> + HippoAttackBoatsGoal -- there is no native croc-aggro goal, so this stays data-only until a consumer exists. Crocodilians are intentionally kept OUT of young_threats (they already aggro unconditionally here) to avoid double-listing.",
+    "young_threats_note": "Hippo cows fiercely defend calves. Reused the established savanna/river calf-predator roster from elephant.json/rhinoceros.json (both curated for exactly this purpose) MINUS the three crocodilians, which are already unconditional threats above. Includes both suppressed-twin rattlesnake ids (naturalist:rattlesnake + alexsmobs:rattlesnake) per the defensive-listing convention; snakes are venomous/opportunistic toward newborns (cf. rattlesnake.json SnakeYoungHuntGoal). Undead/raiders (zombie/skeleton) kept for calf-defense parity with elephant/rhino.",
+    "neutral_note": "Own id first. alexsmobs:elephant + naturalist:elephant reciprocate elephant.json's neutral (which lists naturalist:hippo) -- both suppressed-twin pairs listed defensively. Fellow river/savanna herbivores (rhino x2, giraffe, zebra, deer, boar, cow/sheep/horse/donkey, bison, gazelle) are grazing co-inhabitants it tolerates. alexsmobs:catfish + naturalist:catfish reciprocate catfish_small.json's fears (catfish flees hippo): the hippo is NEUTRAL toward catfish -- the flee is driven by the hippo's territorial presence, NOT active hunting (catfish's own doc frames hippo as 'a territorial ambusher, not really a hunter'), so catfish is neutral prey-wise here, never in water_prey. minecraft:creeper + minecraft:enderman added per the 'refuses to pick fights' convention -- the hippo IS a genuinely aggressive/bitey disposition (threats + in-water player aggro), so it gets the same exclusion crocodile.json uses.",
+    "fears_note": "Empty -- and deliberately so. An adult hippo is an apex/near-apex animal (40 HP, 6 ATK, 0.6 knockback resistance, source-read) with effectively no natural predator it flees; it stands and fights (native MeleeAttackGoal + no AvoidEntityGoal anywhere in registerGoals). Calf predators live in young_threats, not here.",
+    "water_prey_note": "Present but EMPTY: the hippo is semi-aquatic (so water_prey is included rather than omitted as it would be for a pure land mob) yet hunts nothing -- it is a herbivore. Its in-water aggression toward crocodilians is territorial (threats), not predatory, so no aquatic prey is listed.",
+    "native_behaviours_untouched": "HippoAttackBoatsGoal (rams boats), the in-water NearestAttackableTargetGoal<Player>, melon TemptGoal/BreedGoal, and BabyHurtByTargetGoal are all native Naturalist and left as-is.",
+    "consumer_status": "DATA ONLY -- no EcosystemLoader-driven BuildingBridges goal consumes hippo.json yet, and there is NO hardcoded per-species hippo mixin anywhere in the repo (Glob of mixin/compat/*Hippo* returns nothing; hippo is absent from the hardcoded-prey-mixin roster). Every relationship above is documentation reserved for a future consumer; native Naturalist AI is unchanged.",
+    "tag_approval_2026_07_10": "Replaced the plain alexsmobs:crocodile string in threats with a conditional object entry ({id, condition target_in_water, range 16}) per the user-greenlit 2026-07-10 tag proposals — native hippo territoriality is water-gated, so the condition scopes the sight-aggro to targets in water within range; the other two crocodilian strings stay plain.",
+    "consumer_wiring_2026_07_11": "Normalized: naturalist:alligator and alexsmobs:caiman converted from plain unconditional strings to the same object form as alexsmobs:crocodile ({condition: target_in_water, range: 16}). The 2026-07-10 pass above only converted the crocodile entry, leaving an asymmetry the threats_note's own prose never intended (it already describes all three crocodilians receiving identical water-gated aggro) — this closes that gap now that EcosystemThreatTargetGoal (buildingbridges/ecosystem/goal/) is wired onto Hippo at targetSelector priority 3 and actually reads these conditions at runtime; before this consumer existed the asymmetry was harmless (data-only)."
+  }
+}

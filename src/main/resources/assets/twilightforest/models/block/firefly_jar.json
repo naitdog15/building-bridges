@@ -1,0 +1,37 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "supplementaries:block/jar_bottom",
+    "cork": "supplementaries:block/jar_cork",
+    "particle": "#side",
+    "side": "supplementaries:block/jar_side",
+    "top": "supplementaries:block/jar_top"
+  },
+  "elements": [
+    {
+      "from": [3, 0, 3],
+      "to": [13, 14, 13],
+      "faces": {
+        "north": { "uv": [3, 2, 13, 16], "texture": "#side" },
+        "east":  { "uv": [3, 2, 13, 16], "texture": "#side" },
+        "south": { "uv": [3, 2, 13, 16], "texture": "#side" },
+        "west":  { "uv": [3, 2, 13, 16], "texture": "#side" },
+        "up":    { "uv": [3, 3, 13, 13], "texture": "#top" },
+        "down":  { "uv": [3, 3, 13, 13], "texture": "#bottom", "cullface": "down" }
+      }
+    },
+    {
+      "from": [5, 13, 5],
+      "to": [11, 16, 11],
+      "faces": {
+        "north": { "uv": [5, 11, 11, 14], "texture": "#cork" },
+        "east":  { "uv": [5, 11, 11, 14], "texture": "#cork" },
+        "south": { "uv": [5, 11, 11, 14], "texture": "#cork" },
+        "west":  { "uv": [5, 11, 11, 14], "texture": "#cork" },
+        "up":    { "uv": [5, 5, 11, 11],  "texture": "#cork", "cullface": "up" },
+        "down":  { "uv": [5, 5, 11, 11],  "texture": "#cork" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "entity_type": "naturalist:finch",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "naturalist:finch",
+    "naturalist:canary",
+    "naturalist:cardinal",
+    "naturalist:robin",
+    "naturalist:sparrow",
+    "naturalist:bluejay",
+    "alexsmobs:blue_jay"
+  ],
+  "fears": [
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake",
+    "alexsmobs:bald_eagle",
+    "alexsmobs:crow",
+    "minecraft:cat",
+    "minecraft:ocelot",
+    "minecraft:fox",
+    "alexsmobs:raccoon",
+    "alexsmobs:dropbear"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:grass",
+      "minecraft:tall_grass"
+    ],
+    "tags": [
+      "minecraft:crops"
+    ],
+    "animation": "peck",
+    "consume_behavior": "peck",
+    "cooldown_ticks": 300,
+    "heal_amount": 1.0
+  },
+  "doc": {
+    "see_canary": "Full shared rationale (native_audit of the Bird class, empty-prey/no-young reasoning, neutral & fears roster logic, consumer_status) lives in canary.json — this file reproduces the same guild lists and only adds the finch-specific diet note below.",
+    "native_audit": "Same shared Bird.java class as canary (verified in canary.json's native_audit) — no targetSelector, no hunt goal, no baby form. getAmbientSound() has an explicit FINCH branch confirming finch uses this class.",
+    "habitat": "Read has_finch.json — #is_savanna / #is_forest (forge/c savanna, forest). Warm woodland/edge songbird; all listed relations are land-plausible.",
+    "diet": "Real-life finch: seed specialist (the most strictly granivorous of these five — thick conical bill for cracking seeds). As with all Bird-class songbirds there is no in-game forage/hunt goal (seeds are only a tamed-feeding item, bird_food_items), so small_prey stays empty; herbivore_food_targets is now declared (2026-07-10 approval) with the non-destructive 'peck' consume_behavior — see canary.json diet note for the shared rationale. DATA ONLY until a consumer goal exists.",
+    "consumer_status": "DATA ONLY — see canary.json. No consuming goal, no hardcoded per-species prey mixin for finch; live predation on finch runs through the snake files' small_prey (NaturalistSnakeCockroachPredationMixin).",
+    "tag_approval_2026_07_10": "Added herbivore_food_targets with the newly approved non-destructive 'peck' consume_behavior (grass/tall_grass + #minecraft:crops, 300t cooldown, heal 1.0) — user greenlit the 2026-07-10 tag proposals. DATA ONLY, no consumer goal."
+  }
+}

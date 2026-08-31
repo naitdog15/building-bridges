@@ -1,0 +1,54 @@
+{
+  "entity_type": "naturalist:canary",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "naturalist:canary",
+    "naturalist:cardinal",
+    "naturalist:robin",
+    "naturalist:finch",
+    "naturalist:sparrow",
+    "naturalist:bluejay",
+    "alexsmobs:blue_jay"
+  ],
+  "fears": [
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake",
+    "alexsmobs:bald_eagle",
+    "alexsmobs:crow",
+    "minecraft:cat",
+    "minecraft:ocelot",
+    "minecraft:fox",
+    "alexsmobs:raccoon",
+    "alexsmobs:dropbear"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:grass",
+      "minecraft:tall_grass"
+    ],
+    "tags": [
+      "minecraft:crops"
+    ],
+    "animation": "peck",
+    "consume_behavior": "peck",
+    "cooldown_ticks": 300,
+    "heal_amount": 1.0
+  },
+  "doc": {
+    "shared_rationale": "SONGBIRD GUILD MASTER FILE. cardinal.json / robin.json / finch.json / sparrow.json all point here for the shared rationale below; each of those carries only its own per-species diet note plus a see_canary pointer. All five are Naturalist's Bird-class songbirds (each its own EntityType, same pattern as bluejay).",
+    "native_audit": "Read reference/.../common/entity/Bird.java — the single shared class backing canary, cardinal, robin, finch, sparrow (and bluejay); getAmbientSound() branches on NaturalistEntityTypes.CANARY/CARDINAL/FINCH/SPARROW/BLUEJAY (else ROBIN), confirming all five share this class. registerGoals() adds ONLY FloatGoal(0), BirdTemptGoal(1), SitWhenOrderedToGoal(3), FollowOwnerGoal(3), BirdWanderGoal(4), BirdFlockGoal(5), LookAtPlayerGoal(6) — there is NO targetSelector and no attack/hunt goal whatsoever. reassessTameGoals() adds BirdAvoidEntityGoal<Player>(2) only while untamed. The BirdPeckAtGroundGoal (worm foraging) is commented out. isBaby() hard-returns false, getBreedOffspring() returns null, canMate() returns false — the species has no baby form. TAME_FOOD = Ingredient.of(NaturalistTags.ItemTags.BIRD_FOOD_ITEMS); read bird_food_items.json = wheat_seeds/pumpkin_seeds/melon_seeds/beetroot_seeds (seed diet, item-based tempt only, not a block-forage).",
+    "habitat": "Read has_canary.json — #is_hill / #is_mountain (+ forge/c mountain & extreme_hills). Mountain/hill songbird. All fears/neutral relations are land-biome-plausible.",
+    "diet": "Real-life canary/serin: granivore (grass and weed seeds). In-game the Bird class has no forage or hunt goal at all (even the worm-peck goal is commented out), and it only consumes seeds as a tamed-feeding item — there is no block-food it grazes natively. small_prey/large_prey are therefore empty. herbivore_food_targets IS now declared (2026-07-10 approval) using the non-destructive 'peck' consume_behavior — minecraft:grass / minecraft:tall_grass plus #minecraft:crops as the seed-forage analogue, block persists — so the granivore diet is expressed without fabricating block destruction. DATA ONLY until a consumer goal exists.",
+    "small_prey_note": "Empty by design. The Bird class hunts nothing (no targetSelector). The real granivore diet has no huntable-entity analogue; its block-forage side is now carried by the non-destructive 'peck' herbivore_food_targets.",
+    "young_threats_note": "Empty — Bird.isBaby() always returns false and getBreedOffspring() returns null, so there is no young form to defend; young_threats is inapplicable to this species.",
+    "neutral_note": "Own id first, then the other four songbirds and the bluejay collision pair (both naturalist:bluejay + alexsmobs:blue_jay, per the suppressed-twin defensive-listing rule). These document the songbird guild as mutually non-hostile peers; no creeper/enderman entries because Bird is a pure prey species with no target goals, not a 'bitey' predator (the creeper/enderman convention applies only to predators that would otherwise bite anything).",
+    "fears_note": "Reciprocates the snake trio: snake.json/coral_snake.json/rattlesnake.json all list naturalist:canary in small_prey, so the three Naturalist snakes (+ the suppressed alexsmobs:rattlesnake, per the rattlesnake collision pair) appear here. Snake predation on the bird is LIVE from the snake side (consumed by NaturalistSnakeCockroachPredationMixin via the snake files' small_prey), but this fears list is DATA ONLY — no goal reads it to make the bird flee (Bird only has BirdAvoidEntityGoal<Player>, never a mob-avoid). Added realistic songbird predators mapped to the allowed universe: alexsmobs:bald_eagle (raptor), alexsmobs:crow (corvid nest/fledgling predator), minecraft:cat + minecraft:ocelot (the archetypal songbird-killing felines), minecraft:fox (vanilla fox already hunts chickens), alexsmobs:raccoon (climbing nest raider), alexsmobs:dropbear (arboreal ambush predator from the established roster — perching birds are exactly its niche). Deliberately EXCLUDED: big cats (lion/tiger/snow_leopard) and wolves/maned_wolf, which do not realistically prey on tiny songbirds — unlike the snake files' fears list, this is a small-bird predator roster, not a 'dangerous adult' roster.",
+    "consumer_status": "DATA ONLY — no BuildingBridges goal consumes any songbird ecosystem file yet (same posture as rhinoceros.json's herbivore data and blue_jay.json). There is NO hardcoded per-species prey mixin for canary/cardinal/robin/finch/sparrow (unlike bluejay, which has AlexsMobsBluejayPreyMixin). The Bird class has no targetSelector, so nothing consumes small/large_prey; the fears list has no consumer either (no mob-avoid goal on Bird). Live predation on these birds runs entirely through the SNAKE files' small_prey via NaturalistSnakeCockroachPredationMixin, which is untouched here.",
+    "tag_approval_2026_07_10": "Added herbivore_food_targets with the newly approved non-destructive 'peck' consume_behavior (grass/tall_grass + #minecraft:crops, 300t cooldown, heal 1.0) — user greenlit the 2026-07-10 tag proposals. DATA ONLY, no consumer goal."
+  }
+}

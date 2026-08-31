@@ -1,0 +1,42 @@
+{
+  "entity_type": "alexsmobs:giant_squid",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [
+    "alexsmobs:blobfish",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "alexsmobs:flying_fish",
+    "alexsmobs:devils_hole_pupfish",
+    "alexsmobs:triops",
+    "minecraft:squid",
+    "minecraft:glow_squid"
+  ],
+  "threats": [
+    "minecraft:guardian",
+    "minecraft:elder_guardian"
+  ],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:giant_squid",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "alexsmobs:cachalot_whale"
+  ],
+  "doc": {
+    "habitat": "Deep water only — a multi-part mob (mantle + 6 tentacle parts + collision part) that actively seeks the deepest available water column (AIDeepwaterSwimming targets the lower ~40% of the water depth). Breathes underwater, MobType.WATER, 38 HP / 8 attack, spawns 3+ blocks off the seafloor. Squirts an ink cloud (spawnInk) when hurt.",
+    "diet": "Deep-sea ambush predator: grabs prey in its tentacles (AIMelee -> setGrabbing within 7 blocks, holds and crushes for 3-8 dmg/20 ticks). Real giant squid eat deep-water fish and smaller squid. Its own only significant predator is the sperm whale (cachalot).",
+    "native_audit": "Read reference/AlexsMobs-1.20/.../entity/EntityGiantSquid.java + data/alexsmobs/tags/entity_types/giant_squid_targets.json. registerGoals targetSelector: (1) HurtByTargetGoal(this, EntityCachalotWhale.class) — retaliates ONLY against cachalot whales; (2) EntityAINearestTarget3D vs Guardian.class range 20 (checkSight true) — hunts guardians (Guardian.class matches both minecraft:guardian AND minecraft:elder_guardian); (3) EntityAINearestTarget3D vs LivingEntity range 70 filtered by buildPredicateFromTag(GIANT_SQUID_TARGETS), whose canUse is gated on !isInWaterOrBubble() (see prey_notes — this native water-gate is almost certainly an AM bug, kept faithfully in the audit not fixed). GIANT_SQUID_TARGETS tag = alexsmobs:blobfish, minecraft:cod, minecraft:salmon, minecraft:tropical_fish, alexsmobs:catfish, alexsmobs:flying_fish, alexsmobs:devils_hole_pupfish, alexsmobs:triops. goalSelector: AIAvoidWhales (goal 1) flees the nearest EntityCachalotWhale within 50 blocks (source of the fears entry). tickCaptured lets a grabbed squid ink and struggle free from a whale's grip.",
+    "prey_notes": "water_prey mirrors GIANT_SQUID_TARGETS (all 8 native fish) plus two real-ecology additions (house convention 6): minecraft:squid + minecraft:glow_squid — real giant squid eat smaller cephalopods, not native to the tag, data-only. alexsmobs:catfish carries its suppressed twin naturalist:catfish (house convention 3); this reciprocates catfish_small/medium/large already listing alexsmobs:giant_squid in their .fears. IMPORTANT native caveat: the fish-target goal's canUse requires !isInWaterOrBubble(), so in vanilla AM the squid only tries to acquire these fish targets while OUT of water (effectively never, for a deep-water mob) — this reads as an AM bug (the intent was surely to hunt while submerged). A future consumer of this list should hunt these in water regardless; the data models the INTENDED prey relationship, and the doc records the native quirk honestly. Land fields empty — fully aquatic.",
+    "threats_note": "minecraft:guardian + minecraft:elder_guardian: the squid natively sight-aggros Guardian.class (targetSelector goal 2, range 20) — a genuine mutual-aggression disposition, so filed under threats (not fears — the squid attacks guardians, it does not flee them). Reciprocal in this repo: ElderGuardianGiantSquidMixin (buildingbridges/mixin/compat) injects a NearestAttackableTargetGoal into ElderGuardian.registerGoals so the elder guardian hunts EntityGiantSquid back (guarded by the class being present via Class.forName). The two aggressions meet in the deep — squid vs guardian is the intended fight.",
+    "young_threats_note": "Empty. Giant squid are not parental-care mobs in-game (no young to defend) and encode no protective aggro.",
+    "neutral_note": "Own id alexsmobs:giant_squid first (house convention 4). minecraft:creeper + minecraft:enderman under the predatory 'refuses to pick fights' convention (the squid uses a broad LivingEntity.class targeter, so this explicitly keeps it off creepers/endermen).",
+    "fears_note": "alexsmobs:cachalot_whale ONLY — source-verified from the AIAvoidWhales goal, which makes the squid flee the nearest cachalot within 50 blocks. The sperm whale is the giant squid's sole natural predator in reality and the only mob it flees here. minecraft:guardian/elder_guardian are NOT fears (mutual combat -> threats). The squid does not flee orcas (orcas do not hunt giant squid — that niche belongs to the cachalot).",
+    "consumer_status": "DATA ONLY for the prey/fears/threats arrays — no BuildingBridges/EcosystemLoader goal reads alexsmobs:giant_squid's spec yet (rhinoceros.json precedent). There is NO hardcoded giant-squid PREY mixin. The ONE existing hardcoded mixin touching this species is ElderGuardianGiantSquidMixin, which adds giant squid as a target on the ElderGuardian side (see threats_note) — it is not EcosystemLoader-driven and is left untouched; it corroborates, and is documented alongside, this file's guardian threats entry."
+  }
+}

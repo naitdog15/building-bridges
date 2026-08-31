@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "minecraft:silverfish", "required": false},
+    {"id": "minecraft:endermite", "required": false}
+  ]
+}

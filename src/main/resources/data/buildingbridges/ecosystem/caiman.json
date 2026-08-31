@@ -1,0 +1,30 @@
+{
+  "entity_type": "alexsmobs:caiman",
+
+  "small_prey": [
+    "minecraft:chicken", "minecraft:parrot", "minecraft:rabbit", "minecraft:frog",
+    "alexsmobs:crow", "alexsmobs:toucan", "alexsmobs:jerboa", "alexsmobs:blue_jay",
+    "alexsmobs:terrapin", "alexsmobs:rain_frog", "alexsmobs:sugar_glider", "alexsmobs:banana_slug"
+  ],
+  "large_prey": [],
+  "water_prey": ["minecraft:tropical_fish", "minecraft:cod", "minecraft:salmon", "minecraft:axolotl", "alexsmobs:catfish", "alexsmobs:flying_fish", "alexsmobs:triops"],
+
+  "threats": [],
+  "young_threats": ["naturalist:lizard", "alexsmobs:raccoon"],
+
+  "neutral": ["alexsmobs:caiman", "alexsmobs:crocodile", "naturalist:alligator", "minecraft:creeper", "minecraft:enderman"],
+
+  "fears": ["alexsmobs:anaconda", "alexsmobs:tiger"],
+
+  "nest_raiders": ["naturalist:lizard", "alexsmobs:raccoon"],
+
+  "doc": {
+    "expansion_2026_07_10": "DATA-ONLY (no consumer reads caiman fears; AMCaimanNestDefenseGoal reads only neutral): fears += anaconda + tiger (both native-tag-grounded prey-side reciprocals — anaconda_targets and tiger_targets each name alexsmobs:caiman); young_threats += naturalist:lizard (tegu-analogue) + raccoon (classic neotropical caiman-nest raiders; raccoon.json reciprocates by fearing alexsmobs:caiman). Documentation only.",
+    "canonical_source": "Native caiman_targets entity-type tag (targetSelector priority 5, wild-only) already covers all of the above; small_prey/water_prey split mirrors it as DATA only, no new hunt goal.",
+    "food": "caiman_breedables widened (data/alexsmobs/tags/items/caiman_breedables.json override, replace:false) to add minecraft:rotten_flesh alongside raw/cooked catfish - fish stays secondary/available per the user's fallback instruction. caiman_foodstuffs (tame-heal tag) similarly widened to add minecraft:rotten_flesh alongside its existing #minecraft:fishes reference, for parity with Crocodile's own any-meat tamed-heal.",
+    "taming": "Same native imprint-on-hatch as Crocodile (shared BlockReptileEgg class, EntityCaiman extends TamableAnimal) - untouched. The existing right-click 0/1/2 follow/sit COMMAND cycle (IFollower) is a separate, already-composing post-tame utility that presupposes imprinting already happened; it is not touched by this bridge.",
+    "nest_defense": "Caiman gets this too since its AI supports it safely: CaimanAIMelee is fully target-agnostic (any setTarget() gets standard 2-tick combat unless tameAttackFlag is set by the owner-defense goals, which nest-defense never touches), and targetSelector priority 4 is a confirmed-unused slot. BB adds AMCaimanNestDefenseGoal there, wild-only (!isTame()), 10-block range, same creeper/enderman exclusion as crocodile. Bounded by AMCaimanReturnToNestGoal (goalSelector, tied at priority 9 alongside the native SemiAquaticAIRandomSwimming goal - ties at one priority number are already an established pattern in EntityCaiman's own registerGoals()).",
+    "drops": "No native drops at all (mob itself has no loot table reference or dropCustomDeathLoot). A blended buildingbridges:reptile_hide death drop was added and then removed on 2026-07-07 (CrocodilianDropEvents deleted) - no BB-added death drop for caiman currently. Deliberately NO new hatch-time scute drop for caiman in this pass - caiman shares AM's BlockReptileEgg class with crocodile, and mixing hatch-drop logic into that shared block risks the crocodile identity-preservation the user explicitly asked to protect; left as a documented follow-up rather than risking the shared class.",
+    "tag_approval_2026_07_10": "Added nest_raiders (lizard/raccoon — documented egg predators for the nest-defense goals to prioritize) per the user-greenlit 2026-07-10 tag proposals; distinct from young_threats, which is entity-young-gated rather than egg-focused."
+  }
+}

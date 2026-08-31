@@ -1,0 +1,48 @@
+{
+  "entity_type": "alexsmobs:komodo_dragon",
+  "small_prey": [
+    "minecraft:chicken",
+    "minecraft:rabbit",
+    "alexsmobs:jerboa",
+    "alexsmobs:gelada_monkey",
+    "alexsmobs:crow",
+    "naturalist:tortoise",
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake"
+  ],
+  "large_prey": [
+    "naturalist:deer",
+    "naturalist:boar",
+    "twilightforest:deer",
+    "twilightforest:boar",
+    "alexsmobs:gazelle",
+    "alexsmobs:kangaroo",
+    "minecraft:pig",
+    "minecraft:sheep",
+    "minecraft:goat"
+  ],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:komodo_dragon",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [],
+  "doc": {
+    "habitat": "hot land biomes — spawns on the #alexsmobs:komodo_dragon_spawns block tag with sky-light > 8 (EntityKomodoDragon.canKomodoDragonSpawn, source-verified). Fully terrestrial: getWaterSlowDown()==0.98 and it implements no ISemiAquatic interface, so no water_prey field (omitted).",
+    "diet": "apex island monitor / opportunistic carnivore + scavenger. Native targetSelector (EntityKomodoDragon.registerGoals, source-verified): EntityAINearestTarget3D vs LivingEntity gated on the #alexsmobs:komodo_dragon_targets tag (= #alexsmobs:passive_land_animals + #alexsmobs:villagers + alexsmobs:kangaroo + alexsmobs:gelada_monkey, verified by reading komodo_dragon_targets.json and passive_land_animals.json), plus a Player target at range 150. It is also ITargetsDroppedItems: canTargetItem() accepts any meat FoodProperties item, so carrion (dropped meat) is eaten natively — that is an item relationship, not an entity one, so it is not (and cannot be) expressed here.",
+    "prey_notes": "small_prey = the small, defenseless catches (chicken/rabbit/jerboa, the small gelada monkey, a ground bird, a slow tortoise, and snakes); large_prey = the substantial ungulate/marsupial catches a bold adult takes (deer/boar of both mod variants, gazelle, kangaroo, and livestock pig/sheep/goat). This is a documentary superset of AM's native #komodo_dragon_targets tag mapped to the real animal's documented diet (deer, wild boar, smaller mammals, birds, snakes, carrion). Land-hunting fields (small_prey/large_prey) are correct because the komodo hunts entirely on land.",
+    "snake_reciprocation": "naturalist:snake, naturalist:coral_snake, naturalist:rattlesnake and the suppressed-twin alexsmobs:rattlesnake are listed in small_prey to reciprocate those files' fears entries (snake.json/coral_snake.json/rattlesnake.json all list alexsmobs:komodo_dragon as a feared adult) — real Varanus komodoensis does eat snakes. Both rattlesnake ids listed per the suppressed-twin convention.",
+    "young_threats_note": "empty and deliberately so. Komodo dragons do NOT guard their young — hatchlings flee to trees precisely to escape cannibal adults. Placing the komodo in its own young_threats would misuse the field (which means 'protective parent aggros threats near its young'), so it is left empty.",
+    "cannibalism_note": "AM natively makes the komodo hunt injured/baby komodo dragons: targetSelector has NearestAttackableTargetGoal(EntityKomodoDragon.class, ..., HURT_OR_BABY) where HURT_OR_BABY = isBaby() || health <= 0.7*maxHealth (source-verified). This intraspecies injured/juvenile predation is a native predicate, not EcosystemLoader data. Per house rule 4 the mob's own id still goes FIRST in neutral (own-species is never ecosystem-hunted); the native HURT_OR_BABY self-target goal is left untouched and simply overlaps it — noted here to keep the audit honest rather than pretending the two conflict.",
+    "megafauna_calf_reciprocation": "alexsmobs:komodo_dragon appears in elephant.json and rhinoceros.json young_threats (a calf predator the herd chases off). That relationship is driven entirely from the parent's side (AMElephantCalfDefenseGoal / AMRhinocerosCalfDefenseGoal). No elephant/rhino id is added to komodo prey here because those fields are not age-gated and a komodo does not hunt an adult elephant — the calf-only predation lives correctly in the parents' data, not the komodo's.",
+    "fears_note": "empty. An adult komodo dragon (30 HP, venomous bite via doHurtTarget's MobEffects.POISON, source-verified) is an island apex with no natural predators, so no flee relationship is modelled. Real juveniles are vulnerable to adult komodos (covered by the native cannibalism predicate above) and raptors, but that is not adult behaviour and is left out rather than faked.",
+    "neutral_note": "own id first (house rule 4), plus minecraft:creeper + minecraft:enderman under the 'predatory/bitey species refuses to pick fights with' convention (per user feedback 2026-07-07, same as rattlesnake.json/bear.json). Komodo is in no collision pair, so no suppressed twin is listed here.",
+    "venom_note": "doHurtTarget applies MobEffects.POISON scaled by difficulty (5/10/20s), and canBeAffected() makes the komodo poison-immune (source-verified). This is a damage mechanic, not an ecosystem relationship, so it is documented but not encoded.",
+    "native_audit": "Read EntityKomodoDragon.java (registerGoals, doHurtTarget, canTargetItem, HURT_OR_BABY predicate), komodo_dragon_targets.json, passive_land_animals.json, komodo_dragon_breedables.json (minecraft:chicken + minecraft:cooked_chicken — tame-only breeding food). Breeding/taming items are not ecosystem relationships and are omitted.",
+    "consumer_status": "DATA ONLY — no EcosystemLoader-driven goal consumes this file yet (same status as rhinoceros.json). The existing hardcoded prey mixin AlexsMobsKomodoDragonPreyMixin (adds Naturalist Deer/Tortoise/Boar as NearestAttackableTargetGoal targets, gated on !isOrderedToSit) is NOT EcosystemLoader-driven and is left untouched; its Deer/Tortoise/Boar picks are mirrored into this file's prey lists for documentation parity."
+  }
+}

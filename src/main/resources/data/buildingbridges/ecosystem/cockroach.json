@@ -1,0 +1,30 @@
+{
+  "entity_type": "alexsmobs:cockroach",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:cockroach"
+  ],
+  "fears": [
+    "alexsmobs:centipede_head",
+    "minecraft:spider",
+    "minecraft:cave_spider",
+    "naturalist:lizard",
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake"
+  ],
+  "doc": {
+    "habitat": "dark, low areas (EntityCockroach.canCockroachSpawn: cannot see sky, y<=64, low light via isValidLightLevel) — a ground Animal, MobType.ARTHROPOD, 6 HP. Source-verified.",
+    "diet": "scavenger — eats DROPPED ITEMS, not mobs. Native CreatureAITargetItems goal + ITargetsDroppedItems (canTargetItem = any edible item OR #alexsmobs:cockroach_breedables); eating heals 5 and 'breads' the roach (setBreaded). This is item-based, not block-based, so no herbivore_food_targets (that field is blocks only). small_prey/large_prey empty — the cockroach hunts no living creature. Source-verified in EntityCockroach.registerGoals/onGetItem/canTargetItem + cockroach_foodstuffs.json (#cockroach_breedables + minecraft:bread, '__comment: Stops Cockroaches from running away').",
+    "fears_note": "prey species — its predators. Native flee is source-verified in registerGoals: AvoidEntityGoal(this, EntityCentipedeHead.class, 16 blocks) and AvoidEntityGoal(this, Player.class, 8) [player excluded from the data per universe rules] plus AnimalAIFleeLight, both gated off once breaded. The remaining entries are the mobs that actually PREDATE cockroaches in this repo via the bespoke held-prey pipeline (see consumer_status): spiders, naturalist:lizard, and the full snake trio. Suppressed-twin pair listed both ways: naturalist:rattlesnake + alexsmobs:rattlesnake.",
+    "predation_note": "Cockroach predation is deliberately NOT driven by this ecosystem data — it lives in bespoke grab/pin/poison pipelines. Source-read this session: SpiderCockroachPredationMixin (@Mixin(Spider.class) — vanilla spiders/cave spiders adopt a NearestAttackableTargetGoal on cockroaches, hold one as buildingbridges$heldCockroach), NaturalistLizardCockroachPredationMixin (@Mixin Lizard, same held-cockroach holder, 10-block target search), and NaturalistSnakeCockroachPredationMixin (the snake trio's held-prey grab/pin/poison — the EcosystemLoader-driven consumer for snakes' OTHER prey, but cockroach here stays bespoke). Those mixins are the reason the fears roster above lists spider/lizard/snakes even though nothing reads this file for the cockroach.",
+    "neutral_note": "own id only. The cockroach is a fleeing scavenger, not a predator/bitey species, so minecraft:creeper/minecraft:enderman are NOT added.",
+    "swarm_burrow_systems": "This repo layers a large native-cockroach overhaul (all in compat/alexsmobs + mixin/compat) that is unrelated to ecosystem prey data and left untouched: CockroachBurrowState (interface exposing buildingbridges$isBurrowing() — roaches burrow into shelter), CockroachSwarmPressure / CockroachPheromoneHelper (swarm aggregation), CockroachContainer* (food-reserve camps), and AlexsMobsCockroachGapMixin (CockroachGapNavigation — squeezing through gaps toward light shelter/containers) + AlexsMobsCockroachPlayerAvoidMixin. Header/field-read this session; noted for completeness, not consumed by EcosystemLoader.",
+    "consumer_status": "DATA ONLY — no EcosystemLoader goal consumes this file. Existing hardcoded predation mixins for this species (untouched): SpiderCockroachPredationMixin, NaturalistLizardCockroachPredationMixin, NaturalistSnakeCockroachPredationMixin, plus the burrow/swarm/container systems above.",
+    "native_audit": "Read EntityCockroach.java in full: Animal + Shearable + ITargetsDroppedItems; goals FloatGoal, PanicGoal, BreedGoal, TemptGoal(cockroach_foodstuffs), AvoidEntityGoal<CentipedeHead 16>, AvoidEntityGoal<Player 8, if !breaded>, AnimalAIFleeLight, strolls; targetSelector = CreatureAITargetItems only (no attack target). Read cockroach_foodstuffs.json + cockroach_breedables reference. Read SpiderCockroachPredationMixin and NaturalistLizardCockroachPredationMixin headers, and CockroachBurrowState / AlexsMobsCockroachGapMixin headers."
+  }
+}

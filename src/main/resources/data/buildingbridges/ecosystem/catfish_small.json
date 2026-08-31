@@ -1,0 +1,51 @@
+{
+  "entity_type": "alexsmobs:catfish_small",
+
+  "small_prey": [],
+  "large_prey": [],
+
+  "water_prey": [
+    "minecraft:tadpole",
+    "alexsmobs:comb_jelly",
+    "alexsmobs:devils_hole_pupfish",
+    "alexsmobs:triops"
+  ],
+
+  "threats": [],
+
+  "young_threats": [],
+
+  "neutral": [
+    "alexsmobs:catfish",
+    "naturalist:catfish"
+  ],
+
+  "fears": [
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:frilled_shark",
+    "alexsmobs:anaconda",
+    "alexsmobs:mantis_shrimp",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "naturalist:hippo",
+    "alexsmobs:orca",
+    "alexsmobs:giant_squid",
+    "alexsmobs:caiman",
+    "alexsmobs:alligator_snapping_turtle",
+    "alexsmobs:seal",
+    "naturalist:bear",
+    "alexsmobs:seagull",
+    "alexsmobs:shoebill",
+    "alexsmobs:bald_eagle",
+    "naturalist:bear"
+  ],
+
+  "doc": {
+    "expansion_2026_07_10": "Added alexsmobs:anaconda to fears — AM's native anaconda_targets tag names alexsmobs:catfish un-size-gated (same basis as the existing alexsmobs:caiman entry), so the anaconda is already a live native threat; adding it lets the catfish react. Consumed by AMCatfishBridgeMixin's AvoidEntityGoal, same as the rest of this list.",
+    "collision_tier": "1 (drop merge only, per docs/mob-collision-guide.md) — alexsmobs:catfish is the single canonical entity type; naturalist:catfish is suppressed/spawn-suppressed with its loot table inherited.",
+    "synthetic_entity_type": "alexsmobs:catfish is ONE entity type with a synced size (EntityCatfish.getCatfishSize(): 0=small, 1=medium, 2=large) rather than three separate entity types, so it needs three ecosystem profiles for one real mob. entity_type here is a synthetic key (not a registered EntityType — EcosystemLoader never validates entity_type against the registry, only the resolved arrays) so all three profiles (catfish_small.json / catfish_medium.json / catfish_large.json) can coexist in the SPECS map. A future consuming goal would build this same ResourceLocation from the live catfish's own getCatfishSize() and call EcosystemLoader.get(...) — no such goal exists yet, this is data only.",
+    "water_prey_note": "Consumed by AMCatfishBridgeMixin's hunt goal (NearestAttackableTargetGoal + AMCatfishHuntMeleeGoal, graft of Naturalist's own Catfish AI — see Catfish.registerGoals) keyed off EntityCatfish.getCatfishSize() via the synthetic entity_type above. Used water_prey rather than small_prey/large_prey since those two are documented land-hunting fields (see EcosystemSpec#hasNoPrey javadoc: 'land-prey sets') and catfish is 100% aquatic. Small catfish only manages the weakest, totally defenseless targets, all source-verified as having no attack/flee capability whatsoever: alexsmobs:comb_jelly (zero registerGoals override), alexsmobs:devils_hole_pupfish (herbivore, no target goal), alexsmobs:triops (item-scavenger only, no living-entity target), minecraft:tadpole (vanilla AbstractFish-style, no combat goals).",
+    "fears_note": "Small catfish (10 HP, 0.9x0.6 hitbox) is the most vulnerable size, so it fears every real aquatic predator found across AM/Naturalist, including three confirmed by direct source reading: alexsmobs:caiman (its own caiman_targets tag explicitly lists alexsmobs:catfish as prey), alexsmobs:seal (NearestAttackableTargetGoal vs EntityFlyingFish, 55-block range — active fish hunter), alexsmobs:alligator_snapping_turtle (targets any living entity indiscriminately). Excluded as non-threats: alexsmobs:skelewag (targets Player only), alexsmobs:sea_bear (sombrero-gated joke mechanic), alexsmobs:cachalot_whale (only preys on squid/glow squid), alexsmobs:mudskipper (reactive/tameable only, never proactively hunts), alexsmobs:mimic_octopus (non-aggressive when wild, same size class as catfish), quark:crab (WaterAvoidingRandomStrollGoal + isPushedByFluid()==false — verified never enters water, can't meet a catfish). Consumed by AMCatfishBridgeMixin's AvoidEntityGoal — the first real consumer of EcosystemSpec#isFear, previously reserved/undocumented data everywhere else in this system. naturalist:bear, alexsmobs:seagull, alexsmobs:shoebill, and alexsmobs:bald_eagle added this pass: bear.json now lists alexsmobs:catfish in its own water_prey so NaturalistBearFishHuntGoal can really catch it (Brown Bears realistically fish for large catches — see bear.json's water_prey_note); seagull/shoebill/bald_eagle each already had a (previously broken — see AlexsMobsSeagullPreyMixin etc.) catfish-targeting goal hardcoded to Naturalist's suppressed Catfish class, now fixed to target AM's EntityCatfish and capped to size == 0 by that same fix.",
+    "vanilla_aquatic_check": "Vanilla ocean mobs were checked against actual goal/sensor source, not assumed, since several look like predators but mechanically aren't: minecraft:dolphin (only HurtByTargetGoal vs Guardian + AvoidEntityGoal<Guardian> — never proactively hunts fish), minecraft:drowned (targetSelector only covers Player/AbstractVillager/IronGolem/Axolotl/baby-Turtle-on-land — no generic fish target), minecraft:guardian and minecraft:elder_guardian (GuardianAttackSelector is hardcoded to Player||Squid||Axolotl only), minecraft:axolotl (AxolotlAttackablesSensor is gated on the #minecraft:axolotl_hunt_targets tag, and AM never adds alexsmobs:catfish to it — real axolotls eat fish, this one mechanically can't touch a catfish), minecraft:frog (FrogAi tongue-attack targets the FROG_FOOD tag — small slimes/magma cubes — unrelated to fish). All five are genuinely NEUTRAL, not oversights. minecraft:turtle has zero attack goals too (fully passive) but was left out of water_prey rather than added as prey — a judgment call for its shell as passive defense, distinguishing it from the unshelled soft-bodied prey above; happy to add it if that call seems wrong."
+  }
+}

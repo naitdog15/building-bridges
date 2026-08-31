@@ -1,0 +1,36 @@
+{
+  "entity_type": "alexsmobs:jerboa",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:jerboa",
+    "minecraft:rabbit"
+  ],
+  "fears": [
+    "minecraft:cat",
+    "minecraft:ocelot",
+    "alexsmobs:rattlesnake",
+    "naturalist:rattlesnake",
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "minecraft:fox",
+    "alexsmobs:bald_eagle",
+    "alexsmobs:crow",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:tasmanian_devil",
+    "alexsmobs:caiman"
+  ],
+  "doc": {
+    "native_audit": "Read AM EntityJerboa.java (source-verified). registerGoals() = FloatGoal(0), JerboaAIBeg(1), BreedGoal(2), AvoidEntityGoal<Player>(3, only while !isBefriended), AvoidEntityGoal<Cat>(4), AvoidEntityGoal<Ocelot>(5), AvoidEntityGoal<EntityRattlesnake>(6), PanicGoal(7), AnimalAIWanderRanged(8), LookAtPlayerGoal(9), RandomLookAroundGoal(10). There is NO targetSelector and NO attack/hunt goal — the jerboa hunts nothing; it is a pure prey/flee species. Its ONLY live species-specific flees are the three native AvoidEntityGoals: minecraft:cat, minecraft:ocelot, and alexsmobs:rattlesnake (EntityRattlesnake). isFood = jerboa_breedables = #alexsmobs:insect_items (maggot / mosquito_larva / leafcutter_ant_pupa). jerboa_begs_for = #forge:seeds (befriends on feed + grants the player Fleet-Footed). Nocturnal desert spawner (canJerboaSpawn requires light <= 4 and sky access; MAX_HEALTH 4).",
+    "habitat": "arid deserts, nocturnal. All fears are desert-plausible ground/air predators except alexsmobs:caiman (a swamp reptile) — kept only because it is an explicit reciprocation (caiman.json lists the jerboa as small_prey); the habitat mismatch is flagged here honestly.",
+    "diet": "granivore-insectivore in real life — grass and weed seeds plus some beetles/insects. In-game this is entirely item-based (bred by #alexsmobs:insect_items, begs for #forge:seeds) with NO forage or hunt goal, so small_prey/large_prey are empty and no herbivore_food_targets is declared. A tiny seed-eater destroying grass/wheat blocks would be a fabricated behaviour with no native or consumer basis — same reasoning as canary.json; diet gap documented rather than faked.",
+    "small_prey_note": "Empty by design — the jerboa has no targetSelector and never initiates an attack. Its real insect predation is represented only by the insect-item breed tag, not a huntable-entity relationship.",
+    "herbivore_food_notes": "Intentionally OMITTED (see diet). The jerboa interacts with no food block natively; seeds/insects are consumed only as held items during begging/breeding.",
+    "young_threats_note": "Empty — the jerboa has no targetSelector or cub-defense goal; a threatened jerboa (and its young) flees via PanicGoal, never aggros. No native or consumer basis for young_threats.",
+    "neutral_note": "Own id first, then minecraft:rabbit as a fellow small desert burrower it neither hunts nor flees. No creeper/enderman entries — the creeper/enderman convention is for bitey predators, and the jerboa is a pure prey species with no target goals.",
+    "fears_note": "DATA ONLY beyond the three native AvoidEntityGoals (cat/ocelot/alexsmobs:rattlesnake, which ARE live). The rest reciprocate predator files that already list the jerboa as prey and/or add archetypal small-desert-predator realism: naturalist:rattlesnake (twin of the native-feared AM rattlesnake, per the rattlesnake collision pair), naturalist:snake + naturalist:coral_snake (snake.json + coral_snake.json both list alexsmobs:jerboa in small_prey — LIVE from the snake side via NaturalistSnakeCockroachPredationMixin), minecraft:fox (archetypal small-mammal hunter), alexsmobs:bald_eagle (bald_eagle_targets tag includes alexsmobs:jerboa — source-verified in bald_eagle.json), alexsmobs:crow (crow.json small_prey), alexsmobs:maned_wolf (maned_wolf.json small_prey — a real small-mammal-hunting canid), alexsmobs:tasmanian_devil (tasmanian_devil.json small_prey), and alexsmobs:caiman (caiman.json small_prey — orchestrator-mandated reciprocation, habitat caveat noted above). DELIBERATELY EXCLUDED from fears despite listing the jerboa as prey: naturalist:lion, alexsmobs:tiger, alexsmobs:snow_leopard (big cats). Their jerboa-listing is opportunistic/incidental; a jerboa is not characteristically defined by fleeing distant big cats, and per the 'don't dump every predator' convention the flee roster stays focused on its everyday small predators. This exclusion is data-only in effect (nothing consumes this list to make the jerboa flee those anyway).",
+    "consumer_status": "DATA ONLY — no EcosystemLoader-driven BuildingBridges goal consumes jerboa.json. There is NO hardcoded per-species jerboa prey/flee mixin in mixin/compat/ (verified). The jerboa's own flee behaviour is AM-native (the three AvoidEntityGoals) and untouched; predator-side hunting of the jerboa is live through the snake files' small_prey (NaturalistSnakeCockroachPredationMixin) and the hardcoded AlexsMobsBaldEaglePreyMixin (reflected jerboa target). This file changes no runtime behaviour."
+  }
+}

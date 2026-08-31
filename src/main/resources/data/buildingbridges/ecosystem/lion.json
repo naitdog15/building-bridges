@@ -1,0 +1,78 @@
+{
+  "entity_type": "naturalist:lion",
+  "small_prey": [
+    "minecraft:rabbit",
+    "minecraft:chicken",
+    "minecraft:fox",
+    "alexsmobs:jerboa",
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake"
+  ],
+  "large_prey": [
+    "alexsmobs:gazelle",
+    "naturalist:zebra",
+    "naturalist:deer",
+    "twilightforest:deer",
+    "naturalist:boar",
+    "twilightforest:boar",
+    "naturalist:giraffe",
+    "naturalist:moose",
+    "alexsmobs:moose",
+    "alexsmobs:bison",
+    "minecraft:cow",
+    "minecraft:mooshroom",
+    "minecraft:horse",
+    "minecraft:donkey",
+    "minecraft:mule",
+    "minecraft:llama",
+    "minecraft:sheep",
+    "minecraft:pig",
+    "minecraft:goat",
+    "minecraft:camel",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino"
+  ],
+  "threats": [],
+  "young_threats": [
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:anaconda",
+    "alexsmobs:dropbear",
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:tasmanian_devil",
+    "naturalist:vulture",
+    "alexsmobs:caiman",
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear"
+  ],
+  "neutral": [
+    "naturalist:lion",
+    "naturalist:hippo",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [],
+  "scavenge_targets": [
+    "naturalist:vulture",
+    "alexsmobs:crow"
+  ],
+  "doc": {
+    "habitat": "savanna. Native audit: naturalist:has_lion biome tag = #minecraft:is_savanna (+ forge/c savanna fallbacks), read verbatim from tags/worldgen/biome/has_lion.json — same savanna band as alexsmobs:elephant/rhinoceros, so the reused savanna calf-predator roster applies cleanly.",
+    "diet": "obligate carnivore, pride ambush hunter. Native audit (Lion.java, read this session): a single NearestAttackableTargetGoal (targetSelector priority 2) targets the naturalist:lion_hostiles entity tag, gated !isBaby && !isSleeping && level().isNight() — i.e. native lions only hunt at night, adults only. lion_hostiles.json contains exactly [naturalist:rhino, naturalist:zebra, naturalist:boar, minecraft:horse]. isFood() hard-returns false (lions are not item-breedable/tameable in Naturalist).",
+    "prey_notes": "small_prey = weak/defenseless catches a lion takes regardless of pride boldness (rabbit/chicken/fox-as-jackal-analog/jerboa) plus the four snake variants (reciprocates naturalist:snake, coral_snake, rattlesnake + suppressed alexsmobs:rattlesnake all listing naturalist:lion in their fears — cats opportunistically kill snakes). large_prey = the substantial ungulate catches: native tag members (naturalist:zebra, naturalist:boar, plus the horse/rhino that live in lion_hostiles) are here, widened to the full grazer roster the hardcoded NaturalistLionPreyMixin already injects (Deer, Zebra, Boar, Moose, Giraffe + AM Gazelle + AM Moose, verified by reading that mixin this session) and the rest of the savanna megafauna. elephant/rhinoceros (both collision variants each) are listed to reciprocate elephant.json/rhinoceros.json young_threats (lions take calves of large herbivores) — an adult of those is dangerous, so the relationship is realistically a calf hunt, doc-only here since nothing consumes it.",
+    "young_threats_note": "reused verbatim from the established savanna calf-predator roster (elephant.json/rhinoceros.json young_threats) minus lion itself (the subject) and minus the snakes/undead (snakes are prey here; undead-raider entries in the herbivore rosters exist for unconditional calf-defense, not as animal predators of a cub), plus the two apex bear profiles (naturalist:bear + suppressed alexsmobs:grizzly_bear per the collision-twin rule). Models a lioness driving predators/scavengers off her cubs — consumed by NaturalistLionCubDefenseGoal (targetSelector priority 2, wired in NaturalistLionPreyMixin) as of the 2026-07-12 dead-data fix.",
+    "neutral_note": "own id first per house convention; naturalist:hippo added as the classic 'fight a lion refuses to pick' (an adult hippo will kill a lion — lions avoid them); minecraft:creeper + minecraft:enderman per the predator refuses-to-bite convention (user feedback 2026-07-07). Pride-mates need no separate entry — own entity id covers them.",
+    "fears_note": "empty by design. Native audit: Lion.java registers NO AvoidEntityGoal / flee behaviour — an adult pride lion stands its ground. Real full-grown bull elephants/rhinos/buffalo herds can rout a lion, but those sit in large_prey as calf hunts rather than being duplicated here; kept empty to stay faithful to native (no flee goal exists).",
+    "consumer_status": "young_threats is now LIVE: NaturalistLionCubDefenseGoal (compat/naturalist/) mirrors AMElephantCalfDefenseGoal/AMRhinocerosCalfDefenseGoal's two-stage scan (cub nearby -> nearest young_threats entity in range) and is wired directly into NaturalistLionPreyMixin's registerGoals TAIL inject, targetSelector priority 2 (2026-07-12 dead-data fix for f-44; no untrusted-player check like the AM bridges since Lion has no owner concept). Every other relationship set here is still DATA ONLY: the live lion hunting behaviour is the HARDCODED NaturalistLionPreyMixin (targetSelector goals for Deer/Zebra/Boar/Moose/Giraffe/Rabbit + AM Gazelle/Moose) plus Naturalist's own native lion_hostiles tag goal — both left untouched and NOT EcosystemLoader-driven (blue_jay.json precedent).",
+    "native_audit": "Read this session: Lion.java (registerGoals targetSelector, isFood, canSleep 6000-13000 daytime, HAS_MANE variant), naturalist:tags/entity_types/lion_hostiles.json, naturalist:tags/worldgen/biome/has_lion.json, and the repo mixin NaturalistLionPreyMixin.java. Every native claim above traces to one of those.",
+    "tag_approval_2026_07_10": "Added scavenge_targets (vulture/crow — kleptoparasitism: the lion displaces these scavengers from a carcass without killing them; neither prey, threat, nor fear) per the user-greenlit 2026-07-10 tag proposals."
+  }
+}

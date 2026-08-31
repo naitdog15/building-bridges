@@ -1,0 +1,227 @@
+{
+  "entity.cow.warm_ambient": {
+    "subtitle": "subtitles.entity.cow.ambient",
+    "sounds": [
+      { "name": "minecraft:mob/cow/say1", "volume": 0.9, "pitch": 1.08 },
+      { "name": "minecraft:mob/cow/say2", "volume": 0.9, "pitch": 1.1 },
+      { "name": "minecraft:mob/cow/say3", "volume": 0.9, "pitch": 1.06 }
+    ]
+  },
+  "entity.cow.warm_hurt": {
+    "subtitle": "subtitles.entity.cow.hurt",
+    "sounds": [
+      { "name": "minecraft:mob/cow/hurt1", "volume": 0.92, "pitch": 1.08 },
+      { "name": "minecraft:mob/cow/hurt2", "volume": 0.92, "pitch": 1.1 },
+      { "name": "minecraft:mob/cow/hurt3", "volume": 0.92, "pitch": 1.06 }
+    ]
+  },
+  "entity.cow.warm_death": {
+    "subtitle": "subtitles.entity.cow.death",
+    "sounds": [
+      { "name": "minecraft:mob/cow/hurt1", "volume": 0.92, "pitch": 1.06 },
+      { "name": "minecraft:mob/cow/hurt2", "volume": 0.92, "pitch": 1.08 },
+      { "name": "minecraft:mob/cow/hurt3", "volume": 0.92, "pitch": 1.05 }
+    ]
+  },
+  "entity.cow.cold_ambient": {
+    "subtitle": "subtitles.entity.cow.ambient",
+    "sounds": [
+      { "name": "minecraft:mob/cow/say1", "volume": 1.15, "pitch": 0.65 },
+      { "name": "minecraft:mob/cow/say2", "volume": 1.15, "pitch": 0.68 },
+      { "name": "minecraft:mob/cow/say3", "volume": 1.15, "pitch": 0.62 }
+    ]
+  },
+  "entity.cow.cold_hurt": {
+    "subtitle": "subtitles.entity.cow.hurt",
+    "sounds": [
+      { "name": "minecraft:mob/cow/hurt1", "volume": 1.15, "pitch": 0.65 },
+      { "name": "minecraft:mob/cow/hurt2", "volume": 1.15, "pitch": 0.68 },
+      { "name": "minecraft:mob/cow/hurt3", "volume": 1.15, "pitch": 0.62 }
+    ]
+  },
+  "entity.cow.cold_death": {
+    "subtitle": "subtitles.entity.cow.death",
+    "sounds": [
+      { "name": "minecraft:mob/cow/hurt1", "volume": 1.15, "pitch": 0.62 },
+      { "name": "minecraft:mob/cow/hurt2", "volume": 1.15, "pitch": 0.65 },
+      { "name": "minecraft:mob/cow/hurt3", "volume": 1.15, "pitch": 0.6 }
+    ]
+  },
+  "entity.pig.warm_ambient": {
+    "subtitle": "subtitles.entity.pig.ambient",
+    "sounds": [
+      { "name": "minecraft:mob/pig/say1", "volume": 0.9, "pitch": 1.08 },
+      { "name": "minecraft:mob/pig/say2", "volume": 0.9, "pitch": 1.1 },
+      { "name": "minecraft:mob/pig/say3", "volume": 0.9, "pitch": 1.06 }
+    ]
+  },
+  "entity.pig.warm_hurt": {
+    "subtitle": "subtitles.entity.pig.hurt",
+    "sounds": [
+      { "name": "minecraft:mob/pig/say1", "volume": 0.92, "pitch": 1.1 },
+      { "name": "minecraft:mob/pig/say2", "volume": 0.92, "pitch": 1.12 },
+      { "name": "minecraft:mob/pig/say3", "volume": 0.92, "pitch": 1.08 }
+    ]
+  },
+  "entity.pig.warm_death": {
+    "subtitle": "subtitles.entity.pig.death",
+    "sounds": [
+      { "name": "minecraft:mob/pig/death", "volume": 0.92, "pitch": 1.08 }
+    ]
+  },
+  "entity.pig.cold_ambient": {
+    "subtitle": "subtitles.entity.pig.ambient",
+    "sounds": [
+      { "name": "minecraft:mob/pig/say1", "volume": 1.15, "pitch": 0.65 },
+      { "name": "minecraft:mob/pig/say2", "volume": 1.15, "pitch": 0.68 },
+      { "name": "minecraft:mob/pig/say3", "volume": 1.15, "pitch": 0.62 }
+    ]
+  },
+  "entity.pig.cold_hurt": {
+    "subtitle": "subtitles.entity.pig.hurt",
+    "sounds": [
+      { "name": "minecraft:mob/pig/say1", "volume": 1.15, "pitch": 0.65 },
+      { "name": "minecraft:mob/pig/say2", "volume": 1.15, "pitch": 0.68 },
+      { "name": "minecraft:mob/pig/say3", "volume": 1.15, "pitch": 0.62 }
+    ]
+  },
+  "entity.pig.cold_death": {
+    "subtitle": "subtitles.entity.pig.death",
+    "sounds": [
+      { "name": "minecraft:mob/pig/death", "volume": 1.15, "pitch": 0.62 }
+    ]
+  },
+  "entity.chicken.warm_ambient": {
+    "subtitle": "subtitles.entity.chicken.ambient",
+    "sounds": [
+      { "name": "minecraft:mob/chicken/say1", "volume": 0.9, "pitch": 1.06 },
+      { "name": "minecraft:mob/chicken/say2", "volume": 0.9, "pitch": 1.08 },
+      { "name": "minecraft:mob/chicken/say3", "volume": 0.9, "pitch": 1.05 }
+    ]
+  },
+  "entity.chicken.warm_hurt": {
+    "subtitle": "subtitles.entity.chicken.hurt",
+    "sounds": [
+      { "name": "minecraft:mob/chicken/hurt1", "volume": 0.92, "pitch": 1.08 },
+      { "name": "minecraft:mob/chicken/hurt2", "volume": 0.92, "pitch": 1.06 }
+    ]
+  },
+  "entity.chicken.warm_death": {
+    "subtitle": "subtitles.entity.chicken.death",
+    "sounds": [
+      { "name": "minecraft:mob/chicken/hurt1", "volume": 0.92, "pitch": 1.06 },
+      { "name": "minecraft:mob/chicken/hurt2", "volume": 0.92, "pitch": 1.05 }
+    ]
+  },
+  "entity.chicken.cold_ambient": {
+    "subtitle": "subtitles.entity.chicken.ambient",
+    "sounds": [
+      { "name": "minecraft:mob/chicken/say1", "volume": 1.15, "pitch": 0.65 },
+      { "name": "minecraft:mob/chicken/say2", "volume": 1.15, "pitch": 0.68 },
+      { "name": "minecraft:mob/chicken/say3", "volume": 1.15, "pitch": 0.62 }
+    ]
+  },
+  "entity.chicken.cold_hurt": {
+    "subtitle": "subtitles.entity.chicken.hurt",
+    "sounds": [
+      { "name": "minecraft:mob/chicken/hurt1", "volume": 1.15, "pitch": 0.65 },
+      { "name": "minecraft:mob/chicken/hurt2", "volume": 1.15, "pitch": 0.62 }
+    ]
+  },
+  "entity.chicken.cold_death": {
+    "subtitle": "subtitles.entity.chicken.death",
+    "sounds": [
+      { "name": "minecraft:mob/chicken/hurt1", "volume": 1.15, "pitch": 0.62 },
+      { "name": "minecraft:mob/chicken/hurt2", "volume": 1.15, "pitch": 0.6 }
+    ]
+  },
+  "block.cockroach_ootheca.crack": {
+    "subtitle": "subtitles.buildingbridges.block.cockroach_ootheca.crack",
+    "sounds": [
+      { "name": "buildingbridges:block/cockroach_ootheca/crack1", "volume": 0.9 },
+      { "name": "buildingbridges:block/cockroach_ootheca/crack2", "volume": 0.9 },
+      { "name": "buildingbridges:block/cockroach_ootheca/crack3", "volume": 0.9 },
+      { "name": "buildingbridges:block/cockroach_ootheca/crack4", "volume": 0.9 },
+      { "name": "buildingbridges:block/cockroach_ootheca/crack5", "volume": 0.9 }
+    ]
+  },
+  "entity.aerbunny.ambient": {
+    "subtitle": "subtitles.aether.entity.aerbunny.ambient",
+    "sounds": [
+      { "name": "noaddedsugar:entity/aerbunny/idle1", "volume": 1.0 },
+      { "name": "noaddedsugar:entity/aerbunny/idle2", "volume": 1.0 },
+      { "name": "noaddedsugar:entity/aerbunny/idle3", "volume": 1.0 }
+    ]
+  },
+  "entity.aerbunny.jump": {
+    "subtitle": "subtitles.aether.entity.aerbunny.jump",
+    "sounds": [
+      { "name": "noaddedsugar:entity/aerbunny/jump", "volume": 0.65 }
+    ]
+  },
+  "entity.aerbunny.ambient.baby": {
+    "subtitle": "subtitles.aether.entity.aerbunny.ambient",
+    "sounds": [
+      { "name": "noaddedsugar:entity/aerbunny/idle1", "volume": 0.5, "pitch": 1.25 },
+      { "name": "noaddedsugar:entity/aerbunny/idle2", "volume": 0.5, "pitch": 1.25 },
+      { "name": "noaddedsugar:entity/aerbunny/idle3", "volume": 0.5, "pitch": 1.28 }
+    ]
+  },
+  "entity.aerbunny.jump.baby": {
+    "subtitle": "subtitles.aether.entity.aerbunny.jump",
+    "sounds": [
+      { "name": "noaddedsugar:entity/aerbunny/jump", "volume": 0.45, "pitch": 1.3 }
+    ]
+  },
+  "entity.firefly.deposit": {
+    "subtitle": "subtitles.buildingbridges.entity.firefly.deposit",
+    "sounds": [
+      { "name": "naturalist:mob/firefly/hide", "volume": 0.7, "pitch": 0.95 },
+      { "name": "naturalist:mob/firefly/hide", "volume": 0.65, "pitch": 1.05 }
+    ]
+  },
+  "entity.rhinoceros.sleep": {
+    "subtitle": "subtitles.buildingbridges.entity.rhinoceros.sleep",
+    "sounds": [
+      { "name": "minecraft:mob/fox/sleep1", "volume": 0.6, "pitch": 0.7 },
+      { "name": "minecraft:mob/fox/sleep2", "volume": 0.6, "pitch": 0.68 },
+      { "name": "minecraft:mob/fox/sleep3", "volume": 0.6, "pitch": 0.72 },
+      { "name": "minecraft:mob/fox/sleep4", "volume": 0.6, "pitch": 0.66 },
+      { "name": "minecraft:mob/fox/sleep5", "volume": 0.6, "pitch": 0.7 }
+    ]
+  },
+  "entity.elephant.sleep": {
+    "subtitle": "subtitles.buildingbridges.entity.elephant.sleep",
+    "sounds": [
+      { "name": "minecraft:mob/fox/sleep1", "volume": 0.7, "pitch": 0.5 },
+      { "name": "minecraft:mob/fox/sleep2", "volume": 0.7, "pitch": 0.48 },
+      { "name": "minecraft:mob/fox/sleep3", "volume": 0.7, "pitch": 0.52 },
+      { "name": "minecraft:mob/fox/sleep4", "volume": 0.7, "pitch": 0.46 },
+      { "name": "minecraft:mob/fox/sleep5", "volume": 0.7, "pitch": 0.5 }
+    ]
+  },
+  "entity.fly.sucking": {
+    "subtitle": "subtitles.buildingbridges.entity.fly.sucking",
+    "sounds": [
+      { "name": "buildingbridges:entity/fly/sucking1", "volume": 0.05 },
+      { "name": "buildingbridges:entity/fly/sucking2", "volume": 0.03 },
+      { "name": "buildingbridges:entity/fly/sucking3", "volume": 0.03 }
+    ]
+  },
+  "entity.vulture.purr": {
+    "subtitle": "subtitles.buildingbridges.entity.vulture.purr",
+    "sounds": [
+      { "name": "buildingbridges:entity/vulture/purr1", "volume": 1.0 },
+      { "name": "buildingbridges:entity/vulture/purr2", "volume": 1.0 },
+      { "name": "buildingbridges:entity/vulture/purr3", "volume": 1.0 }
+    ]
+  },
+  "entity.soul_vulture.purr": {
+    "subtitle": "subtitles.buildingbridges.entity.soul_vulture.purr",
+    "sounds": [
+      { "name": "buildingbridges:entity/soul_vulture/purr1", "volume": 1.0 },
+      { "name": "buildingbridges:entity/soul_vulture/purr2", "volume": 1.0 },
+      { "name": "buildingbridges:entity/soul_vulture/purr3", "volume": 1.0 }
+    ]
+  }
+}

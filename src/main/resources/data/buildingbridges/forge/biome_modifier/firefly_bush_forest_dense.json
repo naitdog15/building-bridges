@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "twilightforest:firefly_forest",
+  "features": [
+    "minecraft:patch_firefly_bush_near_water",
+    "minecraft:patch_firefly_bush_swamp"
+  ],
+  "step": "vegetal_decoration"
+}

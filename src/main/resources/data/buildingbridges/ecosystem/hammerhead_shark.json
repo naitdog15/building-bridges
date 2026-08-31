@@ -1,0 +1,52 @@
+{
+  "entity_type": "alexsmobs:hammerhead_shark",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [
+    "minecraft:squid",
+    "minecraft:glow_squid",
+    "alexsmobs:mimic_octopus",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "minecraft:pufferfish",
+    "alexsmobs:catfish",
+    "alexsmobs:blobfish",
+    "alexsmobs:flying_fish",
+    "alexsmobs:cosmic_cod",
+    "naturalist:bass",
+    "alexsmobs:lobster",
+    "alexsmobs:devils_hole_pupfish",
+    "alexsmobs:triops",
+    "alexsmobs:comb_jelly",
+    "minecraft:tadpole"
+  ],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:frilled_shark",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "alexsmobs:orca",
+    "minecraft:guardian",
+    "minecraft:elder_guardian"
+  ],
+  "wounded_prey": {
+    "health_fraction": 0.5,
+    "range": 50
+  },
+  "doc": {
+    "habitat": "Marine — spawns in WATER fluid between Y>45 and sea level (EntityHammerheadShark.canHammerheadSharkSpawn, source-verified), so mid-column ocean water rather than the sea floor. WaterAnimal, never leaves water. In-game it spawns in any water body (no biome/salinity gate), so freshwater overlap with catfish/bass/pupfish/triops does occur despite the real animal being saltwater-only.",
+    "diet": "Real hammerheads eat fish, cephalopods (squid/octopus) and crustaceans, with a documented specialty for stingrays. Rays have NO in-game analogue in the allowed universe (see prey_notes) so that specialty is doc-noted rather than faked.",
+    "prey_notes": "NATIVE targetSelector (EntityHammerheadShark.registerGoals, source-verified): (a) EntityAINearestTarget3D vs LivingEntity r50 gated on INJURED_PREDICATE (any living entity at <=50% health) — a 'finish the wounded' goal now expressed first-class by the wounded_prey field (health_fraction 0.5, range 50) rather than parked here, since it is condition-gated on injury rather than species; (b) Squid.class r50 — natively catches minecraft:squid AND minecraft:glow_squid because vanilla GlowSquid extends Squid; (c) EntityMimicOctopus r80 = alexsmobs:mimic_octopus; (d) AbstractSchoolingFish r70 — in vanilla only Cod/Salmon/TropicalFish extend AbstractSchoolingFish, so native schooling coverage is exactly minecraft:cod/salmon/tropical_fish (Pufferfish extends AbstractFish, NOT AbstractSchoolingFish, so it is NOT a native target). NATIVE-COVERED entries in water_prey: squid, glow_squid, mimic_octopus, cod, salmon, tropical_fish. DATA-ONLY real-life additions (no native goal targets them): minecraft:pufferfish, alexsmobs:catfish, alexsmobs:blobfish, alexsmobs:flying_fish, alexsmobs:cosmic_cod, naturalist:bass, alexsmobs:lobster (crustacean), alexsmobs:devils_hole_pupfish, alexsmobs:triops (crustacean), alexsmobs:comb_jelly, minecraft:tadpole — all small/defenseless fish, cephalopods and crustaceans a hammerhead would realistically take. alexsmobs:catfish is a RECIPROCATION of catfish_small/medium/large.json all listing alexsmobs:hammerhead_shark in their fears. Used water_prey (not small_prey/large_prey) because those two are documented LAND-hunting fields and the hammerhead is 100% aquatic — same convention as the catfish trio. alexsmobs:giant_squid deliberately excluded (far too large — that is cachalot-whale prey, not shark prey); other sharks (alexsmobs:frilled_shark) excluded and placed in neutral (fellow predator, real hammerheads eat smaller sharks but the deep-sea frilled shark barely overlaps its column).",
+    "fears_note": "NATIVE AvoidEntityGoal<Guardian>(r8) in registerGoals (source-verified) makes the hammerhead flee minecraft:guardian AND minecraft:elder_guardian, since ElderGuardian extends Guardian and AvoidEntityGoal matches subclasses — both listed here. alexsmobs:orca added as the one real-life apex that outranks it: orca is a genuine predator of hammerheads in nature, but this is REAL-LIFE-modeled, NOT native — alexsmobs:orca's ORCA_TARGETS tag (orca_targets.json, source-verified) lists only moose/seal/polar_bear/turtle/drowned/guardian/elder_guardian and does NOT include hammerhead_shark, so the orca will not actually hunt it in-game today. Kept lean per house convention (no dumping every larger sea mob).",
+    "young_threats_note": "Empty — hammerhead shark has no offspring/parental-defense mechanic (WaterAnimal, no breeding goal, no baby state used defensively).",
+    "neutral_note": "Own id first per convention. minecraft:creeper + minecraft:enderman added under the 'predator that refuses to pick fights' convention — especially apt here because the native INJURED_PREDICATE goal will otherwise lock onto ANY wounded living entity indiscriminately. alexsmobs:frilled_shark listed as a fellow shark it neither hunts nor flees (habitat-separated deep-sea predator).",
+    "consumer_status": "DATA ONLY — no BuildingBridges goal consumes hammerhead_shark.json yet (same status as rhinoceros.json). There is also NO hardcoded per-species prey mixin for the hammerhead shark in src/main/java/.../buildingbridges/mixin/compat/ (verified against the provided mixin roster — sharks are absent). Its entire in-game behaviour today is AM-native (EntityHammerheadShark.registerGoals), untouched by this repo.",
+    "native_audit": "Read EntityHammerheadShark.java in full (registerGoals, bakeAttributes MAX_HEALTH 30 / ATTACK 5, canHammerheadSharkSpawn), EntityOrca.java (registerGoals + ORCA_TARGETS predicate) and data/alexsmobs/tags/entity_types/orca_targets.json + mimic_octopus_fears.json (which independently confirms hammerhead as a fear-tier predator). Squid->GlowSquid and AbstractSchoolingFish->{Cod,Salmon,TropicalFish} class relationships are vanilla-verified from memory of the 1.20.1 class hierarchy.",
+    "tag_approval_2026_07_10": "Added wounded_prey (health_fraction 0.5, range 50 — native INJURED_PREDICATE parity: any living entity at or below half health within r50) per the user-greenlit 2026-07-10 tag proposals."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "entity_type": "alexsmobs:crow",
+  "small_prey": [
+    "naturalist:caterpillar",
+    "naturalist:butterfly",
+    "naturalist:snail",
+    "naturalist:dragonfly",
+    "naturalist:firefly",
+    "alexsmobs:cockroach",
+    "alexsmobs:banana_slug",
+    "alexsmobs:leafcutter_ant",
+    "minecraft:silverfish",
+    "alexsmobs:jerboa",
+    "minecraft:frog",
+    "alexsmobs:rain_frog",
+    "naturalist:lizard"
+  ],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:crow",
+    "twilightforest:raven",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "alexsmobs:bald_eagle",
+    "minecraft:fox",
+    "minecraft:cat",
+    "minecraft:ocelot",
+    "alexsmobs:caiman"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:sweet_berry_bush"
+    ],
+    "tags": [
+      "minecraft:crops"
+    ],
+    "animation": "eat",
+    "consume_behavior": "break_and_drop",
+    "cooldown_ticks": 300,
+    "heal_amount": 1
+  },
+  "mobbing_targets": [
+    "alexsmobs:bald_eagle",
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake",
+    "minecraft:cat",
+    "minecraft:fox"
+  ],
+  "doc": {
+    "habitat": "open land / farmland / edge-of-forest — a flying but ground-foraging omnivore. AM spawns it in bright light (EntityCrow.canCrowSpawn checks isBrightEnoughToSpawn); no collision twin exists (Naturalist has no crow), so it is a single-mod species, not a canonical/suppressed pair.",
+    "diet": "highly intelligent omnivore/scavenger: insects, slugs/snails, small amphibians and lizards, tiny rodents, carrion, eggs, seeds, berries and standing grain. small_prey here is the invertebrate + tiny-vertebrate half of that diet; the grain/berry half is expressed via herbivore_food_targets.",
+    "native_audit": "Read reference EntityCrow.java: extends TamableAnimal implements ITargetsDroppedItems. registerGoals() has NO prey targetSelector — targetSelector holds only AITargetItems (dropped-item pickup), OwnerHurtByTargetGoal, OwnerHurtTargetGoal, and HurtByTargetGoal(Player). CrowAIMelee is a plain target-agnostic peck goal (ATTACK_DAMAGE 1.0, MAX_HEALTH 8.0) used only once something else assigns a target. Wild crows are timid: AIScatter flees the #alexsmobs:scatters_crows entity tag (verified = #alexsmobs:neutral_land_animals) plus any non-creative player, and AIAvoidPumpkins flees the #alexsmobs:crow_fears block tag (verified = carved_pumpkin, jack_o_lantern — the scarecrow mechanic). CrowAICircleCrops merely circles crops, it does not consume them.",
+    "prey_notes": "DATA ONLY — no EcosystemLoader goal reads small_prey for the crow. The only real hunting a crow does is the pre-existing hardcoded AlexsMobsCrowPreyMixin, which adds NearestAttackableTargetGoal vs naturalist:caterpillar (targetSelector 4) and naturalist:butterfly (targetSelector 5), gated on !isOrderedToSit — both are re-listed in small_prey above so the data superset documents them, but that mixin is not EcosystemLoader-driven and is left untouched. The remaining small_prey entries (snail/dragonfly/firefly/cockroach/banana_slug/leafcutter_ant/silverfish/jerboa/frog/rain_frog/lizard) model the fuller real-crow insect-and-small-vertebrate diet and would be picked up by a future generic crow forage goal.",
+    "large_prey_note": "empty — a lone crow is a scavenger, not a hunter of large land prey. Its famous group anti-predator response (mobbing raptors/snakes/cats) is harassment, not predation, and is now expressed first-class by the mobbing_targets field rather than being forced into prey/threat/fear data.",
+    "young_threats_note": "empty — crows are colonial nest-mobbers rather than lone parent-defenders, so the mobbing behaviour lives in the first-class mobbing_targets field, not here. No native crow calf-defense goal exists.",
+    "neutral_note": "own id first (alexsmobs:crow) per house convention; twilightforest:raven added as the one fellow corvid ally. alexsmobs:elephant + naturalist:elephant and alexsmobs:rhinoceros + naturalist:rhino are the reciprocation of elephant.json/rhinoceros.json which already list alexsmobs:crow in THEIR neutral (both pairs listed with their suppressed twins per convention 3). minecraft:creeper + minecraft:enderman added because the crow is a (weak) hunter — the 'refuses to pick fights with' convention, matching bear.json / rattlesnake.json.",
+    "fears_note": "the crow's true predators that outmatch it: alexsmobs:bald_eagle (the one aerial raptor that outflies a crow — source-verified as an active bird hunter via its own AlexsMobsBaldEaglePreyMixin), and the ground ambushers minecraft:fox / minecraft:cat / minecraft:ocelot that snatch a ground-foraging crow. alexsmobs:caiman is the reciprocation of caiman.json, which lists alexsmobs:crow in its own small_prey (verified) — a crow scavenging at a waterline is caiman prey, so the crow flees it. Deliberately NOT feared: snakes and other mesopredators — real crows MOB (harass) those rather than flee, which is why they sit in the first-class mobbing_targets field, not here. cat/fox appear in BOTH lists deliberately: a lone ground-foraging crow flees them (fears), a flock harasses them (mobbing_targets).",
+    "herbivore_food_notes": "DATA ONLY — no crow foraging goal consumes herbivore_food_targets yet (rhinoceros.json precedent). Models the crow's crop-raiding / berry-eating half: #minecraft:crops (grain/root crops — immature CropBlocks are never matched by the loader) and sweet_berry_bush, with consume_behavior 'break_and_drop' chosen deliberately because it drops the food into the mob's own item-eating pipeline — and EntityCrow already IS that pipeline (ITargetsDroppedItems / onGetItem / AITargetItems / heldItemTime heal-on-eat), so a future consumer wires in cleanly. Small body → heal 1.0, cooldown 300t.",
+    "consumer_status": "DATA ONLY — no EcosystemLoader-driven goal consumes this profile. The only live crow hunting is the hardcoded (non-EcosystemLoader) AlexsMobsCrowPreyMixin (Caterpillar + Butterfly), left untouched — same 'document the hardcoded mixin, add no consumer' posture as blue_jay.json. LB-07 (2026-08-27) added a second hardcoded, non-EcosystemLoader-driven behaviour on this same entity: AMCrowCorpseGoal (compat/alexsmobs/), wired at goalSelector priority 6 by WhatRemainsCrowCorpseEvents, notices a nearby whatremains corpse and steals one crow-edible item from it (attract-only, never spawns a crow) before fleeing. It is orthogonal to this ecosystem profile — it reads none of this document's fields (not small_prey, not herbivore_food_targets), acquires its own corpse target independently, and changes nothing about whether or how this profile's prey/threat/fear/mobbing data is consumed.",
+    "breeding_food": "native: minecraft:pumpkin_seeds (#alexsmobs:crow_breedables, tame crows only per EntityCrow.isFood). Tameable/heal foods: #alexsmobs:crow_tameables = pumpkin_seeds (throw to tame, 1-in-3 setTame roll in tick()), #alexsmobs:crow_foodstuffs = #forge:eggs + sugar + #forge:seeds (heal-on-hold). All native, unchanged.",
+    "tag_approval_2026_07_10": "Added mobbing_targets (bald_eagle, the three Naturalist snakes + suppressed alexsmobs:rattlesnake twin, cat, fox) — corvid flock harassment that is neither prey, threat, nor fear — per the user-greenlit 2026-07-10 tag proposals."
+  }
+}

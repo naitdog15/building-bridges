@@ -1,0 +1,17 @@
+{
+  "entity_type": "minecraft:cow",
+  "fears": [
+    "alexsmobs:snow_leopard",
+    "alexsmobs:tiger",
+    "naturalist:bear",
+    "naturalist:lion"
+  ],
+  "neutral": [
+    "minecraft:cow"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "Pastoral herbivore; flees the four apex predators whose specs list cow as large_prey.",
+    "design_note": "4 apex-predator large_prey entries, all unconditional. bison/hippo/moose treat cow as neutral (kin-tier herbivore camaraderie), correctly excluded from fears."
+  }
+}

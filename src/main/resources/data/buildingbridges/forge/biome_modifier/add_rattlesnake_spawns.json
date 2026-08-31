@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#naturalist:has_rattlesnake",
+  "spawners": [
+    {
+      "type": "naturalist:rattlesnake",
+      "weight": 10,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

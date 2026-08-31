@@ -1,0 +1,27 @@
+{
+  "entity_type": "alexsmobs:comb_jelly",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:comb_jelly"
+  ],
+  "fears": [
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "alexsmobs:mimic_octopus"
+  ],
+  "doc": {
+    "habitat": "dark deeper water — spawns in water where it is water-above and dim (light <= 4, day-time band 0.27-0.8, EntityCombJelly.canCombJellySpawn / isLightLevelOk), source-verified. WaterAnimal, MobType.WATER, drifts by pulsing; 6 HP, no gravity while submerged.",
+    "diet": "passive plankton/zooplankton feeder in real life. water_prey is EMPTY and intentionally so: real comb jellies eat microscopic plankton and larvae for which there is no in-game entity or food block, so the diet is doc-noted as a gap rather than faked. Empty (not omitted) water_prey marks it as an aquatic mob that hunts nothing.",
+    "prey_notes": "source-verified that EntityCombJelly has NO registerGoals override at all — it has zero AI goals (no target, no flee, no hurt-retaliation). All motion is procedural drift in tick(). It is the definition of a mindless drifter: hunts nothing, defends nothing, flees nothing natively.",
+    "fears_note": "comb jelly is prey-of-everything in principle, but per convention this lists only its genuine in-game predators rather than dumping every fish. REQUIRED reciprocations (already referenced as prey): alexsmobs:catfish + suppressed twin naturalist:catfish — catfish_small.json / catfish_medium.json / catfish_large.json all list alexsmobs:comb_jelly in water_prey (consumed by AMCatfishBridgeMixin's hunt goal). New link: alexsmobs:mimic_octopus (mimic_octopus.json.water_prey lists comb_jelly — octopuses do take gelatinous prey). Because the native mob has no flee goal, this fears list is PURE DOCUMENTATION — nothing reads it to make the jelly react, and no consumer exists. Broader realistic gelatinous-feeders (sea turtles, sunfish) were not added: minecraft:turtle is fully passive with no hunt goal, and no in-game mob honestly targets comb jelly beyond the catfish trio and this file's octopus link.",
+    "threats_note": "empty — no aggression whatsoever.",
+    "young_threats_note": "empty — no parental-care mechanic; variant/scale randomised on spawn, no offspring defense.",
+    "neutral_note": "own id only. Not a predator, so the creeper/enderman convention does not apply.",
+    "native_audit": "Read EntityCombJelly.java in full: no registerGoals method (WaterAnimal defaults, none added), procedural drift movement in tick(), Bucketable, getHurtSound/getDeathSound only. Confirmed the total absence of combat/flee/target AI. Cross-checked catfish_small/medium/large.json for the reciprocal water_prey references.",
+    "consumer_status": "DATA ONLY — no BuildingBridges goal consumes this file yet (rhinoceros.json precedent). The catfish trio hunts comb jelly through AMCatfishBridgeMixin driven by the CATFISH profiles' own water_prey, not through this file. There is no hardcoded per-species BuildingBridges prey mixin for the comb jelly (absent from the mixin/compat roster)."
+  }
+}

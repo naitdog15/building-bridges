@@ -1,0 +1,465 @@
+package com.temog.notminelegacy.buildingbridges;
+
+import com.mojang.logging.LogUtils;
+import com.temog.notminelegacy.buildingbridges.client.VariantCombinerHelper;
+import com.temog.notminelegacy.buildingbridges.client.VariantSoundRegistry;
+import com.temog.notminelegacy.buildingbridges.compat.FireflyBridgeCompat;
+import com.temog.notminelegacy.buildingbridges.collision.CollisionLoader;
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
+import com.temog.notminelegacy.buildingbridges.events.CollisionBridgeHandler;
+import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachSpiderEventHandler;
+import com.temog.notminelegacy.buildingbridges.events.AMRhinocerosChargeEvents;
+import com.temog.notminelegacy.buildingbridges.events.AMRhinocerosCalfHurtEvents;
+import com.temog.notminelegacy.buildingbridges.events.AMRhinocerosTargetGuardEvents;
+import com.temog.notminelegacy.buildingbridges.events.AMElephantCalfHurtEvents;
+import com.temog.notminelegacy.buildingbridges.events.AlexsMobsFrogPredationEvents;
+import com.temog.notminelegacy.buildingbridges.events.WhatRemainsFlyCorpseEvents;
+import com.temog.notminelegacy.buildingbridges.events.NaturalistVultureCorpseEvents;
+import com.temog.notminelegacy.buildingbridges.events.AMSoulVultureCorpseEvents;
+import com.temog.notminelegacy.buildingbridges.events.WhatRemainsCrowCorpseEvents;
+import com.temog.notminelegacy.buildingbridges.events.NaturalistBearCubDeathEvents;
+import com.temog.notminelegacy.buildingbridges.events.NaturalistBearHurtEvents;
+import com.temog.notminelegacy.buildingbridges.events.NaturalistBearGrizzlyOverrideHandler;
+import com.temog.notminelegacy.buildingbridges.command.BuildingBridgesCommands;
+import com.temog.notminelegacy.buildingbridges.events.NaturalistBearMountedAttackEvents;
+import com.temog.notminelegacy.buildingbridges.events.NaturalistBearStandoffEvents;
+import com.temog.notminelegacy.buildingbridges.events.NaturalistPredationEvents;
+import com.temog.notminelegacy.buildingbridges.events.NaturalistEcosystemBehaviorEvents;
+import com.temog.notminelegacy.buildingbridges.events.AMEcosystemBehaviorEvents;
+import com.temog.notminelegacy.buildingbridges.events.VanillaEcosystemBehaviorEvents;
+import com.temog.notminelegacy.buildingbridges.events.EcosystemDefenseEvents;
+import com.temog.notminelegacy.buildingbridges.compat.chestvariants.ChestVariantBridge;
+import com.temog.notminelegacy.buildingbridges.compat.lso.LsoBridge;
+// Importing LsoIntegration here is safe even when LSO is absent: an import alone never
+// classloads a class, only executing code that references it does. Every reference to
+// LsoIntegration below sits behind a ModList.isLoaded("legendarysurvivaloverhaul") gate at the
+// call site, so the class is only ever classloaded when LSO is actually present.
+import com.temog.notminelegacy.buildingbridges.compat.lso.LsoIntegration;
+import com.temog.notminelegacy.buildingbridges.compat.particleeffects.ParticleEffectsBridge;
+import com.temog.notminelegacy.buildingbridges.compat.quark.QuarkPickarangSoundBridge;
+import com.temog.notminelegacy.buildingbridges.compat.quark.QuarkPickarangWhooshEvents;
+import com.temog.notminelegacy.buildingbridges.compat.quark.QuarkPickarangChargeEvents;
+import com.temog.notminelegacy.buildingbridges.compat.quark.QuarkPickarangFlightEvents;
+import com.temog.notminelegacy.buildingbridges.client.QuarkPickarangInputHandler;
+import com.temog.notminelegacy.buildingbridges.client.QuarkPickarangChargeOverlay;
+import com.temog.notminelegacy.buildingbridges.compat.taxtg.TaxTreeNaturalizer;
+import com.temog.notminelegacy.buildingbridges.events.VariantChestEvents;
+import com.temog.notminelegacy.buildingbridges.events.EntityEffectVisualSyncTracker;
+import com.temog.notminelegacy.buildingbridges.network.BuildingBridgesNetwork;
+import com.temog.notminelegacy.buildingbridges.config.BearConfig;
+import com.temog.notminelegacy.buildingbridges.config.CockroachConfig;
+import com.temog.notminelegacy.buildingbridges.config.CrowConfig;
+import com.temog.notminelegacy.buildingbridges.config.FireflyConfig;
+import com.temog.notminelegacy.buildingbridges.config.FlyConfig;
+import com.temog.notminelegacy.buildingbridges.config.LsoBridgeConfig;
+import com.temog.notminelegacy.buildingbridges.config.ShibaArmorConfig;
+import com.temog.notminelegacy.buildingbridges.config.TaxTreeGiantCompatConfig;
+import com.temog.notminelegacy.buildingbridges.config.VultureConfig;
+import com.temog.notminelegacy.buildingbridges.crafting.MobJarIngredient;
+import com.temog.notminelegacy.buildingbridges.crafting.SilverfishJarIngredient;
+import com.temog.notminelegacy.buildingbridges.registry.BuildingBridgesBlocks;
+import com.temog.notminelegacy.buildingbridges.registry.BuildingBridgesFeatures;
+import com.temog.notminelegacy.buildingbridges.registry.BuildingBridgesParticles;
+import com.temog.notminelegacy.buildingbridges.registry.BuildingBridgesPOI;
+import com.temog.notminelegacy.compat.AnimalVariantBridge;
+
+import com.temog.notminelegacy.buildingbridges.compat.naturalist.NaturalistBearDevourHoneyGoal;
+import net.minecraft.world.item.Item;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.PathPackResources;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.crafting.CraftingHelper;
+import net.minecraftforge.event.AddPackFindersEvent;
+import net.minecraftforge.event.AddReloadListenerEvent;
+import net.minecraftforge.event.TagsUpdatedEvent;
+import net.minecraftforge.event.entity.item.ItemTossEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.nio.file.Path;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import org.slf4j.Logger;
+
+/**
+ * Bridge module for cross-mod integrations that do not belong to a single
+ * content jar.
+ */
+@Mod(BuildingBridges.MODID)
+public class BuildingBridges {
+
+    public static final String MODID = "buildingbridges";
+    private static final Logger LOGGER = LogUtils.getLogger();
+
+    @SuppressWarnings("removal")
+    public BuildingBridges() {
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+
+        VariantSoundRegistry.register(modEventBus);
+        BuildingBridgesBlocks.register(modEventBus);
+        BuildingBridgesFeatures.register(modEventBus);
+        BuildingBridgesPOI.register(modEventBus);
+        BuildingBridgesParticles.register(modEventBus);
+        BuildingBridgesNetwork.register();
+        AnimalVariantBridge.register(VariantCombinerHelper::forceRitualVariant);
+
+        modEventBus.addListener(this::onCommonSetup);
+        modEventBus.addListener(BuildingBridges::onAddPackFinders);
+        MinecraftForge.EVENT_BUS.addListener(BuildingBridges::onAddReloadListeners);
+        MinecraftForge.EVENT_BUS.addListener(BuildingBridges::onTagsUpdated);
+
+        // All BuildingBridges configs live under config/buildingbridges/ and are named after
+        // the mods each one bridges (joined by "-&-", in alphabetical mod order so files sharing
+        // a mod-set sort together) followed by the feature, e.g. "alex-mobs-&-naturalist-bears.toml"
+        // and "alex-mobs-&-naturalist-cockroaches.toml". One file per feature keeps each spec small
+        // and self-describing. Layout has no runtime cost: configs are parsed once at load, then
+        // served from memory. Forge auto-creates the subfolder on first run (as Quark does for
+        // config/quark/). When a new feature bridges the same mods as an existing file, add it as
+        // a new [section] inside that file rather than creating another.
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                BearConfig.SPEC, "buildingbridges/alex-mobs-&-naturalist-bears.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                ShibaArmorConfig.SPEC, "buildingbridges/quark-&-vanilla-backport-shiba-armor.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                CockroachConfig.SPEC, "buildingbridges/alex-mobs-&-naturalist-cockroaches.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                FireflyConfig.SPEC, "buildingbridges/naturalist-&-twilight-forest-&-particular-fireflies.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                VultureConfig.SPEC, "buildingbridges/alex-mobs-&-naturalist-vultures.toml");
+        // VultureConfig's cross-field invariant check must run AFTER the spec loads, never here.
+        // registerConfig() only declares the spec — the values behind it are not readable yet, so
+        // calling VultureConfig.validate() at this point threw "IllegalStateException: Cannot get
+        // config value before config is loaded" and failed mod loading outright. Listening on the
+        // ModConfigEvent parent type covers both Loading and Reloading, so a runtime TOML edit
+        // re-checks the invariants too; the listener itself filters on spec identity, since this
+        // bus fires for every config registered above.
+        modEventBus.addListener(VultureConfig::onConfigLoad);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                FlyConfig.SPEC, "buildingbridges/alex-mobs-&-what-remains-corpse-flies.toml");
+        // Same "never validate at registration time" trap as VultureConfig above -- FlyConfig's
+        // own validate()/onConfigLoad() javadoc documents the identical
+        // "IllegalStateException: Cannot get config value before config is loaded" crash for the
+        // same reason (registerConfig() only declares the spec; the backing values aren't
+        // readable until Forge actually loads it). Listening on the ModConfigEvent parent type
+        // again covers both Loading and Reloading, and onConfigLoad() itself filters on spec
+        // identity so it doesn't also fire (redundantly) for every other config on this bus.
+        modEventBus.addListener(FlyConfig::onConfigLoad);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                CrowConfig.SPEC, "buildingbridges/alex-mobs-&-what-remains-corpse-crows.toml");
+        // CrowConfig defines no cross-field invariant (see its class javadoc) and therefore has
+        // no validate()/onConfigLoad() pair to wire up here -- the same "only add the listener
+        // when there is actually something to enforce" precedent BearConfig, CockroachConfig and
+        // FireflyConfig already follow. Do not add a listener call for a method that doesn't
+        // exist.
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                TaxTreeGiantCompatConfig.SPEC, "buildingbridges/tax-tree-giant-&-quark-&-regions-unexplored-trees.toml");
+        modEventBus.addListener(TaxTreeNaturalizer::onConfigReloading);
+        // Fallback vehicle for "Legendary Survival Lite": if the LSO author rejects fork
+        // redistribution, the pack ships the official LSO jar plus this bridge instead. Single
+        // mod (no "-&-" pairing) — filename follows the same modname+feature shape as
+        // generated-effect-swirls.toml. See buildingbridges-lso-bridge.md.
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                LsoBridgeConfig.SPEC, "buildingbridges/legendarysurvivaloverhaul-advisories.toml");
+        if (ModList.get().isLoaded("quark") && ModList.get().isLoaded("vanillabackport")) {
+            ShibaWolfArmorHandler.register();
+            if (ModList.get().isLoaded("overdueoverhauls")) {
+                // This compat class hard-imports OO and is therefore touched only after the
+                // ModList gate. Its static registration is safe even under Forge's future-based
+                // parallel construction; MendingDistributor self-initializes its plain provider
+                // map before invokestatic enters the registration method and reads no OO config
+                // or constructor state during class initialization.
+                OverdueOverhaulsShibaMendingCompat.register();
+                LOGGER.debug("[BuildingBridges] Shiba wolf armor handler + OO Mending provider registered");
+                // Radius unification: OO present -> its own wolf_armor.mendingSearchRadius is the
+                // single source of truth for Shiba Mending radius too. BB's own
+                // ShibaArmorConfig.SHIBA_MENDING_SEARCH_RADIUS is fallback-only and not read here.
+                LOGGER.debug("[BuildingBridges] Shiba Mending radius in force: overdueoverhauls wolf_armor.mendingSearchRadius (OO present)");
+            } else {
+                ShibaMendingFallbackHandler.register();
+                LOGGER.debug("[BuildingBridges] Shiba wolf armor handler + standalone Mending fallback registered");
+                // Radius unification: OO absent -> there is no OO radius to defer to, so BB's own
+                // fallback-only key governs. See ShibaArmorConfig.SHIBA_MENDING_SEARCH_RADIUS.
+                LOGGER.debug("[BuildingBridges] Shiba Mending radius in force: buildingbridges shiba_armor.mendingSearchRadius (OO absent, fallback-only)");
+            }
+        }
+
+        // QuarkPickarang{Whoosh,Charge,Flight}Events all import remnantstars classes directly
+        // (RemnantStarsSounds / MagicBoomerangItem / EntityMagicBoomerang) to mirror the Magic
+        // Boomerang's sound, charge-throw and flight feel onto Quark's Pickarang — both quark
+        // AND remnantstars must be loaded or these handler classes fail to load on first use.
+        if (ModList.get().isLoaded("quark") && ModList.get().isLoaded("remnantstars")) {
+            QuarkPickarangWhooshEvents.register();
+            QuarkPickarangChargeEvents.register();
+            QuarkPickarangFlightEvents.register();
+            LOGGER.debug("[BuildingBridges] Quark Pickarang whoosh + charge-throw + flight-feel event handlers registered");
+        } else if (ModList.get().isLoaded("quark")) {
+            LOGGER.debug("[BuildingBridges] Quark present but remnantstars absent — Pickarang whoosh/charge/flight bridge skipped (handlers import Magic Boomerang classes)");
+        }
+
+        if (ModList.get().isLoaded("alexsmobs")) {
+            CockroachSpiderEventHandler.register();
+            AMRhinocerosChargeEvents.register();
+            AMRhinocerosCalfHurtEvents.register();
+            AMRhinocerosTargetGuardEvents.register();
+            AMElephantCalfHurtEvents.register();
+            AMEcosystemBehaviorEvents.register();
+            AlexsMobsFrogPredationEvents.register();
+            LOGGER.debug("[BuildingBridges] Alex's Mobs event handlers registered (cockroach, rhino charge, rhino calf hurt, rhino target guard, elephant calf hurt, ecosystem behaviors, frog fly hunt)");
+
+            // WhatRemainsFlyCorpseEvents imports whatremains classes directly (CorpseEntity,
+            // DecayStage) and wires AMFlyCorpseAttractionGoal (also a whatremains importer) onto
+            // every AM fly — split out of the block above so the rest of the AM handlers still
+            // register when whatremains is absent (e.g. a pack shipping BuildingBridges without
+            // the What Remains death-corpse module). AMSoulVultureCorpseEvents is the same shape
+            // (imports whatremains' CorpseEntity/DecayStage directly to wire AMSoulVultureCorpseGoal
+            // onto every alexsmobs:soul_vulture) so it shares this same naturalist-independent
+            // alexsmobs+whatremains gate rather than getting a second nested block.
+            // WhatRemainsCrowCorpseEvents (LB-07) is the same shape again — imports whatremains'
+            // CorpseEntity directly (via AMCrowCorpseGoal) to wire that single goal onto every
+            // alexsmobs:crow — so it registers from this same gate rather than a new ModList
+            // check: crows are Alex's-Mobs-owned, corpses whatremains-owned, exactly the pairing
+            // this block already exists for.
+            if (ModList.get().isLoaded("whatremains")) {
+                WhatRemainsFlyCorpseEvents.register();
+                AMSoulVultureCorpseEvents.register();
+                WhatRemainsCrowCorpseEvents.register();
+                LOGGER.debug("[BuildingBridges] What Remains corpse fly-attraction + soul vulture corpse-feeding + crow corpse-theft bridges registered");
+            } else {
+                LOGGER.debug("[BuildingBridges] Alex's Mobs present but whatremains absent — corpse fly-attraction + soul vulture corpse-feeding + crow corpse-theft bridges skipped");
+            }
+        }
+
+        CollisionBridgeHandler.register();
+        // Data-driven, mod-agnostic: reads EcosystemSpec sections by registry id only (no
+        // compile-time mod classes), so it registers unconditionally like the collision handler.
+        EcosystemDefenseEvents.register();
+        // Vanilla entity classes (net.minecraft.world.entity.*) are always on the classpath
+        // regardless of which compat mods are installed, so this also registers unconditionally
+        // — no ModList compat gate is needed, unlike the AM/Naturalist ecosystem behavior events.
+        VanillaEcosystemBehaviorEvents.register();
+        // Visible effect identity/ambience sync for ordinary mobs — server-side change detection
+        // is unconditional (see EntityEffectVisualSyncTracker's javadoc for why this must NOT be
+        // gated on the client-only particle_effects mod being loaded on the server).
+        EntityEffectVisualSyncTracker.register();
+
+        // Variant mounted-chest visual bridge (Quark / Ascended Quark / Twilight
+        // Forest chests on donkeys, mules and capybara_uam capybaras). Handlers are
+        // only registered when at least one chest-provider mod is present; the
+        // per-chain item mapping is gated again inside ChestVariantBridge.init().
+        if (ModList.get().isLoaded(ChestVariantBridge.QUARK_MODID)
+                || ModList.get().isLoaded(ChestVariantBridge.ASCENDED_QUARK_MODID)
+                || ModList.get().isLoaded(ChestVariantBridge.TWILIGHT_FOREST_MODID)) {
+            VariantChestEvents.register();
+            LOGGER.debug("[BuildingBridges] Variant chest event handlers registered");
+        }
+
+        if (ModList.get().isLoaded("naturalist")) {
+            NaturalistPredationEvents.register();
+            NaturalistEcosystemBehaviorEvents.register();
+            NaturalistBearCubDeathEvents.register();
+            NaturalistBearHurtEvents.register();
+            NaturalistBearMountedAttackEvents.register();
+            NaturalistBearStandoffEvents.register();
+            BuildingBridgesCommands.register();
+            MinecraftForge.EVENT_BUS.addListener(BuildingBridges::onHoneyToss);
+            LOGGER.debug("[BuildingBridges] Naturalist predation event handler registered");
+
+            // NaturalistBearGrizzlyOverrideHandler's bear-dust ritual shortcut imports remnantstars
+            // classes directly (StarwellBlockEntity, EntityFallingStar, RemnantStarsEntities,
+            // RitualState) — split out of the block above so the AM-parity-drops + fur-swap
+            // handlers still register when Remnant Stars is absent.
+            if (ModList.get().isLoaded("remnantstars")) {
+                NaturalistBearGrizzlyOverrideHandler.register();
+                LOGGER.debug("[BuildingBridges] Naturalist grizzly-override handler registered (AM-parity drops + Remnant Stars bear-dust ritual shortcut)");
+            } else {
+                LOGGER.debug("[BuildingBridges] Naturalist present but remnantstars absent — grizzly-override handler skipped (ritual shortcut needs Remnant Stars ritual classes)");
+            }
+
+            // NaturalistVultureCorpseEvents imports whatremains classes directly (CorpseEntity,
+            // DecayStage) to wire NaturalistVultureCorpseGoal onto every naturalist:vulture — split
+            // out of the block above so the rest of the Naturalist handlers still register when
+            // whatremains is absent (e.g. a pack shipping BuildingBridges without the What Remains
+            // death-corpse module).
+            if (ModList.get().isLoaded("whatremains")) {
+                NaturalistVultureCorpseEvents.register();
+                LOGGER.debug("[BuildingBridges] Naturalist vulture corpse-feeding bridge registered");
+            } else {
+                LOGGER.debug("[BuildingBridges] Naturalist present but whatremains absent — vulture corpse-feeding bridge skipped");
+            }
+        }
+
+        // Legendary Survival Overhaul (LSO) fallback bridge — temperature modifier
+        // DeferredRegister subscription must happen during mod construction (this constructor),
+        // not FMLCommonSetupEvent, matching every other DeferredRegister in this module. Gated
+        // here (not internally) so LsoIntegration is only ever classloaded when LSO is present.
+        if (ModList.get().isLoaded("legendarysurvivaloverhaul")) {
+            LsoIntegration.registerModifiers(modEventBus);
+            LOGGER.debug("[BuildingBridges] LSO temperature modifier DeferredRegister subscribed");
+        }
+
+        LOGGER.info("[BuildingBridges] Initialized — cross-mod bridge features active");
+        LOGGER.debug("[BuildingBridges] Firefly bridge status: {}; core={}, full={}",
+                FireflyBridgeCompat.describeLoadedFireflyMods(),
+                FireflyBridgeCompat.isCoreBlanketLinked(),
+                FireflyBridgeCompat.isFullAuditedBlanketLinked());
+    }
+
+    @SubscribeEvent
+    public static void onAddReloadListeners(AddReloadListenerEvent event) {
+        event.addListener(new EcosystemLoader());
+        event.addListener(new CollisionLoader());
+    }
+
+    // Tag honey items the moment a player Q-drops them so the bear can distinguish
+    // a deliberate player offering from a wild drop (mob loot, beehive spawn, chest, etc.).
+    // DevourHoneyGoal.pickUp() reads this tag; without it pickedUpByPlayer stays null → no taming.
+    private static void onHoneyToss(ItemTossEvent event) {
+        if (NaturalistBearDevourHoneyGoal.isHoneyItem(event.getEntity().getItem())) {
+            event.getEntity().getPersistentData()
+                .putUUID("bb_honey_dropper", event.getPlayer().getUUID());
+        }
+    }
+
+    private static void onTagsUpdated(TagsUpdatedEvent event) {
+        var registry = ForgeRegistries.ITEMS.tags();
+        if (registry == null) return;
+
+        Set<Item> honey = new HashSet<>();
+        Set<Item> food  = new HashSet<>();
+        Set<Item> berry = new HashSet<>();
+
+        registry.getTag(NaturalistBearDevourHoneyGoal.BEAR_HONEY_ITEMS).forEach(honey::add);
+        registry.getTag(NaturalistBearDevourHoneyGoal.BEAR_FOOD_ITEMS).forEach(food::add);
+        registry.getTag(NaturalistBearDevourHoneyGoal.BEAR_BERRY_ITEMS).forEach(berry::add);
+
+        boolean anyDupe = false;
+
+        for (Item item : honey) {
+            var key = ForgeRegistries.ITEMS.getKey(item);
+            if (food.contains(item)) {
+                LOGGER.warn("[BuildingBridges] Bear tag DUPLICATE: {} is in bear_honey_items AND bear_food_items — priority is HONEY; remove it from bear_food_items", key);
+                anyDupe = true;
+            }
+            if (berry.contains(item)) {
+                LOGGER.warn("[BuildingBridges] Bear tag DUPLICATE: {} is in bear_honey_items AND bear_berry_items — priority is HONEY; remove it from bear_berry_items", key);
+                anyDupe = true;
+            }
+        }
+
+        for (Item item : food) {
+            if (berry.contains(item)) {
+                var key = ForgeRegistries.ITEMS.getKey(item);
+                LOGGER.warn("[BuildingBridges] Bear tag DUPLICATE: {} is in bear_food_items AND bear_berry_items — priority is FOOD; remove it from bear_berry_items", key);
+                anyDupe = true;
+            }
+        }
+
+        if (anyDupe) {
+            LOGGER.warn("[BuildingBridges] Fix the duplicates above — bears process honey > food > berry in order, so duplicates will only trigger the highest-priority behaviour");
+        } else {
+            LOGGER.debug("[BuildingBridges] Bear item tag check passed — no duplicates across honey / food / berry tags");
+        }
+    }
+
+    private static void onAddPackFinders(AddPackFindersEvent event) {
+        if (event.getPackType() != PackType.CLIENT_RESOURCES) return;
+        Path path = ModList.get().getModFileById(MODID).getFile()
+                .findResource("META-INF", "resourcepacks", "buildingbridges_overrides");
+        Pack pack = Pack.readMetaAndCreate(
+                "buildingbridges:overrides",
+                Component.literal("BuildingBridges Overrides"),
+                true,
+                id -> new PathPackResources(id, path, true),
+                PackType.CLIENT_RESOURCES,
+                Pack.Position.TOP,
+                PackSource.BUILT_IN);
+        if (pack != null) event.addRepositorySource(consumer -> consumer.accept(pack));
+    }
+
+    private void onCommonSetup(FMLCommonSetupEvent event) {
+        // Custom crafting ingredient that matches a Supplementaries jar containing a silverfish.
+        // Must be registered before datapack recipes are parsed (common setup runs first).
+        event.enqueueWork(() -> {
+            CraftingHelper.register(SilverfishJarIngredient.ID, SilverfishJarIngredient.Serializer.INSTANCE);
+            CraftingHelper.register(MobJarIngredient.ID, MobJarIngredient.Serializer.INSTANCE);
+            LOGGER.info("[BuildingBridges] Registered custom crafting ingredients: {}, {}", SilverfishJarIngredient.ID, MobJarIngredient.ID);
+            // After registries freeze so per-item existence checks are reliable.
+            ChestVariantBridge.init();
+            // Particle Effects (particle_effects) presence-detection bridge — no registry
+            // access needed, but initialised from the same lifecycle point as the other
+            // compat bridges for consistency.
+            ParticleEffectsBridge.init();
+            // Legendary Survival Overhaul (LSO) fallback bridge — presence detection + startup
+            // advisories only, no gameplay behavior. Same lifecycle point as the other compat
+            // bridges above; internally a no-op when legendarysurvivaloverhaul isn't loaded.
+            LsoBridge.init();
+            // LsoIntegration owns everything that needs a real LSO class reference (see its
+            // javadoc). Gated HERE at the call site, not internally — the whole point is that
+            // LsoIntegration must never be classloaded when LSO is absent.
+            if (ModList.get().isLoaded("legendarysurvivaloverhaul")) {
+                LsoIntegration.init();
+            }
+            // Quark Pickarang <-> Magic Boomerang sound bridge — populates RemnantStars'
+            // sound-override map once registries are frozen, so RegistryObject<SoundEvent>.get()
+            // is safe. Gated HERE rather than relying on the bridge's own internal check: the
+            // class body references both RemnantStarsSounds and Quark's QuarkSounds, and per
+            // CLAUDE.md's inter-module dependency rule a gate only protects when it keeps the
+            // importing class from loading at all — an internal self-gate still loads it. (The
+            // bridge keeps its internal checks too, as belt-and-braces for any other caller.)
+            if (ModList.get().isLoaded("quark") && ModList.get().isLoaded("remnantstars")) {
+                QuarkPickarangSoundBridge.init();
+            }
+        });
+    }
+
+    /**
+     * Client-only registration for the Quark Pickarang charge-throw feature. Kept separate from
+     * the common {@link QuarkPickarangChargeEvents} registration above (and from
+     * {@link com.temog.notminelegacy.buildingbridges.client.BuildingBridgesClientEvents}, which
+     * has no compile-time Quark dependency) because {@link QuarkPickarangInputHandler} and
+     * {@link QuarkPickarangChargeOverlay} both directly reference Quark's {@code PickarangItem} —
+     * that reference must never be resolved on a dedicated server (client-only classes) nor when
+     * Quark isn't loaded, so this class is gated on {@code Dist.CLIENT} the same way every other
+     * client-only handler in this module is, with an additional {@code ModList} check inside each
+     * handler before touching anything Quark-specific.
+     */
+    @Mod.EventBusSubscriber(modid = MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+    public static class QuarkPickarangClientEvents {
+
+        @SubscribeEvent
+        public static void onClientSetup(FMLClientSetupEvent event) {
+            if (ModList.get().isLoaded("quark")) {
+                QuarkPickarangInputHandler.register();
+                LOGGER.debug("[BuildingBridges] Quark Pickarang charge LMB-cancel handler registered");
+            }
+        }
+
+        @SubscribeEvent
+        public static void onRegisterGuiOverlays(RegisterGuiOverlaysEvent event) {
+            // Unlike QuarkPickarangInputHandler above, QuarkPickarangChargeOverlay imports
+            // remnantstars' MagicBoomerangItem directly (reuses its public charge-quality zone
+            // constants so both weapons' HUD bars match) — requires remnantstars too.
+            if (ModList.get().isLoaded("quark") && ModList.get().isLoaded("remnantstars")) {
+                QuarkPickarangChargeOverlay.registerOverlay(event);
+                LOGGER.debug("[BuildingBridges] Quark Pickarang charge HUD overlay registered");
+            } else if (ModList.get().isLoaded("quark")) {
+                LOGGER.debug("[BuildingBridges] Quark present but remnantstars absent — Pickarang charge HUD overlay skipped");
+            }
+        }
+    }
+}

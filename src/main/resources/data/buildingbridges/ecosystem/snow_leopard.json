@@ -1,0 +1,73 @@
+{
+  "entity_type": "alexsmobs:snow_leopard",
+  "small_prey": [
+    "minecraft:rabbit",
+    "minecraft:chicken",
+    "minecraft:parrot",
+    "minecraft:sheep",
+    "minecraft:goat",
+    "minecraft:pig",
+    "alexsmobs:jerboa",
+    "alexsmobs:crow",
+    "alexsmobs:capuchin_monkey",
+    "alexsmobs:gelada_monkey",
+    "twilightforest:squirrel",
+    "twilightforest:tiny_bird",
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake"
+  ],
+  "large_prey": [
+    "minecraft:cow",
+    "minecraft:mooshroom",
+    "minecraft:horse",
+    "minecraft:donkey",
+    "minecraft:mule",
+    "minecraft:llama",
+    "minecraft:trader_llama",
+    "minecraft:camel",
+    "twilightforest:bighorn_sheep",
+    "naturalist:deer",
+    "twilightforest:deer",
+    "naturalist:boar",
+    "twilightforest:boar",
+    "naturalist:moose",
+    "alexsmobs:moose",
+    "alexsmobs:caiman",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino"
+  ],
+  "threats": [],
+  "young_threats": [
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear",
+    "minecraft:polar_bear",
+    "alexsmobs:dropbear",
+    "alexsmobs:bald_eagle",
+    "naturalist:vulture",
+    "alexsmobs:tiger",
+    "naturalist:lion"
+  ],
+  "neutral": [
+    "alexsmobs:snow_leopard",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [],
+  "doc": {
+    "habitat": "solitary mountain / high-alpine stalker. Native audit (EntitySnowLeopard.java, read this session): canSnowLeopardSpawn requires the block below to be in alexsmobs:snow_leopard_spawns AND raw brightness > 8; snow_leopard_spawns.json = [#minecraft:base_stone_overworld, minecraft:dirt, minecraft:grass_block] — i.e. exposed mountain rock/ground. maxUpStep 2 (climbs ledges), no fall damage (causeFallDamage false), SL_SNEAKING stalk + TACKLING pounce kit, all native and untouched.",
+    "diet": "obligate carnivore. Native audit: targetSelector priority 2 = NearestAttackableTargetGoal over the alexsmobs:snow_leopard_targets tag; snow_leopard_targets.json = [cow, chicken, donkey, horse, llama, mule, parrot, pig, rabbit, sheep, goat, trader_llama, capuchin_monkey, crow, gelada_monkey, caiman]. isFood = snow_leopard_breedables (moose_ribs + cooked_moose_ribs, verified). ITargetsDroppedItems: picks up dropped meat to heal (canTargetItem/onGetItem).",
+    "prey_notes": "small_prey = the snow leopard's real staple of small/mid mountain game — the defensive-tag members sheep/goat (bharal/argali analogs, its defining prey per the guild note), pig, rabbit, chicken, parrot, jerboa, crow, and the two monkeys — plus twilightforest:squirrel/tiny_bird (marmot/pika/pheasant analogs) and the four snake variants (reciprocates the snake trio + suppressed alexsmobs:rattlesnake listing alexsmobs:snow_leopard in fears). goat/sheep placed in small_prey (not large) because they are the always-hunted core diet, not a boldness-gated catch. large_prey = the substantial catches: the big tag ungulates (cow/horse/llama/mule/trader_llama), native-tag caiman, the forest ungulates the hardcoded AlexsMobsSnowLeopardPreyMixin injects (Nat Deer/Boar/Moose + AM Moose, verified by reading the mixin), twilightforest:bighorn_sheep (the archetypal wild mountain ram — a bold catch) and minecraft:camel (high-altitude ungulate).",
+    "habitat_tension_note": "alexsmobs:elephant/naturalist:elephant + alexsmobs:rhinoceros/naturalist:rhino are listed in large_prey ONLY to reciprocate elephant.json/rhinoceros.json young_threats (both already list alexsmobs:snow_leopard, reusing the shared savanna calf-predator roster verbatim per house convention 5). Honesty note (convention 6): a real snow leopard is a high-alpine specialist and would essentially never meet a savanna elephant/rhino calf — this relationship exists only where mountain and savanna biomes abut, and is doc-only since nothing consumes it.",
+    "young_threats_note": "a solitary mother defends cubs against wolves/maned-wolf packs, bears (incl. minecraft:polar_bear for cold-biome overlap, and suppressed alexsmobs:grizzly_bear per the twin rule), dropbear, alexsmobs:bald_eagle (raptors snatch snow-leopard cubs in reality), vulture scavengers, and the two rival big cats tiger + lion. Own id excluded (must live in neutral, convention 4).",
+    "neutral_note": "own id first; minecraft:creeper + minecraft:enderman per the predator no-bite convention. No wild ally to list — snow leopards are strictly solitary.",
+    "fears_note": "empty. Native audit: EntitySnowLeopard registers NO AvoidEntityGoal — despite being the smallest of the three cats (30 HP) it has no coded flee; kept faithful to native rather than inventing a shy-cat flee list.",
+    "consumer_status": "DATA ONLY — no BuildingBridges goal consumes this file for the snow leopard yet. Live hunting is the native snow_leopard_targets tag goal + the HARDCODED AlexsMobsSnowLeopardPreyMixin (Nat Deer/Boar/Moose + AM Moose targetSelector goals); both untouched and NOT EcosystemLoader-driven (blue_jay.json precedent).",
+    "native_audit": "Read this session: EntitySnowLeopard.java (registerGoals snow_leopard_targets goal, isFood, canTargetItem/onGetItem heal, spawn rule, sneak/tackle kit), alexsmobs:tags/entity_types/snow_leopard_targets.json, alexsmobs:tags/blocks/snow_leopard_spawns.json, alexsmobs:tags/items/snow_leopard_breedables.json, and repo mixin AlexsMobsSnowLeopardPreyMixin.java."
+  }
+}

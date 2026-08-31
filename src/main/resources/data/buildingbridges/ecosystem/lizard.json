@@ -1,0 +1,45 @@
+{
+  "entity_type": "naturalist:lizard",
+  "small_prey": [
+    "alexsmobs:fly",
+    "alexsmobs:cockroach",
+    "minecraft:silverfish",
+    "naturalist:caterpillar",
+    "naturalist:dragonfly",
+    "naturalist:firefly",
+    "naturalist:butterfly"
+  ],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "naturalist:lizard"
+  ],
+  "fears": [
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:roadrunner",
+    "naturalist:vulture",
+    "alexsmobs:crow",
+    "alexsmobs:bald_eagle",
+    "alexsmobs:shoebill",
+    "alexsmobs:raccoon",
+    "alexsmobs:maned_wolf",
+    "minecraft:fox",
+    "minecraft:ocelot",
+    "minecraft:cat"
+  ],
+  "doc": {
+    "habitat": "Naturalist Lizard.finalizeSpawn keys variant off biome: SAVANNA, IS_JUNGLE, DESERT, else default — warm land biomes. TamableAnimal, insectivore.",
+    "diet": "Real-life insectivore (crickets, flies, small ground invertebrates). Mapped onto the allowed universe as small flying/crawling bugs: alexsmobs:fly + alexsmobs:cockroach (the crickets-analogue), minecraft:silverfish (literal insect), and the Naturalist ambient bugs naturalist:caterpillar/dragonfly/firefly/butterfly. Native has NO diet-hunting goal (see native_audit); this list is ecological documentation only.",
+    "prey_notes": "alexsmobs:cockroach overlaps the live hardcoded NaturalistLizardCockroachPredationMixin (grab/pin/poison held-prey pipeline), which is NOT EcosystemLoader-driven — it targets only the AM cockroach class via its own NearestAttackableTargetGoal and never reads this file. The overlap is documentation, not a second targeting path. large_prey empty: an 8 HP lizard takes nothing bigger than an insect.",
+    "fears_note": "Real lizard predators that can meet it in warm biomes: all four snake variants (naturalist:snake/coral_snake/rattlesnake + the suppressed alexsmobs:rattlesnake, listed defensively per the twin convention), the reptile-eating alexsmobs:komodo_dragon, the famous lizard-hunting alexsmobs:roadrunner, birds of prey/scavengers (naturalist:vulture, alexsmobs:crow/bald_eagle/shoebill), and small mammal hunters (alexsmobs:raccoon/maned_wolf, minecraft:fox/ocelot/cat). Big cats (lion/tiger) omitted — they ignore prey this tiny. Native Lizard already flees players via LizardAvoidEntityGoal (untamed), which is not encoded here (no minecraft:player ids allowed). DATA ONLY — no consumer applies this flee list.",
+    "young_threats_note": "Empty. Lizards have no parental care — getBreedOffspring() returns null, so there is no young to defend.",
+    "neutral_note": "Own id only. Creeper/enderman deliberately NOT added: the lizard has no broad step-reflex or indiscriminate aggro (its only real targeting is the cockroach-specific hardcoded mixin), so the 'refuses to pick fights with anything' predator convention does not apply.",
+    "native_audit": "See structured native_audit field: registerGoals has no attack goal, tail-autotomy escape in hurt(), spider_eye tempt, no breeding.",
+    "consumer_status": "DATA ONLY — no EcosystemLoader goal consumes naturalist:lizard. The only live per-species mixin is NaturalistLizardCockroachPredationMixin (hardcoded AM-cockroach grabber), left untouched and NOT reading this file."
+  }
+}

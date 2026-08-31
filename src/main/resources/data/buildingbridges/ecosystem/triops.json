@@ -1,0 +1,42 @@
+{
+  "entity_type": "alexsmobs:triops",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:triops"
+  ],
+  "fears": [
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:caiman"
+  ],
+  "scavenge_items": {
+    "items": [
+      "minecraft:rotten_flesh",
+      "minecraft:carrot",
+      "alexsmobs:mosquito_larva"
+    ],
+    "tags": [],
+    "heal_amount": 1.0,
+    "cooldown_ticks": 400,
+    "triggers_breeding": true
+  },
+  "doc": {
+    "habitat": "freshwater pools / shallow bottoms. WaterAnimal, 4 HP, MobType.ARTHROPOD; AnimalAISwimBottom bottom-dweller, dries out on land (handleAirSupply). Source-verified.",
+    "diet": "opportunistic pool omnivore / detritivore. Native food is ITEM-based, not entity hunting: ITargetsDroppedItems via CreatureAITargetItems (targetSelector 1) picking up TRIOPS_BREEDABLES (minecraft:carrot / #forge:crops/carrot, source-verified) and alexsmobs:mosquito_larva; any edible dropped item heals 5 and can trigger breeding (canTargetItem/onGetItem, source-verified).",
+    "prey_notes": "small_prey/large_prey empty (aquatic — land fields omitted in spirit, kept as empty arrays per schema). water_prey EMPTY: despite real triops being cannibalistic micro-omnivores that eat mosquito larvae and tiny organisms, the entity has NO mob-hunting target goal — its only targetSelector is CreatureAITargetItems (dropped ITEMS, not entities). Modelling it as hunting tadpoles/etc would be invented behaviour, so water_prey is left empty and the omnivory is documented as item-based.",
+    "fears_note": "Its real in-repo predators, all reciprocated or crocodilian-by-analogy. alexsmobs:catfish — RECIPROCATE (catfish_small/medium/large.json all list alexsmobs:triops in water_prey; consumed by AMCatfishBridgeMixin's water-hunt goal); naturalist:catfish added as the suppressed twin (collision pair, defensive listing). alexsmobs:crocodile — RECIPROCATE (crocodile.json.water_prey lists triops; source-verified in native crocodile_targets.json which includes alexsmobs:triops). alexsmobs:caiman — RECIPROCATE (caiman.json.water_prey; source-verified in caiman_targets.json). naturalist:alligator added by-analogy as Naturalist's freshwater crocodilian (same niche as croc/caiman, realistically eats a 4 HP triops) — NOT an explicit reciprocation, flagged as such. Ocean apex fish (sharks, orca) are omitted: triops are freshwater temporary-pool animals, habitat mismatch.",
+    "flee_note": "Native defense is only PanicGoal (goalSelector 3) — flees when hurt, not a species-specific AvoidEntityGoal. The fears list is DATA ONLY and mirrors the predator files rather than being consumed by a triops flee goal.",
+    "neutral_note": "own id only. Not a predator (item-forager, not a hunter) → no creeper/enderman convention entry.",
+    "young_threats_note": "empty — reproduction is via TRIOPS_EGGS blocks (LayEggGoal), no live-young defense.",
+    "herbivore_food_note": "OMITTED. Triops are detritivores/algae-grazers in reality, but the native diet is entirely the dropped-ITEM pipeline (CreatureAITargetItems), not in-world block grazing, and it has no eat-block goal. Adding kelp/seagrass grazing would have no consumer and no native basis, so the field is left off. The dropped-ITEM side of the diet is now expressed first-class by scavenge_items (carrot + mosquito_larva = native CreatureAITargetItems parity, rotten_flesh = decomposer extension, triggers_breeding true per native onGetItem).",
+    "native_audit": "Read EntityTriops.java in full (bakeAttributes, registerGoals, CreatureAITargetItems, canTargetItem/onGetItem, PanicGoal, LayEggGoal, isBaby/babyAge), triops_breedables.json (minecraft:carrot + #forge:crops/carrot), caiman_targets.json and crocodile_targets.json (both confirmed to include alexsmobs:triops).",
+    "consumer_status": "DATA ONLY — no consuming goal reads triops's own spec yet. It is prey, not predator: the catfish that hunt it use AMCatfishBridgeMixin (EcosystemLoader-driven off the catfish files); the crocodile/caiman that hunt it use AlexsMobsCrocodilePreyMixin / AlexsMobsCaimanPreyMixin (hardcoded, reading their own native target tags) — all untouched.",
+    "tag_approval_2026_07_10": "Added scavenge_items (rotten_flesh + carrot + mosquito_larva, heal 1.0, 400t, triggers_breeding true — native CreatureAITargetItems carrot/mosquito-larva forage parity plus the decomposer rotten_flesh extension) per the user-greenlit 2026-07-10 tag proposals."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "supplementaries" }
+  ],
+  "ingredients": [
+    { "type": "buildingbridges:silverfish_jar" },
+    { "item": "minecraft:deepslate" }
+  ],
+  "result": { "item": "minecraft:infested_deepslate", "count": 1 }
+}

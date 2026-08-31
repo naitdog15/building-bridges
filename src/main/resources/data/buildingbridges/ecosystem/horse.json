@@ -1,0 +1,15 @@
+{
+  "entity_type": "minecraft:horse",
+  "fears": [
+    "naturalist:lion",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:tiger"
+  ],
+  "neutral": [
+    "minecraft:horse"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "Horses flee the same three big-cat predators as donkeys/mules (lions, snow leopards, tigers)"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "entity_type": "alexsmobs:seal",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [
+    "alexsmobs:flying_fish",
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "naturalist:bass",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "minecraft:squid",
+    "alexsmobs:blobfish",
+    "alexsmobs:lobster"
+  ],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:seal",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "minecraft:dolphin"
+  ],
+  "fears": [
+    "alexsmobs:orca",
+    "minecraft:polar_bear",
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:frilled_shark"
+  ],
+  "doc": {
+    "habitat": "arctic/coastal ocean -- source-verified via EntitySeal.canSealSpawn: spawns on ICE in FROZEN_OCEAN/DEEP_FROZEN_OCEAN or on the AMTagRegistry.SEAL_SPAWNS block set with brightness>8. Semi-aquatic (ISemiAquatic): basks and digs on land, hunts and flees in water.",
+    "diet": "piscivore/carnivore -- native NearestAttackableTargetGoal targets EntityFlyingFish only (55-block range, source-read from registerGoals); repo AlexsMobsSealPreyMixin extends this to naturalist:bass and alexsmobs:catfish (size<=1). SEAL_BREEDABLES is lobster_tail items and SEAL_OFFERINGS is #minecraft:fishes (thrown-fish feeding), confirming a fish/crustacean diet. water_prey here maps a realistic pinniped diet (fish, squid, small crustaceans) onto the allowed universe -- see water_prey_note.",
+    "prey_notes": "Used water_prey rather than small_prey/large_prey (those two are the documented LAND-hunting fields; the seal hunts exclusively in water). alexsmobs:flying_fish is the ONLY source-verified native target (targetSelector[1] NearestAttackableTargetGoal<EntityFlyingFish>, 55 range). alexsmobs:catfish + naturalist:catfish (suppressed twin listed defensively; the live canonical is alexsmobs:catfish) and naturalist:bass are the hardcoded AlexsMobsSealPreyMixin targets -- catfish capped to size<=1 there, matching catfish_small.json/catfish_medium.json listing alexsmobs:seal in their fears while catfish_large drops it. Remaining entries are realistic, source-checked-defenseless fish the seal could catch and that share ocean water: minecraft:cod/salmon/tropical_fish (vanilla passive fish, no attack goals), minecraft:squid (SquidRandomMovementGoal/SquidFleeGoal only -- passive; real seals eat squid), alexsmobs:blobfish (no registerGoals combat), alexsmobs:lobster (HurtByTargetGoal only, never initiates; crustacean, real seal prey). Habitat exclusions: freshwater-only small fry (tadpole, triops, devils_hole_pupfish), cave/end fish (glow_squid, cosmic_cod), AND alexsmobs:mudskipper (mangrove-swamp mud specialist -- the seal's spawn set is frozen ocean ice / SEAL_SPAWNS = ice+stone+snow, source-verified in canSealSpawn + seal_spawns.json, so the two never share water; real pinnipeds and mudskippers have no range overlap either). minecraft:pufferfish excluded (toxic, seals avoid it).",
+    "fears_note": "alexsmobs:orca is source-verified two ways: EntitySeal.registerGoals goalSelector[9] = AvoidEntityGoal<EntityOrca> (20-block flee) AND alexsmobs:orca's orca_targets.json lists alexsmobs:seal as prey. minecraft:polar_bear is the real apex predator of arctic seals and shares the frozen-ocean spawn habitat (polar_bear is also in orca_targets, an unrelated relationship). alexsmobs:hammerhead_shark + alexsmobs:frilled_shark are realistic shark predators sharing ocean water. Kept deliberately short per the 'only flee-on-sight predators' rule -- not every large ocean mob.",
+    "young_threats_note": "Empty. The seal is a timid basker/herd-panicker (IHerdPanic, canPanic/onPanic), not a young-defender -- it FLEES threats rather than aggroing them to protect pups, so pup predators live in fears, not here.",
+    "neutral_note": "Own id first. alexsmobs:rhinoceros + naturalist:rhino reciprocate rhinoceros.json's neutral (which lists alexsmobs:seal) per the RECIPROCATE directive -- harmless mutual indifference even though the two rarely share a biome. minecraft:dolphin added as a fellow marine mammal it ignores. NO minecraft:creeper/enderman here: the seal's only targeting goals are FlyingFish/Bass/Catfish(size<=1) + dropped fish items -- it never targets a generic mob, so the 'refuses to pick fights' creeper/enderman convention (for predators that would otherwise bite anything) does not apply.",
+    "native_behaviours_untouched": "Basking (SealAIBask), land digging (SealAIDiveForItems / DIGGING), herd panic (AnimalAIHerdPanic), the thrown-fish soft-feeding loop (feederUUID after 3 SEAL_OFFERINGS feeds), and the AvoidEntityGoal<Orca> flee are all native AM and left as-is.",
+    "consumer_status": "DATA ONLY -- no EcosystemLoader-driven BuildingBridges goal consumes seal.json yet (same status as rhinoceros.json/catfish profiles). The species DOES have a hardcoded, non-EcosystemLoader prey mixin: AlexsMobsSealPreyMixin (adds MeleeAttackGoal + NearestAttackableTargetGoal against naturalist:bass and alexsmobs:catfish size<=1). That mixin is left untouched; this file documents the fuller ecological picture but does not feed it."
+  }
+}

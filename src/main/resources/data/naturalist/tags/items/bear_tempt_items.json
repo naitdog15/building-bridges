@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "#buildingbridges:bear_honey_items",
+    "#buildingbridges:bear_berry_items"
+  ]
+}

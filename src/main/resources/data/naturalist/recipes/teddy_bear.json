@@ -1,0 +1,46 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        { "type": "forge:mod_loaded", "modid": "alexsmobs" }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          "BFB",
+          "FWF",
+          "BFB"
+        ],
+        "key": {
+          "B": { "item": "alexsmobs:bear_fur" },
+          "F": { "item": "minecraft:string" },
+          "W": { "tag": "minecraft:wool" }
+        },
+        "result": {
+          "item": "naturalist:teddy_bear"
+        }
+      }
+    },
+    {
+      "conditions": [
+        { "type": "forge:not", "value": { "type": "forge:mod_loaded", "modid": "alexsmobs" } }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          " F ",
+          "FWF",
+          " F "
+        ],
+        "key": {
+          "F": { "item": "minecraft:string" },
+          "W": { "tag": "minecraft:wool" }
+        },
+        "result": {
+          "item": "naturalist:teddy_bear"
+        }
+      }
+    }
+  ]
+}

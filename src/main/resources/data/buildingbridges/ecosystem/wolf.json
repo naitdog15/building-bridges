@@ -1,0 +1,16 @@
+{
+  "entity_type": "minecraft:wolf",
+  "fears": [
+    "naturalist:lion",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:tiger"
+  ],
+  "neutral": [
+    "minecraft:wolf"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "note": "Wolf avoids genuine apex predators (lion, snow leopard, tiger) but not defensive herbivores protecting calves; existing native predatory AI already comprehensive.",
+    "design_note": "Every wolf crossref hit is a young_threats entry (a predator's OWN spec aggros wolf only when that predator's calves/cubs are nearby): bison/elephant/emu/hippo/kangaroo/moose/moose_naturalist/rhinoceros/boar are all defensive HERBIVORES protecting young, not true predators of wolf — deliberately EXCLUDED, since a blanket flee would make wolf perpetually avoid the very herds it's supposed to harass. Only lion/snow_leopard/tiger — genuine apex predators also present in that same young_threats list — are promoted to unconditional fears. This is the 'wolf fearing a modded apex predator' case named in the task's own ground rules. Wolf is separately feared by 16 other modded critters (emu/gazelle/gelada_monkey/kangaroo/maned_wolf/platypus/raccoon/roadrunner/tasmanian_devil/boar/coral_snake/deer/duck/rattlesnake/snake/zebra) but wolf already has broad native predatory AI and deciding which of those 16 warrant a genuinely new wolf hunting goal is a larger design call intentionally left out of this pass (needs_hunt_goal=false)."
+  }
+}

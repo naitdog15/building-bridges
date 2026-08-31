@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "#alexsmobs:crow_foodstuffs", "required": false },
+    "minecraft:sugar",
+    "#forge:seeds",
+    "#forge:eggs"
+  ]
+}

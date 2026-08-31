@@ -1,0 +1,46 @@
+{
+  "entity_type": "naturalist:tortoise",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "naturalist:tortoise",
+    "minecraft:turtle",
+    "alexsmobs:terrapin"
+  ],
+  "fears": [
+    "naturalist:lion",
+    "alexsmobs:tiger",
+    "alexsmobs:komodo_dragon"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:grass",
+      "minecraft:tall_grass",
+      "minecraft:fern",
+      "minecraft:large_fern",
+      "minecraft:dandelion",
+      "minecraft:brown_mushroom"
+    ],
+    "tags": [
+      "minecraft:small_flowers"
+    ],
+    "animation": "none",
+    "consume_behavior": "eat",
+    "cooldown_ticks": 300,
+    "heal_amount": 2
+  },
+  "defense_response": "withdraw",
+  "doc": {
+    "habitat": "Naturalist Tortoise.finalizeSpawn: SWAMP/MANGROVE_SWAMP variant 1, IS_JUNGLE/DARK_FOREST variant 2, else variant 0 — swamps, jungles, forests, plains. Slow (MOVEMENT_SPEED 0.17) land grazer.",
+    "diet": "Herbivore. Real tortoises browse grasses, weeds, flowers, leafy greens, fungi. Native tortoise_tempt_items (verified) = bamboo/dandelion/brown_mushroom/cactus, confirming the grass+flower+mushroom+succulent diet.",
+    "herbivore_food_notes": "DATA ONLY — no tortoise foraging goal consumes this yet (rhinoceros.json herbivore precedent). blocks: grasses/ferns (grazer staple) plus dandelion + brown_mushroom lifted straight from the verified native tempt tag; tags: minecraft:small_flowers (superset that already contains dandelion — kept explicit since it is the native item). consume_behavior 'eat' destroys the plant with no drop and heals 2.0 (small body, 300t cooldown), animation 'none' because the Tortoise GeckoLib controller set has no eat clip (idle/walk/sit/hide/dig/hurt only — verified). Native tempt items bamboo and cactus are deliberately EXCLUDED from grazing: both are multi-block columns and breaking one mid-column drops the rest as litter (same column-break rationale elephant.json uses to exclude sugar_cane/bamboo). Immature CropBlocks are never matched by the loader.",
+    "fears_note": "Deliberately tiny. An adult tortoise's defense is shell withdrawal (canHide + hurt*0.8 + knockback/4), not flight — it is too slow to flee and does not try. Only the genuine shell-crushers that could actually kill a withdrawn adult are listed: naturalist:lion, alexsmobs:tiger (jungle overlap with variant 2), alexsmobs:komodo_dragon (reptile that eats tortoises whole). This mirrors the catfish_small.json judgment call (its vanilla_aquatic_check leaves minecraft:turtle out of prey specifically because a shell is passive defense) — here the same shelled-defense logic keeps the fears list near-empty rather than listing every large predator.",
+    "young_threats_note": "Empty. Tortoises lay eggs (LayEggGoal) and abandon them — no parental defense.",
+    "neutral_note": "Own id first, plus the fellow shelled chelonians it coexists with and ignores (minecraft:turtle, alexsmobs:terrapin). No creeper/enderman: a herbivore, not a bitey predator.",
+    "native_audit": "See structured native_audit field: no attack/target goal, shell = 20% damage reduction + knockback/4 (not immunity), spider... n/a, tortoise_tempt_items verified, no eat animation, no parental care.",
+    "consumer_status": "PARTIALLY CONSUMED (2026-07-11) — NaturalistTortoiseWithdrawMixin now consumes defense_response + fears: an untamed tortoise shell-withdraws (native canHide pipeline: HideGoal, 20% mitigation, knockback/4, GeckoLib hide animation) whenever a fears-listed species is within 10 blocks, via a server-computed synced flag. herbivore_food_targets remains DATA ONLY (tortoise grazing is native).",
+    "tag_approval_2026_07_10": "Added defense_response 'withdraw' per the user-greenlit 2026-07-10 tag proposals — future fears-consumers should shell-withdraw in place (native canHide) instead of fleeing; an absent field means flee. Realized 2026-07-11 by NaturalistTortoiseWithdrawMixin."
+  }
+}

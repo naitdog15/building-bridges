@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "goop": "buildingbridges:block/firefly_goo",
+    "particle": "buildingbridges:block/firefly_goo"
+  },
+  "elements": [
+    {
+      "from": [3.2, 3.2, 0],
+      "to": [12.8, 12.8, 1.6],
+      "faces": {
+        "north": { "uv": [3, 3, 13, 13], "texture": "#goop" },
+        "south": { "uv": [3, 3, 13, 13], "texture": "#goop" },
+        "east":  { "uv": [0, 3, 1.6, 13], "texture": "#goop" },
+        "west":  { "uv": [0, 3, 1.6, 13], "texture": "#goop" },
+        "up":    { "uv": [3, 0, 13, 1.6], "texture": "#goop" },
+        "down":  { "uv": [3, 0, 13, 1.6], "texture": "#goop" }
+      }
+    },
+    {
+      "from": [5, 5, 1.6],
+      "to": [11, 11, 2.4],
+      "faces": {
+        "north": { "uv": [5, 5, 11, 11], "texture": "#goop" },
+        "south": { "uv": [5, 5, 11, 11], "texture": "#goop" },
+        "east":  { "uv": [0, 5, 0.8, 11], "texture": "#goop" },
+        "west":  { "uv": [0, 5, 0.8, 11], "texture": "#goop" },
+        "up":    { "uv": [5, 0, 11, 0.8], "texture": "#goop" },
+        "down":  { "uv": [5, 0, 11, 0.8], "texture": "#goop" }
+      }
+    }
+  ]
+}

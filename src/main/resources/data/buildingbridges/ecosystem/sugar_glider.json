@@ -1,0 +1,47 @@
+{
+  "entity_type": "alexsmobs:sugar_glider",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:sugar_glider"
+  ],
+  "fears": [
+    "minecraft:cat",
+    "minecraft:fox",
+    "alexsmobs:dropbear",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:anaconda",
+    "alexsmobs:tasmanian_devil",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:caiman",
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [],
+    "tags": [
+      "minecraft:leaves"
+    ],
+    "animation": "none",
+    "consume_behavior": "forage",
+    "cooldown_ticks": 8000,
+    "heal_amount": 0.0,
+    "forage_drops": true
+  },
+  "doc": {
+    "native_audit": "Read AM EntitySugarGlider.java (source-verified). extends TamableAnimal implements IFollower. registerGoals() = FloatGoal(0), SitWhenOrderedToGoal(1), FlyingAIFollowOwner(2), TemptGoal(3, breedables+tameables), BreedGoal(4), GlideGoal(5), PanicGoal(6), AnimalAIWanderRanged(7), LookAtPlayerGoal(8), RandomLookAroundGoal(9). There is NO targetSelector and NO attack/hunt goal — the glider hunts no entity in code (its 2.0 ATTACK_DAMAGE attribute is never used by an attack goal). isFood = sugar_glider_breedables = minecraft:honeycomb; sugar_glider_tameables = minecraft:sweet_berries (tame roll 1-in-2); a TAMED glider eats #alexsmobs:insect_items (maggot/mosquito_larva/leafcutter_ant_pupa) from the hand to heal 5. Native LEAF FORAGE (tick loop, tame + off-cooldown only): while attached to a #minecraft:leaves block it spends 100t foraging then spawns loot (LEAF_TO_SAPLING saplings, LEAF_TO_RARES apple/banana/ant-pupa/cocoa/acacia_blossom, else the sugar_glider_reward loot table) — the leaf block is NOT destroyed, only loot is dropped, then an 8000-16000t cooldown. Arboreal climber/glider (WallClimberNavigation + GlideGoal). Nocturnal-ish (spawns at bright light but real behaviour is nocturnal).",
+    "habitat": "arboreal forest canopy (spawns on/over leaves, logs, or grass_block per checkSpawnObstruction). Fears are the arboreal/nocturnal small-predator set; caiman is the one water-reptile, kept only as an explicit reciprocation.",
+    "diet": "omnivore in real life — eucalyptus/acacia sap and gum, nectar and pollen, and insects/spiders. In-game: bred by honeycomb, tamed by sweet berries, healed by insect items, and (when tame) forages leaf blocks for saplings/fruit. The insectivorous half is item-based only (no insect-hunt goal), so small_prey is empty.",
+    "small_prey_note": "Empty by design. The glider has no targetSelector and never attacks an entity. Its real insect predation exists only as the tamed insect-item heal interaction, not a huntable-entity relationship — documented rather than faked.",
+    "herbivore_food_notes": "Declared as of 2026-07-10: the proposed 'forage' (drop-without-destroy) consume_behavior was approved, so herbivore_food_targets now mirrors AM's native non-destructive leaf forage — #minecraft:leaves with forage_drops true (the leaf block survives, only loot spawns), 8000t cooldown, heal 0.0, animation none. The native tame-only leaf-forage goal in EntitySugarGlider remains the sole LIVE owner of this behaviour; this block is DATA ONLY with no consumer goal.",
+    "young_threats_note": "Empty — no targetSelector or cub-defense goal; a threatened glider (baby or adult) glides/panics away rather than aggroing. No native or consumer basis.",
+    "neutral_note": "Own id only. No collision twin (naturalist has no sugar glider). No creeper/enderman entries — the glider is a pure prey species with no target goals, so the bitey-predator convention does not apply.",
+    "fears_note": "DATA ONLY — the glider's only live flee is the generic native PanicGoal; no AvoidEntityGoal reads this list. Roster is the realistic arboreal/nocturnal-glider predator set and reciprocates the files that already list the glider as prey: alexsmobs:caiman (caiman.json small_prey — orchestrator-mandated), alexsmobs:maned_wolf (maned_wolf.json small_prey), alexsmobs:tasmanian_devil (tasmanian_devil.json small_prey — a dasyurid quoll analog, a real glider predator). Added realistic predators: minecraft:cat + minecraft:fox (feral cats and foxes are the dominant real-world sugar-glider predators), alexsmobs:dropbear (arboreal ambush predator from the established roster — canopy gliders are exactly its niche), alexsmobs:komodo_dragon (goanna/monitor-lizard analog — monitors raid tree hollows), alexsmobs:anaconda (arboreal constrictor), and the four snake variants naturalist:snake / naturalist:coral_snake / naturalist:rattlesnake + the suppressed alexsmobs:rattlesnake (tree/climbing snakes take gliders; rattlesnake pair listed together per the collision-twin rule). No raptor listed (no existing file targets the glider and AM's owl-niche birds do not hunt it).",
+    "consumer_status": "DATA ONLY — no EcosystemLoader-driven BuildingBridges goal consumes sugar_glider.json. There is NO hardcoded per-species sugar-glider mixin in mixin/compat/ (verified). The glider's native flee (PanicGoal), leaf-forage, taming and follow behaviours are all AM-native and untouched; predator-side references to the glider (caiman/maned_wolf/tasmanian_devil small_prey) are their own files' concern. This file changes no runtime behaviour.",
+    "tag_approval_2026_07_10": "Added herbivore_food_targets using the newly approved non-destructive 'forage' consume_behavior with forage_drops true (#minecraft:leaves, 8000t cooldown, heal 0.0), mirroring AM's native EntitySugarGlider leaf forage — user greenlit the 2026-07-10 tag proposals. DATA ONLY."
+  }
+}

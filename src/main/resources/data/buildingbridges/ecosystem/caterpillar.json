@@ -1,0 +1,48 @@
+{
+  "entity_type": "naturalist:caterpillar",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "naturalist:caterpillar",
+    "naturalist:butterfly"
+  ],
+  "fears": [
+    "naturalist:robin",
+    "naturalist:cardinal",
+    "naturalist:bluejay",
+    "alexsmobs:blue_jay",
+    "naturalist:sparrow",
+    "naturalist:finch",
+    "naturalist:canary",
+    "alexsmobs:crow",
+    "alexsmobs:toucan",
+    "alexsmobs:potoo",
+    "alexsmobs:roadrunner",
+    "naturalist:lizard",
+    "minecraft:frog",
+    "minecraft:chicken",
+    "naturalist:duck"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [],
+    "tags": [
+      "minecraft:leaves"
+    ],
+    "animation": "none",
+    "consume_behavior": "eat",
+    "cooldown_ticks": 200,
+    "heal_amount": 1
+  },
+  "doc": {
+    "habitat": "Leafy overworld surface and tree trunks. Naturalist Caterpillar.java: ClimbingAnimal (can climb, getClimbSpeedMultiplier 0.5), ARTHROPOD, 5 HP, MOVEMENT_SPEED 0.1 (very slow). Arises from butterfly breeding (Butterfly.getBreedOffspring -> CATERPILLAR) and cocoons into a Chrysalis block on logs.",
+    "diet": "Real-life leaf eater. IMPORTANT NATIVE AUDIT: Caterpillar.java registers NO block-eating/foraging goal -- registerGoals adds only FloatGoal, CocoonGoal, and WaterAvoidingRandomStrollGoal. CocoonGoal (MoveToBlockGoal) targets BlockTags.LOGS to metamorphose into a Chrysalis (it does NOT eat the log). isFood returns true only for a BABY caterpillar holding ItemTags.FLOWERS (feeding/aging). So leaf-eating is a real-life addition with no native analogue to hook.",
+    "prey_notes": "Empty -- herbivore, no target/attack goals.",
+    "fears_note": "Caterpillars are the classic prey of every songbird (robins especially). Roster: Naturalist Bird.java songbirds (robin/cardinal/bluejay/sparrow/finch/canary), AM crow/toucan/potoo, roadrunner; ground foragers minecraft:chicken and naturalist:duck (peck insects/larvae); insectivores naturalist:lizard + minecraft:frog. naturalist:bluejay paired with alexsmobs:blue_jay per the twin rule. The snake trio's snake_hostiles tag (verified: rabbit/chicken/silverfish/snail) does NOT include caterpillar, so snakes are intentionally excluded. As with butterfly, Bird.java has no active goal that hunts caterpillars -> this is real-life data, DATA ONLY.",
+    "young_threats_note": "Empty -- caterpillar is itself a larval/juvenile form with no offspring (getBreedOffspring returns null) and no parental defense.",
+    "neutral_note": "Own id first; naturalist:butterfly is its adult/metamorphosed form (the same lifecycle). Passive, non-bitey species -> no creeper/enderman entries.",
+    "herbivore_food_notes": "Leaves are the honest food. tag minecraft:leaves as the in-game analogue of a caterpillar's host-plant foliage. consume_behavior 'eat' (destroy the leaf block, no drop, +heal) genuinely matches a leaf-chewing caterpillar -- unlike the butterfly this IS a real destructive feeder. animation 'none' (Caterpillar.java controllers are only idle/crawl; no eat pose exists). heal 1.0 / 200t scaled to a 5 HP body. DATA ONLY -- no consumer, and the entity has no native eat goal to hook, so a future consumer must build the foraging behaviour from scratch.",
+    "consumer_status": "DATA ONLY -- no BuildingBridges goal consumes caterpillar ecosystem data yet (rhinoceros.json precedent). No hardcoded caterpillar prey/predator mixin exists. The AM/Naturalist bird prey mixins (AlexsMobsBluejayPreyMixin, AlexsMobsCrowPreyMixin, AlexsMobsToucanPreyMixin, AlexsMobsPotooPreyMixin, AlexsMobsRoadrunnerPreyMixin) run off their own hardcoded lists and are NOT driven by this file -- left untouched."
+  }
+}

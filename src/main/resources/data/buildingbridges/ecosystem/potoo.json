@@ -1,0 +1,38 @@
+{
+  "entity_type": "alexsmobs:potoo",
+  "small_prey": [
+    "alexsmobs:fly",
+    "naturalist:firefly",
+    "naturalist:dragonfly",
+    "naturalist:butterfly"
+  ],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:potoo",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "alexsmobs:bald_eagle",
+    "alexsmobs:capuchin_monkey",
+    "alexsmobs:anaconda",
+    "alexsmobs:tiger",
+    "minecraft:ocelot",
+    "naturalist:snake",
+    "naturalist:coral_snake"
+  ],
+  "doc": {
+    "habitat": "neotropical forest — perches on tree branches/logs (native checkSpawnObstruction requires #minecraft:leaves or #minecraft:logs below), sleeps by day, active at night. Aerial land insectivore — water_prey omitted.",
+    "diet": "pure aerial insectivore; real potoos take moths and other night-flying insects on the wing. Native predation targets alexsmobs:fly and its AIMelee instant-kills anything with bbWidth <= 0.5.",
+    "prey_notes": "alexsmobs:fly is native (targetSelector); naturalist:firefly is the exact target the hardcoded AlexsMobsPotooPreyMixin already adds. naturalist:dragonfly + naturalist:butterfly are honest ecological additions — small flying insects; naturalist:butterfly is the closest available MOTH analogue (the potoo's real staple), noted despite the potoo being nocturnal and the butterfly diurnal. All are small enough to fall under the native bbWidth<=0.5 kill.",
+    "fears_note": "canopy predators of a mid-size perching bird that share a forest habitat: bald_eagle (falcon/hawk/owl raptor stand-in), capuchin_monkey (raids branches and takes perching birds), anaconda (arboreal constrictor), tiger + ocelot (forest cats), and tropical snakes naturalist:snake + naturalist:coral_snake. Modest, on-sight-flee only.",
+    "neutral_note": "own id first; alexsmobs:elephant+naturalist:elephant and alexsmobs:rhinoceros+naturalist:rhino RECIPROCATE elephant.json/rhinoceros.json which already list alexsmobs:potoo in their neutral (both collision twins per convention). minecraft:creeper + minecraft:enderman per the predatory/bitey convention — the potoo has ATTACK_DAMAGE 1.0 and a live AIMelee, so it is a genuine small predator.",
+    "consumer_status": "DATA ONLY — no EcosystemLoader-driven goal consumes this file. The HARDCODED AlexsMobsPotooPreyMixin (adds Firefly + AM-fly target goals on top of the native EntityFly targeting) is not EcosystemLoader-driven and is left untouched."
+  }
+}

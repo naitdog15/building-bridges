@@ -1,0 +1,14 @@
+{
+  "entity_type": "minecraft:bat",
+  "fears": [
+    "alexsmobs:centipede_head"
+  ],
+  "neutral": [
+    "minecraft:bat"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "Nocturnal insectivore; centipedes are the only documented modded predator in cave ecosystems.",
+    "design_note": "Only cave_centipede (a fellow cave-dweller) documents bat predation."
+  }
+}

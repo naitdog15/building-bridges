@@ -1,0 +1,66 @@
+{
+  "entity_type": "alexsmobs:gazelle",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:gazelle",
+    "naturalist:zebra",
+    "naturalist:giraffe",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "naturalist:hippo",
+    "naturalist:deer",
+    "twilightforest:deer",
+    "naturalist:boar",
+    "twilightforest:boar",
+    "alexsmobs:bison",
+    "alexsmobs:moose",
+    "alexsmobs:kangaroo",
+    "minecraft:cow",
+    "minecraft:sheep",
+    "minecraft:horse"
+  ],
+  "fears": [
+    "naturalist:lion",
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:caiman",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:anaconda",
+    "alexsmobs:dropbear",
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:tasmanian_devil",
+    "naturalist:vulture",
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:grass_block",
+      "minecraft:grass",
+      "minecraft:tall_grass"
+    ],
+    "tags": [],
+    "animation": "eat",
+    "consume_behavior": "graze",
+    "cooldown_ticks": 200,
+    "heal_amount": 1
+  },
+  "doc": {
+    "habitat": "savanna grazer; SAVANNA-GRAZERS guild. AM spawns via AMConfig.gazelleSpawnRolls, max cluster 8, isMaxGroupSizeReached always false (large loose herds). Source: EntityGazelle.checkSpawnRules / getMaxSpawnClusterSize.",
+    "diet": "herbivore grazer. Native EntityGazelle.tick() plays ANIMATION_EAT_GRASS when standing on a minecraft:grass_block (random 1-in-3 within a 1-in-70 idle roll) — a cosmetic Citadel grazing animation with no heal. herbivore_food_targets here documents that grass diet as ecosystem data (graze / animation 'eat' to mirror the native ANIMATION_EAT_GRASS); small body so heal 1.0 / cooldown 200. Source-verified: EntityGazelle.tick() lines reading Blocks.GRASS_BLOCK + setAnimation(ANIMATION_EAT_GRASS).",
+    "prey_notes": "None. EntityGazelle.registerGoals() has ZERO targetSelector goals — it is pure prey (FloatGoal, AnimalAIHerdPanic@1, BreedGoal, FollowParentGoal, TemptGoal, AnimalAIWanderRanged, LookAtPlayerGoal, RandomLookAroundGoal). small_prey/large_prey intentionally empty.",
+    "fears_note": "Skittish flee-everything grazer. EntityGazelle implements IHerdPanic and runs AnimalAIHerdPanic at goalSelector priority 1; hurt() propagates a 100-250 tick revengeCooldown to every gazelle within a 15-block radius and boosts MOVEMENT_SPEED 0.25 -> 0.475 (sprint flee) — a herd-wide bolt. The fears roster is the savanna-predator subset of elephant.json/rhinoceros.json's curated young_threats (lion, tiger, snow_leopard, crocodile, alligator, caiman, komodo_dragon, anaconda, dropbear, wolf, maned_wolf, tasmanian_devil, vulture), minus the undead/raider entries (those exist there for calf-defense aggro, not for a prey animal's flee list), PLUS the bear collision pair. naturalist:bear + alexsmobs:grizzly_bear are RECIPROCATED here because bear.json lists alexsmobs:gazelle in small_prey (both twin ids listed per the suppressed-twin rule).",
+    "young_threats_note": "Empty. Gazelles do not mob or chase predators to defend fawns — the entire species response is flight (AnimalAIHerdPanic / herd revengeCooldown). No native protective target goal exists.",
+    "neutral_note": "Own id first, then fellow savanna/pasture herbivores it coexists with (zebra, giraffe, the elephant and rhino collision pairs — both twin ids each — hippo, deer, boar, bison, moose, kangaroo, cow, sheep, horse). No minecraft:creeper/enderman: that convention is reserved for predatory/bitey species with target goals to suppress; a gazelle has no target goals, so it is not applicable. Reciprocates elephant.json.neutral and rhinoceros.json.neutral, which both list alexsmobs:gazelle.",
+    "native_audit": "Read EntityGazelle.java (registerGoals, hurt, tick, isFood, bakeAttributes 8 HP / speed 0.25) and data/alexsmobs/tags/items/gazelle_breedables.json (wheat + alexsmobs:acacia_blossom — the TemptGoal/isFood item, not a block-food and left out of herbivore_food_targets).",
+    "consumer_status": "DATA ONLY — no BuildingBridges goal consumes this file yet (same status as rhinoceros.json's herbivore block). EcosystemLoader parses every field, but no prey/forage goal is keyed to alexsmobs:gazelle. There is NO hardcoded per-species prey mixin for gazelle in this repo (not in the AlexsMobs*PreyMixin set), so nothing is being left untouched here — gazelle is purely prey/forage data."
+  }
+}

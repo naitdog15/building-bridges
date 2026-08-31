@@ -1,0 +1,21 @@
+{
+  "entity.aerbunny.death": {
+    "subtitle": "subtitles.aether.entity.aerbunny.death",
+    "sounds": [
+      { "name": "noaddedsugar:entity/aerbunny/death" }
+    ]
+  },
+  "entity.aerbunny.hurt": {
+    "subtitle": "subtitles.aether.entity.aerbunny.hurt",
+    "sounds": [
+      { "name": "noaddedsugar:entity/aerbunny/hurt" },
+      { "name": "noaddedsugar:entity/aerbunny/hurt2" }
+    ]
+  },
+  "entity.aerbunny.lift": {
+    "subtitle": "subtitles.aether.entity.aerbunny.lift",
+    "sounds": [
+      { "name": "noaddedsugar:entity/aerbunny/lift", "volume": 0.45 }
+    ]
+  }
+}

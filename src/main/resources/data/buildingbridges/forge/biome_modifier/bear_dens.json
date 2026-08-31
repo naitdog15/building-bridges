@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#buildingbridges:has_bear_den",
+  "features": "buildingbridges:bear_den",
+  "step": "local_modifications"
+}

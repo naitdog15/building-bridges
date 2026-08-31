@@ -1,0 +1,31 @@
+{
+  "entity_type": "alexsmobs:mudskipper",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:mudskipper"
+  ],
+  "fears": [
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:raccoon",
+    "alexsmobs:seagull",
+    "alexsmobs:shoebill",
+    "naturalist:alligator",
+    "alexsmobs:crocodile",
+    "alexsmobs:caiman",
+    "alexsmobs:komodo_dragon"
+  ],
+  "doc": {
+    "habitat": "Amphibious mudflat/mangrove-estuary insectivore. In-game spawns on mud / muddy mangrove roots (canMudskipperSpawn), semi-aquatic (ISemiAquatic, switches land/water navigators). TamableAnimal; 12 HP, ATTACK_DAMAGE 2.",
+    "diet": "Real mudskippers are territorial insectivores (small insects, crustaceans) hunted on exposed mud. In-game the insect diet is an ITEM heal tag, not entity predation: mudskipper_foodstuffs = #alexsmobs:insect_items (heals when tame - verified), breedables adds lobster_tail, tameables = lobster_tail. small_prey is left EMPTY because WILD mudskippers have NO target-acquisition goal (see native_audit) - listing a fly as hunted prey would fake a relationship the mod does not have (convention 6). water_prey is omitted (any mudskipper hunting would be a land/mud, not in-water, activity). The only combat AI is the reactive ranged mud-ball spit (MudskipperAIAttack), which fires only once something is already its target (owner-defense / retaliation when tame).",
+    "conspecific_display_note": "MudskipperAIDisplay is a ritualized, NON-damaging territorial DISPLAY toward other mudskippers (canDisplayWith checks another EntityMudskipper) - an intraspecific courtship/dominance flare, not cross-species aggression. It cannot be expressed in this schema (own species belongs in neutral, and 'threats' means cross-species sight-aggro), so it is documented here and left fully AM-owned. Own kind therefore stays in neutral, not threats.",
+    "fears_note": "Reciprocates every ecosystem file listing alexsmobs:mudskipper as prey: bear.json water_prey (-> naturalist:bear + suppressed twin alexsmobs:grizzly_bear), maned_wolf.json (-> alexsmobs:maned_wolf), raccoon.json (-> alexsmobs:raccoon), seagull.json (-> alexsmobs:seagull). Added as realistic mudflat/mangrove predators of mudskippers: alexsmobs:shoebill (wading bird), the estuarine crocodilians naturalist:alligator / alexsmobs:crocodile / alexsmobs:caiman, and alexsmobs:komodo_dragon (the game's monitor lizard - real monitors patrol Indo-Pacific mudflats for mudskippers).",
+    "neutral_note": "Own species only. Although a provoked mudskipper can spit mud, wild mudskippers never proactively hunt, so it is treated as a non-predator and does NOT get the creeper/enderman entries.",
+    "native_audit": "Read EntityMudskipper.java + MudskipperAIAttack.java + the three mudskipper item tags this session. Wild mudskipper has no target-acquisition goal; attack is reactive mud-spit only; display is non-damaging conspecific; insect diet is an item heal tag.",
+    "consumer_status": "DATA ONLY - no EcosystemLoader-driven BuildingBridges goal consumes mudskipper.json. No hardcoded per-species mixin for mudskipper (its attack/display/tame AI is fully AM-native and untouched). Predator-side live consumer NaturalistBearFishHuntGoal references it via bear.json water_prey."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "entity_type": "alexsmobs:mimic_octopus",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [
+    "minecraft:tadpole",
+    "alexsmobs:comb_jelly",
+    "alexsmobs:triops",
+    "alexsmobs:devils_hole_pupfish",
+    "alexsmobs:lobster",
+    "minecraft:cod",
+    "minecraft:tropical_fish"
+  ],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:mimic_octopus"
+  ],
+  "fears": [
+    "minecraft:drowned",
+    "minecraft:dolphin",
+    "alexsmobs:orca",
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:mantis_shrimp",
+    "alexsmobs:cachalot_whale",
+    "alexsmobs:frilled_shark",
+    "alexsmobs:catfish",
+    "alexsmobs:caiman"
+  ],
+  "doc": {
+    "habitat": "shallow warm ocean floor — spawns on AMTagRegistry.MIMIC_OCTOPUS_SPAWNS blocks below sea level (EntityMimicOctopus.canMimicOctopusSpawn), source-verified. Fully aquatic TamableAnimal + ISemiAquatic that dries out on land (Moistness system).",
+    "diet": "carnivore — a soft-bodied ambusher of small fish and crustaceans in real life. water_prey here is DATA modelling that real diet (small defenseless swimmers + crustaceans it would ambush: tadpole, comb_jelly, triops, devils_hole_pupfish, lobster, cod, tropical_fish), NOT native behaviour.",
+    "prey_notes": "IMPORTANT native gap: a WILD mimic octopus hunts NOTHING. Source-verified in EntityMimicOctopus.registerGoals — the only proactive attack goal is the inner AIAttack, whose canUse() requires isTame() && getTarget()!=null; the targetSelector holds only OwnerHurtByTargetGoal, OwnerHurtTargetGoal, and a HurtByTargetGoal gated on isTame(). A wild one has no way to acquire a prey target at all. Its entire kit is defensive: AIFlee (flees the MIMIC_OCTOPUS_FEARS tag + non-creative players), AIMimicNearbyMobs (copies a nearby Creeper/Guardian/Pufferfish appearance), and mimicEnvironment()/isActiveCamo() (disguises as the block below, cutting getVisibilityPercent to 10%). Its real defense is mimicry, exactly as the guild note says. So the water_prey list is honest-to-real-biology documentation with no in-game hunt behind it — reserved for a future consumer.",
+    "fears_note": "mirrors the native MIMIC_OCTOPUS_FEARS entity-type tag verbatim (the tag AIFlee reads at runtime): drowned, dolphin, orca, hammerhead_shark, mantis_shrimp, cachalot_whale, frilled_shark, catfish, caiman. All are real predators of a small octopus and all share ocean/water habitat. Kept the native tag's alexsmobs:catfish as-is (no naturalist:catfish twin added) since this reproduces a live native tag and alexsmobs:catfish is the collision-canonical entity — same verbatim-mirror handling as crocodile.json.",
+    "threats_note": "empty — a wild mimic octopus is timid (flee + camouflage), never a sight-aggressor; a tamed one only engages its owner's targets (OwnerHurt goals), which is owner-directed, not an unconditional disposition.",
+    "young_threats_note": "empty — no parental-care mechanic (BreedGoal only).",
+    "neutral_note": "own id only. The minecraft:creeper + minecraft:enderman 'refuses to pick fights' convention is for proactive predators; a wild mimic octopus bites nothing, so it does not apply here (it mimics a creeper for defense — that is disguise, not hostility).",
+    "reciprocity_note": "alexsmobs:mimic_octopus appears as prey in mantis_shrimp.json.water_prey (native MANTIS_SHRIMP_TARGETS names mimic_octopus) — reciprocated here via alexsmobs:mantis_shrimp in fears (also its native flee tag). The two new links this file creates — mimic octopus preying on lobster and comb_jelly — are reciprocated as alexsmobs:mimic_octopus in lobster.json.fears and comb_jelly.json.fears (real octopus/crustacean and octopus/gelatinous relationships), all DATA-ONLY.",
+    "native_audit": "Read EntityMimicOctopus.java in full (registerGoals, AIAttack/AIFlee/AIMimicNearbyMobs, mimicEnvironment, tick moisture) and data/alexsmobs/tags/entity_types/mimic_octopus_fears.json. Confirmed wild-hunt absence and the flee tag contents directly.",
+    "consumer_status": "DATA ONLY — no BuildingBridges goal consumes this file yet (rhinoceros.json precedent). AM's native mimicry/flee/camouflage kit is untouched. There is no hardcoded per-species BuildingBridges prey mixin for the mimic octopus (absent from the mixin/compat roster), so nothing existing is affected."
+  }
+}

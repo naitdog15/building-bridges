@@ -1,0 +1,54 @@
+{
+  "entity_type": "alexsmobs:skunk",
+  "small_prey": [
+    "alexsmobs:cockroach",
+    "naturalist:caterpillar",
+    "naturalist:snail",
+    "alexsmobs:banana_slug",
+    "naturalist:firefly",
+    "minecraft:frog",
+    "alexsmobs:jerboa"
+  ],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:skunk",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear",
+    "minecraft:polar_bear"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:sweet_berry_bush"
+    ],
+    "tags": [],
+    "animation": "none",
+    "consume_behavior": "eat",
+    "cooldown_ticks": 300,
+    "heal_amount": 1
+  },
+  "repels": [
+    "minecraft:wolf",
+    "minecraft:fox",
+    "alexsmobs:grizzly_bear",
+    "naturalist:bear"
+  ],
+  "doc": {
+    "habitat": "North American woodland / grassland / urban fringe; in-game rides AM's own spawn placement (AMConfig.skunkSpawnRolls).",
+    "diet": "insectivorous omnivore - native breedable sweet_berries (SKUNK_BREEDABLES); real diet is mostly insects, grubs and worms plus small rodents, eggs and fruit.",
+    "defense_note": "Spray is the ENTIRE defensive system. Native SprayGoal + a harassedTime accumulator (bumped by PanicGoal and the AvoidEntityGoal): once harassedTime > 200, an adult (never a baby - isBaby gate) sprays a CONFUSION + its-own-active-effects AreaEffectCloud and paints a SKUNK_SPRAY block. This is why fears is short and threats/young_threats are empty - the skunk deters predators chemically rather than fleeing far or fighting.",
+    "prey_notes": "Native skunk has NO targetSelector / attack goal at all (verified EntitySkunk.registerGoals - only Float, Spray, Panic, Tempt(sweet_berries), Breed, Stroll, FollowParent, Look, and an AvoidEntityGoal on SKUNK_FEARS). small_prey is real-life ecology (ground insects/grubs -> cockroach/caterpillar/snail/banana_slug/firefly, frogs, small rodents -> jerboa) for a future consumer; there is NO hardcoded prey mixin for skunk.",
+    "fears_note": "Mirrors the native AMTagRegistry.SKUNK_FEARS entity tag (alexsmobs:grizzly_bear, minecraft:polar_bear, and player) that drives the native AvoidEntityGoal - bears ignore the spray and predate skunks. Player is never listed (schema rule). naturalist:bear is twin-listed as the LIVE canonical bear (alexsmobs:grizzly_bear is collision-suppressed) so the flee still fires in-world.",
+    "great_horned_owl_gap": "The skunk's #1 real-world predator, the great horned owl (largely spray-immune), has NO in-game analogue and is deliberately NOT faked onto any mob - documented here per house rule 6 instead of mapped.",
+    "neutral_note": "Own id first; creeper + enderman are included per convention, but note the skunk natively aggros nothing (no targetSelector), so these entries are future-proofing only.",
+    "herbivore_food_notes": "DATA ONLY - no skunk forage goal consumes this. sweet_berry_bush matches the native SKUNK_BREEDABLES fruit diet; consume_behavior 'eat' (destroy + heal 1.0, animation 'none' - no eat animation exists) with heal/cooldown scaled down to its 8-HP body (AM MAX_HEALTH 8).",
+    "native_audit": "Read EntitySkunk.java (registerGoals, tick harass/spray loop, inner SprayGoal, spawnLingeringCloud), skunk_breedables.json (sweet_berries), and the skunk_fears.json entity_types tag (player, alexsmobs:grizzly_bear, minecraft:polar_bear). Confirmed no repo mixin targets EntitySkunk.",
+    "consumer_status": "DATA ONLY - no EcosystemLoader goal AND no hardcoded prey mixin exist for skunk; this file is pure future-facing data. Its native spray defense is untouched.",
+    "tag_approval_2026_07_10": "Added repels (wolf/fox + both bear twins) as the spray-deterrent set per the user-greenlit 2026-07-10 tag proposals. The bears sit in BOTH repels and fears deliberately: repels documents who the spray is aimed at, while fears reflects the native SKUNK_FEARS reality that bears push through the spray and predate skunks anyway."
+  }
+}

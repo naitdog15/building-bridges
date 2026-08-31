@@ -1,0 +1,38 @@
+{
+  "entity_type": "alexsmobs:rain_frog",
+  "small_prey": [
+    "alexsmobs:fly",
+    "alexsmobs:cockroach",
+    "naturalist:caterpillar"
+  ],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:rain_frog",
+    "minecraft:frog"
+  ],
+  "fears": [
+    "alexsmobs:rattlesnake",
+    "naturalist:rattlesnake",
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "alexsmobs:caiman",
+    "alexsmobs:roadrunner",
+    "alexsmobs:crow",
+    "alexsmobs:bald_eagle",
+    "alexsmobs:raccoon",
+    "minecraft:fox",
+    "alexsmobs:komodo_dragon"
+  ],
+  "doc": {
+    "habitat": "canRainFrogSpawn: spawns on the RAIN_FROG_SPAWNS block tag ONLY while raining/thundering, and AIBurrow digs into BlockTags.SAND — a tiny (6 HP) burrowing desert/sandy insectivore that surfaces in wet weather.",
+    "diet": "Insectivore. Native diet is DROPPED insect ITEMS, not live-entity hunting: canTargetItem = INSECT_ITEMS = [alexsmobs:maggot, mosquito_larva, leafcutter_ant_pupa] (verified), eaten via CreatureAITargetItems, healing 2. small_prey here maps that insect diet onto live bugs it would eat in the wild — alexsmobs:fly, alexsmobs:cockroach, naturalist:caterpillar — as ecological documentation; there is no native entity-target goal.",
+    "prey_notes": "large_prey empty (6 HP frog). small_prey is documentation of the real insectivore diet; the live native behaviour is the dropped-item scavenge above, which no entity-prey field can express.",
+    "fears_note": "alexsmobs:rattlesnake is the one LIVE native fear — EntityRainFrog.registerGoals adds AvoidEntityGoal<EntityRattlesnake> at range 9. naturalist:rattlesnake added defensively as the suppressed twin (native code references only the AM class). alexsmobs:caiman reciprocates caiman.json's small_prey (which lists rain_frog). The rest are documented small-frog predators that overlap sandy/warm biomes: the other snakes (naturalist:snake/coral_snake), birds (alexsmobs:roadrunner/crow/bald_eagle), small mammals (alexsmobs:raccoon, minecraft:fox), and the reptile alexsmobs:komodo_dragon. Only the AM-rattlesnake entry is consumed at runtime (by AM's own goal, not this file); everything else is DATA ONLY.",
+    "young_threats_note": "Empty. Rain frogs breed and the offspring spawns already 'disturbed' (getBreedOffspring) with no guarding behaviour — no parental defense to encode.",
+    "neutral_note": "Own id first, plus minecraft:frog (fellow amphibian it ignores). No creeper/enderman: an item-scavenging insectivore with no broad aggro, not a predator that would otherwise bite anything.",
+    "native_audit": "See structured native_audit field: AvoidEntityGoal<EntityRattlesnake> is the only aggression-avoidance, diet is dropped INSECT_ITEMS via CreatureAITargetItems, burrows in sand, no entity prey targeting, no parental care.",
+    "consumer_status": "DATA ONLY — no EcosystemLoader goal consumes alexsmobs:rain_frog. No hardcoded per-species rain_frog mixin exists in this repo. The native rattlesnake-avoid goal is AM's own and does not read this file; rain_frog is referenced as prey only in caiman.json small_prey."
+  }
+}

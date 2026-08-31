@@ -1,0 +1,35 @@
+{
+  "entity_type": "alexsmobs:mantis_shrimp",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [
+    "alexsmobs:mimic_octopus",
+    "alexsmobs:lobster",
+    "minecraft:squid",
+    "minecraft:guardian",
+    "minecraft:elder_guardian",
+    "minecraft:tropical_fish",
+    "alexsmobs:catfish",
+    "alexsmobs:flying_fish",
+    "alexsmobs:triops"
+  ],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:mantis_shrimp",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [],
+  "doc": {
+    "habitat": "warm shallow oceans/reef floor — spawns on AMTagRegistry.MANTIS_SHRIMP_SPAWNS blocks below sea level (EntityMantisShrimp.canMantisShrimpSpawn), source-verified; a white variant is biome-gated to mangrove (SPAWNS_WHITE_MANTIS_SHRIMP). Fully aquatic ISemiAquatic that beaches poorly and dries out (moisture system in tick()).",
+    "diet": "carnivore/durophage — an armed ambush hunter that cracks shellfish and spears fish. Source-verified: registerGoals adds targetSelector priority-3 EntityAINearestTarget3D over the AMTagRegistry.MANTIS_SHRIMP_TARGETS tag (range 120, FOLLOW_RANGE 32) + a MeleeAttackGoal; doHurtTarget() fires punch() and aiStep() applies a shell-cracking blow (knockback 1.7, sets fire out of water, full ATTACK_DAMAGE). Against a wild-caught AbstractFish it voids the victim's DeathLootTable (aiStep PUNCH_TICK==2 branch), the in-game echo of a mantis shrimp shattering its prey.",
+    "prey_notes": "water_prey DATA mirrors the native MANTIS_SHRIMP_TARGETS entity-type tag verbatim (same documentation approach as crocodile.json's crocodile_targets): mimic_octopus, lobster, squid, guardian, elder_guardian, tropical_fish, catfish, flying_fish, triops. Honest to the real animal — mantis shrimp genuinely smash crustaceans (lobster) and molluscs (octopus) and spear small fish. minecraft:shulker is in the native tag (it drops a shulker shell via awardKillScore) but is omitted here because it is outside this task's allowed entity universe — noted, not dropped silently. Followed crocodile.json's precedent of NOT adding the suppressed collision twin naturalist:catfish: this list documents a native alexsmobs tag that names only alexsmobs:catfish, and that is the live entity anyway (naturalist:catfish is collision-suppressed).",
+    "fears_note": "empty. Native EntityMantisShrimp registers no AvoidEntityGoal — only a reactive HurtByTargetGoal (targetSelector priority 4). It is heavily defended (20 HP, 8 armor, 0.1 knockback resistance, MobType.ARTHROPOD, drown/in-wall immune) and behaves as a predator, not a flee-prone prey. Real-life predators of mantis shrimp (larger reef fish, octopuses, sharks) exist but have no honest in-game flee analogue here, so this stays empty rather than inventing one.",
+    "threats_note": "empty. Its aggression is expressed entirely through the water_prey (native target tag) hunt path, not through unconditional sight-aggro; there is no hippo-vs-crocodile-style disposition to record.",
+    "young_threats_note": "empty — no parental-care mechanic (breeds via vanilla BreedGoal, offspring get a random variant, no calf defense).",
+    "neutral_note": "own id first; minecraft:creeper + minecraft:enderman added per the predatory/bitey convention (a proactive hunter that should never pick a fight with those two). Tamed shrimp additionally spare their owner's allies via the native isAlliedTo() override — behavioural, not encoded here.",
+    "native_audit": "Read EntityMantisShrimp.java in full: TamableAnimal + ISemiAquatic + IFollower; registerGoals target tag = MANTIS_SHRIMP_TARGETS; punch/aiStep shell-crack + fish-loot-void confirmed; awardKillScore special-cases SHULKER; MANTIS_SHRIMP_BREEDABLES = lobster_tail / cooked_lobster_tail (tame-only isFood); tamed heal on ItemTags.FISHES. Read data/alexsmobs/tags/entity_types/mantis_shrimp_targets.json for the verbatim target list.",
+    "consumer_status": "DATA ONLY — no BuildingBridges goal consumes this file yet (same status as rhinoceros.json). AM's own native target-tag hunt is untouched and remains the live behaviour. There is no hardcoded per-species BuildingBridges prey mixin for the mantis shrimp (it is absent from the mixin/compat prey-mixin roster), so nothing existing is affected."
+  }
+}

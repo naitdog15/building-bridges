@@ -1,0 +1,60 @@
+{
+  "entity_type": "naturalist:deer",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "naturalist:deer",
+    "twilightforest:deer",
+    "alexsmobs:bison",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino"
+  ],
+  "fears": [
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:caiman",
+    "naturalist:lion",
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:anaconda",
+    "alexsmobs:dropbear",
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:tasmanian_devil",
+    "naturalist:vulture"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:grass",
+      "minecraft:tall_grass",
+      "minecraft:fern",
+      "minecraft:large_fern",
+      "minecraft:sweet_berry_bush"
+    ],
+    "tags": [
+      "minecraft:leaves"
+    ],
+    "animation": "eat",
+    "consume_behavior": "eat",
+    "cooldown_ticks": 200,
+    "heal_amount": 2
+  },
+  "doc": {
+    "collision_note": "FX-07i (2026-07-16): naturalist:deer is canonical over twilightforest:deer (collision/deer.json, require_mods-gated on TF+Naturalist). Deer natural spawns are TF-dimension-EXCLUSIVE now — replace_spawns hands Nat deer TF's 11-biome distribution and canonical_spawn_dimensions cancels Naturalist's own overworld spawns, so the habitat line below only applies when TF is absent. Drops are fully replaced by twilightforest:entities/deer. twilightforest:deer stays in neutral as inert kin (suppressed entity, only encounterable via egg/command).",
+    "habitat": "temperate forests / plains / meadows (Naturalist has_deer biomes)",
+    "diet": "browser-grazer — native EatBlockGoal (grass) + apple tempt/food; extension browses leaves + short ground plants + sweet_berry_bush",
+    "native_audit": "Read Deer.java (Naturalist). 8 HP, MOVEMENT_SPEED 0.2, NO attack or target goals at all — pure prey. Flight stack: BigPanicGoal(1); AvoidEntityGoal<Player> at 8 blocks unless discrete/sneaking; AvoidEntityGoal<Monster> at 4; AvoidEntityGoal<Animal> at 10 filtered to NaturalistTags.DEER_PREDATORS. deer_predators.json = naturalist:bear, alexsmobs:grizzly_bear(required=false), alexsmobs:crocodile(required=false) — verified. hurt() propagates a 100-200 tick panic to every Deer within an 8-block box (herd flight). EatBlockGoal(6) is sheep-style graze; TemptGoal + isFood = minecraft:apple; has an EAT RawAnimation + isEating() (eatAnimationTick, event byte 10).",
+    "fears_note": "Deer's real predators, source-verified as ACTUAL in-repo hunters wherever possible. Each of these adds a NearestAttackableTargetGoal<Deer.class> via a hardcoded prey mixin (grep-verified): AlexsMobsAnacondaPreyMixin, AlexsMobsCrocodilePreyMixin, AlexsMobsDropBearPreyMixin, AlexsMobsKomodoDragonPreyMixin, AlexsMobsTigerPreyMixin, AlexsMobsSnowLeopardPreyMixin, NaturalistLionPreyMixin. Plus native DEER_PREDATORS (bear/grizzly/crocodile) and alligator.json.large_prey (naturalist:deer — reciprocated here as a fear of naturalist:alligator). minecraft:wolf, alexsmobs:maned_wolf, alexsmobs:caiman, alexsmobs:tasmanian_devil and naturalist:vulture (scavenger) added as realistic temperate predators — NOT source-wired, realism data.",
+    "young_threats_note": "Empty — deer never defend young. A doe flees and fawns hide; the entity has only BigPanicGoal + AvoidEntityGoal and zero target goals. Every predator relationship therefore lives in fears, not here.",
+    "neutral_note": "own id first; twilightforest:deer as kin; alexsmobs:bison + elephant/rhino (both variants) reciprocate their neutral listings and represent the peaceful megafauna deer grazes alongside. No creeper/enderman — deer is pure prey, never bitey.",
+    "herbivore_food_notes": "Browser-grazer: leaves (minecraft:leaves tag) + short ground plants (grass/tall_grass/fern/large_fern) + sweet_berry_bush browse. consume_behavior 'eat' (destroy, +2.0 HP for an 8-HP deer), animation 'eat' (deer HAS an EAT RawAnimation + isEating(), verified line 52/230), 200t cooldown. minecraft:grass_block is intentionally LEFT to Naturalist's own native EatBlockGoal (graze→dirt) rather than duplicated here.",
+    "consumer_status": "DATA ONLY — no BuildingBridges goal reads deer's spec; deer's real avoidance stays Naturalist's native AvoidEntityGoal stack (untouched). The live consumers of the deer-as-prey relationship are the hardcoded predator mixins named in fears_note — they target Deer.class directly, NOT via EcosystemLoader, and are left untouched. No naturalist:deer predator mixin exists (deer hunts nothing)."
+  }
+}

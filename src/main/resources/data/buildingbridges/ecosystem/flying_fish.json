@@ -1,0 +1,34 @@
+{
+  "entity_type": "alexsmobs:flying_fish",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:flying_fish"
+  ],
+  "fears": [
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear",
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "alexsmobs:caiman",
+    "alexsmobs:seal",
+    "alexsmobs:seagull",
+    "alexsmobs:bald_eagle",
+    "alexsmobs:orca",
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:frilled_shark",
+    "alexsmobs:giant_squid",
+    "alexsmobs:mantis_shrimp"
+  ],
+  "doc": {
+    "habitat": "Open ocean surface. WaterAnimal + FlyingAnimal, 6 HP. Spawns via AMConfig.flyingFishSpawnRolls; no salinity gate in-game.",
+    "diet": "Real flying fish are planktivores (plankton, tiny crustaceans). No plankton entity exists in the allowed universe, so there is NO huntable prey to list - water_prey is intentionally empty (diet gap doc-noted per convention 6). Its ecological role is entirely as PREY.",
+    "fears_note": "The glide-leap IS the escape mechanic (native GlideGoal; EntityFlyingFish.hurt() also broadcasts glideIn=0 to every flying fish within 15 blocks -> coordinated mass flee-glide, source-verified). fears reciprocates every ecosystem file listing alexsmobs:flying_fish as prey: bear.json (-> naturalist:bear + suppressed twin alexsmobs:grizzly_bear), catfish_medium/large.json (-> alexsmobs:catfish + twin naturalist:catfish), caiman.json (-> alexsmobs:caiman), frilled_shark.json, orca.json, hammerhead_shark.json, mantis_shrimp.json, giant_squid.json, seagull.json, bald_eagle.json. Plus alexsmobs:seal, which hunts flying fish via the hardcoded AlexsMobsSealPreyMixin (NearestAttackableTargetGoal vs EntityFlyingFish, 55-block range - source-cited in catfish_small.json). bear/caiman are freshwater but their own water_prey lists include flying_fish, so they are reciprocated defensively.",
+    "neutral_note": "Own species only; passive prey fish, no creeper/enderman entries.",
+    "native_audit": "Read EntityFlyingFish.java this session. WaterAnimal/FlyingAnimal; goals = TryFindWater, Glide, Panic, RandomSwimming; no target goals; hurt() triggers self+neighbour mass glide. Pure prey.",
+    "consumer_status": "DATA ONLY - no EcosystemLoader-driven BuildingBridges goal consumes flying_fish.json yet. No hardcoded per-species mixin for the flying fish itself, but hardcoded PREDATOR mixins already act on it: AlexsMobsSealPreyMixin and AlexsMobsSeagullPreyMixin target EntityFlyingFish directly (EcosystemLoader-independent, left untouched). Live predator-side consumers AMCatfishBridgeMixin (catfish water_prey) and NaturalistBearFishHuntGoal (bear water_prey) also reference it."
+  }
+}

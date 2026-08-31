@@ -1,0 +1,20 @@
+{
+  "entity_type": "minecraft:squid",
+  "fears": [
+    "alexsmobs:cachalot_whale",
+    "alexsmobs:frilled_shark",
+    "alexsmobs:giant_squid",
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:mantis_shrimp",
+    "alexsmobs:orca",
+    "alexsmobs:seal"
+  ],
+  "neutral": [
+    "minecraft:squid"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "Open water prey with natural predators from Alex's Mobs aquatic and marine predators.",
+    "design_note": "7 predators, including giant_squid (cannibalistic — real giant squid are known to prey on smaller squid)."
+  }
+}

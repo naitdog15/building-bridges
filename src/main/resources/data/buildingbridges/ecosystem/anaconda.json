@@ -1,0 +1,67 @@
+{
+  "entity_type": "alexsmobs:anaconda",
+  "small_prey": [
+    "capybara_uam:capybara",
+    "minecraft:rabbit",
+    "minecraft:chicken",
+    "alexsmobs:jerboa",
+    "alexsmobs:gelada_monkey",
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake"
+  ],
+  "large_prey": [
+    "alexsmobs:caiman",
+    "naturalist:deer",
+    "naturalist:boar",
+    "twilightforest:deer",
+    "twilightforest:boar",
+    "alexsmobs:kangaroo",
+    "minecraft:pig"
+  ],
+  "water_prey": [
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "naturalist:bass",
+    "alexsmobs:flying_fish",
+    "alexsmobs:devils_hole_pupfish",
+    "alexsmobs:triops",
+    "alexsmobs:terrapin",
+    "alexsmobs:mudskipper",
+    "naturalist:duck",
+    "minecraft:axolotl",
+    "minecraft:frog"
+  ],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:anaconda",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:tiger",
+    "naturalist:lion",
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear"
+  ],
+  "doc": {
+    "habitat": "freshwater / swamp — ISemiAquatic ambush constrictor. Spawns near/below sea level on the #alexsmobs:anaconda_spawns block tag (EntityAnaconda.canAnacondaSpawn: pos.getY() < seaLevel + 4, source-verified). Switches between a ground and a semi-aquatic navigator; drags land prey into water and constricts it (STRANGLING state) — so water_prey IS used, alongside land small/large_prey for the shore ambushes.",
+    "diet": "large aquatic ambush constrictor. Native targetSelector (EntityAnaconda.registerGoals, source-verified): NearestAttackableTargetGoal vs LivingEntity gated on the #alexsmobs:anaconda_targets tag at range 200, plus an aggressive Player target (suppressed while inLove/passiveFor/PEACEFUL) and HurtByTargetGoal. Read anaconda_targets.json directly — it is a verbatim copy of the tiger target list (its own __comment even reads 'all non-player targets of the tiger mob'): #passive_land_animals, #villagers, kangaroo, crocodile, snow_leopard, moose, gelada_monkey, terrapin, dolphin, catfish, flying_fish, devils_hole_pupfish, caiman, triops. The AIMelee goal only sets STRANGLING when target.getBbWidth() <= 2.0F and the target is not another anaconda (source-verified), so constriction is a small/medium-target mechanic.",
+    "prey_notes": "modelled on the real green anaconda (Eunectes murinus): capybara is the iconic prey (mapped to capybara_uam:capybara), plus agouti-analogue rabbit, birds, and other snakes go in small_prey (land ambushes at the water's edge). caiman heads large_prey — REAL and dramatic, and a genuine native #anaconda_targets entry (alexsmobs:caiman), joined by deer/boar (both mod variants), kangaroo and pig as the big land catches. Fish, a small turtle (terrapin), a mudskipper, waterfowl (duck) and a frog form water_prey — the prey it takes fully submerged. Land-hunted prey uses small/large_prey and truly-aquatic prey uses water_prey, per the schema's field split.",
+    "caiman_note": "alexsmobs:caiman is an aquatic species but is intentionally placed in large_prey (not water_prey) per the orchestrator's guidance and because it is the dramatic 'dangerous big catch' the field is meant for; large black caimans preying on adult anacondas is the real-world reciprocal risk, but to avoid a self-contradicting prey+fear listing the caiman is encoded only as prey and the mutual danger is noted here.",
+    "snake_reciprocation": "naturalist:snake, naturalist:coral_snake, naturalist:rattlesnake and the suppressed-twin alexsmobs:rattlesnake are in small_prey to reciprocate snake.json/coral_snake.json/rattlesnake.json (all list alexsmobs:anaconda among feared adults); anacondas do occasionally eat other snakes, all of which fall under the <=2.0 bbWidth strangle threshold. Both rattlesnake ids listed per the suppressed-twin convention. catfish is listed as both alexsmobs:catfish and naturalist:catfish (collision pair) per the same convention.",
+    "young_threats_note": "empty. Anacondas provide no parental care after birth, so there is no 'protective parent' relationship to model.",
+    "megafauna_calf_reciprocation": "alexsmobs:anaconda appears in elephant.json and rhinoceros.json young_threats (a calf predator). That is driven from the parents' side (AMElephantCalfDefenseGoal / AMRhinocerosCalfDefenseGoal); no elephant/rhino id is added to anaconda prey because those fields are not age-gated and an anaconda does not take an adult elephant/rhino.",
+    "fears_note": "adult anaconda is 40 HP and near-apex in freshwater, so fears is a conservative jaguar-analogue list: large crocodilians (alexsmobs:crocodile, naturalist:alligator) and big cats/bears (alexsmobs:tiger, naturalist:lion, naturalist:bear + suppressed-twin alexsmobs:grizzly_bear) — the closest in-universe stand-ins for the real anaconda's only serious predators (jaguars, large caimans, humans). Ocean-only threats (orca, cachalot_whale, giant_squid) are deliberately excluded on habitat-realism grounds — a freshwater anaconda never meets them.",
+    "neutral_note": "own id first (house rule 4) + minecraft:creeper/minecraft:enderman under the bitey-predator 'refuses to pick fights' convention. Anaconda is in no collision pair.",
+    "native_audit": "Read EntityAnaconda.java (registerGoals, the private AIMelee constriction goal with its bbWidth<=2.0 strangle gate, canAttack/passiveFor player logic, mobInteract feeding), anaconda_targets.json, passive_land_animals.json, anaconda_foodstuffs.json (minecraft:cod — tempt/breed food, an item relationship, omitted), and caiman_targets.json (to confirm the caiman<->anaconda plausibility).",
+    "consumer_status": "DATA ONLY — no EcosystemLoader-driven goal consumes this file yet (rhinoceros.json precedent). The existing hardcoded prey mixin AlexsMobsAnacondaPreyMixin (adds Naturalist Deer/Boar at target priority 3 and Duck at 4 via NearestAttackableTargetGoal, range 5) is NOT EcosystemLoader-driven and is left untouched; its Deer/Boar/Duck picks are mirrored into this file for documentation parity."
+  }
+}

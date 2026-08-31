@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:salmon",
+    "minecraft:cooked_salmon",
+    "minecraft:cod",
+    "minecraft:cooked_cod",
+    "minecraft:beef",
+    "minecraft:porkchop",
+    "minecraft:chicken",
+    "minecraft:mutton",
+    "minecraft:rabbit",
+    { "id": "buzzier_bees:glazed_porkchop",       "required": false },
+    { "id": "alexsmobs:flying_fish",              "required": false },
+    { "id": "alexsmobs:kangaroo_meat",            "required": false },
+    { "id": "alexsmobs:lobster_tail",             "required": false },
+    { "id": "alexsmobs:moose_ribs",               "required": false },
+    { "id": "alexsmobs:raw_catfish",              "required": false },
+    { "id": "naturalist:bushmeat",                "required": false },
+    { "id": "naturalist:bass",                    "required": false },
+    { "id": "twilightforest:raw_venison",         "required": false },
+    { "id": "quark:crab_leg",                     "required": false },
+    { "id": "deep_aether:raw_quail",              "required": false },
+    { "id": "deep_aether:raw_aerglow_fish",       "required": false }
+  ]
+}

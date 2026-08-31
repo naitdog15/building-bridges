@@ -1,0 +1,26 @@
+{
+  "entity_type": "naturalist:alligator",
+
+  "small_prey": [ "naturalist:snake", "minecraft:frog", "alexsmobs:shoebill"],
+  "large_prey": ["naturalist:deer"],
+  "water_prey": [],
+
+  "threats": [],
+  "young_threats": ["alexsmobs:raccoon", "naturalist:boar"],
+
+  "neutral": ["naturalist:alligator", "alexsmobs:crocodile", "alexsmobs:caiman", "minecraft:creeper", "minecraft:enderman"],
+
+  "fears": [],
+
+  "nest_raiders": ["alexsmobs:raccoon", "naturalist:boar"],
+
+  "doc": {
+    "expansion_2026_07_10": "DATA-ONLY (young_threats unconsumed; NaturalistAlligatorNestTargetVetoMixin/nest goals read only neutral): young_threats += raccoon (most-documented gator-egg predator; reciprocates raccoon.json's fear of naturalist:alligator) + naturalist:boar (documented feral-hog gator-nest raider). Documentation only.",
+    "canonical_source": "Native Naturalist targetSelector already covers hunting via the alligator_hostiles entity-type tag (deer/snake/frog mandatory, shoebill optional) at priority 3. small_prey above mirrors that tag as DATA only, no BB hunt goal needed.",
+    "food": "alligator_food_items widened via a BB additive tag override (data/naturalist/tags/items/alligator_food_items.json, replace:false) to also accept minecraft:rotten_flesh alongside the 4 existing raw meats (beef/porkchop/chicken/rabbit) - rotten flesh becomes usable for breeding/hand-feed without removing the existing meats.",
+    "taming": "Brand-new mechanic built by BB from scratch - Alligator has zero native tame/owner code (confirmed: extends NaturalistAnimal implements EggLayingAnimal, not TamableAnimal; no mobInteract override; zero 'imprint' hits anywhere in Naturalist's source). Imprint-on-hatch is grafted via NaturalistAlligatorEggImprintMixin, modeled directly on AM Crocodile's own BlockReptileEgg mechanism for parity (same 20-block nearest-player-at-hatch rule, unconditional, no RNG roll). Tamed behavior (sit toggle, meat-heal) mirrors AM Crocodile's mobInteract via a dispatch mixin onto vanilla Animal.mobInteract.",
+    "nest_defense": "Native mechanic is ALREADY exactly what was asked for (proximity-based, extreme, targetSelector priority 1, 5x5x5 box around any candidate target within a 16-block FOLLOW_RANGE search). BB only adds: (a) a veto so Creeper/Enderman (and the alligator's own owner, once tamed) are never acquired as targets (NaturalistAlligatorNestTargetVetoMixin, dispatch-mixin onto vanilla Mob.setTarget), and (b) a leash/return-to-nest goal (AlligatorReturnToNestGoal), since native code has neither. neutral list above documents the exclusion set.",
+    "drops": "Zero native drops of any kind (no data/naturalist/loot_tables/entities/alligator.json exists). A blended buildingbridges:reptile_hide death drop was added and then removed on 2026-07-07 (CrocodilianDropEvents deleted) - no BB-added death drop for alligator currently. BB still adds alexsmobs:crocodile_scute on egg hatch (1 per hatched egg, pure registry-lookup, silently skipped if alexsmobs is absent) - this is the one species where a hatch-time scute drop is genuinely new/needed, since Alligator has no other scute source at all.",
+    "tag_approval_2026_07_10": "Added nest_raiders (raccoon/boar — documented egg predators for the nest-defense goals to prioritize) per the user-greenlit 2026-07-10 tag proposals; distinct from young_threats, which is entity-young-gated rather than egg-focused."
+  }
+}

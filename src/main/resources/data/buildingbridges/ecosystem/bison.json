@@ -1,0 +1,46 @@
+{
+  "entity_type": "alexsmobs:bison",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:tiger",
+    "naturalist:lion",
+    "alexsmobs:tasmanian_devil",
+    "alexsmobs:dropbear"
+  ],
+  "neutral": [
+    "alexsmobs:bison",
+    "alexsmobs:moose",
+    "naturalist:moose",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "alexsmobs:gazelle",
+    "naturalist:zebra",
+    "naturalist:giraffe",
+    "naturalist:deer",
+    "naturalist:boar",
+    "minecraft:cow",
+    "minecraft:sheep",
+    "minecraft:horse",
+    "minecraft:goat"
+  ],
+  "fears": [],
+  "doc": {
+    "habitat": "plains / snowy plains (AM bisonSpawnRolls; native SNOWY accumulation variant kicks in while it is snowing, EntityGrizzlyBear.isSnowingAt check in tick())",
+    "diet": "grazer — native grass_block grazing (converts to dirt) + breeding on minecraft:wheat (BISON_BREEDABLES); no animal prey at all",
+    "native_audit": "Read EntityBison.java (AM 1.20). extends Animal with Monster attributes (40 HP, 8 atk, follow range 32, knockback 2). registerGoals: FloatGoal, MeleeAttackGoal, AnimalAIPanicBaby, BreedGoal, TemptGoal(BISON_BREEDABLES), FollowParentGoal, AIChargeFurthest (bison-vs-bison jostling ONLY — inner class, targets other EntityBison), wander/look. targetSelector: AIAttackNearPlayers (NearestAttackableTargetGoal<Player>, randomInterval 80, mustSee + mustReach true, canUse() skips baby/in-love) + AnimalAIHurtByTargetNotBaby. No goal targets any non-player, non-bison entity, so small_prey/large_prey are empty. Grazes in tick(): 1/600 roll on grass_block plays ANIMATION_EAT (line 62 / 209) and at animationTick 30 sets the grass_block below to DIRT (line 216) — a sheep-style graze. isFood / BISON_BREEDABLES = minecraft:wheat (bison_breedables.json, verified). doHurtTarget deals reduced damage to Wolf (dmg=2, line 240).",
+    "young_threats_note": "Bison calves (native AnimalAIPanicBaby) are taken by wolves and bears per the orchestrator guild note. Roster: wolf/maned_wolf, naturalist:bear + alexsmobs:grizzly_bear (reciprocates bear.json.large_prey, which lists alexsmobs:bison and IS consumed by NaturalistBearPreyMixin), plus snow_leopard (bison's snowy variant → cold-biome overlap), tiger, lion, tasmanian_devil, dropbear. Consumed by AMBisonCalfDefenseGoal (targetSelector priority 3, added via AMBisonCalfDefenseMixin): a non-baby bison with a calf within 20 blocks targets the nearest listed threat within 24 blocks; AM's own tick-driven combat (MeleeAttackGoal chase + charge wind-up/attack) then runs on the acquired target, same fire-and-forget approach as AMElephantCalfDefenseGoal.",
+    "neutral_note": "own id first; savanna/plains + snowy herbivore roster it ignores, mirroring elephant.json/rhinoceros.json (both list alexsmobs:bison as neutral — reciprocated here). No creeper/enderman: bison is a formidable herbivore, not a predator (parity with elephant/rhino, which also omit the 'refuses to pick fights' pair).",
+    "fears_note": "Empty — an adult bison is formidable (Monster attributes, charge + fling via launch() line 292) and has ZERO native AvoidEntity/flee goal. Only its calves are vulnerable (see young_threats). Bison even deals wolves only 2 damage (line 240), but that is offensive tuning, not a flee.",
+    "herbivore_food_notes": "No herbivore_food_targets section — native bison already self-implements the sheep-style graze in tick() (grass_block below → DIRT at ANIMATION_EAT tick 30, verified line 216) with no consumer anywhere reading a JSON-driven version, so a would-be section here would silently duplicate the native mechanic (double conversion) rather than add anything (dead-data bug, removed 2026-07-12; see f-26). animation 'eat' because bison genuinely has ANIMATION_EAT (line 62). minecraft:hay_block was never a graze surface (a full block); minecraft:wheat is the native breeding food (an item, not a block, so not expressible here either way).",
+    "consumer_status": "young_threats is consumed by AMBisonCalfDefenseGoal (see young_threats_note) — the only relationship BuildingBridges reads for bison. small_prey/large_prey/threats/fears are genuinely empty (no native or ecosystem hunting/fleeing behaviour). The one live relationship is inbound: bear.json.large_prey lists alexsmobs:bison and is consumed by NaturalistBearPreyMixin (EcosystemLoader-driven), so a temper-3+ bear hunts bison — young_threats bear/grizzly here reciprocate that."
+  }
+}

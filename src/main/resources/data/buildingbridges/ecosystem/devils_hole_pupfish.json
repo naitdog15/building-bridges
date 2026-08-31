@@ -1,0 +1,43 @@
+{
+  "entity_type": "alexsmobs:devils_hole_pupfish",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:devils_hole_pupfish"
+  ],
+  "fears": [
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "alexsmobs:mimic_octopus",
+    "alexsmobs:frilled_shark",
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:giant_squid"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:moss_block",
+      "minecraft:moss_carpet",
+      "minecraft:mossy_cobblestone",
+      "minecraft:mossy_stone_bricks"
+    ],
+    "tags": [],
+    "animation": "eat",
+    "consume_behavior": "nibble",
+    "cooldown_ticks": 200,
+    "heal_amount": 1.0
+  },
+  "doc": {
+    "habitat": "Critically endangered micro-fish of a single isolated cave-fed desert spring. In-game spawns only in 'pupfish chunks' in cave water below sea level (canPupfishSpawn / isInCave / isPupfishChunk). 2 HP, tiny (scale 0.65-1.0).",
+    "diet": "Micro-HERBIVORE - grazes algae/biofilm; in-game it feeds on moss via the native EatMossGoal (PUPFISH_EATABLES = moss_block, moss_carpet, mossy_cobblestone, mossy_stone_bricks - verified tag). No entity prey, so all prey arrays are empty.",
+    "herbivore_food_notes": "Declared as of 2026-07-10: the proposed non-destructive consume_behavior 'nibble' was approved, so herbivore_food_targets now encodes native EatMossGoal parity - minecraft:moss_block + minecraft:moss_carpet, 200t cooldown, heal 1.0, and the moss is NEVER destroyed (matches the native goal's particles-plus-occasional-loot feed). DATA ONLY - the AM-owned EatMossGoal remains the live behaviour.",
+    "native_parity_correction_2026_07_11": "blocks[] was missing half of the real alexsmobs:pupfish_eatables tag (data/alexsmobs/tags/blocks/pupfish_eatables.json also lists mossy_cobblestone + mossy_stone_bricks) - added both so the 'native EatMossGoal parity' claim above is now a complete match, not a partial one. DATA ONLY, no behavior change (EatMossGoal remains the sole live consumer).",
+    "fears_note": "Realistically the isolated spring leaves the pupfish essentially predator-free. In-game, however, several aquatic predators spawn in any water (no salinity/biome gate) and their ecosystem files already list alexsmobs:devils_hole_pupfish as prey, so fears reciprocates them: catfish_small/medium/large.json (-> alexsmobs:catfish + suppressed twin naturalist:catfish), mimic_octopus.json, frilled_shark.json, hammerhead_shark.json, giant_squid.json. These are the game-mechanical predators that can reach pupfish water despite the real animal's isolation.",
+    "neutral_note": "Own species only. The native ChaseGoal is an intraspecific courtship/breeding chase (verified - it pairs another EntityDevilsHolePupfish and ends in spawnBabiesWith), not aggression, so own kind stays neutral. No creeper/enderman (non-predator).",
+    "native_audit": "Read EntityDevilsHolePupfish.java + pupfish_eatables.json this session. Goals = TryFindWater, EatMoss (non-destructive), Chase (breeding), Panic, RandomSwimming; no target/attack goals; 2 HP cave-water micro-herbivore.",
+    "consumer_status": "DATA ONLY - no EcosystemLoader-driven BuildingBridges goal consumes pupfish.json. No hardcoded per-species mixin for pupfish; its EatMossGoal (herbivory) and ChaseGoal (breeding) are AM-owned and untouched. Predator-side live consumer AMCatfishBridgeMixin references it via the catfish water_prey lists.",
+    "tag_approval_2026_07_10": "Added herbivore_food_targets using the newly approved non-destructive 'nibble' consume_behavior (moss_block + moss_carpet, 200t cooldown, heal 1.0; moss never destroyed - native EatMossGoal parity) - user greenlit the 2026-07-10 tag proposals. DATA ONLY."
+  }
+}

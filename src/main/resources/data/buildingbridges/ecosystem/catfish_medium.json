@@ -1,0 +1,52 @@
+{
+  "entity_type": "alexsmobs:catfish_medium",
+
+  "small_prey": [],
+  "large_prey": [],
+
+  "water_prey": [
+    "minecraft:tadpole",
+    "minecraft:axolotl",
+    "alexsmobs:comb_jelly",
+    "alexsmobs:devils_hole_pupfish",
+    "alexsmobs:triops",
+    "minecraft:tropical_fish",
+    "alexsmobs:blobfish",
+    "alexsmobs:flying_fish",
+    "alexsmobs:cosmic_cod",
+    "alexsmobs:lobster",
+    "alexsmobs:terrapin",
+    "minecraft:salmon"
+  ],
+
+  "threats": [],
+
+  "young_threats": [],
+
+  "neutral": [
+    "alexsmobs:catfish",
+    "naturalist:catfish"
+  ],
+
+  "fears": [
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:frilled_shark",
+    "alexsmobs:anaconda",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:orca",
+    "alexsmobs:giant_squid",
+    "alexsmobs:caiman",
+    "alexsmobs:alligator_snapping_turtle",
+    "alexsmobs:seal",
+    "naturalist:bear"
+  ],
+
+  "doc": {
+    "expansion_2026_07_10": "Added alexsmobs:anaconda to fears — native anaconda_targets tag names alexsmobs:catfish (a 40-HP constrictor clearly threatens the medium size class). Consumed by AMCatfishBridgeMixin's AvoidEntityGoal.",
+    "collision_tier": "1 (drop merge only, per docs/mob-collision-guide.md) — alexsmobs:catfish is the single canonical entity type; naturalist:catfish is suppressed/spawn-suppressed with its loot table inherited.",
+    "synthetic_entity_type": "See catfish_small.json — same synthetic-entity_type convention, this is the medium (getCatfishSize()==1) profile.",
+    "water_prey_note": "Same rationale as catfish_small.json (water_prey over small_prey/large_prey — catfish is 100% aquatic; consumed the same way, by AMCatfishBridgeMixin's hunt goal keyed off getCatfishSize()). Adds seven more source-verified defenseless/passive targets on top of the small profile's four: minecraft:tropical_fish, alexsmobs:blobfish (no attack goals), alexsmobs:flying_fish (already another predator's, seal's, explicit prey), alexsmobs:cosmic_cod (passive schooling fish), alexsmobs:lobster (HurtByTargetGoal only, never initiates), alexsmobs:terrapin (zero attack/target goals), minecraft:salmon (no registerGoals override at all — pure vanilla AbstractSchoolingFish). minecraft:squid/glow_squid were considered (SquidRandomMovementGoal + SquidFleeGoal only, no attack goal — verified passive) but intentionally left out of this profile.",
+    "fears_note": "Medium catfish (20 HP, 1.25x0.9) drops alexsmobs:mantis_shrimp (too small to bother it) and naturalist:hippo (a territorial ambusher, not really a hunter of anything this size) relative to the small profile — everything still large/fast enough to threaten it stays, including the newly source-confirmed alexsmobs:caiman, alexsmobs:seal, and alexsmobs:alligator_snapping_turtle. Vanilla ocean mobs (dolphin, drowned, guardian/elder guardian, axolotl, frog) were checked and verified NOT to threaten catfish — see catfish_small.json's vanilla_aquatic_check for the source-level reasons. naturalist:bear added this pass, now that bear.json's own water_prey lists alexsmobs:catfish and NaturalistBearFishHuntGoal can genuinely catch one (see bear.json's water_prey_note); unlike seagull/shoebill/bald_eagle (birds, capped to size == 0 by their own predicate — see catfish_small.json) a diving bear isn't size-gated so it stays a threat through medium. Consumed the same way as catfish_small.json's fears, via AMCatfishBridgeMixin's AvoidEntityGoal."
+  }
+}

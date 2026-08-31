@@ -1,0 +1,44 @@
+{
+  "entity_type": "alexsmobs:roadrunner",
+  "small_prey": [
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake",
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:lizard",
+    "naturalist:caterpillar",
+    "naturalist:snail",
+    "alexsmobs:fly",
+    "alexsmobs:cockroach",
+    "alexsmobs:jerboa",
+    "minecraft:silverfish"
+  ],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:roadrunner",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear",
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "minecraft:fox",
+    "alexsmobs:bald_eagle"
+  ],
+  "doc": {
+    "habitat": "desert / arid scrub (native canRoadrunnerSpawn requires #alexsmobs:roadrunner_spawns = #alexsmobs:am_spawns and light > 8). Cursorial ground bird — water_prey omitted.",
+    "diet": "real roadrunners are famous generalist ground predators: snakes (including rattlesnakes), lizards, large insects, scorpions, small rodents and the odd small bird. Native breedables/isFood = #alexsmobs:insect_items.",
+    "prey_notes": "THE RATTLESNAKE RIVALRY IS LIVE BOTH DIRECTIONS AND HARDCODED (not this file): AlexsMobsRoadrunnerPreyMixin re-points AM's original EntityRattlesnake target goal — which went dead when AM's rattlesnake was spawn-suppressed — onto the naturalist Snake class filtered to entity id naturalist:rattlesnake ONLY (interval 55, mustSee+mustReach), and adds live Caterpillar + Snail target goals. The reciprocal courtesy lives in NaturalistSnakeCockroachPredationMixin: a rattlesnake's bite on a roadrunner is HEAD-cancelled to a flat 1.0 damage with NO poison/venom (the 'meepMeep courtesy'), and a roadrunner within 4 blocks triggers the snake's rattle display. So naturalist:rattlesnake here is documenting an already-live hunt; alexsmobs:rattlesnake is its collision-suppressed twin, listed per convention. naturalist:caterpillar + naturalist:snail are the mixin's other live targets. The rest (naturalist:snake, naturalist:coral_snake, naturalist:lizard, alexsmobs:fly, alexsmobs:cockroach, alexsmobs:jerboa the desert rodent, minecraft:silverfish the scorpion/arthropod stand-in) are honest DATA-ONLY ecological additions matching the real desert diet — no goal consumes them.",
+    "fears_note": "naturalist:bear + alexsmobs:grizzly_bear RECIPROCATE bear.json, which lists alexsmobs:roadrunner as small_prey (both twins of that collision pair listed per convention). minecraft:wolf + alexsmobs:maned_wolf are the coyote/canid analogues, minecraft:fox a small desert canid, alexsmobs:bald_eagle the hawk/raptor. Note naturalist:rattlesnake is deliberately NOT in fears despite rattlesnake.json listing roadrunner as its prey — the relationship is MUTUAL predation/rivalry (roadrunner is the classic snake-killer), so it belongs in small_prey both ways, not in flee.",
+    "neutral_note": "own id first; alexsmobs:elephant+naturalist:elephant and alexsmobs:rhinoceros+naturalist:rhino RECIPROCATE elephant.json/rhinoceros.json which list alexsmobs:roadrunner in their neutral (both twins per convention). minecraft:creeper + minecraft:enderman per the predatory/bitey convention — the roadrunner has ATTACK_DAMAGE 1.0 and a native MeleeAttackGoal.",
+    "consumer_status": "DATA ONLY — no EcosystemLoader-driven goal consumes this file. The HARDCODED AlexsMobsRoadrunnerPreyMixin (rattlesnake re-point + Caterpillar/Snail targets) and the reciprocal roadrunner grafts inside NaturalistSnakeCockroachPredationMixin are not EcosystemLoader-driven and are left untouched."
+  }
+}

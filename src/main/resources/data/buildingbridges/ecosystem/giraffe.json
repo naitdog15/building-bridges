@@ -1,0 +1,72 @@
+{
+  "entity_type": "naturalist:giraffe",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "naturalist:giraffe",
+    "naturalist:zebra",
+    "alexsmobs:gazelle",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "naturalist:hippo",
+    "alexsmobs:bison",
+    "alexsmobs:moose",
+    "minecraft:cow",
+    "minecraft:sheep",
+    "minecraft:horse",
+    "naturalist:deer",
+    "twilightforest:deer",
+    "naturalist:boar",
+    "twilightforest:boar"
+  ],
+  "fears": [
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear",
+    "naturalist:lion",
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:caiman",
+    "alexsmobs:anaconda",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:dropbear",
+    "naturalist:vulture"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:acacia_leaves"
+    ],
+    "tags": [
+      "minecraft:leaves"
+    ],
+    "animation": "eat",
+    "consume_behavior": "browse",
+    "cooldown_ticks": 300,
+    "heal_amount": 4
+  },
+  "defensive_kick": {
+    "targets": "fears",
+    "damage": 4.0,
+    "knockback": 1.2,
+    "cooldown_ticks": 40,
+    "pursue": false
+  },
+  "doc": {
+    "habitat": "savanna browser; SAVANNA-GRAZERS guild. naturalist:giraffe is a live (non-collision) species — no suppressed twin. Spawns in has_giraffe biomes (data/naturalist/tags/worldgen/biome/has_giraffe.json). 35 HP (Giraffe.createAttributes), tall body with setMaxUpStep(1.0).",
+    "diet": "browser (leaves), not a grazer — the defining trait. Native isFood/TemptGoal use NaturalistTags GIRAFFE_FOOD_ITEMS (source-read: minecraft:apple, minecraft:golden_apple, minecraft:hay_block) and Giraffe.handleEating heals 2.0 for those (20.0 for a hay block); those are hand-fed items, not block-food. herbivore_food_targets adds the browse diet as ecosystem data: minecraft:leaves tag (with minecraft:acacia_leaves called out as the real-world savanna staple), heal 4.0 / cooldown 300 scaled to its 35 HP body.",
+    "herbivore_food_notes": "consume_behavior 'browse' (approved 2026-07-10): non-destructive leaf browsing — the leaf block persists. This replaces the earlier 'eat' stand-in that was flagged here as a schema gap; a future browser goal must visit-and-leave, never strip savanna canopies. Still DATA ONLY (no giraffe browse goal consumes this yet).",
+    "prey_notes": "None. Giraffe.registerGoals() has ZERO targetSelector goals (FloatGoal, BigPanicGoal 1.4, BreedGoal, TemptGoal, FollowParentGoal, WaterAvoidingRandomStrollGoal, LookAtPlayerGoal, RandomLookAroundGoal). Pure prey/browser.",
+    "fears_note": "Adults are nearly predator-proof (35 HP, tall, powerful) so this list primarily models CALF vulnerability — calves are taken by lions and crocodiles. naturalist:bear + alexsmobs:grizzly_bear lead the list and are RECIPROCATED here because bear.json lists naturalist:giraffe in large_prey (a bold/temper-3+ bear catch); both twin ids listed per the suppressed-twin rule. The remaining roster is the apex subset that could realistically threaten even a large giraffe or its calf (lion, tiger, snow_leopard, crocodile, alligator, caiman, anaconda, komodo_dragon, maned_wolf, dropbear, vulture); smaller pack-less predators (lone wolf, tasmanian_devil) are deliberately omitted as no threat to an adult giraffe. Native flight is BigPanicGoal.",
+    "young_threats_note": "Empty. Real giraffe cows defend calves with defensive kicks, but Naturalist implements no protective target goal (no melee/retaliation goal at all) — the native response is BigPanicGoal flight. The proposed defensive-kick behavior was approved 2026-07-10 and now lives in the top-level defensive_kick block (targets the fears list; data only, no consumer goal yet).",
+    "neutral_note": "Own id first, then fellow savanna herbivores (zebra, gazelle, the elephant + rhino collision pairs with both twin ids each, hippo, bison, moose, cow, sheep, horse, deer, boar). No creeper/enderman — that convention is for predatory species with target goals; giraffe has none. Reciprocates elephant.json.neutral and rhinoceros.json.neutral, which both list naturalist:giraffe.",
+    "native_audit": "Read Giraffe.java (createAttributes 35 HP; registerGoals with no targetSelector; isFood = GIRAFFE_FOOD_ITEMS; handleEating heals 2.0 items / 20.0 hay + tame-by-feeding TameTicks + rideable-when-tame doPlayerRide; BigPanicGoal 1.4) and data/naturalist/tags/items/giraffe_food_items.json (apple, golden_apple, hay_block). Confirmed browser has no block-food or target goal natively.",
+    "consumer_status": "DATA ONLY — no BuildingBridges goal consumes this file yet (same status as rhinoceros.json's herbivore block; EcosystemLoader parses herbivore_food_targets but no giraffe forage/browse goal reads it). No hardcoded per-species prey mixin exists for giraffe in this repo — nothing is left untouched; it is purely prey/browse data.",
+    "tag_approval_2026_07_10": "User greenlit the 2026-07-10 tag proposals: herbivore_food_targets.consume_behavior switched from the 'eat' stand-in to the new non-destructive 'browse' (block persists), and the proposed defensive_kick block (targets fears, damage 4.0, knockback 1.2, 40t cooldown, no pursue) was added as data."
+  }
+}

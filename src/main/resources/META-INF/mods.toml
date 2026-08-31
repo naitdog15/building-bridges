@@ -1,0 +1,298 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="buildingbridges"
+version="${mod_version}"
+displayName="Not Mine Legacy: Building Bridges"
+authors="${mod_authors}"
+description='''Not Mine Legacy: Building Bridges — Cross-mod bridge features such as Vanilla Backport x Quark animal variants and related glue logic.'''
+
+[[dependencies.buildingbridges]]
+modId="forge"
+mandatory=true
+versionRange="${forge_version_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="minecraft"
+mandatory=true
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="notminelegacy"
+mandatory=true
+versionRange="[${mod_version},)"
+ordering="AFTER"
+side="BOTH"
+
+# Sibling NML package modules — optional per CLAUDE.md's inter-module dependency switchboard rule
+# (any pair may couple, but only notminelegacy may ever be mandatory=true). BuildingBridges reaches
+# into each of these only from behind its own ModList/registry-key gate (BuildingBridges.java's
+# remnantstars/whatremains checks, BuildingBridgesMixinPlugin's mixedblessings/noaddedsugar mixin
+# gates, MixedBlessingsEffectBridge's registry lookup), so it runs fully without any of them.
+# ordering=NONE (was AFTER): breaks the FML mod-sorting cycle with NAS/MB/RS — see MIGRATION_REPORT deviations
+[[dependencies.buildingbridges]]
+modId="remnantstars"
+mandatory=false
+versionRange="[${mod_version},)"
+ordering="NONE"
+side="BOTH"
+
+# Migration deviation (Sol F2): whatremains is a hard compile+runtime dependency of this module
+[[dependencies.buildingbridges]]
+modId="whatremains"
+mandatory=true
+versionRange="[${mod_version},)"
+ordering="AFTER"
+side="BOTH"
+
+# ordering=NONE (was AFTER): breaks the FML mod-sorting cycle with NAS/MB/RS — see MIGRATION_REPORT deviations
+[[dependencies.buildingbridges]]
+modId="mixedblessings"
+mandatory=false
+versionRange="[${mod_version},)"
+ordering="NONE"
+side="BOTH"
+
+# ordering=NONE (was AFTER): breaks the FML mod-sorting cycle with NAS/MB/RS — see MIGRATION_REPORT deviations
+[[dependencies.buildingbridges]]
+modId="noaddedsugar"
+mandatory=false
+versionRange="[${mod_version},)"
+ordering="NONE"
+side="BOTH"
+
+# Optional Mending extension point. BuildingBridges registers its classload-isolated Shiba target
+# provider when Overdue Overhauls is present, and a physically separate fallback XP subscriber when
+# it is absent, so both paths can never consume the same pickup.
+[[dependencies.buildingbridges]]
+modId="overdueoverhauls"
+mandatory=false
+versionRange="[${mod_version},)"
+ordering="AFTER"
+side="BOTH"
+
+# Third-party compat mods — each gate below is a verified ModList.isLoaded (or equivalent
+# registry-key / mixin-plugin presence) check in BuildingBridges' Java; the module loads and runs
+# fully with every one of these absent.
+[[dependencies.buildingbridges]]
+modId="quark"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="vanillabackport"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="alexsmobs"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="naturalist"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="regions_unexplored"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="twilightforest"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="supplementaries"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="ascended_quark"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="capybara_uam"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="buzzier_bees"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="untagged_mobs"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+# TaxTreeGiant structures are identified purely by their "taxtg" resource-location namespace
+# (TaxTreeNaturalizer#buildProcessor) — no ModList call needed, but the namespace check IS the
+# "is taxtg installed" gate, so it's declared here the same as the ModList-based compat mods above.
+[[dependencies.buildingbridges]]
+modId="taxtg"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+# The Aether ships under three different modIds across its own release history
+# (BuildingBridgesMixinPlugin's isAetherPresent helper checks all three) — the Aerbunny
+# model-swap/physics/texture/sound bridge activates when any one of them is present.
+[[dependencies.buildingbridges]]
+modId="aether"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="aether_ii"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="aetherii"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+# Legendary Survival Overhaul bridge (compat/lso + mixin/{compat,client}/lso). The LSO range is
+# pinned to exactly 2.4.6: the bridge's mixins are exact-ABI patches against that build, so an LSO
+# update must surface as a deliberate ABI-review event rather than a silent breakage. LSO declares
+# its own version as "1.20.1-2.4.6" (its build.gradle prefixes mod_version with the MC version), and
+# Maven version ordering sorts "1.20.1-2.4.6" BELOW a bare "2.4.6" — the bound therefore has to carry
+# the same prefix or Forge would reject the genuine 2.4.6 jar. BuildingBridgesMixinPlugin enforces the
+# same pin independently, since a mixin plugin runs before dependency resolution is observable.
+[[dependencies.buildingbridges]]
+modId="legendarysurvivaloverhaul"
+mandatory=false
+versionRange="[1.20.1-2.4.6,1.20.1-2.4.7)"
+ordering="AFTER"
+side="BOTH"
+
+# Serene Seasons — the mod the LSO seasonal-temperature bridge connects LSO to (double-sided init
+# rule: no LSO feature enables on LSO's presence alone).
+[[dependencies.buildingbridges]]
+modId="sereneseasons"
+mandatory=false
+versionRange="[9.1.0.0,10)"
+ordering="AFTER"
+side="BOTH"
+
+# Advisory-only LSO conflict probes (LsoBridge): duplicate survival systems, and Sinytra Connector
+# under both plausible modids — the real one was never confirmed during collision research.
+[[dependencies.buildingbridges]]
+modId="toughasnails"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="firstaid"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="connector"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="connectormod"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+# Client-only particle/tooltip/recipe-viewer add-ons — every gated code path for these lives in a
+# Dist.CLIENT class or a client-only mixin, so the dependency only needs ordering on CLIENT.
+[[dependencies.buildingbridges]]
+modId="particular"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.buildingbridges]]
+modId="particle_effects"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.buildingbridges]]
+modId="jade"
+mandatory=false
+versionRange="[11,)"
+ordering="AFTER"
+side="CLIENT"
+
+# Not in the original audit list, but BuildingBridgesJeiPlugin (@JeiPlugin) is a genuine
+# JEI-only-loaded compat class (hides Buzzier Bees bottles superseded by Supplementaries jars) —
+# same pattern as the Jade plugin above, so it belongs here too.
+[[dependencies.buildingbridges]]
+modId="jei"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"
+
+# Oculus/Iris — the LSO low-hydration blur guard only engages when a shader pack is active, so the
+# client mixin gates on LSO plus either of these two shader loaders (they are alternative modids for
+# the same capability, hence two optional entries rather than one).
+[[dependencies.buildingbridges]]
+modId="oculus"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.buildingbridges]]
+modId="iris"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[mixins]]
+config="buildingbridges.mixins.json"

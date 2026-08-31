@@ -1,0 +1,52 @@
+{
+  "entity_type": "alexsmobs:catfish_large",
+
+  "small_prey": [],
+  "large_prey": [],
+
+  "water_prey": [
+    "minecraft:tadpole",
+    "alexsmobs:comb_jelly",
+    "alexsmobs:devils_hole_pupfish",
+    "alexsmobs:triops",
+    "minecraft:tropical_fish",
+    "alexsmobs:blobfish",
+    "alexsmobs:flying_fish",
+    "alexsmobs:cosmic_cod",
+    "alexsmobs:lobster",
+    "alexsmobs:terrapin",
+    "minecraft:salmon",
+    "minecraft:cod",
+    "naturalist:bass",
+    "minecraft:pufferfish",
+    "minecraft:axolotl",
+    "naturalist:duck"
+  ],
+
+  "threats": [],
+
+  "young_threats": [],
+
+  "neutral": [
+    "alexsmobs:catfish",
+    "naturalist:catfish"
+  ],
+
+  "fears": [
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:anaconda",
+    "alexsmobs:orca",
+    "alexsmobs:giant_squid",
+    "alexsmobs:caiman",
+    "naturalist:bear"
+  ],
+
+  "doc": {
+    "expansion_2026_07_10": "Added alexsmobs:anaconda to fears — native anaconda_targets tag names alexsmobs:catfish and its strangle-width gate covers even the largest catfish (same reasoning that keeps alexsmobs:caiman at every size). Consumed by AMCatfishBridgeMixin's AvoidEntityGoal.",
+    "collision_tier": "1 (drop merge only, per docs/mob-collision-guide.md) — alexsmobs:catfish is the single canonical entity type; naturalist:catfish is suppressed/spawn-suppressed with its loot table inherited.",
+    "synthetic_entity_type": "See catfish_small.json — same synthetic-entity_type convention, this is the large (getCatfishSize()==2) profile.",
+    "water_prey_note": "Same rationale as catfish_small.json. Keeps every prey item from the medium profile (including minecraft:salmon) and graduates the three toughest catches on top: minecraft:cod and naturalist:bass (the toughest of Naturalist's own four-species catfish_hostiles hunt list — comparable in size to the catfish itself, only the large size is confident enough to take one on), plus minecraft:pufferfish (PufferfishPuffGoal is a purely defensive poison-on-contact response, not an attack goal — still passive prey, but the poison retaliation makes it a riskier catch reserved for the large profile). minecraft:squid/glow_squid were considered (verified passive — SquidRandomMovementGoal + SquidFleeGoal only) but intentionally left out. Large catfish also has its own native mob-swallow mechanic (unrelated to this file) already in EntityCatfish — the two now coexist alongside AMCatfishBridgeMixin's graft (see catfish_small.json's water_prey_note): a bitten fish dies to melee, a swallowed one goes through AM's own TargetFoodGoal/swallowEntity path, whichever goal's scan wins that tick.",
+    "fears_note": "Large catfish (30 HP, 1.9x0.9 — big enough to itself swallow small mobs whole) only still fears the true ocean apex predators (hammerhead shark, orca, giant squid) plus alexsmobs:caiman specifically, since AM's own caiman_targets tag names alexsmobs:catfish as prey regardless of catfish size. Drops alexsmobs:seal and alexsmobs:alligator_snapping_turtle (both roughly medium-catfish-sized or smaller — no longer a credible threat once catfish reaches its biggest size) and alexsmobs:crocodile/naturalist:alligator (ambush predators of human-sized land/shore prey, not really configured to hunt something this size in open water). Vanilla ocean mobs (dolphin, drowned, guardian/elder guardian, axolotl, frog) were checked and verified NOT to threaten catfish at any size — see catfish_small.json's vanilla_aquatic_check for the source-level reasons. naturalist:bear is the one exception kept at every size (unlike seal/alligator_snapping_turtle/crocodile/alligator, dropped here): its water-hunt path (NaturalistBearFishHuntGoal, driven by bear.json's own water_prey) has no size gate at all, so a diving bear mechanically remains a real threat even to the biggest catfish — real brown bears do catch fish this large. Consumed via AMCatfishBridgeMixin's AvoidEntityGoal, same as the other two profiles.",
+    "tag_approval_2026_07_10": "User-greenlit 2026-07-10 deferred delta applied: water_prey += naturalist:duck — the large profile takes a swimming duck (native whole-mob swallow niche; reciprocated by duck.json's fears, which already lists the catfish collision pair). Live — consumed by AMCatfishBridgeMixin."
+  }
+}

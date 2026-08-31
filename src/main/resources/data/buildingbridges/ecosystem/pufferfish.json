@@ -1,0 +1,17 @@
+{
+  "entity_type": "minecraft:pufferfish",
+  "fears": [
+    "alexsmobs:catfish",
+    "alexsmobs:frilled_shark",
+    "alexsmobs:hammerhead_shark",
+    "naturalist:bear"
+  ],
+  "neutral": [
+    "minecraft:pufferfish"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "Pufferfish flee from large aquatic predators (Catfish, Frilled Shark, Hammerhead Shark) and terrestrial threats (Bear). Native poison inflates on proximity but doesn't suppress predator targeting; the flee goal ensures pufferfish react to hunters proactively.",
+    "design_note": "4 predators. Vanilla Pufferfish's native inflate/poison mechanic is a passive proximity defense against whatever touches it, not a targeted flee response, and doesn't stop a modded predator from choosing pufferfish as a hunt target in the first place — the new flee goal is additive, not redundant."
+  }
+}

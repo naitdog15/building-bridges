@@ -1,0 +1,17 @@
+{
+  "entity_type": "minecraft:mooshroom",
+  "fears": [
+    "naturalist:bear",
+    "naturalist:lion",
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard"
+  ],
+  "neutral": [
+    "minecraft:mooshroom"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "note": "Mooshroom shares predator fears with vanilla cow (bear, lion, tiger, snow leopard); only bear preys on mooshroom in current corpus, but lion/tiger/snow_leopard may be added via edits.",
+    "design_note": "Only bear.json currently preys on mooshroom in the corpus, despite mooshroom being a cow variant and lion/tiger/snow_leopard already preying on plain cow — see existing_file_edits (lion.json, tiger.json, snow_leopard.json). The lion/tiger/snow_leopard entries in this fears list assume those three edits are applied; without them mooshroom fears only naturalist:bear."
+  }
+}

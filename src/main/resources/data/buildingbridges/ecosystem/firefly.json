@@ -1,0 +1,24 @@
+{
+  "entity_type": "naturalist:firefly",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "naturalist:firefly"
+  ],
+  "fears": [
+    "naturalist:dragonfly",
+    "minecraft:spider"
+  ],
+  "doc": {
+    "habitat": "Nocturnal overworld. Naturalist Firefly.java: ARTHROPOD, 6 HP, FlyingAnimal (isFlying always true). checkFireflySpawnRules requires Monster.isDarkEnoughToSpawn (dark spawn) + #naturalist:fireflies_spawnable_on. Glows at night (canGlow: isNight or local brightness < 8).",
+    "diet": "Adult fireflies barely feed: isFood returns false (Firefly.java) and there is NO foraging or prey goal -- registerGoals adds only FireflyHideInGrassGoal, FlyingWanderGoal, FloatGoal. (Real firefly LARVAE are predators of snails/slugs, but the Naturalist entity is the flying adult with no larval prey stage -- gap noted, not faked.) herbivore_food_targets omitted (not an herbivore).",
+    "prey_notes": "Empty -- no target/attack goal.",
+    "primary_threat_note": "The firefly's real lethal threat in-game is DAYLIGHT, not a predator: isSunBurnTick accrues SUN_TICKS in sunlight and at >600 the firefly plays FIREFLY_HIDE and discards itself (aiStep). This is an environmental mechanic, not an entity relationship, so it cannot live in fears -- documented here instead. Handled natively plus by this repo's NaturalistFireflyHideMixin / NaturalistFireflyHideCanUseMixin.",
+    "fears_note": "Real fireflies are chemically defended (lucibufagin steroids) and aposematic -- their glow is a warning signal, and most vertebrate insectivores (birds, bats) learn to AVOID them; eating fireflies is toxic/often fatal to many frogs and lizards. So the songbird/lizard roster that hunts butterfly and caterpillar is still EXCLUDED here. Only two catch-first-taste-later predators are listed as actual fears/threats: naturalist:dragonfly (aerial hawker that seizes a flying insect before any warning-signal deterrence applies) and minecraft:spider (web capture is indiscriminate). minecraft:frog is DELIBERATELY NOT added here despite now also being a catch-first-taste-later predator (see frog.json's 2026-07-15 firefly_note) -- user's call: frogs have no learned aversion so they don't behave any differently around a firefly (no fleeing needed from the firefly's side either, since its defense is chemical, not evasive), they just take a harmless Poison tick after eating one. That's modelled as frog.json's toxic_prey entry, not as a fears entry here. DATA ONLY (this file's own fields, i.e. fears/threats -- see consumer_status below for what IS live).",
+    "young_threats_note": "Empty -- no offspring (getBreedOffspring returns null) and no parental defense.",
+    "neutral_note": "Own id only. Firefly is passive and non-bitey, so no creeper/enderman entries. Nocturnal insectivores like minecraft:bat were considered but left off entirely -- a bat that avoids toxic fireflies is neither a fear nor something the firefly meaningfully ignores in a targeting sense.",
+    "consumer_status": "DATA ONLY for this file's own fields (fears/threats/etc. -- no EcosystemLoader-driven goal consumes firefly's own relationship data). As of 2026-07-15, naturalist:firefly IS live prey from the OTHER side: FrogFlyHuntGoal (reading frog.json's air_prey/toxic_prey) actively hunts and eats it, applying a Poison effect to the frog afterward -- see frog.json's doc. Firefly-specific mixins that DO exist are NOT EcosystemLoader-driven and are left untouched: NaturalistFireflyHideMixin (on FireflyHideInGrassGoal success, converts the hidden-in foliage -- grass/dead_bush/tall_grass -- into minecraft:firefly_bush or a buildingbridges variant) and NaturalistFireflyHideCanUseMixin (adds a FireflyConfig-gated ~5% night-time hide roll on top of the native daytime sun-burn trigger). Both target Firefly$FireflyHideInGrassGoal and concern sun-avoidance/foliage conversion, NOT predator flight."
+  }
+}

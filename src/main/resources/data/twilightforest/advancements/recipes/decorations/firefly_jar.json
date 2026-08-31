@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "disabled": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "disabled"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "twilightforest:firefly_jar"
+    ]
+  },
+  "sends_telemetry_event": false
+}

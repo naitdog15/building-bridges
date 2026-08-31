@@ -1,0 +1,14 @@
+{
+  "canonical":               "alexsmobs:catfish",
+  "suppressed":              "naturalist:catfish",
+  "suppress_natural_spawns": true,
+  "inherit_loot_table":      "naturalist:entities/catfish",
+
+  "mirror_advancements": [],
+
+  "sound_overrides": {},
+
+  "grafts": [],
+
+  "item_interactions": []
+}

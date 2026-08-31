@@ -1,0 +1,41 @@
+{
+  "entity_type": "alexsmobs:centipede_head",
+  "small_prey": [
+    "alexsmobs:cockroach",
+    "minecraft:silverfish",
+    "minecraft:endermite",
+    "minecraft:bat",
+    "naturalist:snail",
+    "alexsmobs:banana_slug",
+    "alexsmobs:jerboa",
+    "alexsmobs:fly"
+  ],
+  "large_prey": [
+    "naturalist:lizard",
+    "minecraft:frog",
+    "alexsmobs:rain_frog",
+    "minecraft:rabbit"
+  ],
+  "threats": [
+    "minecraft:villager",
+    "minecraft:wandering_trader"
+  ],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:centipede_head",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [],
+  "doc": {
+    "multipart_note": "alexsmobs:centipede_head is the living mob — the head. Its body/tail segments (EntityCentipedeBody / centipede_tail, spawned in tick()) are non-living parts and are NEVER referenced in any relationship list, per the multipart rule.",
+    "habitat": "subterranean cave ambusher — spawns dark and below AMConfig.caveCentipedeSpawnHeight (EntityCentipedeHead.canCentipedeSpawn: cannot see sky, y<=spawnHeight). A hostile Monster, MobType.ARTHROPOD, 35 HP, 6 armor, 8 attack + POISON on hit (doHurtTarget: 3/10/20s poison by difficulty). Source-verified.",
+    "diet": "predatory arthropod ambusher of insects and small vertebrates. small_prey = weak/defenseless cave-associable targets: alexsmobs:cockroach is the NATIVE target (targetSelector NearestAttackableTargetGoal<EntityCockroach>, range 45 — source-verified), plus silverfish/endermite (cave arthropods), bat (real cave centipedes famously catch roosting bats), snail/banana_slug (slow soft-bodied), jerboa (small cave/burrow rodent), and fly. large_prey = bigger vertebrate catches a bold centipede takes (real giant centipedes eat lizards, frogs, small mammals): naturalist:lizard, frog, rain_frog, rabbit.",
+    "prey_notes": "cockroach is the only source-verified NATIVE prey entry (the 45-block NearestAttackableTargetGoal); everything else is data-modelled real ecology. Cave-realism honoured — surface-only or aquatic-only species were not added to a subterranean hunter.",
+    "threats_note": "the centipede is a genuinely aggressive Monster: its native targetSelector runs NearestAttackableTargetGoal on Player (excluded from data per universe rules), AbstractVillager (range 20, on sight), and cockroach — source-verified. minecraft:villager + minecraft:wandering_trader (an AbstractVillager) go in threats (aggro on sight, the hippo-vs-crocodile disposition), distinct from small_prey diet.",
+    "fears_note": "empty by design. The centipede's only flee behaviour is native AnimalAIFleeLight (it retreats from bright light — a light-level reflex, not a mob, so unrepresentable here); it flees no living creature. As a 35-HP armored venomous cave ambusher it is an apex within its niche, so no mob fears are invented.",
+    "neutral_note": "own id first; predatory/bitey Monster so minecraft:creeper + minecraft:enderman are added (refuses to pick those fights).",
+    "consumer_status": "DATA ONLY — no EcosystemLoader goal consumes this file; the native targetSelector (player/villager/cockroach) is untouched AM behaviour. No hardcoded BuildingBridges centipede prey mixin exists in this repo (the cockroach's fear of centipedes lives on the cockroach side, EntityCockroach's native AvoidEntityGoal<CentipedeHead>).",
+    "native_audit": "Read EntityCentipedeHead.java in full: Monster, bakeAttributes (35 HP, follow 32, armor 6, atk 8, KB-resist 0.5), goalSelector (FloatGoal, MeleeAttackGoal, strolls, AnimalAIFleeLight), targetSelector (HurtByTargetGoal; NearestAttackableTargetGoal on Player, AbstractVillager, EntityCockroach@45), doHurtTarget applies POISON scaled by difficulty, multipart body/tail spawned in tick(). No isFood/breeding (pure Monster)."
+  }
+}

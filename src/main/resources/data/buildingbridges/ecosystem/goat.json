@@ -1,0 +1,17 @@
+{
+  "entity_type": "minecraft:goat",
+  "fears": [
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:tiger",
+    "naturalist:lion",
+    "alexsmobs:snow_leopard"
+  ],
+  "neutral": [
+    "minecraft:goat"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "Herbivorous prey; flees from large carnivores (tigers, lions, komodo dragons, snow leopards)",
+    "design_note": "4 predators, no gaps found."
+  }
+}

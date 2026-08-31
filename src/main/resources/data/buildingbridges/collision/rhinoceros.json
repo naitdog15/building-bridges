@@ -1,0 +1,23 @@
+{
+  "canonical":               "alexsmobs:rhinoceros",
+  "suppressed":              "naturalist:rhino",
+  "suppress_natural_spawns": true,
+  "inherit_loot_table":      "naturalist:entities/rhino",
+
+  "mirror_advancements": [],
+
+  "sound_overrides": {
+    "ambient": "naturalist:entity.rhino.ambient"
+  },
+
+  "grafts": [
+    {
+      "feature": "charge_mechanic",
+      "from":    "naturalist:rhino",
+      "to":      "alexsmobs:rhinoceros",
+      "impl":    "AMRhinocerosPrepareChargeGoal, AMRhinocerosChargeGoal, AMRhinocerosBridgeMixin"
+    }
+  ],
+
+  "item_interactions": []
+}

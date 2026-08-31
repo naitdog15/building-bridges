@@ -1,0 +1,14 @@
+{
+  "entity_type": "minecraft:panda",
+  "fears": [
+    "alexsmobs:tiger"
+  ],
+  "neutral": [
+    "minecraft:panda"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "note": "Tigers are a genuine historical panda predator in overlapping Asian ranges.",
+    "design_note": "Single, well-documented real-world relationship — tigers are a genuine historical panda predator in overlapping ranges."
+  }
+}

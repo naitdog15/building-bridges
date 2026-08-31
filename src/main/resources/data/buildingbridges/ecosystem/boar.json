@@ -1,0 +1,71 @@
+{
+  "entity_type": "naturalist:boar",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "minecraft:fox",
+    "naturalist:vulture",
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear",
+    "naturalist:lion",
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:tasmanian_devil",
+    "alexsmobs:dropbear"
+  ],
+  "neutral": [
+    "naturalist:boar",
+    "twilightforest:boar",
+    "minecraft:pig",
+    "alexsmobs:bison",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear",
+    "naturalist:lion",
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:anaconda",
+    "alexsmobs:komodo_dragon"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:brown_mushroom",
+      "minecraft:red_mushroom"
+    ],
+    "tags": [
+      "minecraft:crops"
+    ],
+    "animation": "none",
+    "consume_behavior": "forage",
+    "cooldown_ticks": 300,
+    "heal_amount": 2
+  },
+  "retaliation": {
+    "when_hurt": true,
+    "escalation_radius": 12
+  },
+  "doc": {
+    "habitat": "temperate forests (Naturalist has_boar biomes)",
+    "diet": "omnivorous rooter — native breeding food carrot/potato/beetroot; forages tubers/crops + wild mushrooms",
+    "native_audit": "Read Boar.java (Naturalist). implements NeutralMob, 14 HP, 1.0 atk. registerGoals: FloatGoal; BreedGoal; TemptGoal(BOAR_FOOD_ITEMS); BoarAvoidPlayerGoal (flees the PLAYER within 16 blocks, only while NOT aggro and NOT baby and player not holding food); BoarMeleeAttackGoal (canUse gated on isAggro = getHealth() > getMaxHealth()/2, non-baby); BabyPanicGoal; FollowParent; stroll/look. targetSelector: HurtByTargetGoal, NearestAttackableTargetGoal<Player> gated on isAngryAt (NeutralMob universal-anger, 20-39 s), ResetUniversalAngerTargetGoal. So boar aggros ONLY after provocation → threats=[]. isFood / BOAR_FOOD_ITEMS = minecraft:carrot, potato, beetroot (boar_food_items.json, verified). thunderHit → Zoglin. Controllers = idle/walk/run/attack only — NO eat animation.",
+    "small_prey_note": "REMOVED 2026-07-12 (confirmed dead data). Formerly listed naturalist:snail + naturalist:snake, mirroring NaturalistTags.BOAR_HOSTILES (boar_hostiles.json = naturalist:snake, naturalist:snail — verified). That tag is DECLARED in NaturalistTags.java (line 70) but grep for BOAR_HOSTILES returns only that one declaration — NO goal in Boar.java or anywhere in Naturalist source consumes it, and no BuildingBridges goal/mixin gives naturalist:boar any predation behaviour either (boar owns zero BB mixins of its own). A populated relationship field with no live consumer anywhere is a bug, not documented intent, so the field was cleared rather than left to silently do nothing. If boar-hunts-invertebrates is wanted later, add a dedicated small-predator mixin/goal (mirroring the bear/rhino prey-mixin pattern) and repopulate this list.",
+    "young_threats_note": "An omnivorous sounder defends piglets fiercely (orchestrator guild note). Roster of predators/scavengers that threaten piglets: wolves, minecraft:fox, big cats (lion/tiger/snow_leopard), bears (naturalist:bear + alexsmobs:grizzly_bear), tasmanian_devil, dropbear, and naturalist:vulture (scavenger). DATA ONLY — natively a boar has NO herd/piglet-defense target goal (only self-provoked HurtByTargetGoal), so no consumer acts on this.",
+    "neutral_note": "own id first; twilightforest:boar (separate live boar) + minecraft:pig as kin; alexsmobs:bison + elephant/rhino (both variants) reciprocate their neutral listings; minecraft:creeper + minecraft:enderman per the bitey-species convention (boar is a NeutralMob and omnivorous opportunist, so it gets the 'refuses to pick fights' pair, same as bear.json).",
+    "fears_note": "Real predators an adult boar would flee — the hunters actually wired in-repo against Boar.class (grep-verified NearestAttackableTargetGoal<Boar.class> in AlexsMobsAnacondaPreyMixin, AlexsMobsKomodoDragonPreyMixin, AlexsMobsTigerPreyMixin, AlexsMobsSnowLeopardPreyMixin, NaturalistLionPreyMixin) plus bear/grizzly (bear.json.small_prey lists naturalist:boar) and wolves. HONESTY NOTE: natively a boar only flees the PLAYER (BoarAvoidPlayerGoal) and never these predators — this list is a realism extension, DATA ONLY, no consumer.",
+    "herbivore_food_notes": "Omnivorous rooter: mature crops (minecraft:crops tag = wheat/carrot/potato/beetroot; immature CropBlocks are never matched by EcosystemLoader) + wild mushrooms (brown/red). CORRECTED 2026-07-12: consume_behavior was 'eat' (destructive — requires a bespoke per-mob destroy-and-eat goal like AMElephantEcosystemForageGoal, which boar has never had), now 'forage' (non-destructive, +2.0 HP, block persists) so this data is directly servable by the existing species-agnostic EcosystemNonDestructiveForageGoal with zero further data changes. animation 'none' stands (boar has NO eat animation — controllers verified idle/walk/run/attack only; the non-destructive goal doesn't consult this field anyway, only the elephant-style destructive goal does). 300t cooldown unchanged. Native breeding food (carrot/potato/beetroot) already overlaps the crops tag; this is the block-foraging extension, not a native mechanic (boar has no EatBlockGoal).",
+    "consumer_status": "DATA ONLY — no BuildingBridges goal reads boar's own spec (boar owns zero BB mixins of its own; the Boar branch that would attach one is deferred to a separate events-file pass). Boar is actively hunted in-repo by hardcoded prey mixins that target Boar.class directly (grep-verified): AlexsMobsAnacondaPreyMixin, AlexsMobsKomodoDragonPreyMixin, AlexsMobsTigerPreyMixin, AlexsMobsSnowLeopardPreyMixin, NaturalistLionPreyMixin; plus bear.json.small_prey (naturalist:boar, consumed by NaturalistBearPreyMixin, EcosystemLoader-driven). All left untouched. No naturalist:boar predator mixin exists. 2026-07-12 audit: small_prey (dead, mirrored an orphan native tag with no consumer anywhere) was cleared rather than left populated with no consumer; herbivore_food_targets is kept — its consume_behavior was corrected from 'eat' to 'forage' so it now matches the contract of the already-existing EcosystemNonDestructiveForageGoal and needs no new goal class, only the (separately-owned) attach site.",
+    "tag_approval_2026_07_10": "Added retaliation (when_hurt true, escalation_radius 12 — NeutralMob-style provoked defense: peaceful until hit, then the sounder within the radius fights back) per the user-greenlit 2026-07-10 tag proposals."
+  }
+}

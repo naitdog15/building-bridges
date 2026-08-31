@@ -1,0 +1,14 @@
+{
+  "entity_type": "minecraft:turtle",
+  "fears": [
+    "alexsmobs:orca",
+    "alexsmobs:shoebill"
+  ],
+  "neutral": [
+    "minecraft:turtle"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "note": "Aquatic predator (orca) and diving bird hunter (shoebill) trigger fleeing response. Shell is natural armor but no withdraw mixin exists yet; future bespoke mixin could upgrade to RESPONSE_WITHDRAW."
+  }
+}

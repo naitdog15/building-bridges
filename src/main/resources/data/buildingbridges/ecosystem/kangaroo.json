@@ -1,0 +1,64 @@
+{
+  "entity_type": "alexsmobs:kangaroo",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "minecraft:fox",
+    "alexsmobs:tasmanian_devil",
+    "alexsmobs:dropbear"
+  ],
+  "neutral": [
+    "alexsmobs:kangaroo",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "alexsmobs:emu",
+    "alexsmobs:gazelle",
+    "alexsmobs:bison"
+  ],
+  "fears": [
+    "naturalist:lion",
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:caiman",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:anaconda",
+    "alexsmobs:dropbear",
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:tasmanian_devil",
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:grass",
+      "minecraft:tall_grass",
+      "minecraft:fern",
+      "minecraft:dead_bush"
+    ],
+    "tags": [],
+    "animation": "eat",
+    "consume_behavior": "graze",
+    "cooldown_ticks": 300,
+    "heal_amount": 3
+  },
+  "doc": {
+    "habitat": "SAVANNA_AND_MESA (source-verified: BiomeConfig.kangaroo = DefaultBiomes.SAVANNA_AND_MESA; AMWorldRegistry adds it as a CREATURE spawner group 3-5, spawn block #alexsmobs:kangaroo_spawns -> #alexsmobs:am_spawns with brightness > 8). Shares its range with AM's savanna roster (emu, gazelle, bison) and the megaherbivore twins (elephant/rhino).",
+    "diet": "grazing macropod herbivore. Real-life: grasses and low shrubs. Native AM (source-verified EntityKangaroo.tick lines ~507-515): while standing on a GRASS_BLOCK below health, it plays ANIMATION_EAT_GRASS, heals 6, and converts grass_block -> DIRT (sheep-style surface conversion). Breeding food is #alexsmobs:kangaroo_breedables = minecraft:dead_bush + minecraft:grass (item); taming food is #alexsmobs:kangaroo_tameables = minecraft:carrot (source-verified tag reads).",
+    "prey_notes": "NONE. Kangaroo is a pure herbivore in both real life and AM: EntityKangaroo.registerGoals has NO offensive targetSelector - only OwnerHurtByTargetGoal, OwnerHurtTargetGoal, and AnimalAIHurtByTargetNotBaby (an adult-only retaliation goal; babies clear their target every tick, tick lines ~563-565). small_prey/large_prey are correctly empty.",
+    "threats_note": "empty. The kangaroo's famous boxing/kicking (ANIMATION_KICK / ANIMATION_PUNCH_L / ANIMATION_PUNCH_R with knockback in KangarooAIMelee) is REACTIVE self-defense keyed off getTarget() from the retaliation goal, never an on-sight aggression - so it earns no threats entries (reserved for genuinely aggressive dispositions per house convention).",
+    "young_threats_note": "models a large male boxing a ground predator off a joey. Deliberately SHORT and honest: real kangaroos are weak parental defenders (mothers usually flee and may even eject a joey when chased), so this is scoped to the small ground canids/marsupials that snatch joeys - minecraft:wolf + alexsmobs:maned_wolf (the two closest in-game dingo analogues), minecraft:fox, alexsmobs:tasmanian_devil, and alexsmobs:dropbear. NOT the full apex-predator roster (a kangaroo cannot box a crocodile or a lion off its joey - those go in fears only). Consumed by AMKangarooJoeyDefenseGoal (targetSelector, attached by AMKangarooBridgeMixin): unlike elephant/rhino's identically-shaped calf-defense goals, this one is deliberately NOT widened to untrusted players - nothing in this note extends kangaroo courage that far.",
+    "neutral_note": "own id first, then the megaherbivore twins that already list kangaroo as neutral (elephant.json.neutral and rhinoceros.json.neutral - reciprocated here, both collision-pair ids given per the suppressed-twin rule), plus fellow non-competing savanna grazers (emu, gazelle, bison). No minecraft:creeper/enderman added: that convention is reserved for broad-target predators that 'would otherwise bite anything', and the kangaroo has no on-sight target goal at all.",
+    "fears_note": "the curated 'dangerous adult' predator roster reused from elephant.json/rhinoceros.json young_threats (and, like rattlesnake.json, repurposed here as a prey species' flee list), scoped to predators that would actually take an adult kangaroo, plus naturalist:bear + alexsmobs:grizzly_bear (both twin ids). Directly reciprocates the in-repo predators that ALREADY hunt kangaroo: crocodile (native #alexsmobs:crocodile_targets tag lists alexsmobs:kangaroo - source-verified; naturalist:alligator + alexsmobs:caiman added as the other in-game crocodilians), alexsmobs:dropbear (AlexsMobsDropBearPreyMixin adds a NearestAttackableTargetGoal on the kangaroo class), alexsmobs:tasmanian_devil (AlexsMobsTasmanianDevilPreyMixin targets the wild/untamed kangaroo class - source-verified), and naturalist:bear/alexsmobs:grizzly_bear (bear.json.large_prey lists alexsmobs:kangaroo).",
+    "herbivore_food_notes": "grasses/ferns + dead_bush (its own breeding-item plant, real desert-fringe forage). 'graze' consume_behavior mirrors AM's own native grass_block -> dirt surface conversion (see diet) rather than destroying a block outright; heal_amount 3.0 / cooldown 300t scaled to a mid-size (22 HP) macropod, between the elephant (5.0/200t) and rhino-graze (2.0/400t) precedents.",
+    "consumer_status": "young_threats is EcosystemLoader-driven as of AMKangarooJoeyDefenseGoal/AMKangarooBridgeMixin (registerGoals targetSelector priority 4; native KangarooAIMelee, goalSelector priority 1, does the actual approach/ANIMATION_KICK-PUNCH once a target is set - no new goal was needed for that half). herbivore_food_targets remains DATA ONLY (same status as rhinoceros.json's herbivore data) - no consuming goal yet. Kangaroo has NO hunt-mixin of its own (it hunts nothing). It appears only as PREY in two existing HARDCODED prey mixins - AlexsMobsDropBearPreyMixin and AlexsMobsTasmanianDevilPreyMixin - which are NOT EcosystemLoader-driven and are left untouched; this file's fears list documents (does not drive) those relationships.",
+    "native_audit": "Read EntityKangaroo.java in full (registerGoals, tick, mobInteract, isFood), the item tags kangaroo_breedables/kangaroo_tameables, the block tag kangaroo_spawns, BiomeConfig/AMWorldRegistry for spawn biome, crocodile_targets.json, and the two repo prey mixins that reference the kangaroo class."
+  }
+}

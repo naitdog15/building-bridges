@@ -1,0 +1,15 @@
+{
+  "entity_type": "minecraft:mule",
+  "fears": [
+    "naturalist:lion",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:tiger"
+  ],
+  "neutral": [
+    "minecraft:mule"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "note": "Mules inherit the same three large predators as donkey/horse; pack animal with no hunting behavior."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "entity_type": "alexsmobs:alligator_snapping_turtle",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "minecraft:axolotl",
+    "naturalist:bass",
+    "alexsmobs:flying_fish",
+    "alexsmobs:devils_hole_pupfish",
+    "alexsmobs:triops",
+    "alexsmobs:lobster",
+    "alexsmobs:terrapin",
+    "alexsmobs:mudskipper",
+    "minecraft:tadpole",
+    "minecraft:frog",
+    "naturalist:duck",
+    "naturalist:snake"
+  ],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:alligator_snapping_turtle",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "naturalist:alligator",
+    "alexsmobs:crocodile",
+    "alexsmobs:caiman",
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear"
+  ],
+  "doc": {
+    "habitat": "freshwater benthic ambusher — always submerged. EntityAlligatorSnappingTurtle is ISemiAquatic but overrides shouldLeaveWater()==false and shouldEnterWater()==true (source-verified), so it hunts entirely in water: small_prey/large_prey stay empty and water_prey carries the whole diet. Spawns near/below sea level on #alexsmobs:alligator_snapping_turtle_spawns (canTurtleSpawn: pos.getY() < seaLevel + 4).",
+    "diet": "sit-and-wait lure predator. It rests with WAITING/open-mouth (BottomFeederAIWander) and snaps whatever swims in. water_prey is the realistic freshwater menu for Macrochelys temminckii: fish, crayfish/lobster-analogue, tadpoles, frogs, small turtles, ducklings, water snakes, carrion.",
+    "native_audit_target_claim": "AUDITED the catfish_small.json / catfish_medium.json claim that this mob 'targets any living entity indiscriminately'. Read EntityAlligatorSnappingTurtle.registerGoals + TARGET_PRED: the target goal is EntityAINearestTarget3D vs LivingEntity with TARGET_PRED = (not an AlligatorSnappingTurtle) && (not an ArmorStand) && NO_CREATIVE_OR_SPECTATOR && isAlive — i.e. genuinely EVERY living entity. The claim is TRUE, but with a critical qualifier the catfish docs omit: the goal's search area is overridden to getBoundingBox().inflate(0.5, 2, 0.5) with a 2-block range, so it only snaps prey already at its mouth — a pure short-range ambush, not an active roamer that chases. doHurtTarget() unconditionally returns true (source-verified).",
+    "prey_notes": "Because the native TARGET_PRED already snaps anything at contact range, this water_prey list is documentary: it curates the realistic freshwater prey the turtle would actually meet, rather than every entity the native predicate technically accepts. For that reason the deep-ocean/marine/cosmic species the predicate would also snap at contact range are deliberately EXCLUDED (blobfish = abyssal ocean, comb_jelly = marine, cosmic_cod = End/cosmic dimension) — they can never share fresh water with a benthic snapping turtle. lobster is retained only as a crayfish-analogue for the freshwater crustacean niche. catfish listed as both alexsmobs:catfish and naturalist:catfish (collision pair, suppressed-twin convention) to reciprocate catfish_small.json/catfish_medium.json, which both list alexsmobs:alligator_snapping_turtle in their fears.",
+    "snake_note": "only naturalist:snake is included (a generic, plausibly water-adjacent snake). naturalist:coral_snake and both rattlesnakes are deliberately EXCLUDED on habitat-realism grounds (house rule 5): rattlesnakes/coral snakes are terrestrial/desert species a fully-submerged benthic turtle never encounters underwater. Real snapping turtles eat water snakes, not desert rattlers.",
+    "young_threats_note": "empty — turtles give no parental care; there is no protective-parent relationship.",
+    "fears_note": "An adult alligator snapping turtle is extremely well-armoured (18 HP but ARMOR 8 + KNOCKBACK_RESISTANCE 0.7, source-verified) and has almost no natural predators. fears is therefore a short, realistic list of the few things that can crack or eat one: large crocodilians (naturalist:alligator, alexsmobs:crocodile, alexsmobs:caiman) and bears (naturalist:bear + suppressed-twin alexsmobs:grizzly_bear, which do prey on turtles). Juveniles are far more vulnerable to large fish/wading birds, but that is not adult behaviour and is not faked into the data.",
+    "neutral_note": "own id first (house rule 4) + minecraft:creeper/minecraft:enderman under the bitey-predator 'refuses to pick fights' convention (the native TARGET_PRED would otherwise snap them at contact range). Snapping turtle is in no collision pair.",
+    "native_audit": "Read EntityAlligatorSnappingTurtle.java (registerGoals, TARGET_PRED, the WAITING lure + LUNGE_FLAG bite tick logic, doHurtTarget, shouldEnterWater/shouldLeaveWater, bakeAttributes) and alligator_snapping_turtle_breedables.json (minecraft:cod — breeding food, an item relationship, omitted). Also cross-checked caiman_targets.json for the caiman/aquatic-predator context.",
+    "consumer_status": "DATA ONLY — no EcosystemLoader-driven goal consumes this file yet (rhinoceros.json precedent). There is NO hardcoded per-species prey mixin for the alligator snapping turtle in the repo (confirmed against the mixin/compat list); its native TARGET_PRED ambush goal is entirely AM's own and is left untouched."
+  }
+}

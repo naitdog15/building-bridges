@@ -1,0 +1,45 @@
+{
+  "entity_type": "alexsmobs:frilled_shark",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [
+    "minecraft:squid",
+    "minecraft:glow_squid",
+    "alexsmobs:mimic_octopus",
+    "alexsmobs:blobfish",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "minecraft:drowned",
+    "minecraft:pufferfish",
+    "alexsmobs:catfish",
+    "alexsmobs:cosmic_cod",
+    "naturalist:bass",
+    "alexsmobs:flying_fish",
+    "alexsmobs:devils_hole_pupfish",
+    "alexsmobs:triops",
+    "alexsmobs:comb_jelly",
+    "minecraft:tadpole"
+  ],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:frilled_shark",
+    "alexsmobs:hammerhead_shark",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "alexsmobs:orca"
+  ],
+  "doc": {
+    "habitat": "Deep-sea bottom-dweller — WaterAnimal that swims the sea floor (goalSelector AnimalAISwimBottom) and settles to the lowest fluid block on natural spawn (EntityFrilledShark.doInitialPosing/finalizeSpawn, source-verified). Bucketable. Has a depressurization mechanic (DEPRESSURIZED flag when it loses >=10 blocks of water clearance above it), reinforcing its deep-water niche. Spawns in essentially any water column (canFrilledSharkSpawn), so like the hammerhead it can overlap freshwater mobs in-game despite the real animal being a deep-ocean species.",
+    "diet": "Real frilled sharks are deep-sea ambush predators specializing in cephalopods (squid) and bony fish, occasionally other sharks. Mapped to the in-game squid/fish universe below.",
+    "prey_notes": "NATIVE targetSelector (EntityFrilledShark.registerGoals, source-verified): (a) Squid.class r40 — catches minecraft:squid AND minecraft:glow_squid (GlowSquid extends Squid); (b) EntityMimicOctopus r70 = alexsmobs:mimic_octopus; (c) AbstractSchoolingFish r100 = minecraft:cod/salmon/tropical_fish only (Pufferfish is AbstractFish, not schooling — not native); (d) EntityBlobfish r70 = alexsmobs:blobfish (a fitting deep-sea catch); (e) Drowned.class r4 — a very short-range ambush target, and hurt() halves damage taken from Drowned, so the frilled shark bites drowned it stumbles onto rather than fleeing them; minecraft:drowned is therefore listed as native water_prey, not a threat. NATIVE-COVERED entries: squid, glow_squid, mimic_octopus, blobfish, cod, salmon, tropical_fish, drowned. DATA-ONLY real-life additions (no native goal): minecraft:pufferfish, alexsmobs:catfish (RECIPROCATION of catfish_small.json + catfish_medium.json listing alexsmobs:frilled_shark in fears), alexsmobs:cosmic_cod, naturalist:bass, alexsmobs:flying_fish, alexsmobs:devils_hole_pupfish, alexsmobs:triops, alexsmobs:comb_jelly (a deep-water jelly — good thematic fit), minecraft:tadpole. Used water_prey rather than small_prey/large_prey (aquatic-only hunter, same convention as the catfish trio). alexsmobs:giant_squid excluded (too large). Note the frilled shark deals its melee via a bespoke ANIMATION_ATTACK bite in tick() that also applies AMEffectRegistry.EXSANGUINATION to the victim — a native flavour effect, not something this data file drives.",
+    "fears_note": "The frilled shark has NO native AvoidEntityGoal at all (registerGoals has only HurtByTargetGoal on the target side and swim/melee goals on the move side, source-verified) — natively it flees nothing and even retaliates against Drowned (halved damage). alexsmobs:orca is listed as the single realistic apex a deep-water shark would avoid; this is REAL-LIFE-modeled and explicitly NOT native (no in-game goal makes it flee today, and orca_targets.json does not list frilled_shark either, so the orca won't actively hunt it in-game). Kept deliberately minimal.",
+    "young_threats_note": "Empty — no offspring/parental-defense mechanic (WaterAnimal, no breeding, baby state unused).",
+    "neutral_note": "Own id first. minecraft:creeper + minecraft:enderman under the predator 'refuses to pick fights' convention. alexsmobs:hammerhead_shark listed as a fellow shark it neither hunts nor flees (habitat-separated: hammerhead is mid-column coastal, frilled is deep-floor).",
+    "consumer_status": "DATA ONLY — no BuildingBridges goal consumes frilled_shark.json yet (rhinoceros.json precedent). NO hardcoded per-species prey mixin exists for the frilled shark in src/main/java/.../buildingbridges/mixin/compat/ (verified against the provided roster — sharks are absent). All current in-game behaviour is AM-native, untouched by this repo.",
+    "native_audit": "Read EntityFrilledShark.java in full (registerGoals, bakeAttributes MAX_HEALTH 20 / ATTACK 3, hurt() Drowned-halving, tick() ANIMATION_ATTACK + EXSANGUINATION bite, doInitialPosing/finalizeSpawn, Bucketable, DEPRESSURIZED mechanic). Cross-checked mimic_octopus_fears.json (independently lists alexsmobs:frilled_shark as a fear-tier predator) and orca_targets.json (confirms frilled_shark is NOT an orca target in-game). GlowSquid->Squid and Cod/Salmon/TropicalFish->AbstractSchoolingFish are vanilla 1.20.1 class-hierarchy facts."
+  }
+}

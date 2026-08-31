@@ -1,0 +1,26 @@
+{
+  "canonical":               "alexsmobs:blue_jay",
+  "suppressed":              "naturalist:bluejay",
+  "suppress_natural_spawns": true,
+
+  "mirror_advancements": [],
+
+  "sound_overrides": {},
+
+  "grafts": [
+    {
+      "feature": "render",
+      "from":    "naturalist:bluejay",
+      "to":      "alexsmobs:blue_jay",
+      "impl":    "AMBlueJayBridgeMixin (GeoAnimatable bridge), BlueJayGeoModel, BlueJayGeoRenderer, AMBlueJayRendererMixin"
+    },
+    {
+      "feature": "taming_sit_shoulder_avoid",
+      "from":    "naturalist:bluejay",
+      "to":      "alexsmobs:blue_jay",
+      "impl":    "AMBlueJayBridgeMixin, AMBlueJaySitGoal, AMBlueJayAvoidPlayerGoal"
+    }
+  ],
+
+  "item_interactions": []
+}

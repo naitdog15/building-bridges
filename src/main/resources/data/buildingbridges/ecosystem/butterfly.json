@@ -1,0 +1,50 @@
+{
+  "entity_type": "naturalist:butterfly",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "naturalist:butterfly",
+    "naturalist:caterpillar",
+    "minecraft:bee"
+  ],
+  "fears": [
+    "naturalist:dragonfly",
+    "naturalist:robin",
+    "naturalist:cardinal",
+    "naturalist:bluejay",
+    "alexsmobs:blue_jay",
+    "naturalist:sparrow",
+    "naturalist:finch",
+    "naturalist:canary",
+    "alexsmobs:crow",
+    "alexsmobs:toucan",
+    "alexsmobs:potoo",
+    "alexsmobs:roadrunner",
+    "naturalist:lizard",
+    "minecraft:frog"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [],
+    "tags": [
+      "minecraft:flowers"
+    ],
+    "animation": "none",
+    "consume_behavior": "pollinate",
+    "cooldown_ticks": 200,
+    "heal_amount": 1,
+    "pollinate": true
+  },
+  "doc": {
+    "habitat": "Flowery/leafy overworld surface. Naturalist Butterfly.java: ARTHROPOD MobType, 10 HP, FlyingAnimal (FlyingMoveControl/FlyingPathNavigation); checkButterflySpawnRules requires #naturalist:butterflies_spawnable_on (verified tag: grass_block, mud, #minecraft:leaves, #minecraft:flowers, grass).",
+    "diet": "Nectar feeder. Native ButterflyPollinateGoal (goalSelector 5) flies to a BlockTags.FLOWERS block and on arrival sets hasNectar=true WITHOUT removing the flower (onReachedTarget verified non-destructive); ButterflyGrowCropGoal (goalSelector 4) then grows a nearby CropBlock. TemptGoal + isFood key off ItemTags.FLOWERS. No prey or attack goal exists.",
+    "prey_notes": "Empty. Pure nectarivore with zero target/attack goals (registerGoals: BreedGoal, TemptGoal, FollowParentGoal, ButterflyGrowCropGoal, ButterflyPollinateGoal, FlyingWanderGoal, FloatGoal).",
+    "fears_note": "Real-life butterfly predators mapped onto the allowed universe: naturalist:dragonfly (aerial insect hawker) plus the insectivorous bird roster (Naturalist songbirds share Bird.java -> robin/cardinal/bluejay/sparrow/finch/canary; AM crow/toucan/potoo; roadrunner) and ground insectivores naturalist:lizard + minecraft:frog. naturalist:bluejay listed with its suppressed AM twin alexsmobs:blue_jay per the twin-pairing rule. NATIVE AUDIT: Bird.java registers NO active goal that hunts butterflies (the only insect-eating goal, BirdPeckAtGroundGoal, is commented out and merely spawned a worm item) -> this list is real-life data, not a mirror of a native target selector.",
+    "young_threats_note": "Empty. Butterfly's breed offspring is naturalist:caterpillar (getBreedOffspring), but the entity has no parental-defense goal; it flees rather than defends young.",
+    "neutral_note": "Own id first; naturalist:caterpillar is its own larval/offspring form (metamorphosis pair); minecraft:bee added as the co-pollinator it shares flowers with. Butterfly is a passive, non-bitey species, so the creeper/enderman 'refuses to pick fights' predator-convention entries are intentionally OMITTED.",
+    "herbivore_food_notes": "DATA-ONLY block mirroring native ButterflyPollinateGoal's BlockTags.FLOWERS target (tag minecraft:flowers). As of 2026-07-10 the proposed non-destructive 'pollinate' consume_behavior is approved and used here (plus the explicit pollinate:true flag), replacing the earlier 'graze' value that was parked only because no honest non-destructive option existed -- a consumer must visit-and-leave exactly like the native goal (the flower is never removed; onReachedTarget only sets hasNectar), never copy grass->dirt semantics onto flowers. animation 'none' (Butterfly.java has a single FLY controller, no eat pose). heal 1.0 / 200t scaled to a 10 HP body.",
+    "consumer_status": "DATA ONLY -- no BuildingBridges goal consumes butterfly ecosystem data yet (rhinoceros.json precedent). No hardcoded butterfly prey/predator mixin exists (butterfly is prey, never predator). The AM/Naturalist bird prey mixins (e.g. AlexsMobsBluejayPreyMixin, AlexsMobsCrowPreyMixin, AlexsMobsToucanPreyMixin, AlexsMobsPotooPreyMixin, AlexsMobsRoadrunnerPreyMixin) run off their own hardcoded prey lists and are NOT driven by this file -- left untouched.",
+    "tag_approval_2026_07_10": "Switched herbivore_food_targets.consume_behavior from the 'graze' placeholder to the newly approved non-destructive 'pollinate' and added pollinate:true inside the same object -- user greenlit the 2026-07-10 tag proposals. DATA ONLY, no consumer goal."
+  }
+}

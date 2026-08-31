@@ -1,0 +1,17 @@
+{
+  "entity_type": "minecraft:polar_bear",
+  "fears": [
+    "alexsmobs:orca"
+  ],
+  "neutral": [
+    "minecraft:polar_bear"
+  ],
+  "defense_response": "flee",
+  "large_prey": [
+    "alexsmobs:seal"
+  ],
+  "doc": {
+    "note": "Apex snow/ice predator; fears only orca (reciprocal water threat). Gains seal hunt goal — iconic real-world polar bear behavior, fills gap in vanilla's fish-only native hunting.",
+    "design_note": "fears=orca only (orca.json water_prey-hunts polar_bear — orcas do occasionally prey on polar bears). snow_leopard's young_threats hit is deliberately excluded: a 400kg+ apex bear fleeing a ~30kg mountain cat doesn't hold up even though snow_leopard is a genuine apex predator elsewhere in this roster (contrast with wolf, which really is outmatched). Gains needs_hunt_goal=true: large_prey=[alexsmobs:seal] — seal.json already fears polar_bear reciprocally, real polar bears are THE iconic seal hunter, and vanilla PolarBear's native hunting is fish-only (per the task's own native-AI list), so seal is a genuinely new large-prey target needing its own consumer goal."
+  }
+}

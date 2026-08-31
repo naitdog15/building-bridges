@@ -1,0 +1,54 @@
+{
+  "entity_type": "naturalist:duck",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "naturalist:duck",
+    "minecraft:frog",
+    "minecraft:turtle",
+    "minecraft:salmon"
+  ],
+  "fears": [
+    "minecraft:fox",
+    "alexsmobs:raccoon",
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:tasmanian_devil",
+    "alexsmobs:bald_eagle",
+    "alexsmobs:seagull",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:caiman",
+    "alexsmobs:anaconda",
+    "alexsmobs:catfish",
+    "naturalist:catfish"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:seagrass",
+      "minecraft:lily_pad"
+    ],
+    "tags": [],
+    "animation": "eat",
+    "consume_behavior": "forage",
+    "cooldown_ticks": 400,
+    "heal_amount": 1.0,
+    "forage_drops": false
+  },
+  "doc": {
+    "native_audit": "Read Naturalist Duck.java (common/entity/Duck.java, source-verified). registerGoals() = FloatGoal(0), PanicGoal(1), BreedGoal(2), TemptGoal(3, FOOD_ITEMS), FollowParentGoal(4), RandomSwimmingGoal(5), RandomStrollGoal(6), LookAtPlayerGoal(7), RandomLookAroundGoal(8). There is NO targetSelector and NO attack/hunt goal of any kind — the duck hunts nothing in code. FOOD_ITEMS/isFood = Ingredient.of(NaturalistTags.ItemTags.DUCK_FOOD_ITEMS); read duck_food_items.json = #c:raw_fish + #forge:raw_fishes (item-based tempt/breed only, not a block forage — the duck never interacts with any food block). Has a real young form (getBreedOffspring returns a Duck, lays DUCK_EGG in aiStep every 6000-12000t). getWaterSlowDown()=0.9 + RandomSwimmingGoal confirm it is semi-aquatic (dabbles in water). Animation controllers (registerControllers) are only idle/walk/swim/flap — there is no native peck/eat animation; the declared herbivore_food_targets nonetheless uses animation \"eat\" per the approved 2026-07-10 spec, so any future consumer must supply or approximate that pose itself.",
+    "habitat": "freshwater ponds / wetlands. checkDuckSpawnRules spawns on #naturalist:ducks_spawnable_on or over water fluid. All fears/neutral relations are freshwater-shore-plausible; no open-ocean apex predators are listed (a pond duck never meets an orca/shark).",
+    "diet": "dabbling omnivore in real life — aquatic vegetation (duckweed, pondweed), grass and weed seeds, aquatic insects and their larvae, small crustaceans, tadpoles, and occasionally tiny fish. NONE of this is expressed in the Naturalist Duck: it has no forage goal, no targetSelector, and its only food interaction is being tempted/bred by raw fish items. Diet gap documented honestly per house convention (canary.json precedent) rather than faked.",
+    "small_prey_note": "Empty by design. The duck has no targetSelector and hunts nothing in code. Its real insect/tadpole/small-fish predation has no huntable-entity consumer here; declaring minecraft:tadpole (a genuine real duck prey item) would be pure documentation with zero code or native basis, so it is left out and noted here instead.",
+    "water_prey_note": "Empty for the same reason as small_prey_note — the duck is semi-aquatic and dabbles, but AM/Naturalist gives it no in-water hunt goal. Deliberately NOT declaring water_prey to avoid fabricating a hunt the species does not perform.",
+    "herbivore_food_notes": "Declared as of 2026-07-10: the proposed 'forage' consume_behavior was approved, so herbivore_food_targets now expresses the duck's aquatic-plant dabbling non-destructively — minecraft:seagrass + minecraft:lily_pad with forage_drops false (the vegetation is never stripped or dropped), 400t cooldown, heal 1.0. The Naturalist Duck still natively interacts with no food block whatsoever, so this remains DATA ONLY until a consumer goal exists.",
+    "young_threats_note": "Empty. The Naturalist Duck has no targetSelector and no cub-defense goal — a mother duck in this modpack flees (PanicGoal) with its ducklings rather than aggroing predators, unlike a swan. young_threats would have no native or consumer basis, so it is left empty.",
+    "neutral_note": "Own id first (no collision twin — naturalist:duck is the only duck entity; alexsmobs has no duck). Then a few peaceful freshwater co-inhabitants it neither hunts nor flees (frog, turtle, salmon — salmon spawns in rivers, i.e. freshwater). minecraft:cod is deliberately NOT listed: cod is an ocean-only fish and never shares the pond/wetland habitat of a duck, so pairing them would be a habitat-impossible relation. No creeper/enderman entries: the creeper/enderman convention is reserved for bitey predators, and the duck is a pure prey species with no target goals.",
+    "fears_note": "DATA ONLY — the duck's only live flee is the native PanicGoal (a generic hurt reaction, not species-targeted); no AvoidEntityGoal reads this list. Roster is the realistic waterfowl-predator set mapped onto the allowed universe, and reciprocates every existing file that already lists the duck as prey: alexsmobs:bald_eagle (bald_eagle.json small_prey — the grab-and-carry class; source-verified raptor), alexsmobs:seagull (seagull.json small_prey + AlexsMobsSeagullPreyMixin's Duck target — gulls take ducklings), alexsmobs:maned_wolf (maned_wolf.json small_prey) and alexsmobs:tasmanian_devil (tasmanian_devil.json small_prey). Added realistic shore/water predators: minecraft:fox and alexsmobs:raccoon (classic nest/duckling raiders), minecraft:wolf, the crocodilian trio alexsmobs:crocodile / naturalist:alligator / alexsmobs:caiman (waterfowl are staple crocodilian prey), alexsmobs:anaconda (aquatic constrictor), and the catfish collision pair alexsmobs:catfish + naturalist:catfish — AM's EntityCatfish has a real whole-mob swallowEntity mechanic (source-verified: swallowEntity()/hasSwallowedEntity(), the large size==2 swallows mobs whole) so a big catfish genuinely takes a swimming duckling; both twin ids listed per the suppressed-twin defensive-listing rule. Snake trio deliberately excluded (the Naturalist snake files do not list the duck as prey and a terrestrial rattlesnake is not a characteristic duckling predator here).",
+    "consumer_status": "DATA ONLY — no EcosystemLoader-driven BuildingBridges goal consumes duck.json (rhinoceros.json / canary.json precedent). There is NO hardcoded per-species prey mixin for the duck in mixin/compat/ (verified this pass). Live predation on ducks runs entirely from the PREDATOR side: AlexsMobsSeagullPreyMixin and AlexsMobsBaldEaglePreyMixin already target naturalist:duck directly (hardcoded, not EcosystemLoader-driven, left untouched). This file documents the duck's full ecological profile for future tooling; it changes no runtime behaviour.",
+    "tag_approval_2026_07_10": "Added herbivore_food_targets using the newly approved non-destructive 'forage' consume_behavior (seagrass + lily_pad, forage_drops false, 400t cooldown, heal 1.0) for aquatic-plant dabbling without stripping vegetation — user greenlit the 2026-07-10 tag proposals. DATA ONLY."
+  }
+}

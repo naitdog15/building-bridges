@@ -1,0 +1,127 @@
+{
+  "entity_type": "alexsmobs:elephant",
+
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [],
+
+  "threats": [],
+
+  "young_threats": [
+    "naturalist:lion",
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:anaconda",
+    "alexsmobs:dropbear",
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:tasmanian_devil",
+    "naturalist:vulture",
+    "alexsmobs:caiman",
+    "minecraft:zombie",
+    "minecraft:skeleton",
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake"
+  ],
+
+  "neutral": [
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "naturalist:giraffe",
+    "naturalist:zebra",
+    "naturalist:hippo",
+    "naturalist:deer",
+    "naturalist:boar",
+    "twilightforest:deer",
+    "twilightforest:boar",
+    "minecraft:cow",
+    "minecraft:sheep",
+    "minecraft:horse",
+    "minecraft:donkey",
+    "minecraft:villager",
+    "minecraft:wandering_trader",
+    "alexsmobs:bison",
+    "alexsmobs:gazelle",
+    "alexsmobs:moose",
+    "naturalist:moose",
+    "alexsmobs:kangaroo",
+    "alexsmobs:capybara",
+    "capybara_uam:capybara",
+    "alexsmobs:raccoon",
+    "alexsmobs:seagull",
+    "alexsmobs:blue_jay",
+    "naturalist:bluejay",
+    "alexsmobs:roadrunner",
+    "alexsmobs:toucan",
+    "alexsmobs:potoo",
+    "alexsmobs:shoebill",
+    "alexsmobs:crow",
+    "naturalist:canary",
+    "naturalist:cardinal",
+    "naturalist:robin",
+    "naturalist:finch",
+    "naturalist:sparrow",
+    "naturalist:duck",
+    "alexsmobs:emu",
+    "aether:phyg",
+    "aether:sheepuff",
+    "aether:flying_cow"
+  ],
+
+  "fears": [
+    "minecraft:bee"
+  ],
+
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:wheat",
+      "minecraft:grass",
+      "minecraft:tall_grass",
+      "minecraft:fern",
+      "minecraft:large_fern",
+      "minecraft:pumpkin"
+    ],
+    "tags": [
+      "minecraft:crops"
+    ],
+    "animation": "eat",
+    "consume_behavior": "eat",
+    "cooldown_ticks": 200,
+    "heal_amount": 5.0
+  },
+
+  "symbiotes": [
+    "naturalist:sparrow",
+    "naturalist:finch",
+    "alexsmobs:crow"
+  ],
+
+  "doc": {
+    "expansion_2026_07_10": "neutral additions are all UNCONSUMED doc-tier (no live goal reads elephant neutral): capybara_uam:capybara (DEAD-ID FIX beside the alexsmobs:capybara tombstone — AM 1.22.9 has no capybara; correct id per CapybaraChestBridge/sibling files), naturalist:moose + naturalist:bluejay (twin completion of the present alexsmobs:moose/alexsmobs:blue_jay), and peaceful savanna neighbours naturalist:{canary,cardinal,robin,finch,sparrow,duck} + alexsmobs:emu (oxpecker/egret analogue roster). herbivore_food_targets.blocks += minecraft:pumpkin FIXES a doc/data mismatch — doc.diet already claims the extension adds pumpkins but no pumpkin entry existed; pumpkin is not in the native alexsmobs:elephant_foodblocks tag so AMElephantEcosystemForageGoal will not reject it. (melon deliberately NOT added — it IS in the native tag and would be permanently rejected.) alexsmobs:capybara tombstone left in place (silently skipped).",
+    "canonical_source": "alexsmobs (Naturalist's elephant suppressed via collision/elephant.json — its taming/riding/inventory are dead code, breeding broken; see reference/session_context/2026-07-05/elephant-bridge-comparison.md)",
+    "habitat": "savanna biomes (AM spawn placement; Naturalist's suppressed spawns also targeted #minecraft:is_savanna at weight 5, group 1-3)",
+    "spawn_context": "AM wild herds (tusked leader roll in finalizeSpawn) + wandering-trader-mounted trader elephants; AMConfig elephantSpawnRolls / trader rolls",
+    "diet": "herbivore — native: leaves/hay/melon/sweet berry bush (alexsmobs:elephant_foodblocks) + dropped items in alexsmobs:elephant_foodstuffs; ecosystem extension adds mature crops, pumpkins and grasses via herbivore_food_targets",
+    "herbivore_food_notes": "native leaves foraging stays the default (native goal registered first at the same priority and owns everything in alexsmobs:elephant_foodblocks, including the 1-in-30 acacia blossom drop); ecosystem blocks are grazed directly (destroy, no drop, ANIMATION_EAT, +5 HP, 200t cooldown); immature crops are never eaten; sugar_cane/bamboo deliberately excluded (column-break litter)",
+    "breeding_food": "alexsmobs:acacia_blossom (alexsmobs:elephant_breedables) — tamed elephants only, by AM design",
+    "tempting_food": "alexsmobs:acacia_blossom (alexsmobs:elephant_tameables) — TemptGoal on untamed elephants",
+    "taming": "AM native: hand-feed or throw acacia blossom, 1-in-3 roll; wild tusked adults untameable (tame as calf per AM lore)",
+    "player_interaction": "rideable when tamed (no saddle item), 54-slot chest via any wooden chest, carpet dye decoration, shears remove chest, sneak-click opens chest GUI",
+    "drops": "AM's own loot table is empty ({}); Naturalist's table (3-5 leather + 1-3 naturalist:bushmeat, both looting-scaled) is inherited via collision inherit_loot_table — no duplication since the Nat entity no longer spawns",
+    "sounds": "AM's full native set kept (idle/hurt/die/trumpet/walk + reused vanilla cues); Naturalist's 2 events NOT bridged — its ambient event random-picks the hurt clip as an idle and it has no death sound, so overriding any slot would be a downgrade",
+    "combat": "AM native: frame-gated stomp/fling (10 dmg, 15 tusked); tusked-only charge with AoE trample; AM's own self-defense rule (HurtByTargetGoal/PanicGoal) only lets a tusked adult retaliate to being hit itself, babies/tuskless flee on their own behalf; wither-immune. This native rule is untouched — but the BuildingBridges calf-defense bridge (young_threats_note below) now widens PAST it for protecting others: any non-baby adult, tusked or not, will target a threat menacing the herd's calves, since AM's own MeleeAttackGoal + doHurtTarget stomp/fling aren't actually tusked-gated, only the long-range charge wind-up is",
+    "young_threats_note": "savanna calf predators, parity with rhinoceros.json, plus zombies/skeletons, all three Naturalist snake variants (+ the suppressed alexsmobs:rattlesnake, defensive against pre-collision worlds — venomous and opportunistic toward newborns per SnakeYoungHuntGoal, see rattlesnake.json's fears_note) and (via code, not data — see IPlayerTrustBridge) any player the herd doesn't own; consumed by AMElephantCalfDefenseGoal (any non-baby adult targets the threat — widened 2026-07-07 past AM's native tusked-only self-defense rule per user feedback, since a herd with no tusked adult nearby was simply doing nothing while its calf was attacked; AM's vanilla MeleeAttackGoal + doHurtTarget stomp/fling both already work for a tuskless adult once given a target) and AMElephantCalfShelterGoal (calf shelters behind the nearest adult — unaffected by the defense-goal change)",
+    "fears_note": "documents AM's hardcoded AvoidEntityGoal<Bee>, which stays native; now ALSO consumed by AMElephantSleepGoal — a bee within 6 blocks of a sleeping elephant is a fright-tier disturbance (startled trumpet + stomp reflex), not just a calm wake",
+    "sleep_note": "AMElephantSleepGoal — standing-only night doze (13000-23000 daytime ticks), calves only ever nap beside an already-sleeping adult (same rule as rhinoceros.json). A calm disturbance (any other noisy, non-sneaking mover within 3 blocks) wakes it AND resets the sleep cycle for 200t — sneaking players are invisible to that check entirely. A fears-listed species within 6 blocks, or a sneaking player within 3 blocks, is a fright-tier wake instead: startled trumpet, then a queued stomp — full defensive engagement if a calf is nearby, a single auto-releasing reflex swipe otherwise. Sleeping elephants are fully immovable (position + rotation pinned every tick, unlike the rhino's standing doze which stays pushable) and the closed-eye overlay (elephant_sleep_overlay.png, tools/generate_elephant_sleep_overlay.py) covers plain/tusked/baby alike.",
+    "environmental_role": "savanna mega-herbivore and crop raider; leaf foraging is the world's acacia blossom source (taming currency loop)",
+    "naturalist_bridged_behaviours": "the two never-shipped commented-out Naturalist scaffolds, ported 2026-07-05: water drinking (walk to shore beside a water source, 150-tick trunk-sip loop with drink sound/splash, 3-5 min thirst cooldown) and midday mud/dust wallow (dirt-particle bath, 50 s BB_IS_DIRTY coat rendered as a mud decal, washed off by water/rain or a completed drink's trunk shower); everything else in Nat's elephant was dead code, broken, or weaker than AM's equivalent — and the once-planned GeckoLib reskin was cancelled by the user (AM keeps its own model/texture)",
+    "tag_approval_2026_07_10": "Added ONLY the symbiotes field (sparrow/finch/crow — oxpecker-style groomers a future sleep-goal patch may whitelist from wake disturbance) per the user-greenlit 2026-07-10 tag proposals; nothing else in this live-AI file was touched."
+  }
+}

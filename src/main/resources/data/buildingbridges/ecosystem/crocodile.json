@@ -1,0 +1,26 @@
+{
+  "entity_type": "alexsmobs:crocodile",
+
+  "small_prey": ["alexsmobs:kangaroo", "alexsmobs:gelada_monkey"],
+  "large_prey": [],
+  "water_prey": ["alexsmobs:catfish", "alexsmobs:triops", "alexsmobs:caiman"],
+
+  "threats": [],
+  "young_threats": ["alexsmobs:shoebill", "naturalist:vulture", "alexsmobs:komodo_dragon"],
+
+  "neutral": ["alexsmobs:crocodile", "naturalist:alligator", "minecraft:creeper", "minecraft:enderman"],
+
+  "fears": ["naturalist:hippo"],
+
+  "nest_raiders": ["alexsmobs:raccoon", "naturalist:lizard", "alexsmobs:komodo_dragon", "alexsmobs:shoebill", "naturalist:vulture", "naturalist:boar"],
+
+  "doc": {
+    "expansion_2026_07_10": "DATA-ONLY additions (no consumer reads crocodile young_threats/fears — AMCrocodileNestDefenseGoal reads only neutral): fears += naturalist:hippo (the crocodile-side reciprocal of the schema's canonical hippo-vs-crocodile territorial example); young_threats += shoebill/vulture/komodo_dragon (documented hatchling/egg predators). Reciprocity documentation only.",
+    "canonical_source": "AM's own targetSelector already covers hunting natively (wild-vs-player range via FOLLOW_RANGE, wild-vs-crocodile_targets-tag, tamed-vs-Monster-excl-Creeper). small_prey/large_prey/water_prey here are DATA documenting the native crocodile_targets.json tag's concrete entries (kangaroo, gelada_monkey, catfish, caiman) - no BB hunt goal consumes these for crocodile.",
+    "taming": "Native AM imprint-on-hatch (BlockReptileEgg.randomTick, nearest player within 20 blocks at hatch moment auto-tames via TamableAnimal.tame()) - untouched, not a BB mechanic. Confirmed by direct source read 2026-07-07.",
+    "food": "minecraft:rotten_flesh only (crocodile_breedables tag) - already the primary/only breeding food, no BB change needed.",
+    "nest_defense": "Native mechanic is reactive-only (BlockReptileEgg.tryTrample: egg destroyed -> 25-block aggro burst on all non-owned same-species crocodiles). BB adds a NEW proactive proximity goal (AMCrocodileNestDefenseGoal, targetSelector priority 0, wild-only, 10-block range) that aggros anything lingering near a crocodile/caiman/alligator egg block, not just after the egg is broken. Creeper/Enderman excluded (hardcoded instanceof + neutral list above). Bounded by a leash back to the nest (AMCrocodileReturnToNestGoal, goalSelector priority 3) so a wild crocodile returns home instead of chasing forever.",
+    "drops": "crocodile_scute stays exactly as AM ships it (age-up heal + death loot roll) - deliberately NOT adding a hatch-time scute drop for crocodile here, since it already has two native sources and a third would be the 'excessive scute generation' the user explicitly warned against. A blended buildingbridges:reptile_hide death drop was added and then removed on 2026-07-07 (CrocodilianDropEvents deleted) - no BB-added death drop for crocodile currently.",
+    "tag_approval_2026_07_10": "Added nest_raiders (raccoon/lizard/komodo_dragon/shoebill/vulture/boar — documented egg predators for the nest-defense goals to prioritize) per the user-greenlit 2026-07-10 tag proposals; distinct from young_threats, which is entity-young-gated rather than egg-focused."
+  }
+}

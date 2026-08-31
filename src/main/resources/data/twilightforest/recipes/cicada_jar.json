@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "supplementaries"
+    }
+  ],
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "supplementaries:jar"
+    },
+    {
+      "item": "twilightforest:cicada"
+    }
+  ],
+  "result": {
+    "item": "twilightforest:cicada_jar"
+  }
+}

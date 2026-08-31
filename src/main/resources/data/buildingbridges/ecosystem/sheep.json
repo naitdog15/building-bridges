@@ -1,0 +1,19 @@
+{
+  "entity_type": "minecraft:sheep",
+  "fears": [
+    "alexsmobs:snow_leopard",
+    "naturalist:bear",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:tasmanian_devil",
+    "alexsmobs:tiger",
+    "naturalist:lion"
+  ],
+  "neutral": [
+    "minecraft:sheep"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "Grazing herbivore that should flee from apex predators and large mesopredators from modded mods, while leaving vanilla wolf behavior unmodified.",
+    "design_note": "Wolf's native untamed-sheep hunting is vanilla AI, not part of this data-driven layer, and is deliberately left untouched/undupliated. These 6 are the additional modded apex/mesopredators sheep should also flee."
+  }
+}

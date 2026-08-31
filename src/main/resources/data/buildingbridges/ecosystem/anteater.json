@@ -1,0 +1,28 @@
+{
+  "entity_type": "alexsmobs:anteater",
+  "small_prey": [
+    "alexsmobs:leafcutter_ant"
+  ],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:anteater",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [],
+  "doc": {
+    "native_audit": "Read AM EntityAnteater.java (source-verified). extends Animal implements NeutralMob, IAnimatedEntity, ITargetsDroppedItems. registerGoals(): goalSelector = FloatGoal(1), AIMelee(2, inner claw-slash goal), AnteaterAIRaidNest(3), BreedGoal(4), AnimalAIRideParent(5), TemptGoal(6, #alexsmobs:anteater_foodstuffs), wander(7)/look(8)/lookAround(9); targetSelector = CreatureAITargetItems(1, dropped insect items), AnimalAIHurtByTargetNotBaby(2, retaliate-when-hit, adults only), AITargetAnts(3). AITargetAnts = NearestAttackableTargetGoal over EntityLeafcutterAnt (range 30) with predicate QUEEN_ANT = !isQueen (queen ants are never targeted) and gated on !isAngry && !isBaby && !hasAntOnTongue && !isStanding. This is a LIVE native hunt of alexsmobs:leafcutter_ant. AnteaterAIRaidNest additionally makes it raid leafcutter anthill blocks. Ants are eaten via a tongue mechanic (ANT_ON_TONGUE, heals 6) or via the AIMelee claw slashes (ANIMATION_SLASH_L/R, doHurtTarget = 6 ATTACK_DAMAGE + 0.5 knockback). isInvulnerableTo leafcutter-ant damage; canCollideWith/push ignore leafcutter ants. isFood = anteater_breedables = alexsmobs:leafcutter_ant_pupa; anteater_foodstuffs = #alexsmobs:insect_items (heal+tempt). MAX_HEALTH 20. There is NO AvoidEntityGoal — the anteater never flees; it stands (AIMelee sets standing) and claws.",
+    "habitat": "savanna/grassland and jungle edge (canAnteaterSpawn requires raw brightness > 8; wanders near leafcutter anthills). Relationships limited to mobs that plausibly share ant-rich warm biomes.",
+    "diet": "obligate myrmecophage (ant/termite specialist). In this modpack its entire diet is alexsmobs:leafcutter_ant (the only huntable analogue — no termite entity exists) plus dropped #alexsmobs:insect_items it laps up (ITargetsDroppedItems) and the leafcutter_ant_pupa breed item. leafcutter_ant is the honest small_prey mapping and it is genuinely hunted natively.",
+    "small_prey_note": "alexsmobs:leafcutter_ant only — the single species AITargetAnts actually hunts (LIVE native). It is placed in small_prey (a defenseless, tiny target hunted regardless of boldness); the anteater has no temper stat so the small/large split is not a gate. NOTE the native predicate excludes QUEEN ants (isQueen()) — that sub-type carve-out cannot be expressed as an entity-type entry (the queen is the same alexsmobs:leafcutter_ant type), so it is documented here only. No other insect (cockroach/fly/etc.) is targeted natively, so none is added — the anteater is a strict ant specialist, not a general insectivore.",
+    "large_prey_note": "Empty — the anteater takes no large land prey; it is not a predator of vertebrates. Its 6-damage claw slash is a defensive/anti-ant tool, not a hunting attack on big game.",
+    "threats_note": "Empty — the anteater does NOT sight-aggro. Against attackers it uses AnimalAIHurtByTargetNotBaby (retaliate only when actually hit) plus the AIMelee claw slash; it never initiates on a mob it hasn't been hurt by (aside from ants). This reactive-only disposition is the opposite of the sight-aggro 'threats' semantics, so threats stays empty.",
+    "claw_defense_note": "Real giant anteaters drive off jaguars/pumas with their foreclaws — mapped here NOT as fears (the AM anteater has no AvoidEntityGoal and does not flee) but as the native retaliatory claw slash: any big cat (naturalist:lion / alexsmobs:tiger / alexsmobs:snow_leopard) or other attacker that strikes the anteater triggers AnimalAIHurtByTargetNotBaby + the 6-damage ANIMATION_SLASH knockback. This 'stand and claw' defense is AM-native and left untouched; it is documented rather than encoded as any BB field.",
+    "young_threats_note": "Empty. The anteater has no cub-defense targetSelector goal (babies ride the parent via AnimalAIRideParent and the adult's only aggression is ant-hunting + hurt-retaliation). No native or consumer basis for young_threats.",
+    "fears_note": "Empty — deliberately. The AM anteater has NO AvoidEntityGoal and never flees any entity (crocodile.json 'never flees' precedent). Its real predators (jaguar/puma/anaconda) are handled by the stand-and-claw retaliation documented in claw_defense_note, not by a flee list. Adding data-only fears here would contradict the native behaviour (an anteater that clawed back would not also be fleeing), so fears is left empty and the anti-predator behaviour is documented instead.",
+    "neutral_note": "Own id first. minecraft:creeper + minecraft:enderman added per the bitey-predator convention (the anteater is an active hunter with a claw attack that retaliates broadly via HurtByTarget) — mobs it refuses to pick fights with. NOTE the leafcutter ant is NOT neutral (it is small_prey); only the queen sub-type is spared, which cannot be listed as a type. No allied/twin species (naturalist has no anteater).",
+    "consumer_status": "DATA ONLY — no EcosystemLoader-driven BuildingBridges goal consumes anteater.json. There is NO hardcoded per-species anteater mixin in mixin/compat/ (verified). The anteater's ant-hunting (AITargetAnts), nest raiding (AnteaterAIRaidNest), dropped-item lapping (CreatureAITargetItems), and hurt-retaliation are ALL AM-native and untouched. This file documents the profile for future tooling; it changes no runtime behaviour."
+  }
+}

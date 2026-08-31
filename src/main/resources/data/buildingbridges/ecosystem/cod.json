@@ -1,0 +1,27 @@
+{
+  "entity_type": "minecraft:cod",
+  "fears": [
+    "alexsmobs:alligator_snapping_turtle",
+    "alexsmobs:anaconda",
+    "alexsmobs:bald_eagle",
+    "alexsmobs:caiman",
+    "alexsmobs:catfish",
+    "alexsmobs:frilled_shark",
+    "alexsmobs:giant_squid",
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:mimic_octopus",
+    "alexsmobs:orca",
+    "alexsmobs:raccoon",
+    "alexsmobs:seagull",
+    "alexsmobs:seal",
+    "naturalist:bear"
+  ],
+  "neutral": [
+    "minecraft:cod"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "note": "Cod are small fish vulnerable to predatory birds, large reptiles, predatory fish, and aquatic mammals.",
+    "design_note": "14 predators."
+  }
+}

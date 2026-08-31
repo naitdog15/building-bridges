@@ -1,0 +1,27 @@
+{
+  "entity_type": "minecraft:ocelot",
+  "fears": [
+    "alexsmobs:tiger"
+  ],
+  "neutral": [
+    "minecraft:ocelot"
+  ],
+  "defense_response": "flee",
+  "small_prey": [
+    "alexsmobs:blue_jay",
+    "alexsmobs:crow",
+    "alexsmobs:hummingbird",
+    "alexsmobs:jerboa",
+    "alexsmobs:toucan",
+    "naturalist:canary",
+    "naturalist:cardinal",
+    "naturalist:finch",
+    "naturalist:lizard",
+    "naturalist:robin",
+    "naturalist:sparrow"
+  ],
+  "doc": {
+    "habitat": "Ocelot hunts small terrestrial prey (birds, critters); tigers dominate at apex.",
+    "design_note": "Same pattern as cat (11 small birds/critters — toucan instead of sugar_glider); tiger's small_prey entry makes ocelot itself prey to one apex predator. seagull's young_threats hit excluded (nest-defense only)."
+  }
+}

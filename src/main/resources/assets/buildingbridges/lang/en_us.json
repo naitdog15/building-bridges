@@ -1,0 +1,23 @@
+{
+  "subtitles.aether.entity.aerbunny.ambient": "Aerbunny chirrups",
+  "subtitles.aether.entity.aerbunny.jump": "Aerbunny leaps",
+  "subtitles.aether.entity.aerbunny.lift": "Aerbunny lifts off",
+
+  "subtitles.buildingbridges.entity.rhinoceros.sleep": "Rhinoceros snores",
+  "subtitles.buildingbridges.entity.elephant.sleep": "Elephant snores",
+  "subtitles.buildingbridges.entity.fly.sucking": "Fly sucks",
+  "subtitles.buildingbridges.entity.vulture.purr": "Vulture purrs",
+  "subtitles.buildingbridges.entity.soul_vulture.purr": "Soul Vulture hisses",
+
+  "block.buildingbridges.cockroach_ootheca": "Cockroach Ootheca",
+  "block.buildingbridges.firefly_tall_grass": "Firefly Tall Grass",
+  "block.buildingbridges.firefly_dead_bush": "Firefly Dead Bush",
+
+  "config.jade.plugin_buildingbridges.container_cockroaches": "Cockroaches in Container",
+  "config.jade.plugin_buildingbridges.cockroach_ootheca_timer": "Ootheca Hatch Timer",
+  "config.jade.plugin_buildingbridges.turtle_egg_timer": "Turtle Egg Hatch Timer",
+  "config.jade.plugin_buildingbridges.bear_temper": "Bear Temper",
+  "jade.buildingbridges.hatching_time": "Hatching in: %s",
+  "jade.buildingbridges.bear_temper": "Temper",
+  "jade.buildingbridges.bear_owner": "Owner: %s"
+}

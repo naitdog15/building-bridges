@@ -1,0 +1,34 @@
+{
+  "entity_type": "alexsmobs:lobster",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:lobster"
+  ],
+  "fears": [
+    "alexsmobs:mantis_shrimp",
+    "alexsmobs:mimic_octopus",
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear",
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "alexsmobs:seal",
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:frilled_shark",
+    "alexsmobs:orca",
+    "alexsmobs:alligator_snapping_turtle"
+  ],
+  "doc": {
+    "habitat": "ocean/water floor — spawns on AMTagRegistry.LOBSTER_SPAWNS blocks or in water (EntityLobster.canLobsterSpawn), source-verified. WaterAnimal + ISemiAquatic, MobType.ARTHROPOD, wanders the bottom via BottomFeederAIWander. Small and fragile: 5 HP, 2 armor.",
+    "diet": "benthic scavenger-omnivore in real life (carrion, algae, small invertebrates, molluscs). water_prey is intentionally EMPTY: source-verified that EntityLobster.registerGoals adds NO target selector — only a HurtByTargetGoal — so a lobster never proactively hunts; doHurtTarget()/tick() only let it snap back (2 dmg) at whatever is already attacking it. Its real scavenging/omnivory has no clean in-game analogue (no carrion entity, and it is not a plant-grazer), so no herbivore_food_targets section is declared rather than inventing kelp/seagrass grazing the mob never performs. Empty water_prey (not omitted) marks it as an aquatic mob that deliberately hunts nothing.",
+    "fears_note": "lobster is prey to many, so fears is its main list — a curated set of real predators that also share its ocean-floor habitat. REQUIRED reciprocations (this species was already referenced as prey): naturalist:bear + suppressed twin alexsmobs:grizzly_bear (bear.json.small_prey lists lobster; NaturalistBearPreyMixin land-hunts it on the shore), and alexsmobs:catfish + suppressed twin naturalist:catfish (catfish_medium.json / catfish_large.json water_prey list lobster). Native-tag reciprocation: alexsmobs:mantis_shrimp (its MANTIS_SHRIMP_TARGETS tag names alexsmobs:lobster — verified). New link: alexsmobs:mimic_octopus (mimic_octopus.json.water_prey lists lobster — octopuses are classic lobster predators). Real-life ocean predators added: alexsmobs:seal (active fish/bottom hunter), alexsmobs:hammerhead_shark, alexsmobs:frilled_shark, alexsmobs:orca, alexsmobs:alligator_snapping_turtle (targets any living entity indiscriminately, per catfish_small.json's verified note). Deliberately EXCLUDED: alexsmobs:crocodile / naturalist:alligator / alexsmobs:caiman (freshwater swamp ambush predators — habitat mismatch with an ocean-floor lobster, per the habitat-overlap rule), alexsmobs:cachalot_whale (verified squid/glow_squid-only diet), alexsmobs:giant_squid (deep-ocean, fish-focused — uncertain overlap, left out to avoid dumping). naturalist:catfish is listed as the suppressed twin defensively even though only alexsmobs:catfish spawns.",
+    "threats_note": "empty — lobster is not a sight-aggressor; it only retaliates when struck (HurtByTargetGoal).",
+    "young_threats_note": "empty — no parental-care mechanic (no breeding target/defense goal at all; reproduces off-screen via bucket/spawn).",
+    "neutral_note": "own id only. The creeper/enderman 'refuses to pick fights' convention is for proactive predators; a lobster never proactively bites anything, so it does not apply.",
+    "native_audit": "Read EntityLobster.java in full: registerGoals contains AnimalAIFindWater/LeaveWater, BottomFeederAIWander, RandomLookAround, LookAtPlayer, and targetSelector = HurtByTargetGoal only (no NearestAttackableTarget / target tag). Confirmed the tick() snap-back attack and the absence of any hunt path. Spawn rule read from EntityLobster.canLobsterSpawn + LOBSTER_SPAWNS.",
+    "consumer_status": "DATA ONLY — no BuildingBridges goal consumes this file yet (rhinoceros.json precedent). The predators listed in fears act on the lobster through THEIR own goals (e.g. NaturalistBearPreyMixin via bear.json's small_prey, AM's native MANTIS_SHRIMP_TARGETS) — this file adds no flee behaviour of its own. There is no hardcoded per-species BuildingBridges prey mixin for the lobster (absent from the mixin/compat roster)."
+  }
+}

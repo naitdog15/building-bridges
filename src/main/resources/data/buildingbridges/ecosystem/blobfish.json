@@ -1,0 +1,27 @@
+{
+  "entity_type": "alexsmobs:blobfish",
+  "small_prey": [],
+  "large_prey": [],
+  "water_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:blobfish"
+  ],
+  "fears": [
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "alexsmobs:frilled_shark",
+    "alexsmobs:orca",
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:giant_squid"
+  ],
+  "doc": {
+    "habitat": "Deep-sea bottom-dweller. In-game spawns in deep ocean water below AMConfig.blobfishSpawnHeight with water above (canBlobfishSpawn). WaterAnimal, bottom-swimmer; 3-8 HP.",
+    "diet": "Real blobfish is a passive deep-sea SCAVENGER - it drifts and ingests whatever edible matter (crustaceans, sea pens, detritus) floats into its mouth; it does not chase prey. No in-game analogue for drifting detritus and the entity has no attack AI, so water_prey is empty (diet gap doc-noted per convention 6).",
+    "fears_note": "Deep-water predators only, reciprocating every ecosystem file that lists alexsmobs:blobfish as prey: catfish_medium/large.json (-> alexsmobs:catfish + suppressed twin naturalist:catfish), frilled_shark.json, orca.json, hammerhead_shark.json, giant_squid.json - all deep/large ocean hunters, a realistic predator set for an abyssal fish.",
+    "neutral_note": "Own species only; passive scavenger, no creeper/enderman.",
+    "native_audit": "Read EntityBlobfish.java this session. Goals = TryFindWater, Panic, SwimBottom; no target/attack goals; depressurization + slime mechanics only. Passive deep-sea drifter.",
+    "consumer_status": "DATA ONLY - no EcosystemLoader-driven BuildingBridges goal consumes blobfish.json. No hardcoded per-species mixin for blobfish. Predator-side live consumer AMCatfishBridgeMixin references it via the catfish water_prey lists."
+  }
+}

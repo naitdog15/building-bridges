@@ -1,0 +1,26 @@
+{
+  "entity_type": "minecraft:salmon",
+  "fears": [
+    "alexsmobs:alligator_snapping_turtle",
+    "alexsmobs:anaconda",
+    "alexsmobs:bald_eagle",
+    "alexsmobs:caiman",
+    "alexsmobs:catfish",
+    "alexsmobs:frilled_shark",
+    "alexsmobs:giant_squid",
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:orca",
+    "alexsmobs:raccoon",
+    "alexsmobs:seagull",
+    "alexsmobs:seal",
+    "alexsmobs:shoebill",
+    "naturalist:bear"
+  ],
+  "neutral": [
+    "minecraft:salmon"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "note": "15 predators — the single most-hunted aquatic vanilla mob in the corpus. Vanilla fish have no predator-avoidance goals at all, so no native AI conflict."
+  }
+}

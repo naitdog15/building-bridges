@@ -1,0 +1,82 @@
+{
+  "entity_type": "naturalist:bear",
+
+  "small_prey": [
+    "minecraft:chicken",
+    "minecraft:rabbit",
+    "minecraft:pig",
+    "minecraft:sheep",
+    "alexsmobs:gazelle",
+    "alexsmobs:raccoon",
+    "alexsmobs:roadrunner",
+    "alexsmobs:lobster",
+    "naturalist:boar",
+    "twilightforest:boar",
+    "twilightforest:deer",
+    "naturalist:deer",
+    "twilightforest:dwarf_rabbit",
+    "twilightforest:helmet_crab",
+    "aether:phyg",
+    "aether:sheepuff",
+    "quark:crab",
+    "deep_aether:quail",
+    "naturalist:duck"
+  ],
+
+  "large_prey": [
+    "minecraft:cow",
+    "minecraft:mooshroom",
+    "alexsmobs:bison",
+    "alexsmobs:catfish",
+    "alexsmobs:capybara",
+    "capybara_uam:capybara",
+    "alexsmobs:kangaroo",
+    "alexsmobs:moose",
+    "naturalist:moose",
+    "alexsmobs:tusklin",
+    "naturalist:catfish",
+    "naturalist:giraffe",
+    "aether:flying_cow",
+    "buzzier_bees:moobloom",
+    "alexsmobs:seal"
+  ],
+
+  "water_prey": [
+    "minecraft:salmon",
+    "minecraft:cod",
+    "minecraft:tropical_fish",
+    "minecraft:pufferfish",
+    "naturalist:bass",
+    "naturalist:salmon",
+    "alexsmobs:flying_fish",
+    "alexsmobs:mudskipper",
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "deep_aether:aerglow_fish"
+  ],
+
+  "threats": [
+    "minecraft:pillager",
+    "minecraft:vindicator",
+    "minecraft:evoker"
+  ],
+
+  "neutral": [
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear",
+    "minecraft:polar_bear",
+    "alexsmobs:dropbear",
+    "alexsmobs:sea_bear",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+
+  "fears": [],
+
+  "doc": {
+    "expansion_2026_07_10": "Live-consumed additions (NaturalistBearPreyMixin land hunt + NaturalistBearFishHuntGoal), all in-spirit completions: small_prey += naturalist:deer (beside the already-present twilightforest:deer — real overworld deer share the bear's taiga/forest habitat); large_prey += capybara_uam:capybara (DEAD-ID FIX — the adjacent alexsmobs:capybara is a tombstone: Alex's Mobs 1.22.9 registers no capybara; the modpack capybara is the separate capybara_uam mod, id confirmed via CapybaraChestBridge/ChestVariantBridge and precedented in maned_wolf.json/anaconda.json — activates the intended temper-3+ capybara hunt) + naturalist:moose (twin of the present alexsmobs:moose; brown bears are the primary moose-calf predator); water_prey += naturalist:catfish (twin of alexsmobs:catfish; spawn-suppressed so effect is limited to spawn-egged/legacy individuals). TOMBSTONES LEFT IN PLACE (silently skipped by the loader): alexsmobs:capybara (large_prey) and naturalist:salmon (water_prey — Naturalist has no salmon entity; minecraft:salmon directly above already covers rivers).",
+    "water_prey_note": "alexsmobs:catfish added this pass (previously only in large_prey, which the land-hunt goal in NaturalistBearPreyMixin skips for any target.isInWater() — effectively unreachable for a fully-aquatic mob like catfish). Now that it's also here, NaturalistBearFishHuntGoal.findNearbyLivingFish() can actually dive for one; fishToFood() maps a caught catfish to alexsmobs:raw_catfish. No size gate exists on this goal (bear.json isn't size-aware — alexsmobs:catfish is one entity type regardless of EntityCatfish.getCatfishSize()), so a bear can in principle catch any catfish size, including large — see catfish_large.json's fears_note for why that's the one predator kept in that profile's fears list.",
+    "tag_approval_2026_07_10": "User-greenlit 2026-07-10 deferred deltas applied: small_prey += naturalist:duck (shoreline waterfowl catch) and large_prey += alexsmobs:seal (coastal brown-bear staple). Both are live — consumed by the same NaturalistBearPreyMixin land-hunt goal as the rest of these lists (in-water targets are skipped, so a seal is caught when hauled out on land).",
+    "threats_note": "minecraft:villager removed (dead entry, never had a live consumer): NaturalistBearArmedRaiderReactGoal (temper 1-3) requires an AxeItem in the candidate's main hand, which a vanilla villager never holds, and NaturalistBearThreatTargetGoal (temper 4-5) is deliberately indiscriminate — it targets anything not in \"neutral\" and never reads this list at all, so villager's presence here changed nothing for either goal. NaturalistBearArmedRaiderReactGoal's illager check is now wired to this threats set (spec.isThreat) instead of hardcoded EntityType literals, so pillager/vindicator/evoker are live data again — falls back to the same three hardcoded types only when no ecosystem file is loaded."
+  }
+}

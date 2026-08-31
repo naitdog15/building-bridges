@@ -1,0 +1,50 @@
+{
+  "entity_type": "alexsmobs:banana_slug",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:banana_slug"
+  ],
+  "fears": [
+    "alexsmobs:caiman"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:brown_mushroom",
+      "minecraft:red_mushroom",
+      "minecraft:moss_carpet",
+      "minecraft:moss_block",
+      "minecraft:glow_lichen"
+    ],
+    "tags": [
+      "minecraft:leaves"
+    ],
+    "animation": "none",
+    "consume_behavior": "eat",
+    "cooldown_ticks": 400,
+    "heal_amount": 1
+  },
+  "scavenge_items": {
+    "items": [
+      "minecraft:rotten_flesh"
+    ],
+    "tags": [],
+    "heal_amount": 1.0,
+    "cooldown_ticks": 400,
+    "triggers_breeding": false
+  },
+  "doc": {
+    "habitat": "damp forest floor; spawns on any non-air block below (checkBananaSlugSpawnRules) and canBreatheUnderwater()=true (source-verified), so it also turns up at pond edges. 4 HP, attack 1, movement 0.1 — a slow wall-climbing detritivore.",
+    "diet": "forest-floor decomposer. Native isFood / breedable is minecraft:brown_mushroom (BANANA_SLUG_BREEDABLES, source-verified). Real banana slugs eat mushrooms, moss, lichen, leaves, detritus and droppings; mapped onto whitelisted blocks. Periodically drops alexsmobs:banana_slug_slime (timeUntilSlime, source-verified).",
+    "prey_notes": "NONE. EntityBananaSlug extends Animal; registerGoals is only FloatGoal, TemptGoal(brown_mushroom), BreedGoal, AnimalAIWanderRanged, LookAtPlayer, RandomLookAround — no targetSelector, no hunt (source-verified). Its 1.0 attack value is vestigial (no melee goal). It hunts nothing.",
+    "fears_note": "alexsmobs:caiman — RECIPROCATE. caiman.json lists alexsmobs:banana_slug in small_prey (land/water's-edge hunting — NOT water_prey; the slug is taken ashore or at the margin), and this is source-verified in the native tag: data/alexsmobs/tags/entity_types/caiman_targets.json includes alexsmobs:banana_slug (the caiman is the AlexsMobsCaimanPreyMixin consumer). The slug canBreatheUnderwater so a caiman also genuinely catches it at the water's edge — 'odd but native', now verified. DATA ONLY / no native flee: the slug has no AvoidEntityGoal, so nothing consumes this entry yet. Real predators (raccoons, salamanders, ground birds, snakes) have no in-repo hunter targeting banana_slug and are omitted rather than dumped.",
+    "neutral_note": "own id only. Not a predator → no creeper/enderman convention entry.",
+    "young_threats_note": "empty — no brood-defense mechanic (breeds via BreedGoal, produces slime, no offspring aggro).",
+    "herbivore_food_notes": "DATA ONLY — no slug foraging goal consumes this (rhinoceros.json precedent). Documents the real detritivore diet: mushrooms (native food), moss, glow lichen and leaves grazed directly (consume_behavior 'eat'). animation 'none' — the slug's model has crawl/attach animations only, no eat pose (calculateEntityAnimation walk anim; no eat animation, source-verified). heal 1.0 / 400t scaled to its 4 HP body and crawl pace.",
+    "native_audit": "Read EntityBananaSlug.java in full (bakeAttributes, registerGoals, isFood/BANANA_SLUG_BREEDABLES, canBreatheUnderwater, timeUntilSlime), banana_slug_breedables.json (minecraft:brown_mushroom), and caiman_targets.json (confirmed alexsmobs:banana_slug present).",
+    "consumer_status": "DATA ONLY — no consuming goal reads banana_slug's own spec yet. No hardcoded per-species prey mixin exists FOR the slug (it is prey, not predator). The caiman that hunts it does so via AlexsMobsCaimanPreyMixin (hardcoded), reading its own native caiman_targets tag, not this file — untouched.",
+    "tag_approval_2026_07_10": "Added scavenge_items (rotten_flesh, heal 1.0, 400t, no breeding trigger — the decomposer's dropped-organic-matter diet, sitting between block-food and entity-prey) per the user-greenlit 2026-07-10 tag proposals."
+  }
+}

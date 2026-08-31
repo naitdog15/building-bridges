@@ -1,0 +1,16 @@
+{
+  "entity_type": "minecraft:llama",
+  "fears": [
+    "alexsmobs:snow_leopard",
+    "naturalist:lion",
+    "alexsmobs:tiger"
+  ],
+  "neutral": [
+    "minecraft:llama"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "note": "Llama naturally flees from apex cat predators; pack animals rely on herd movement and evasion for survival in montane/grassland biomes where these predators roam.",
+    "design_note": "Only snow_leopard.json currently preys on llama, despite lion.json/tiger.json already preying on every other pack animal (cow/horse/donkey/mule) — see existing_file_edits (lion.json, tiger.json). The lion/tiger entries here assume those edits are applied; without them llama fears only alexsmobs:snow_leopard."
+  }
+}

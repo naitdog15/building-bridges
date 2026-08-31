@@ -1,0 +1,17 @@
+{
+  "entity_type": "minecraft:glow_squid",
+  "fears": [
+    "alexsmobs:cachalot_whale",
+    "alexsmobs:frilled_shark",
+    "alexsmobs:giant_squid",
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:orca"
+  ],
+  "neutral": [
+    "minecraft:glow_squid"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "Deep-cave aquatic cephalopod — same aquatic guild as squid (5 predators: cachalot whale, frilled shark, giant squid, hammerhead shark, orca). Excludes mantis_shrimp and seal per existing squid ecology."
+  }
+}

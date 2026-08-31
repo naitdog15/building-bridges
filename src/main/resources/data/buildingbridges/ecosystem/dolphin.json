@@ -1,0 +1,17 @@
+{
+  "entity_type": "minecraft:dolphin",
+  "fears": [
+    "alexsmobs:orca"
+  ],
+  "neutral": [
+    "minecraft:dolphin"
+  ],
+  "defense_response": "flee",
+  "water_prey": [
+    "alexsmobs:mimic_octopus"
+  ],
+  "doc": {
+    "habitat": "ocean",
+    "note": "fears=orca (orca.json water_prey-hunts dolphin — a real, well-documented relationship). Gains needs_hunt_goal=true: water_prey=[alexsmobs:mimic_octopus] — mimic_octopus.json already fears dolphin, real dolphins are known octopus predators, and vanilla Dolphin has zero native hunting AI (it only assists players / plays with items), so this is a clean new single-species consumer goal, directly analogous to polar_bear/seal."
+  }
+}

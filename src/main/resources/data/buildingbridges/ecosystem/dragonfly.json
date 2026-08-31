@@ -1,0 +1,47 @@
+{
+  "entity_type": "naturalist:dragonfly",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "naturalist:dragonfly",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "naturalist:bass",
+    "minecraft:frog",
+    "alexsmobs:rain_frog",
+    "naturalist:lizard",
+    "minecraft:spider",
+    "minecraft:cave_spider",
+    "alexsmobs:blue_jay",
+    "naturalist:bluejay",
+    "naturalist:robin",
+    "naturalist:cardinal",
+    "naturalist:sparrow",
+    "naturalist:finch",
+    "naturalist:canary",
+    "alexsmobs:crow",
+    "alexsmobs:roadrunner",
+    "alexsmobs:potoo",
+    "naturalist:duck"
+  ],
+  "air_prey": [
+    "alexsmobs:fly",
+    "naturalist:firefly",
+    "naturalist:butterfly"
+  ],
+  "doc": {
+    "habitat": "hovers over water — spawns on #naturalist:dragonflies_spawnable_on (Dragonfly.checkDragonflySpawnRules) and its walk-target favours air two blocks above water (getWalkTargetValue). A gravity-free PathfinderMob, MobType.ARTHROPOD, 6 HP. Source-verified in Dragonfly.java.",
+    "diet": "aerial insectivore. Real dragonflies are voracious hunters of flying insects; the honest in-universe target is alexsmobs:fly, with the other two small flying insects (naturalist:firefly, naturalist:butterfly) as plausible catches. Modelled in the first-class air_prey field (they were previously parked in small_prey, a land-hunting field, for lack of anything better — small_prey is now empty). NOTE the diet is DATA ONLY: Dragonfly.registerControllers/customServerAiStep define ONLY hover-wander movement — the entity has NO native attack or target goal at all (source-verified full read). So this hunting relationship is aspirational documentation until a consumer exists.",
+    "larval_note": "real dragonfly larvae (naiads) are aquatic ambush predators of tadpoles and fry, but Naturalist models only the flying adult (no life stage), so no water_prey is declared — noted here rather than faked.",
+    "prey_notes": "air_prey chosen for small flying insects only. minecraft:bee was considered and rejected — bees sting and defend, an unrealistic easy catch, and pulling aggro onto hives would be a nuisance. alexsmobs:crimson_mosquito (the only in-universe 'mosquito') is a large hostile nether monster, not a real mosquito analogue, so it is excluded despite the guild note's flies/mosquitoes framing.",
+    "fears_note": "prey species — dragonflies are eaten by surface-feeding fish (naturalist:bass leaps for them), amphibians (frog/rain_frog), reptiles (lizard), orb-weaver spiders, ducks, and a broad set of insectivorous birds (songbirds glean them; roadrunner/potoo are aerial-insect specialists; crow opportunistic). No native flee goal exists on the Dragonfly (it only hover-wanders), so every entry here is data-modelled real ecology. Suppressed-twin pair listed both ways: alexsmobs:blue_jay + naturalist:bluejay.",
+    "neutral_note": "own id first. The dragonfly is an aerial predator (hunts flies), so per the predator convention minecraft:creeper + minecraft:enderman are added as mobs it refuses to pick fights with. There is no alexsmobs dragonfly twin (not a collision pair), so no defensive-twin id is needed for the species itself.",
+    "consumer_status": "DATA ONLY — no EcosystemLoader goal consumes this file, and the native Dragonfly has no attack/flee AI to bridge onto. No hardcoded dragonfly prey mixin exists in this repo.",
+    "native_audit": "Read Dragonfly.java in full: PathfinderMob + NaturalistGeoEntity, setNoGravity(true), MAX_HEALTH 6, isInvertedHealAndHarm (chorus-fruit interact spawns a HARM area cloud), customServerAiStep = pure hover/target-position wander, registerControllers = single fly animation. No goalSelector/targetSelector overrides — confirmed the entity hunts and flees nothing natively.",
+    "tag_approval_2026_07_10": "Added air_prey (fly/firefly/butterfly) and removed those three from small_prey where they had been parked with a land-prey caveat, per the user-greenlit 2026-07-10 tag proposals."
+  }
+}

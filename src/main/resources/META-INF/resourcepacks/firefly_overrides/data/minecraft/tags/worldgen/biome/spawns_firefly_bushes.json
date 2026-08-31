@@ -1,0 +1,20 @@
+{
+  "replace": true,
+  "values": [
+    "twilightforest:firefly_forest",
+    "twilightforest:forest",
+    "twilightforest:dense_forest",
+    "twilightforest:mushroom_forest",
+    "twilightforest:dense_mushroom_forest",
+    "twilightforest:enchanted_forest",
+    "twilightforest:spooky_forest",
+    "twilightforest:oak_savannah",
+    "twilightforest:swamp",
+    "twilightforest:clearing",
+    "twilightforest:highlands",
+    "twilightforest:lake",
+    "twilightforest:stream",
+    "twilightforest:thornlands",
+    "twilightforest:final_plateau"
+  ]
+}

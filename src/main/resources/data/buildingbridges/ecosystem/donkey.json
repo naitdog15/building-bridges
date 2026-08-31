@@ -1,0 +1,16 @@
+{
+  "entity_type": "minecraft:donkey",
+  "fears": [
+    "naturalist:lion",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:tiger"
+  ],
+  "neutral": [
+    "minecraft:donkey"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "note": "Donkey naturally flees from large cat apex predators; pack animals rely on speed and herd movement for survival.",
+    "design_note": "3 apex-cat predators. Quark/Ascended-Quark/Twilight-Forest chest-bag mechanics (BuildingBridges variant-chest render bridge, OverdueOverhauls container management) are unrelated and untouched by this pass."
+  }
+}

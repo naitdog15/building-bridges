@@ -1,0 +1,46 @@
+{
+  "entity_type": "alexsmobs:hummingbird",
+  "small_prey": [
+    "alexsmobs:fly"
+  ],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:hummingbird",
+    "minecraft:bee"
+  ],
+  "fears": [
+    "minecraft:cat",
+    "minecraft:ocelot",
+    "alexsmobs:crow",
+    "alexsmobs:bald_eagle",
+    "minecraft:spider",
+    "minecraft:cave_spider",
+    "minecraft:frog",
+    "naturalist:snake",
+    "naturalist:coral_snake"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [],
+    "tags": [
+      "minecraft:flowers",
+      "minecraft:bee_growables"
+    ],
+    "animation": "sip",
+    "consume_behavior": "sip",
+    "cooldown_ticks": 200,
+    "heal_amount": 1.0,
+    "pollinate": true
+  },
+  "doc": {
+    "habitat": "flower meadows and gardens near flowering plants (spawns over #minecraft:leaves/#logs/grass_block in daylight; pollinates #minecraft:flowers + #minecraft:bee_growables). Aerial land mob — water_prey omitted.",
+    "diet": "nectarivore that also gleans tiny arthropods (gnats, fruit flies, small spiders). The nectar half is now expressible: the 2026-07-10 approval realizes the proposed nectar_targets capability as herbivore_food_targets with the non-destructive 'sip' consume_behavior plus pollinate:true — flowers are sipped and pollinated, never eaten/destroyed (native HummingbirdAIPollinate parity). DATA ONLY, no consumer goal.",
+    "native_parity_correction_2026_07_11": "tags[] was missing half of the real AMTagRegistry.HUMMINGBIRD_POLLINATES tag (data/alexsmobs/tags/blocks/hummingbird_pollinates.json is #minecraft:flowers + #minecraft:bee_growables) - added minecraft:bee_growables so the 'native HummingbirdAIPollinate parity' claim above is now a complete match. heal_amount remains aspirational/new (native pollinate() never heals) and is now realized live by AMHummingbirdPollinateHealMixin, a TAIL @Inject on HummingbirdAIPollinate.pollinate() rather than a duplicate goal (see that mixin's javadoc for why).",
+    "prey_notes": "small_prey lists alexsmobs:fly ONLY as the honest in-game analogue of the tiny flying insects a hummingbird gleans. IMPORTANT caveat: the native hummingbird has ATTACK_DAMAGE 0.0 and registers no targetSelector/attack goal whatsoever, so this entry is purely aspirational ECOLOGICAL data — it describes what the real animal eats, not any live in-game capability.",
+    "fears_note": "small-bird predators that share a flower-meadow/garden habitat: minecraft:cat + minecraft:ocelot (cats are a leading killer of hummingbirds), alexsmobs:crow (takes small birds and nestlings), alexsmobs:bald_eagle as the raptor stand-in, minecraft:spider + minecraft:cave_spider (orb-weaver webs genuinely trap hummingbirds), minecraft:frog (large frogs ambush them at flowers), and tropical/temperate snakes naturalist:snake + naturalist:coral_snake. Kept deliberately short — only genuine on-sight-flee threats.",
+    "neutral_note": "own id first, then minecraft:bee — a fellow pollinator it shares flowers with rather than fights. minecraft:creeper/enderman are NOT added: the predatory/bitey creeper-enderman convention is only for predators, and this bird has zero attack damage and no predation of any kind, so it is not a bitey species.",
+    "consumer_status": "PARTIALLY LIVE as of 2026-07-11 — AMHummingbirdPollinateHealMixin (mixin/compat, TAIL @Inject on HummingbirdAIPollinate.pollinate()) reads herbivore_food_targets.heal_amount only, and only to add a heal() call the native goal never made; it does not touch blocks/tags/animation/consume_behavior/pollinate, all of which remain fully owned end-to-end by the native goal (no duplicate goal, no re-targeting). small_prey/large_prey/threats/etc. still have no consumer of any kind.",
+    "tag_approval_2026_07_10": "Added herbivore_food_targets (#minecraft:flowers, animation/consume_behavior 'sip', 200t cooldown, heal 1.0, pollinate:true) — user greenlit the 2026-07-10 tag proposals; this realizes the proposed nectar_targets capability as a 'sip' consume_behavior with native HummingbirdAIPollinate parity. DATA ONLY."
+  }
+}

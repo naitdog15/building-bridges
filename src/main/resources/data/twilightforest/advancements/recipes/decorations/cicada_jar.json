@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cicada": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "twilightforest:cicada"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_supplementaries_jar": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "supplementaries:jar"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "twilightforest:cicada_jar"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_cicada",
+      "has_supplementaries_jar",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "twilightforest:cicada_jar"
+    ]
+  },
+  "sends_telemetry_event": false
+}

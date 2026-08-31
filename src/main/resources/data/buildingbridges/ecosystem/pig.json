@@ -1,0 +1,20 @@
+{
+  "entity_type": "minecraft:pig",
+  "fears": [
+    "alexsmobs:anaconda",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:tasmanian_devil",
+    "alexsmobs:tiger",
+    "naturalist:lion",
+    "alexsmobs:snow_leopard",
+    "naturalist:bear"
+  ],
+  "neutral": [
+    "minecraft:pig"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "note": "Vanilla pig as prey target for modded predators; treated as kin by naturalist:boar (boar.json lists minecraft:pig in neutral)",
+    "design_note": "7 predators. naturalist:boar already treats minecraft:pig as neutral (kin) in boar.json — no conflict, boar isn't in this fears list."
+  }
+}

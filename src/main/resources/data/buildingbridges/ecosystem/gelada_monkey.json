@@ -1,0 +1,62 @@
+{
+  "entity_type": "alexsmobs:gelada_monkey",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake",
+    "naturalist:vulture"
+  ],
+  "neutral": [
+    "alexsmobs:gelada_monkey",
+    "alexsmobs:gorilla",
+    "alexsmobs:capuchin_monkey",
+    "alexsmobs:bison",
+    "naturalist:zebra",
+    "alexsmobs:gazelle",
+    "naturalist:deer",
+    "minecraft:goat",
+    "minecraft:sheep"
+  ],
+  "fears": [
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:caiman",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:tiger",
+    "naturalist:lion",
+    "alexsmobs:bald_eagle",
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:komodo_dragon"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:grass",
+      "minecraft:tall_grass",
+      "minecraft:fern",
+      "minecraft:large_fern",
+      "minecraft:dead_bush",
+      "minecraft:glow_lichen"
+    ],
+    "tags": [],
+    "animation": "eat",
+    "consume_behavior": "eat",
+    "cooldown_ticks": 200,
+    "heal_amount": 2
+  },
+  "doc": {
+    "habitat": "open highland grassland (real gelada = Ethiopian highlands, the only grass-grazing primate). Lives in large herds — source-verified getMaxSpawnClusterSize()=10, finalizeSpawn promotes ~1-in-4 (and large packs) to a LEADER. WATER pathfinding malus -1.0 (avoids water). Single BB entity type (no Naturalist gelada twin).",
+    "diet": "graminivore / grass specialist. Source-verified: AIClearGrass goal destroys #alexsmobs:gelada_monkey_grass blocks (minecraft:grass, tall_grass, dead_bush, fern, large_fern, glow_lichen) in synchronized herd bursts (eatGrassWithBuddies spreads a 300-600t GrassTime to nearby monkeys); GELADA_MONKEY_LAND_CLEARING_FOODS=minecraft:wheat triggers the same clear; breedables=minecraft:dead_bush. No meat/insect food of any kind.",
+    "prey_notes": "small_prey/large_prey EMPTY. Gelada is a pure grazer with zero hunting AI: targetSelector is only HurtByTargetGoal(self-species, setAlertOthers) + a leader-vs-leader NearestAttackableTargetGoal (intraspecies dominance duels, EntityGeladaMonkey vs EntityGeladaMonkey ONLY, damage-nullified between leaders). It never targets another species. Modelling any prey would be false to both the animal and the source.",
+    "young_threats_note": "geladas are flight-first but a herd with big-canined males will chase small opportunists off infants. young_threats holds only the newborn-menacing set the herd would harass rather than flee: the Naturalist snake trio + alexsmobs:rattlesnake (suppressed-twin rule) + naturalist:vulture (scavenger drawn to weak young). All true bulk/ambush predators are in fears instead. Consumed by AMGeladaMonkeyBridgeMixin via the species-agnostic EcosystemYoungThreatTargetGoal (targetSelector priority 1) — any non-baby adult widens aggro to this list while a baby gelada is within 20 blocks, exactly like AlexsMobsTigerPreyMixin already does for tiger.",
+    "neutral_note": "own id first; fellow PRIMATES apes (gorilla, capuchin); and the highland/savanna grazing companions a gelada herd shares range with (bison, zebra, gazelle, deer, goat, sheep). NO creeper/enderman — gelada is a non-predatory herbivore, so the 'refuses to pick fights' predator convention does not apply.",
+    "fears_note": "as an 18 HP herd prey animal, fears is its primary list — real geladas flee to cliff faces from leopards, big cats, feral dogs/jackals and raptors. Mapped: leopard-analogue cats (snow_leopard, tiger, lion), raptor (bald_eagle — eagles take gelada young), canid pursuers (wolf as jackal-analogue, maned_wolf), komodo_dragon, and the RECIPROCAL crocodilians (crocodile/alligator/caiman). alexsmobs:crocodile lists gelada in its own small_prey (crocodile.json), so crocodile is reciprocated here as a fled predator; naturalist:alligator + caiman carry the same aquatic-ambush role. Consumed by AMGeladaMonkeyBridgeMixin via the species-agnostic EcosystemFearAvoidGoal (goalSelector priority 1, below the native AIClearGrass grazing goal so it can interrupt a mid-graze the instant a fear closes in) — defense_response is unset (implied RESPONSE_FLEE), the correct reaction for a flight-first prey animal.",
+    "herbivore_food_notes": "DATA mirror of the native graminivore diet — the SAME blocks native AIClearGrass already clears (#alexsmobs:gelada_monkey_grass). Native clearing owns the real mechanic today (destroyBlock with drops, leader-synchronized bursts); this herbivore_food_targets block documents the grass-specialist diet for a future BB forage consumer, which should defer to / not double the native clear. consume_behavior 'eat' chosen over the reserved 'graze' because gelada eats the grass/fern PLANT (not sheep-style grass_block->dirt surface conversion); animation 'eat' is documentation-only (native uses ANIMATION_SWIPE while clearing). +2 HP / 200t scaled to an 18 HP body. Immature CropBlocks never match the loader.",
+    "native_audit": "Read EntityGeladaMonkey.java in full: extends Animal (NOT Tamable) + IAnimatedEntity + IHerdPanic; 18 HP, ATK 4, speed 0.25 (sprints to 0.31 when aggro); AIClearGrass inner goal + leaderFightGoal + AnimalAIHerdPanic. Read gelada_monkey_grass.json, gelada_monkey_breedables.json (dead_bush), gelada_monkey_land_clearing_foods.json (wheat). Read crocodile.json to reciprocate its small_prey entry.",
+    "consumer_status": "fears + young_threats are now LIVE — AMGeladaMonkeyBridgeMixin (mixin/compat/) TAIL-injects EcosystemFearAvoidGoal + EcosystemYoungThreatTargetGoal into EntityGeladaMonkey.registerGoals(), the same species-agnostic goal classes tiger/rhino/elephant already use, so no bespoke per-species goal was needed. small_prey/large_prey remain correctly EMPTY and unconsumed (see prey_notes — a pure grazer has no hunting AI to graft onto). herbivore_food_targets remains DATA ONLY (rhinoceros.json precedent — no forage goal consumes it yet). Native AIClearGrass grazing, herd panic and leader duels are all otherwise untouched."
+  }
+}

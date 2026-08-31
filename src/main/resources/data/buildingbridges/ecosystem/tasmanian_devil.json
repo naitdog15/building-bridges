@@ -1,0 +1,60 @@
+{
+  "entity_type": "alexsmobs:tasmanian_devil",
+  "small_prey": [
+    "minecraft:chicken",
+    "minecraft:rabbit",
+    "naturalist:duck",
+    "alexsmobs:jerboa",
+    "alexsmobs:sugar_glider",
+    "naturalist:lizard",
+    "minecraft:frog",
+    "naturalist:snail",
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "naturalist:rattlesnake",
+    "alexsmobs:rattlesnake"
+  ],
+  "large_prey": [
+    "alexsmobs:kangaroo",
+    "alexsmobs:emu",
+    "minecraft:sheep",
+    "minecraft:pig"
+  ],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "alexsmobs:tasmanian_devil",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "minecraft:wolf",
+    "alexsmobs:dropbear",
+    "alexsmobs:bald_eagle",
+    "alexsmobs:crocodile",
+    "naturalist:alligator"
+  ],
+  "repels": [
+    "minecraft:zombie",
+    "minecraft:husk",
+    "minecraft:drowned",
+    "minecraft:zombie_villager",
+    "minecraft:skeleton",
+    "minecraft:stray",
+    "minecraft:spider",
+    "minecraft:cave_spider",
+    "minecraft:creeper"
+  ],
+  "doc": {
+    "habitat": "Australian scrub / dry forest; in-game rides AM's own spawn placement.",
+    "diet": "carnivore / scavenger and famous carrion feeder - native isFood = raw meat (FoodProperties.isMeat), howling food = rotten_flesh (TASMANIAN_DEVIL_HOWLING_FOODS, i.e. carrion), canTargetItem = meat OR bone; onGetItem(bone) -> dropBonemeal; killed() has a 50% chance to drop a BONE when it kills an Animal or an UNDEAD (scavenger bone-cache).",
+    "prey_notes": "Native targetSelector = NearestAttackableTargetGoal<Animal> filtered to Chicken||Rabbit, plus HurtByTargetGoal(alertOthers) and CreatureAITargetItems (verified EntityTasmanianDevil.registerGoals). The pre-existing hardcoded AlexsMobsTasmanianDevilPreyMixin adds Naturalist Duck, Rabbit, reflected Kangaroo (non-tame only) and Jerboa. small_prey documents the small-mammal/bird/reptile set (snake entries reciprocate snake.json / coral_snake.json / rattlesnake.json fears; naturalist:rattlesnake + alexsmobs:rattlesnake twin-listed); large_prey reserves the bold medium catches a devil only takes when emboldened - kangaroo/emu plus weak-or-carrion livestock (sheep/pig).",
+    "threats_note": "Empty - the devil is not sight-aggressive. Its ANIMATION_HOWL instead SCARES nearby Monsters (scareMobsTime clears Monster targets and drives them away within a 16-block box) - a repel mechanic, not an aggro one. Native, untouched - now mirrored as data by the first-class repels field (the common overworld hostiles subset of the Monster-wide native effect).",
+    "young_threats_note": "Empty - solitary marsupial with no in-game parental-defense behaviour; native HurtByTargetGoal is self-retaliation only.",
+    "fears_note": "Native PanicGoal flees when hurt. fears = dingo (minecraft:wolf), the Australian AM apex dropbear (roster precedent), the wedge-tailed-eagle analogue (alexsmobs:bald_eagle), and saltwater crocodilians (alexsmobs:crocodile + naturalist:alligator). Deliberately NO bears - none share the Australian range (habitat-realism rule 5).",
+    "neutral_note": "Own id first; creeper + enderman per the bitey-predator convention.",
+    "native_audit": "Read EntityTasmanianDevil.java (registerGoals, killed, isFood, canTargetItem, onGetItem/dropBonemeal, tick scareMobs/howl, doHurtTarget), tasmanian_devil_howling_foods.json (rotten_flesh), and this repo's AlexsMobsTasmanianDevilPreyMixin.java.",
+    "consumer_status": "DATA ONLY - no EcosystemLoader goal consumes tasmanian_devil.json. Hunting is handled by the pre-existing hardcoded AlexsMobsTasmanianDevilPreyMixin (NOT EcosystemLoader-driven), left untouched.",
+    "tag_approval_2026_07_10": "Added repels (zombie/husk/drowned/zombie_villager/skeleton/stray/spider/cave_spider/creeper) as the data mirror of the native Monster-wide howl scareMobsTime, per the user-greenlit 2026-07-10 tag proposals."
+  }
+}

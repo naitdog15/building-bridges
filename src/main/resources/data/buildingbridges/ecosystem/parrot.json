@@ -1,0 +1,16 @@
+{
+  "entity_type": "minecraft:parrot",
+  "fears": [
+    "alexsmobs:caiman",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:tiger"
+  ],
+  "neutral": [
+    "minecraft:parrot"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "note": "Small jungle bird; fears large terrestrial predators (tiger, snow leopard) and aquatic threat (caiman). Flees when threatened.",
+    "design_note": "3 predators, no gaps found."
+  }
+}

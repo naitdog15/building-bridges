@@ -1,0 +1,69 @@
+{
+  "entity_type": "naturalist:coral_snake",
+
+  "small_prey": [
+    "minecraft:rabbit",
+    "minecraft:chicken",
+    "minecraft:silverfish",
+    "naturalist:snail",
+    "naturalist:canary",
+    "naturalist:cardinal",
+    "naturalist:robin",
+    "naturalist:finch",
+    "naturalist:sparrow",
+    "naturalist:bluejay",
+    "alexsmobs:blue_jay",
+    "alexsmobs:jerboa",
+    "naturalist:lizard",
+    "alexsmobs:rain_frog",
+    "alexsmobs:hummingbird",
+    "alexsmobs:sugar_glider",
+    "alexsmobs:banana_slug"
+  ],
+  "large_prey": [],
+
+  "threats": [],
+  "young_threats": [],
+
+  "neutral": [
+    "naturalist:rattlesnake",
+    "naturalist:snake",
+    "naturalist:coral_snake",
+    "alexsmobs:rattlesnake",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+
+  "fears": [
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino",
+    "naturalist:lion",
+    "alexsmobs:tiger",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:crocodile",
+    "naturalist:alligator",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:anaconda",
+    "alexsmobs:dropbear",
+    "minecraft:wolf",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:tasmanian_devil",
+    "naturalist:vulture",
+    "alexsmobs:caiman",
+    "naturalist:bear",
+    "alexsmobs:grizzly_bear",
+    "alexsmobs:bald_eagle",
+    "alexsmobs:raccoon",
+    "alexsmobs:skunk",
+    "naturalist:boar"
+  ],
+
+  "doc": {
+    "note": "Shared diet for Naturalist's coral snake — same base list as rattlesnake.json minus the roadrunner rivalry (that is rattlesnake-specific). Coral snakes keep their native 2s poison bite from Snake.doHurtTarget; see rattlesnake.json's doc block for the snake_hostiles overlap rationale.",
+    "fears_note": "Same adult-fear/baby-hunt roster as rattlesnake.json — see that file's fears_note for the full rationale. Consumed by SnakeYoungHuntGoal (registered for all three snake variants, not rattlesnake-only).",
+    "neutral_note": "minecraft:creeper and minecraft:enderman added per explicit user feedback (2026-07-07) — see rattlesnake.json's neutral_note for the full rationale.",
+    "tag_approval_2026_07_10": "User-greenlit 2026-07-10 deferred deltas applied (identically to all three snake variants): small_prey += naturalist:lizard, alexsmobs:rain_frog, alexsmobs:hummingbird, alexsmobs:sugar_glider, alexsmobs:banana_slug (live — ecosystem prey goal in NaturalistSnakeCockroachPredationMixin); fears += alexsmobs:bald_eagle, alexsmobs:raccoon, alexsmobs:skunk, naturalist:boar (live — SnakeYoungHuntGoal adult-avoid/baby-hunt split)."
+  }
+}

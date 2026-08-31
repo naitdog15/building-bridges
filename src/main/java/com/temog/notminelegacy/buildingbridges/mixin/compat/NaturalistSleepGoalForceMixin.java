@@ -1,0 +1,79 @@
+package com.temog.notminelegacy.buildingbridges.mixin.compat;
+
+import com.starfish_studios.naturalist.common.entity.Bear;
+import com.starfish_studios.naturalist.common.entity.core.ai.goal.SleepGoal;
+import com.temog.notminelegacy.buildingbridges.client.debug.SleepDebugCommands;
+import com.temog.notminelegacy.buildingbridges.compat.naturalist.IBearTameCompanion;
+import net.minecraft.world.entity.PathfinderMob;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/**
+ * Lets the {@code /sleep} debug command force a Naturalist sleeper (Bear, Lion, Snake) to sleep
+ * regardless of time-of-day.
+ *
+ * <p>Naturalist's {@code SleepGoal.canContinueToUse()} returns the entity's own time-gated
+ * {@code canSleep()}, so simply flipping the sleeping flag doesn't stick — the goal un-sleeps it
+ * on the next tick. Here we HEAD-inject both {@code canUse} and {@code canContinueToUse}: while a
+ * forced-sleep deadline is stamped in the mob's persistent data (by {@code SleepDebugCommands}),
+ * both return {@code true}, so the goal starts immediately (bypassing the movement/time gate) and
+ * holds the mob asleep until the deadline passes or {@code /wake} clears it. The goal's own
+ * {@code start()} still pins navigation, so the mob stays put.
+ *
+ * <p>Targets the base {@code SleepGoal}; Bear's {@code BearSleepGoal} subclass inherits these
+ * methods (it only overrides {@code start()}), so bears are covered too. Guarded on the
+ * {@code naturalist} modId. {@code FORCE_SLEEP_KEY} is a compile-time constant (inlined), so this
+ * mixin carries no runtime dependency on the command class.
+ */
+@Mixin(value = SleepGoal.class, remap = false)
+public abstract class NaturalistSleepGoalForceMixin {
+
+    // SleepGoal's `private final E mob` (E extends PathfinderMob) erases to PathfinderMob.
+    @Shadow @Final private PathfinderMob mob;
+
+    @Inject(method = "canUse", at = @At("HEAD"), cancellable = true, remap = false)
+    private void bb$forceCanUse(CallbackInfoReturnable<Boolean> cir) {
+        if (bb$isForcedWake())   { cir.setReturnValue(false); return; }
+        if (bb$bearStaysAwake()) { cir.setReturnValue(false); return; } // gameplay wins over debug force-sleep
+        if (bb$isForcedSleep())  { cir.setReturnValue(true); }
+    }
+
+    @Inject(method = "canContinueToUse", at = @At("HEAD"), cancellable = true, remap = false)
+    private void bb$forceCanContinue(CallbackInfoReturnable<Boolean> cir) {
+        if (bb$isForcedWake())   { cir.setReturnValue(false); return; }
+        if (bb$bearStaysAwake()) { cir.setReturnValue(false); return; }
+        if (bb$isForcedSleep())  { cir.setReturnValue(true); }
+    }
+
+    /**
+     * Bears (only) never fall asleep — and are roused if already asleep — while they have a combat
+     * target or were just struck (self or a nearby cub, via the wake lock set by
+     * {@code NaturalistBearHurtEvents}). Sleep is reserved for wandering/idle bears. Non-bear
+     * sleepers (Lion, Snake) are unaffected — the base {@link SleepGoal} keeps its own behaviour.
+     */
+    @Unique
+    private boolean bb$bearStaysAwake() {
+        if (!(this.mob instanceof Bear bear)) return false;
+        if (bear.getTarget() != null) return true;
+        return ((IBearTameCompanion) bear).buildingbridges$isWakeLocked();
+    }
+
+    @Unique
+    private boolean bb$isForcedSleep() {
+        return this.mob != null
+                && this.mob.getPersistentData().getLong(SleepDebugCommands.FORCE_SLEEP_KEY)
+                        > this.mob.level().getGameTime();
+    }
+
+    @Unique
+    private boolean bb$isForcedWake() {
+        return this.mob != null
+                && this.mob.getPersistentData().getLong(SleepDebugCommands.FORCE_WAKE_KEY)
+                        > this.mob.level().getGameTime();
+    }
+}
