@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.events;
 
+import com.mojang.logging.LogUtils;
 import com.starfish_studios.naturalist.common.entity.Bear;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.IBearTameCompanion;
 import net.minecraft.world.entity.LivingEntity;
@@ -8,6 +9,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import org.slf4j.Logger;
+
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Damage-triggered wake + temper response for the Naturalist Bear.
@@ -33,6 +37,11 @@ public final class NaturalistBearHurtEvents {
     /** Radius around a struck cub within which adult bears wake. */
     private static final double PARENT_ALERT_RADIUS = 24.0;
 
+    private static final Logger LOGGER = LogUtils.getLogger();
+
+    /** Process-wide one-shot guard for {@link #warnMixinMissing()} — see its javadoc. */
+    private static final AtomicBoolean WARNED_MIXIN_MISSING = new AtomicBoolean();
+
     private NaturalistBearHurtEvents() {}
 
     public static void register() {
@@ -43,8 +52,13 @@ public final class NaturalistBearHurtEvents {
     public static void onBearHurt(LivingHurtEvent event) {
         if (!(event.getEntity() instanceof Bear bear)) return;
         if (bear.level().isClientSide()) return;
-
-        IBearTameCompanion tame = (IBearTameCompanion) bear;
+        // Every cast below (this bear, and every same-type adult found further down) relies on
+        // IBearTameCompanion — checked once here, since the mixin that provides it applies (or
+        // doesn't) per-class, not per-instance.
+        if (!(bear instanceof IBearTameCompanion tame)) {
+            warnMixinMissing();
+            return;
+        }
         tame.buildingbridges$setWakeLock(WAKE_LOCK_TICKS); // any hit wakes a sleeping bear
 
         // Cub struck — rouse every nearby adult bear. Which one attacks is left to the cub-protection goals.
@@ -71,6 +85,18 @@ public final class NaturalistBearHurtEvents {
         } else if (!(attacker instanceof Bee)) {
             // Neutral (3) and up: fight back. (A bee sting isn't worth chasing.)
             bear.setTarget(attacker);
+        }
+    }
+
+    /** Logs once, process-wide, the moment a bear turns up without {@link IBearTameCompanion} —
+     *  e.g. the BuildingBridges mixin jar's {@code MixinConfigs} manifest attribute went missing,
+     *  so none of this mod's mixins wove in at all. Never throws past this: worst case is a hurt
+     *  bear that doesn't wake/retaliate, not a crashed damage event. */
+    private static void warnMixinMissing() {
+        if (WARNED_MIXIN_MISSING.compareAndSet(false, true)) {
+            LOGGER.warn("[BuildingBridges] Naturalist Bear is missing the BuildingBridges bear "
+                    + "taming/companion mixin (MixinConfigs manifest attribute missing from the "
+                    + "jar?); bear wake/temper-on-hit bridge disabled");
         }
     }
 }

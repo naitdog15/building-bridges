@@ -1,6 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.events;
 
 import com.github.alexthe666.alexsmobs.entity.EntityRhinoceros;
+import com.mojang.logging.LogUtils;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.IRhinocerosBridge;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
@@ -8,6 +9,9 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import org.slf4j.Logger;
+
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Target-acquisition guards for AM's {@link EntityRhinoceros}, both enforced at the single choke
@@ -43,6 +47,11 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
  */
 public final class AMRhinocerosTargetGuardEvents {
 
+    private static final Logger LOGGER = LogUtils.getLogger();
+
+    /** Process-wide one-shot guard for {@link #warnMixinMissing()} — see its javadoc. */
+    private static final AtomicBoolean WARNED_MIXIN_MISSING = new AtomicBoolean();
+
     private AMRhinocerosTargetGuardEvents() {}
 
     public static void register() {
@@ -59,7 +68,11 @@ public final class AMRhinocerosTargetGuardEvents {
         // (2) A rhino straying from its home cannot pick up a new fight until it returns.
         if (hunter instanceof EntityRhinoceros rhino) {
             if (rhino.level().isClientSide()) return;
-            LivingEntity anchor = ((IRhinocerosBridge) rhino).buildingbridges$getHomeAnchor();
+            if (!(rhino instanceof IRhinocerosBridge bridge)) {
+                warnMixinMissing();
+                return;
+            }
+            LivingEntity anchor = bridge.buildingbridges$getHomeAnchor();
             if (anchor != null && rhino.distanceTo(anchor) > IRhinocerosBridge.HOME_LEASH) {
                 event.setCanceled(true);
             }
@@ -74,6 +87,18 @@ public final class AMRhinocerosTargetGuardEvents {
                 && newTarget instanceof EntityRhinoceros
                 && newTarget != hunter.getLastHurtByMob()) {
             event.setCanceled(true);
+        }
+    }
+
+    /** Logs once, process-wide, the moment a rhino turns up without {@link IRhinocerosBridge} —
+     *  e.g. the BuildingBridges mixin jar's {@code MixinConfigs} manifest attribute went missing,
+     *  so none of this mod's mixins wove in at all. Never throws past this: worst case is a strayed
+     *  rhino that can freely pick up a new fight, not a crashed target-change event. */
+    private static void warnMixinMissing() {
+        if (WARNED_MIXIN_MISSING.compareAndSet(false, true)) {
+            LOGGER.warn("[BuildingBridges] Alex's Mobs EntityRhinoceros is missing the "
+                    + "BuildingBridges rhinoceros bridge mixin (MixinConfigs manifest attribute "
+                    + "missing from the jar?); rhino home-leash target guard disabled");
         }
     }
 }

@@ -1,10 +1,14 @@
 package com.temog.notminelegacy.buildingbridges.events;
 
 import com.github.alexthe666.alexsmobs.entity.EntityRhinoceros;
+import com.mojang.logging.LogUtils;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.IRhinocerosBridge;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import org.slf4j.Logger;
+
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Forge event handler for AM Rhinoceros charge behaviour enhancements.
@@ -33,6 +37,11 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
  */
 public final class AMRhinocerosChargeEvents {
 
+    private static final Logger LOGGER = LogUtils.getLogger();
+
+    /** Process-wide one-shot guard for {@link #warnMixinMissing()} — see its javadoc. */
+    private static final AtomicBoolean WARNED_MIXIN_MISSING = new AtomicBoolean();
+
     private AMRhinocerosChargeEvents() {}
 
     public static void register() {
@@ -42,7 +51,10 @@ public final class AMRhinocerosChargeEvents {
     @SubscribeEvent
     public static void onKnockback(LivingKnockBackEvent event) {
         if (!(event.getEntity() instanceof EntityRhinoceros rhino)) return;
-        IRhinocerosBridge bridge = (IRhinocerosBridge) rhino;
+        if (!(rhino instanceof IRhinocerosBridge bridge)) {
+            warnMixinMissing();
+            return;
+        }
         // Immune while charging (can't be deflected mid-run) AND while winding up (a
         // rhino digging in for a charge shouldn't be shoved off its mark by a light hit).
         if (bridge.buildingbridges$isCharging() || bridge.buildingbridges$isPreparing()) {
@@ -54,6 +66,18 @@ public final class AMRhinocerosChargeEvents {
         // knockback applies again as usual.)
         if (bridge.buildingbridges$isSleeping() && !bridge.buildingbridges$isSleepStanding()) {
             event.setCanceled(true);
+        }
+    }
+
+    /** Logs once, process-wide, the moment a rhino turns up without {@link IRhinocerosBridge} —
+     *  e.g. the BuildingBridges mixin jar's {@code MixinConfigs} manifest attribute went missing,
+     *  so none of this mod's mixins wove in at all. Never throws past this: worst case is normal
+     *  vanilla knockback during a charge/sleep, not a crashed knockback event. */
+    private static void warnMixinMissing() {
+        if (WARNED_MIXIN_MISSING.compareAndSet(false, true)) {
+            LOGGER.warn("[BuildingBridges] Alex's Mobs EntityRhinoceros is missing the "
+                    + "BuildingBridges rhinoceros bridge mixin (MixinConfigs manifest attribute "
+                    + "missing from the jar?); rhino charge/sleep knockback immunity disabled");
         }
     }
 }

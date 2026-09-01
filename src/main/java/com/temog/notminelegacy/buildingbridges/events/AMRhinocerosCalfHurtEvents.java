@@ -1,12 +1,16 @@
 package com.temog.notminelegacy.buildingbridges.events;
 
 import com.github.alexthe666.alexsmobs.entity.EntityRhinoceros;
+import com.mojang.logging.LogUtils;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.IRhinocerosBridge;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import org.slf4j.Logger;
+
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Damage-triggered wake + retaliation for AM's {@link EntityRhinoceros}.
@@ -32,8 +36,13 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
  */
 public final class AMRhinocerosCalfHurtEvents {
 
+    private static final Logger LOGGER = LogUtils.getLogger();
+
     /** Radius around a hurt calf that nearby adults of its own type retaliate/wake within. */
     private static final double PARENT_ALERT_RADIUS = 24.0;
+
+    /** Process-wide one-shot guard for {@link #warnMixinMissing()} — see its javadoc. */
+    private static final AtomicBoolean WARNED_MIXIN_MISSING = new AtomicBoolean();
 
     private AMRhinocerosCalfHurtEvents() {}
 
@@ -45,6 +54,13 @@ public final class AMRhinocerosCalfHurtEvents {
     public static void onRhinoHurt(LivingHurtEvent event) {
         if (!(event.getEntity() instanceof EntityRhinoceros rhino)) return;
         if (rhino.level().isClientSide()) return;
+        // wakeAndTarget below casts to IRhinocerosBridge (this rhino, and every same-type parent
+        // found further down) — checked once here, since the mixin that provides it applies (or
+        // doesn't) per-class, not per-instance.
+        if (!(rhino instanceof IRhinocerosBridge)) {
+            warnMixinMissing();
+            return;
+        }
         if (!(event.getSource().getEntity() instanceof LivingEntity attacker)) return; // natural damage — ignore
 
         wakeAndTarget(rhino, attacker);
@@ -65,5 +81,17 @@ public final class AMRhinocerosCalfHurtEvents {
         bridge.buildingbridges$setWakeLock(IRhinocerosBridge.WAKE_LOCK_TICKS);
         if (attacker instanceof Player p && bridge.buildingbridges$isTrustedPlayer(p)) return;
         rhino.setTarget(attacker);
+    }
+
+    /** Logs once, process-wide, the moment a rhino turns up without {@link IRhinocerosBridge} —
+     *  e.g. the BuildingBridges mixin jar's {@code MixinConfigs} manifest attribute went missing,
+     *  so none of this mod's mixins wove in at all. Never throws past this: worst case is a hurt
+     *  rhino that doesn't wake/retaliate, not a crashed damage event. */
+    private static void warnMixinMissing() {
+        if (WARNED_MIXIN_MISSING.compareAndSet(false, true)) {
+            LOGGER.warn("[BuildingBridges] Alex's Mobs EntityRhinoceros is missing the "
+                    + "BuildingBridges rhinoceros bridge mixin (MixinConfigs manifest attribute "
+                    + "missing from the jar?); rhino wake/retaliate-on-hit bridge disabled");
+        }
     }
 }

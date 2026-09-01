@@ -1,12 +1,17 @@
 package com.temog.notminelegacy.buildingbridges.events;
 
+import com.mojang.logging.LogUtils;
 import com.starfish_studios.naturalist.common.entity.Vulture;
+import com.temog.notminelegacy.buildingbridges.compat.naturalist.INaturalistVultureFeeder;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.NaturalistVultureBeakFeedGoal;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.NaturalistVultureCorpseGoal;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import org.slf4j.Logger;
+
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * The Naturalist half of the Vulture Corpse AI feature (T10) — wires {@link
@@ -57,6 +62,11 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
  */
 public final class NaturalistVultureCorpseEvents {
 
+    private static final Logger LOGGER = LogUtils.getLogger();
+
+    /** Process-wide one-shot guard for {@link #warnVultureFeederMixinMissing()} — see its javadoc. */
+    private static final AtomicBoolean WARNED_VULTURE_FEEDER_MIXIN_MISSING = new AtomicBoolean();
+
     private NaturalistVultureCorpseEvents() {}
 
     public static void register() {
@@ -69,6 +79,14 @@ public final class NaturalistVultureCorpseEvents {
         Entity entity = event.getEntity();
 
         if (entity instanceof Vulture vulture) {
+            // Both goals below cast the vulture to INaturalistVultureFeeder in their constructors;
+            // guard here, at the single site that constructs them, rather than inside each goal —
+            // if the corpse-state mixin didn't apply, sit this feature out instead of crashing the
+            // join event.
+            if (!(vulture instanceof INaturalistVultureFeeder)) {
+                warnVultureFeederMixinMissing();
+                return;
+            }
             if (vulture.goalSelector.getAvailableGoals().stream()
                     .noneMatch(g -> g.getGoal() instanceof NaturalistVultureCorpseGoal)) {
                 // Priority -1 (plan §3a's frozen table). Naturalist's own registerGoals() fills
@@ -105,6 +123,19 @@ public final class NaturalistVultureCorpseEvents {
                 // which always wins outright whenever it wants to run.
                 vulture.goalSelector.addGoal(2, new NaturalistVultureBeakFeedGoal(vulture));
             }
+        }
+    }
+
+    /** Logs once, process-wide, the moment a vulture turns up without
+     *  {@link INaturalistVultureFeeder} — e.g. the BuildingBridges mixin jar's
+     *  {@code MixinConfigs} manifest attribute went missing, so none of this mod's mixins wove in
+     *  at all. Never throws past this: worst case is a vulture with no corpse-feeding goals, not a
+     *  crashed join event. */
+    private static void warnVultureFeederMixinMissing() {
+        if (WARNED_VULTURE_FEEDER_MIXIN_MISSING.compareAndSet(false, true)) {
+            LOGGER.warn("[BuildingBridges] Naturalist Vulture is missing the BuildingBridges "
+                    + "corpse-state mixin (MixinConfigs manifest attribute missing from the jar?); "
+                    + "vulture corpse bridge disabled");
         }
     }
 }

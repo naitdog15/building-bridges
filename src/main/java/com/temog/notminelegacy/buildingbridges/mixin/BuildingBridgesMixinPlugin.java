@@ -315,7 +315,12 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
         if (TWILIGHTFOREST_FIREFLY_RENDERER_MIXIN.equals(mixinClassName)
                 || TWILIGHTFOREST_FIREFLY_RENDER_SHAPE_MIXIN.equals(mixinClassName)
                 || TWILIGHTFOREST_FIREFLY_BLOCK_ENTITY_MIXIN.equals(mixinClassName)) {
-            return EarlyModCheck.isModLoadedEarlySafe(TWILIGHTFOREST_MODID);
+            // Swaps TF's ambient firefly block over to our static "goo cube" so the Naturalist
+            // ecosystem (goop deposits, bush hiding) can drive it instead — pointless, and actively
+            // harmful, without Naturalist: it would silence TF's own animated firefly for no payoff.
+            // Requires both, same as every other Nat+TF ecosystem check (FireflyBridgeCompat#isCoreBlanketLinked).
+            return EarlyModCheck.isModLoadedEarlySafe(TWILIGHTFOREST_MODID)
+                && EarlyModCheck.isModLoadedEarlySafe(NATURALIST_MODID);
         }
         if (NATURALIST_FIREFLY_HIDE_MIXIN.equals(mixinClassName)
                 || NATURALIST_FIREFLY_HIDE_CANUSE_MIXIN.equals(mixinClassName)

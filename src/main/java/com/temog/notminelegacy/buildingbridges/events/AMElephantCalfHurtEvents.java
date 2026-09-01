@@ -1,6 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.events;
 
 import com.github.alexthe666.alexsmobs.entity.EntityElephant;
+import com.mojang.logging.LogUtils;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.IElephantBridge;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -8,6 +9,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import org.slf4j.Logger;
+
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Damage-triggered herd rally for AM's {@link EntityElephant}.
@@ -44,8 +48,13 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
  */
 public final class AMElephantCalfHurtEvents {
 
+    private static final Logger LOGGER = LogUtils.getLogger();
+
     /** Radius around a hurt elephant that nearby adults (tusked or not) of its own type retaliate within. */
     private static final double HERD_ALERT_RADIUS = 24.0;
+
+    /** Process-wide one-shot guard for {@link #warnMixinMissing()} — see its javadoc. */
+    private static final AtomicBoolean WARNED_MIXIN_MISSING = new AtomicBoolean();
 
     private AMElephantCalfHurtEvents() {}
 
@@ -57,6 +66,13 @@ public final class AMElephantCalfHurtEvents {
     public static void onElephantHurt(LivingHurtEvent event) {
         if (!(event.getEntity() instanceof EntityElephant elephant)) return;
         if (elephant.level().isClientSide()) return;
+        // Every cast below (this elephant, and every same-type guardian found further down) relies
+        // on IElephantBridge — checked once here, since the mixin that provides it applies (or
+        // doesn't) per-class, not per-instance.
+        if (!(elephant instanceof IElephantBridge)) {
+            warnMixinMissing();
+            return;
+        }
         if (!(event.getSource().getEntity() instanceof LivingEntity attacker)) return; // natural damage — ignore
         if (isTrustedOwner(elephant, attacker)) return;
 
@@ -82,5 +98,17 @@ public final class AMElephantCalfHurtEvents {
     private static boolean isTrustedOwner(EntityElephant elephant, LivingEntity attacker) {
         if (!(attacker instanceof Player p)) return false;
         return ((IElephantBridge) elephant).buildingbridges$isTrustedPlayer(p);
+    }
+
+    /** Logs once, process-wide, the moment an elephant turns up without {@link IElephantBridge} —
+     *  e.g. the BuildingBridges mixin jar's {@code MixinConfigs} manifest attribute went missing,
+     *  so none of this mod's mixins wove in at all. Never throws past this: worst case is a hurt
+     *  elephant that doesn't rally its herd, not a crashed damage event. */
+    private static void warnMixinMissing() {
+        if (WARNED_MIXIN_MISSING.compareAndSet(false, true)) {
+            LOGGER.warn("[BuildingBridges] Alex's Mobs EntityElephant is missing the BuildingBridges "
+                    + "elephant bridge mixin (MixinConfigs manifest attribute missing from the jar?); "
+                    + "elephant herd-rally/wake-lock bridge disabled");
+        }
     }
 }

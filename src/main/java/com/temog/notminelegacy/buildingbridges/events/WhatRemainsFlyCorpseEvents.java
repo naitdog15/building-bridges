@@ -6,6 +6,7 @@ import com.mojang.logging.LogUtils;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.AMFlyCorpseAttractionGoal;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.AMFlyCorpseFleeGoal;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CorpseFlyAccessibility;
+import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.IAMFlyLandable;
 import com.temog.notminelegacy.buildingbridges.config.FlyConfig;
 import com.temog.notminelegacy.whatremains.WhatRemainsConfig;
 import com.temog.notminelegacy.whatremains.entity.CorpseEntity;
@@ -24,6 +25,7 @@ import org.slf4j.Logger;
 import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * The "if What Remains and Alex's Mobs is present, flies are attracted to dead bodies and have a
@@ -101,6 +103,9 @@ public final class WhatRemainsFlyCorpseEvents {
 
     private static int tickCounter;
 
+    /** Process-wide one-shot guard for {@link #warnFlyLandableMixinMissing()} — see its javadoc. */
+    private static final AtomicBoolean WARNED_FLY_LANDABLE_MIXIN_MISSING = new AtomicBoolean();
+
     public static void register() {
         MinecraftForge.EVENT_BUS.register(WhatRemainsFlyCorpseEvents.class);
     }
@@ -111,6 +116,14 @@ public final class WhatRemainsFlyCorpseEvents {
         Entity entity = event.getEntity();
 
         if (entity instanceof EntityFly fly) {
+            // Both goals below cast the fly to IAMFlyLandable in their constructors; guard here,
+            // at the single site that constructs them, rather than inside each goal — if the
+            // landed-state mixin didn't apply for whatever reason, sit this feature out instead of
+            // crashing the join event.
+            if (!(fly instanceof IAMFlyLandable)) {
+                warnFlyLandableMixinMissing();
+                return;
+            }
             if (fly.goalSelector.getAvailableGoals().stream()
                     .noneMatch(g -> g.getGoal() instanceof AMFlyCorpseAttractionGoal)) {
                 // Priorities 0/-1 — deliberately BELOW (more urgent than) every native MOVE-flag
@@ -157,6 +170,18 @@ public final class WhatRemainsFlyCorpseEvents {
 
         if (entity instanceof CorpseEntity corpse) {
             TRACKED_CORPSES.add(corpse);
+        }
+    }
+
+    /** Logs once, process-wide, the moment a fly turns up without {@link IAMFlyLandable} —
+     *  e.g. the BuildingBridges mixin jar's {@code MixinConfigs} manifest attribute went missing,
+     *  so none of this mod's mixins wove in at all. Never throws past this: worst case is a fly
+     *  with no corpse-attraction goals, not a crashed join event. */
+    private static void warnFlyLandableMixinMissing() {
+        if (WARNED_FLY_LANDABLE_MIXIN_MISSING.compareAndSet(false, true)) {
+            LOGGER.warn("[BuildingBridges] Alex's Mobs EntityFly is missing the BuildingBridges "
+                    + "landed-state mixin (MixinConfigs manifest attribute missing from the jar?); "
+                    + "fly corpse bridge disabled");
         }
     }
 
