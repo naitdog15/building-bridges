@@ -21,6 +21,8 @@ See `../../_tools/workspace-build.ps1` (to be added) and `MIGRATION_MAP.md` sect
 | Jade-1.20.1-Forge-11.13.2.jar | compile (client) | original workspace `run/mods_raw/` or `run_cached/mods_raw` | 31949971a7a8d5a5bc95ad9d400cbedfd2d65ffbfb3cea7c0b2fa3b47431a0a5 |
 | geckolib-forge-1.20.1-4.8.2.jar | compile | original workspace `run/mods_raw/` or `run_cached/mods_raw` | a2e4bcc986ce360f4e85d545a86b04c8c9350543ebd17069b6a44c0a8939ffdc |
 | legendarysurvivaloverhaul-1.20.1-2.4.6.jar | compile (LSO bridge, ABI-pinned to exactly 2.4.6) | already staged in this repo at `reference/legendarysurvivaloverhaul-1.20.1-2.4.6.jar` (gitignored) | c5be13a9d49a96e9e098dcaff4cca1b62675b0c899498004bd48313667942be9 |
+| ntrials-1.8.0.jar | dev runtime only (Nekoma's Fixed x New Trials bridges) | `../../_dev-env/mods/` | 18ce023fb0688ea2a8c360f4039674f1c3f580db1780580a4ebe22ca89e0eb19 |
+| nekomasfixed-0.5.2-1.20.1-all.jar | dev runtime only (all four Nekoma's Fixed bridges) | `../../repos/nekomas-fixed/build/libs/` | 2435db44db8a29f7cc7a1cd0d4e2c7030ba1789048fa61d52df9da7c8b3c0a8e |
 
 Notes:
 - Sibling jars (notminelegacy, whatremains, noaddedsugar, overdueoverhauls, remnantstars) are
@@ -35,5 +37,17 @@ Notes:
   will fail dependency resolution without them staged. All other sibling/third-party jars above are
   optional (`compileOnly` against staged jars) — the module runs without them, minus the
   corresponding bridge.
+- `ntrials-1.8.0.jar` and `nekomasfixed-0.5.2-1.20.1-all.jar` are staged for the dev RUN classpath
+  only — there is no `compileOnly` line for either, and there must not be: nothing in the Nekoma's
+  Fixed bridges imports an `ntrials` or `nekomasfixed` type (all cross-mod handles are resolved by
+  `ResourceLocation`, and the hollow-log mixin targets its class by name with `remap = false`). The
+  only third-party import in that feature set is Quark's `ICrawlSpaceBlock`, already covered by the
+  existing `Quark-4.0-462.jar` compile line.
+- Stage the Nekoma's Fixed **`-all`** jar and never the plain `nekomasfixed-0.5.2-1.20.1.jar`
+  alongside it. Two reasons: the `-all` jar embeds the MixinExtras that Nekoma's Fixed needs at
+  runtime, and `parseRunModsJarToCoords` reduces BOTH filenames to the same artifact name
+  (`nekomasfixed-0.5.2`, differing only in version) — `runModsDeps` is keyed on that name, so
+  staging both would publish one coordinate while `runModsForDev` still put both jars on the run
+  classpath, and FML would reject the duplicate mod id.
 - MixinExtras is NOT a local jar dependency for this module — it is pulled via Maven coordinates
   (compileOnly + annotationProcessor) per MIGRATION_MAP.md §2.

@@ -94,6 +94,27 @@ versionRange="[0,)"
 ordering="AFTER"
 side="BOTH"
 
+# Nekoma's Fixed and New Trials — the four Nekoma's Fixed companion bridges (hollow-log crawl,
+# fortress Wildfire arena rewards, Wildfire breeze-rod drop, Vanilla Backport content audit).
+# ordering=NONE, deliberately, and NOT the AFTER used by the rest of this third-party block: every
+# gate for these features is a plain ModList presence check plus a by-id registry lookup at the use
+# site, so load order is irrelevant to all four. This is NOT the NAS/MB/RS ModSorter-cycle
+# deviation — neither of these two declares a buildingbridges dependency of its own, so AFTER would
+# also have been safe; NONE is simply the cheaper default for two mods this suite doesn't control.
+[[dependencies.buildingbridges]]
+modId="nekomasfixed"
+mandatory=false
+versionRange="[0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="ntrials"
+mandatory=false
+versionRange="[0,)"
+ordering="NONE"
+side="BOTH"
+
 [[dependencies.buildingbridges]]
 modId="alexsmobs"
 mandatory=false

@@ -114,9 +114,6 @@ public final class CockroachContainerReserve {
             }
 
             long gameTime = level.getGameTime();
-            int interval = hasQueuedReleases(blockEntity)
-                    ? QUEUED_RELEASE_INTERVAL
-                    : hasScanningEntries(blockEntity) ? SCAN_TICKS_PER_SLOT : maintenanceInterval(level, count);
             long lastTick = blockEntity.getPersistentData().getLong(LAST_TICK_KEY);
             if (lastTick <= 0L) {
                 blockEntity.getPersistentData().putLong(LAST_TICK_KEY, gameTime);
@@ -125,6 +122,17 @@ public final class CockroachContainerReserve {
             }
 
             long elapsed = gameTime - lastTick;
+            // Cheap gate first: every possible interval is >= the smaller of the queued-release
+            // interval and the maintenance interval, so below that we can skip without walking
+            // the reserve list twice (hasQueuedReleases + hasScanningEntries) for every tracked
+            // container on every server tick. Same outcome, far fewer NBT walks.
+            int maintenance = maintenanceInterval(level, count);
+            if (elapsed < Math.min(QUEUED_RELEASE_INTERVAL, maintenance)) {
+                continue;
+            }
+            int interval = hasQueuedReleases(blockEntity)
+                    ? QUEUED_RELEASE_INTERVAL
+                    : hasScanningEntries(blockEntity) ? SCAN_TICKS_PER_SLOT : maintenance;
             if (elapsed < interval) {
                 continue;
             }

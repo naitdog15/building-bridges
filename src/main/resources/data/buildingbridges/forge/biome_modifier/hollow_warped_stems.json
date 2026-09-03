@@ -1,0 +1,9 @@
+{
+  "forge:conditions": [
+    { "type": "forge:mod_loaded", "modid": "nekomasfixed" }
+  ],
+  "type": "forge:add_features",
+  "biomes": "minecraft:warped_forest",
+  "features": "buildingbridges:hollow_warped_stem",
+  "step": "vegetal_decoration"
+}

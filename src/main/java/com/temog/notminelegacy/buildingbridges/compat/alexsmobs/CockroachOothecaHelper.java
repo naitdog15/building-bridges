@@ -44,13 +44,33 @@ public final class CockroachOothecaHelper {
     private static final String HATCH_LAST_TICK_KEY = "BuildingBridgesContainerOothecaLastTick";
     private static final int CONTAINER_COUNT_CACHE_TICKS = 10;
     private static final Map<ResourceKey<Level>, Set<BlockPos>> ACTIVE_CONTAINER_OOTHECAS = new HashMap<>();
-    private static final Map<String, CountCache> CONTAINER_COUNTS = new HashMap<>();
+    private static final int CONTAINER_OOTHECA_BATCH_TICKS = 5;
+    private static final int CONTAINER_OOTHECA_SWARM_BATCH_TICKS = 20;
+    /** Per-dimension, keyed by BlockPos.asLong(): this count is asked for on every container
+     *  candidate during shelter searches, camp entry, maintenance and hatch ticks, and the old
+     *  String key ("dim:pos") was built fresh on every call. */
+    private static final Map<ResourceKey<Level>, Map<Long, CountCache>> CONTAINER_COUNTS = new HashMap<>();
 
     private CockroachOothecaHelper() {}
 
+    /** Resolved once: this predicate runs on EVERY ItemEntity tick (mixin HEAD) and on every
+     *  container slot of every tracked container each hatch tick, so a registry lookup per call
+     *  was measurable churn. Item registry is frozen before any entity ticks, so caching is safe. */
+    private static Item cachedAlexsMobsOotheca;
+
     public static boolean isAlexsMobsOotheca(ItemStack stack) {
-        Item item = ForgeRegistries.ITEMS.getValue(ALEX_OOTHECA);
-        return item != null && stack.is(item);
+        if (stack.isEmpty()) {
+            return false;
+        }
+        Item item = cachedAlexsMobsOotheca;
+        if (item == null) {
+            item = ForgeRegistries.ITEMS.getValue(ALEX_OOTHECA);
+            if (item == null || item == net.minecraft.world.item.Items.AIR) {
+                return false; // Alex's Mobs absent: never cache the registry default
+            }
+            cachedAlexsMobsOotheca = item;
+        }
+        return stack.is(item);
     }
 
     public static ItemStack createAlexsMobsOothecaStack(int count) {
@@ -205,20 +225,21 @@ public final class CockroachOothecaHelper {
 
         boolean swarming = CockroachSwarmPressure.isSwarming(level);
         long gameTime = level.getGameTime();
+        // Hatch progress is advanced in batches, staggered per container so the work spreads
+        // across ticks. Swarming already batched by 20; the normal case now batches by 5 instead
+        // of walking every slot of every active container every single tick.
+        int batch = swarming ? CONTAINER_OOTHECA_SWARM_BATCH_TICKS : CONTAINER_OOTHECA_BATCH_TICKS;
         Set<BlockPos> copy = new HashSet<>(positions);
         for (BlockPos pos : copy) {
+            int offset = Math.floorMod(pos.getX() * 31 + pos.getY() * 17 + pos.getZ(), batch);
+            if ((gameTime + offset) % batch != 0) {
+                continue;
+            }
             if (!CockroachGapNavigation.isCockroachStorageContainerBlock(level, pos)) {
                 positions.remove(pos);
                 continue;
             }
-            int ticks = 1;
-            if (swarming) {
-                int offset = Math.floorMod(pos.getX() * 31 + pos.getY() * 17 + pos.getZ(), 20);
-                if ((gameTime + offset) % 20 != 0) {
-                    continue;
-                }
-                ticks = 20;
-            }
+            int ticks = batch;
             Container container = CockroachGapNavigation.getCockroachStorageContainer(level, pos);
             if (container == null) {
                 positions.remove(pos);
@@ -297,16 +318,17 @@ public final class CockroachOothecaHelper {
     }
 
     public static int countContainerCockroaches(Level level, BlockPos pos) {
-        String key = level.dimension().location() + ":" + pos.asLong();
+        long key = pos.asLong();
         long gameTime = level.getGameTime();
-        CountCache cache = CONTAINER_COUNTS.get(key);
+        Map<Long, CountCache> counts = CONTAINER_COUNTS.computeIfAbsent(level.dimension(), ignored -> new HashMap<>());
+        CountCache cache = counts.get(key);
         if (cache != null && cache.countedAt() + CONTAINER_COUNT_CACHE_TICKS > gameTime) {
             return cache.count();
         }
 
         int reserved = CockroachContainerReserve.count(level, pos);
         if (reserved > 0) {
-            CONTAINER_COUNTS.put(key, new CountCache(gameTime, reserved));
+            counts.put(key, new CountCache(gameTime, reserved));
             return reserved;
         }
         Set<Entity> counted = new HashSet<>();
@@ -317,9 +339,9 @@ public final class CockroachOothecaHelper {
                             && campState.buildingbridges$isCampingInContainerAt(containerPos)));
         }
         int count = counted.size();
-        CONTAINER_COUNTS.put(key, new CountCache(gameTime, count));
-        if (CONTAINER_COUNTS.size() > 512) {
-            CONTAINER_COUNTS.entrySet().removeIf(entry -> entry.getValue().countedAt() + 200L < gameTime);
+        counts.put(key, new CountCache(gameTime, count));
+        if (counts.size() > 512) {
+            counts.entrySet().removeIf(entry -> entry.getValue().countedAt() + 200L < gameTime);
         }
         return count;
     }

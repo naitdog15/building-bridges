@@ -4,6 +4,8 @@ import com.temog.notminelegacy.buildingbridges.BuildingBridges;
 import com.temog.notminelegacy.buildingbridges.block.BearDenMarkerBlock;
 import com.temog.notminelegacy.buildingbridges.block.CockroachOothecaBlock;
 import com.temog.notminelegacy.buildingbridges.block.FireflyHiderBlock;
+import com.temog.notminelegacy.buildingbridges.block.entity.QuarkHollowLogStorageBlockEntity;
+import com.temog.notminelegacy.buildingbridges.compat.quark.QuarkHollowLogStorage;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -27,6 +29,19 @@ public final class BuildingBridgesBlocks {
             DeferredRegister.create(ForgeRegistries.ITEMS, BuildingBridges.MODID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
             DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, BuildingBridges.MODID);
+
+    /**
+     * Backs the Nekoma's Fixed storage/display design layered onto Quark's own hollow logs.
+     * {@code validBlocks} is resolved fresh inside the supplier, never cached, so the ten shared
+     * woods plus Quark's own three are only ever in it when Quark is actually loaded and those ids
+     * actually resolve -- with Quark absent the array comes back empty and this type sits registered
+     * but inert. Registration itself is unconditional, matching the standing rule that registration
+     * never gates on mod presence: only behaviour does.
+     */
+    public static final RegistryObject<BlockEntityType<QuarkHollowLogStorageBlockEntity>> QUARK_HOLLOW_LOG_STORAGE =
+            BLOCK_ENTITY_TYPES.register("quark_hollow_log_storage", () ->
+                    BlockEntityType.Builder.of(QuarkHollowLogStorageBlockEntity::new,
+                            QuarkHollowLogStorage.resolveValidBlocks()).build(null));
 
     /** Hidden stone-textured marker embedded in the back wall of generated bear dens. No item form. */
     public static final RegistryObject<Block> BEAR_DEN_MARKER =

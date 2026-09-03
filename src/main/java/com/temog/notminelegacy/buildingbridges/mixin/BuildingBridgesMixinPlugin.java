@@ -30,6 +30,9 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
      *  are safely loadable, so nothing here may touch that class. */
     private static final String MIXEDBLESSINGS_MODID = "mixedblessings";
     private static final String NOADDEDSUGAR_MODID   = "noaddedsugar";
+    /** Nekoma's Fixed. Mirrored as a private literal for the same reason as the entries above —
+     *  a mixin plugin runs before mod classes are safely loadable. */
+    private static final String NEKOMASFIXED_MODID   = "nekomasfixed";
     /** Mirrors remnantstars' own modid as a private literal — mixin plugins run before mod classes
      *  are safely loadable, so nothing here may touch that class. */
     private static final String REMNANTSTARS_MODID   = "remnantstars";
@@ -261,6 +264,16 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
             "com.temog.notminelegacy.buildingbridges.mixin.compat.QuarkPickarangChargeMixin";
     private static final String ENDER_WATCHER_STARDUST_BRIDGE_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.compat.EnderWatcherStardustBridgeMixin";
+    private static final String NEKOMAS_HOLLOW_LOG_CRAWL_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NekomasHollowLogCrawlMixin";
+    private static final String NEKOMAS_HOLLOW_LOG_TYPE_MAPPING_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NekomasHollowLogTypeMappingMixin";
+    private static final String NEKOMAS_HOLLOW_LOG_LADDER_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NekomasHollowLogLadderMixin";
+    private static final String QUARK_HOLLOW_LOG_STORAGE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.QuarkHollowLogStorageMixin";
+    private static final String QUARK_FALLEN_HOLLOW_LOG_SWAP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.QuarkFallenHollowLogSwapMixin";
     private static final String LSO_SERENE_SEASONS_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoSereneSeasonsMixin";
     private static final String LSO_BLOCK_MODIFIER_MIXIN =
@@ -401,6 +414,31 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
             // EnderWatcherBlockEntity, so both must be present.
             return EarlyModCheck.isModLoadedEarlySafe(QUARK_MODID)
                 && EarlyModCheck.isModLoadedEarlySafe(REMNANTSTARS_MODID);
+        }
+        if (NEKOMAS_HOLLOW_LOG_CRAWL_MIXIN.equals(mixinClassName)) {
+            // Targets a nekomasfixed class by name and implements a Quark API interface
+            // (ICrawlSpaceBlock) — both mods must be present or there is nothing to mix into and
+            // nothing to implement.
+            return EarlyModCheck.isModLoadedEarlySafe(NEKOMASFIXED_MODID)
+                && EarlyModCheck.isModLoadedEarlySafe(QUARK_MODID);
+        }
+        if (QUARK_HOLLOW_LOG_STORAGE_MIXIN.equals(mixinClassName)
+                || QUARK_FALLEN_HOLLOW_LOG_SWAP_MIXIN.equals(mixinClassName)) {
+            // Both target Quark classes and both exist only because Nekoma's Fixed is the pack's
+            // hollow-log system. With Nekoma's Fixed absent Quark's hollow logs must be stock down to
+            // their bytecode, so neither mixin may be applied on Quark's presence alone.
+            return EarlyModCheck.isModLoadedEarlySafe(NEKOMASFIXED_MODID)
+                && EarlyModCheck.isModLoadedEarlySafe(QUARK_MODID);
+        }
+        if (NEKOMAS_HOLLOW_LOG_TYPE_MAPPING_MIXIN.equals(mixinClassName)
+                || NEKOMAS_HOLLOW_LOG_LADDER_MIXIN.equals(mixinClassName)) {
+            // Both target nekomasfixed classes by name and neither injects into anything of Quark's —
+            // deliberately NOT gated on quark, unlike the crawl mixin above: a correct termite wood
+            // table and a climbable vertical log are worth having on any load order that has Nekoma's
+            // Fixed. The wood table names woods that come from other mods, but it resolves every one
+            // of them by id at lookup time and skips a miss, so a Quark-less or Vanilla Backport-less
+            // load order simply produces fewer rows — never a missing-class failure.
+            return EarlyModCheck.isModLoadedEarlySafe(NEKOMASFIXED_MODID);
         }
         if (AERBUNNY_MODEL_SWAP_MIXIN.equals(mixinClassName)
                 || AERBUNNY_PHYSICS_MIXIN.equals(mixinClassName)

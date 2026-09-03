@@ -141,6 +141,16 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
 
     @Unique
     private static final int BUILDINGBRIDGES_PASSAGE_SEARCH_INTERVAL = 5;
+    /** How long a computed ootheca-site verdict (current position safe? target still valid?) is
+     *  trusted before re-running isSafeOothecaSite. That check ends in the radius^3 water scan,
+     *  and it used to run twice per tick for every egg-ready cockroach for the whole 120-tick
+     *  hold. Sites do not change tick-to-tick; a 1s re-verify is behaviour-invisible. */
+    @Unique
+    private static final int BUILDINGBRIDGES_OOTHECA_SITE_RECHECK_TICKS = 20;
+    /** How long the emergency-shelter verdict (target/fire/light/pheromone + 8-block spider AABB
+     *  query) is trusted. It was recomputed up to three times per tick per cockroach. */
+    @Unique
+    private static final int BUILDINGBRIDGES_EMERGENCY_SHELTER_CACHE_TICKS = 5;
 
     @Unique
     private static final int BUILDINGBRIDGES_EXILED_TOUCHED_ENTRY_INTERVAL = 20;
@@ -246,6 +256,18 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
 
     @Unique
     private int buildingbridges$lastCustomMemoryClearTick = Integer.MIN_VALUE;
+    @Unique
+    private int buildingbridges$emergencyShelterCacheTick = Integer.MIN_VALUE;
+    @Unique
+    private boolean buildingbridges$emergencyShelterCached;
+    @Unique
+    private BlockPos buildingbridges$oothecaCheckedPos;
+    @Unique
+    private boolean buildingbridges$oothecaCheckedPosSafe;
+    @Unique
+    private int buildingbridges$oothecaCheckedPosTick = Integer.MIN_VALUE;
+    @Unique
+    private int buildingbridges$oothecaTargetValidTick = Integer.MIN_VALUE;
 
     @Inject(method = "<init>", at = @At("TAIL"), remap = false)
     private void buildingbridges$refreshSmallCockroachSize(EntityType<?> entityType, Level level, CallbackInfo ci) {
@@ -300,7 +322,7 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         }
 
         BlockPos current = this.blockPosition();
-        if (buildingbridges$isSafeOothecaSite(this.level(), current)) {
+        if (this.buildingbridges$isCurrentPosSafeOothecaSite(current)) {
             this.buildingbridges$oothecaTarget = null;
             if (this.buildingbridges$queuedChestOotheca) {
                 this.buildingbridges$queuedChestOotheca = false;
@@ -309,14 +331,15 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
             return;
         }
 
-        if (this.buildingbridges$oothecaTarget == null
-                || !buildingbridges$isSafeOothecaSite(this.level(), this.buildingbridges$oothecaTarget)) {
+        if (!this.buildingbridges$isOothecaTargetStillValid()) {
             if (this.buildingbridges$oothecaSearchCooldown > 0) {
                 this.timeUntilNextEgg = BUILDINGBRIDGES_EGG_READY_HOLD_TICKS;
                 return;
             }
             this.buildingbridges$oothecaSearchCooldown = BUILDINGBRIDGES_OOTHECA_SEARCH_INTERVAL;
             this.buildingbridges$oothecaTarget = buildingbridges$findSafeOothecaSite();
+            // Freshly found sites were just validated inside the search — don't re-scan next tick.
+            this.buildingbridges$oothecaTargetValidTick = this.tickCount;
             if (this.buildingbridges$oothecaTarget == null) {
                 // Failed search — a dry/dark base with no water-adjacent site triggers the
                 // heaviest path (the full radius^3 water scan on every otherwise-valid candidate).
@@ -1025,9 +1048,52 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
 
     @Unique
     private boolean buildingbridges$isEmergencyContainerShelter() {
-        return CockroachGapNavigation.isEmergencyContainerShelter(this)
+        // Memoised: the RETURN-tick path asks this up to three times per tick (touched-camp entry,
+        // emergency seek, burrow session) and each ask was a fresh 8-block Spider AABB query plus
+        // the pheromone entity scan. Re-evaluated every BUILDINGBRIDGES_EMERGENCY_SHELTER_CACHE_TICKS.
+        if (this.tickCount - this.buildingbridges$emergencyShelterCacheTick
+                < BUILDINGBRIDGES_EMERGENCY_SHELTER_CACHE_TICKS) {
+            return this.buildingbridges$emergencyShelterCached;
+        }
+        this.buildingbridges$emergencyShelterCacheTick = this.tickCount;
+        this.buildingbridges$emergencyShelterCached = CockroachGapNavigation.isEmergencyContainerShelter(this)
                 || !this.level().getEntitiesOfClass(Spider.class, this.getBoundingBox().inflate(8.0D),
                 spider -> spider.isAlive() && !spider.isSpectator()).isEmpty();
+        return this.buildingbridges$emergencyShelterCached;
+    }
+
+    /** Memoised isSafeOothecaSite for the cockroach's own block: re-evaluated when it moves to a
+     *  new block or after BUILDINGBRIDGES_OOTHECA_SITE_RECHECK_TICKS, never every tick. */
+    @Unique
+    private boolean buildingbridges$isCurrentPosSafeOothecaSite(BlockPos current) {
+        if (current.equals(this.buildingbridges$oothecaCheckedPos)
+                && this.tickCount - this.buildingbridges$oothecaCheckedPosTick
+                < BUILDINGBRIDGES_OOTHECA_SITE_RECHECK_TICKS) {
+            return this.buildingbridges$oothecaCheckedPosSafe;
+        }
+        boolean safe = buildingbridges$isSafeOothecaSite(this.level(), current);
+        this.buildingbridges$oothecaCheckedPos = current.immutable();
+        this.buildingbridges$oothecaCheckedPosSafe = safe;
+        this.buildingbridges$oothecaCheckedPosTick = this.tickCount;
+        return safe;
+    }
+
+    /** Memoised validity of the remembered ootheca target (null target is never valid). */
+    @Unique
+    private boolean buildingbridges$isOothecaTargetStillValid() {
+        BlockPos target = this.buildingbridges$oothecaTarget;
+        if (target == null) {
+            return false;
+        }
+        if (this.tickCount - this.buildingbridges$oothecaTargetValidTick
+                < BUILDINGBRIDGES_OOTHECA_SITE_RECHECK_TICKS) {
+            return true;
+        }
+        if (!buildingbridges$isSafeOothecaSite(this.level(), target)) {
+            return false;
+        }
+        this.buildingbridges$oothecaTargetValidTick = this.tickCount;
+        return true;
     }
 
     @Unique
@@ -1128,6 +1194,7 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
     private void buildingbridges$queueChestOothecaAfterExit(BlockPos food) {
         this.buildingbridges$queuedChestOotheca = true;
         this.buildingbridges$oothecaTarget = this.buildingbridges$findSafeOothecaSiteNear(food);
+        this.buildingbridges$oothecaTargetValidTick = this.tickCount;
         this.buildingbridges$chestOothecaExitDelay = BUILDINGBRIDGES_CHEST_OOTHECA_EXIT_DELAY;
         this.timeUntilNextEgg = BUILDINGBRIDGES_EGG_READY_HOLD_TICKS;
         this.setPersistenceRequired();

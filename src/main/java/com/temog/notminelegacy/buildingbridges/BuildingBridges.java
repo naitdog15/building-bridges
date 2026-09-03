@@ -35,6 +35,21 @@ import com.temog.notminelegacy.buildingbridges.compat.lso.LsoBridge;
 // LsoIntegration below sits behind a ModList.isLoaded("legendarysurvivaloverhaul") gate at the
 // call site, so the class is only ever classloaded when LSO is actually present.
 import com.temog.notminelegacy.buildingbridges.compat.lso.LsoIntegration;
+// The four nekomasfixed compat classes below import nothing from nekomasfixed, ntrials or
+// vanillabackport — every cross-mod handle they touch is resolved by ResourceLocation through
+// ForgeRegistries (or, for the break handler, off a plain vanilla Container) at the point of use —
+// so importing them here is safe with every companion absent, same reasoning as the LsoIntegration
+// note above. (NekomasHollowLogSupport is deliberately NOT imported here: only the mixins reach it,
+// from behind the plugin's gate.)
+import com.temog.notminelegacy.buildingbridges.compat.nekomasfixed.NekomasBackportAudit;
+import com.temog.notminelegacy.buildingbridges.compat.nekomasfixed.NekomasHollowLogContentsDrop;
+import com.temog.notminelegacy.buildingbridges.compat.nekomasfixed.NekomasTrialRewardLoot;
+import com.temog.notminelegacy.buildingbridges.compat.nekomasfixed.NekomasWildfireDropLoot;
+// NekomasHollowLogUnify is the exception to the note above: it references Quark and Zeta types
+// directly. Importing it here is still safe — an import alone only records a name, and the class
+// resolves on first use, which is behind the nekomasfixed + quark gate in onCommonSetup — exactly
+// the LsoIntegration arrangement.
+import com.temog.notminelegacy.buildingbridges.compat.nekomasfixed.NekomasHollowLogUnify;
 import com.temog.notminelegacy.buildingbridges.compat.particleeffects.ParticleEffectsBridge;
 import com.temog.notminelegacy.buildingbridges.compat.quark.QuarkPickarangSoundBridge;
 import com.temog.notminelegacy.buildingbridges.compat.quark.QuarkPickarangWhooshEvents;
@@ -52,6 +67,9 @@ import com.temog.notminelegacy.buildingbridges.config.CrowConfig;
 import com.temog.notminelegacy.buildingbridges.config.FireflyConfig;
 import com.temog.notminelegacy.buildingbridges.config.FlyConfig;
 import com.temog.notminelegacy.buildingbridges.config.LsoBridgeConfig;
+import com.temog.notminelegacy.buildingbridges.config.NekomasBackportConfig;
+import com.temog.notminelegacy.buildingbridges.config.NekomasQuarkConfig;
+import com.temog.notminelegacy.buildingbridges.config.NekomasTrialsConfig;
 import com.temog.notminelegacy.buildingbridges.config.ShibaArmorConfig;
 import com.temog.notminelegacy.buildingbridges.config.TaxTreeGiantCompatConfig;
 import com.temog.notminelegacy.buildingbridges.config.VultureConfig;
@@ -175,6 +193,16 @@ public class BuildingBridges {
         // generated-effect-swirls.toml. See buildingbridges-lso-bridge.md.
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
                 LsoBridgeConfig.SPEC, "buildingbridges/legendarysurvivaloverhaul-advisories.toml");
+        // Nekoma's Fixed companion bridges. Registered unconditionally like every spec above —
+        // Forge requires specs to be declared during construction, and a TOML appearing with the
+        // companion absent is the established behaviour here. None of the three has a cross-field
+        // invariant, so none gets a ModConfigEvent listener (the CrowConfig precedent above).
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                NekomasQuarkConfig.SPEC, "buildingbridges/nekomas-fixed-&-quark-hollow-logs.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                NekomasTrialsConfig.SPEC, "buildingbridges/nekomas-fixed-&-new-trials-wildfire.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                NekomasBackportConfig.SPEC, "buildingbridges/nekomas-fixed-&-vanilla-backport-content-audit.toml");
         if (ModList.get().isLoaded("quark") && ModList.get().isLoaded("vanillabackport")) {
             ShibaWolfArmorHandler.register();
             if (ModList.get().isLoaded("overdueoverhauls")) {
@@ -312,6 +340,33 @@ public class BuildingBridges {
             LOGGER.debug("[BuildingBridges] LSO temperature modifier DeferredRegister subscribed");
         }
 
+        // Nekoma's Fixed x Quark — hollow-log crawl-through. Nothing to register from here: the
+        // behaviour is entirely NekomasHollowLogCrawlMixin's, and BuildingBridgesMixinPlugin gates
+        // that mixin on these same two mod ids via EarlyModCheck, so this line and the mixin can
+        // never disagree about whether the feature is on.
+        if (ModList.get().isLoaded("nekomasfixed") && ModList.get().isLoaded("quark")) {
+            LOGGER.info("[buildingbridges] {} bridge active", "hollow-log-crawl");
+        }
+
+        // Nekoma's Fixed hollow-log fixes — the termite wood table and the vertical ladder-climb are
+        // applied by their two mixins, which BuildingBridgesMixinPlugin gates on the same single mod
+        // id; only the break-drop handler registers anything from here.
+        if (ModList.get().isLoaded("nekomasfixed")) {
+            NekomasHollowLogContentsDrop.register();
+            LOGGER.info("[buildingbridges] {} bridge active", "hollow-log-fixes");
+        }
+
+        // Nekoma's Fixed x New Trials — fortress Wildfire arena rewards + breeze-rod drop. Both are
+        // MinecraftForge.EVENT_BUS LootTableLoadEvent listeners, so constructor time is the right
+        // registration point (same as CollisionBridgeHandler.register() above). Neither class
+        // imports an ntrials type — the key/rod items are resolved by id at event time.
+        if (ModList.get().isLoaded("nekomasfixed") && ModList.get().isLoaded("ntrials")) {
+            NekomasTrialRewardLoot.register();
+            LOGGER.info("[buildingbridges] {} bridge active", "wildfire-trial-rewards");
+            NekomasWildfireDropLoot.register();
+            LOGGER.info("[buildingbridges] {} bridge active", "wildfire-breeze-drops");
+        }
+
         LOGGER.info("[BuildingBridges] Initialized — cross-mod bridge features active");
         LOGGER.debug("[BuildingBridges] Firefly bridge status: {}; core={}, full={}",
                 FireflyBridgeCompat.describeLoadedFireflyMods(),
@@ -423,6 +478,24 @@ public class BuildingBridges {
             // bridge keeps its internal checks too, as belt-and-braces for any other caller.)
             if (ModList.get().isLoaded("quark") && ModList.get().isLoaded("remnantstars")) {
                 QuarkPickarangSoundBridge.init();
+            }
+            // Nekoma's Fixed x Vanilla Backport content audit — log-only. Common setup (not the
+            // constructor) because it probes ForgeRegistries.ITEMS/ENTITY_TYPES, which is only
+            // reliable once registries are frozen, exactly like ChestVariantBridge.init() above.
+            // This is the only place the activation line is emitted; NekomasBackportAudit.init()
+            // logs its findings, not its own "bridge active" line.
+            if (ModList.get().isLoaded("nekomasfixed") && ModList.get().isLoaded("vanillabackport")) {
+                NekomasBackportAudit.init();
+                LOGGER.info("[buildingbridges] {} bridge active", "backport-content-audit");
+            }
+            // Nekoma's Fixed x Quark hollow-log unification. Common setup rather than the
+            // constructor because the creative/JEI hide resolves Quark's ten hollow-log block ids,
+            // which needs frozen registries. Gated HERE at the call site, not inside the class — NekomasHollowLogUnify
+            // is the only class in this feature that references Quark and Zeta types, and an internal
+            // self-gate would still classload it. Same arrangement as QuarkPickarangSoundBridge above.
+            if (ModList.get().isLoaded("nekomasfixed") && ModList.get().isLoaded("quark")) {
+                NekomasHollowLogUnify.init();
+                LOGGER.info("[buildingbridges] {} bridge active", "hollow-log-unify");
             }
         });
     }

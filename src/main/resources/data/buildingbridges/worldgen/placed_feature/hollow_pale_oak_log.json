@@ -1,0 +1,23 @@
+{
+  "forge:conditions": [
+    { "type": "forge:mod_loaded", "modid": "nekomasfixed" },
+    { "type": "forge:mod_loaded", "modid": "vanillabackport" }
+  ],
+  "feature": "buildingbridges:hollow_pale_oak_log",
+  "placement": [
+    { "type": "minecraft:rarity_filter", "chance": 4 },
+    { "type": "minecraft:in_square" },
+    { "type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG" },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          { "type": "minecraft:replaceable", "offset": [0, 0, 0] },
+          { "type": "minecraft:matching_block_tag", "tag": "minecraft:dirt", "offset": [0, -1, 0] }
+        ]
+      }
+    },
+    { "type": "minecraft:biome" }
+  ]
+}

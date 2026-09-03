@@ -21,7 +21,7 @@ public final class CockroachPheromoneHelper {
     private static final ResourceLocation BUG_PHEROMONES = new ResourceLocation("alexsmobs", "bug_pheromones");
     private static final int SOURCE_CACHE_TICKS = 10;
     private static final int SOURCE_CACHE_CELL_SHIFT = 3;
-    private static final Map<Level, Map<String, SourceCache>> SOURCE_CACHE = new WeakHashMap<>();
+    private static final Map<Level, Map<Long, SourceCache>> SOURCE_CACHE = new WeakHashMap<>();
 
     private CockroachPheromoneHelper() {}
 
@@ -51,8 +51,8 @@ public final class CockroachPheromoneHelper {
     public static Vec3 findBugPheromoneSourceNearby(LivingEntity entity, double radius) {
         Level level = entity.level();
         long gameTime = level.getGameTime();
-        Map<String, SourceCache> levelCache = SOURCE_CACHE.computeIfAbsent(level, ignored -> new HashMap<>());
-        String key = sourceCacheKey(entity, radius);
+        Map<Long, SourceCache> levelCache = SOURCE_CACHE.computeIfAbsent(level, ignored -> new HashMap<>());
+        long key = sourceCacheKey(entity, radius);
         SourceCache cache = levelCache.get(key);
         if (cache != null && cache.expiresAt > gameTime) {
             return cache.source;
@@ -100,11 +100,15 @@ public final class CockroachPheromoneHelper {
         return source;
     }
 
-    private static String sourceCacheKey(LivingEntity entity, double radius) {
-        return (entity.blockPosition().getX() >> SOURCE_CACHE_CELL_SHIFT)
-                + "," + (entity.blockPosition().getY() >> SOURCE_CACHE_CELL_SHIFT)
-                + "," + (entity.blockPosition().getZ() >> SOURCE_CACHE_CELL_SHIFT)
-                + "," + (int) Math.ceil(radius);
+    /** Packed cell key (no per-call String building — this runs every tick per cockroach).
+     *  BlockPos.asLong packs the shifted cell; radius (< 31) folds in without collisions. */
+    private static long sourceCacheKey(LivingEntity entity, double radius) {
+        net.minecraft.core.BlockPos pos = entity.blockPosition();
+        long cell = net.minecraft.core.BlockPos.asLong(
+                pos.getX() >> SOURCE_CACHE_CELL_SHIFT,
+                pos.getY() >> SOURCE_CACHE_CELL_SHIFT,
+                pos.getZ() >> SOURCE_CACHE_CELL_SHIFT);
+        return cell * 31L + (int) Math.ceil(radius);
     }
 
     private static boolean isBugPheromoneEffect(MobEffect effect) {

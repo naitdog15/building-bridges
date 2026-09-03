@@ -1,0 +1,12 @@
+{
+  "forge:conditions": [
+    { "type": "forge:mod_loaded", "modid": "nekomasfixed" }
+  ],
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:rotated_block_provider",
+      "state": { "Name": "nekomasfixed:hollow_crimson_stem" }
+    }
+  }
+}

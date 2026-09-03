@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "nekomasfixed" },
+    { "type": "forge:mod_loaded", "modid": "ntrials" }
+  ],
+  "parent": "minecraft:nether/root",
+  "display": {
+    "icon": {
+      "item": "ntrials:trial_key"
+    },
+    "title": {
+      "text": "Wildfire Trial"
+    },
+    "description": {
+      "text": "Slay the fortress Wildfire and claim its trial key"
+    },
+    "frame": "task",
+    "announce_to_chat": true,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "killed_wildfire": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "nekomasfixed:wildfire"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [ "killed_wildfire" ]
+  ]
+}
