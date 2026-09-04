@@ -1,6 +1,9 @@
 {
   "replace": true,
   "values": [
-    "twilightforest:firefly_forest"
+    {
+      "id": "#twilightforest:in_twilight_forest",
+      "required": false
+    }
   ]
 }
