@@ -1,0 +1,47 @@
+{
+  "doc": {
+    "purpose": "Alex's Mobs skreechers spawn naturally only inside the Deeper and Darker Otherside dimension. Overworld deep-dark natural spawning is removed; every other way to obtain a skreecher in the overworld keeps working.",
+    "user_intent": "'if Alex Mob's and Deeper Dark is init, have natural spawning only specific to the deeper dark dimension and its biomes. The Skreecher can still be spawn in the overworld but not naturally.'",
+    "dual_purpose_tag_trap": "Alex's Mobs gates two UNRELATED things behind one tag (see SPEC.md section 4.2): (1) spawn eligibility, via DefaultBiomes.SKREECHER's AND-group, consumed by BiomeConfig -> testBiome -> AMWorldRegistry.addBiomeSpawns; and (2) warden summoning, checked live inside EntitySkreecher.tick() at EntitySkreecher.java:241 as 'holder.is(AMTagRegistry.SKREECHERS_CAN_SPAWN_WARDENS)', independent of how or where the skreecher was created. Editing that tag would silently disable warden summoning in the vanilla deep dark. This spec deliberately never references that tag's namespaced id anywhere (functionally or in this doc block, intentionally, so a repo-wide search for the literal id stays at zero hits from this effort) -- it only ever reads AMTagRegistry.SKREECHERS_CAN_SPAWN_WARDENS's already-live effect indirectly, by locking the DIMENSION a skreecher spawns in. The framework this spec runs on has no operation that writes, replaces or merges any tag (SPEC.md section 1.2): Layer 1 (the declarative op below) only edits MobSpawnSettings / biome spawner lists; Layer 2 (the runtime lock) only sets a Result on MobSpawnEvent.SpawnPlacementCheck, an event never posted from EntitySkreecher.tick(). So that tag's membership evaluates identically before and after this bridge, in every biome, for every skreecher regardless of origin -- warden summoning in the vanilla deep dark is provably unchanged.",
+    "overcast_columns": "deeperdarker:overcast_columns IS inside the dimension allow-list below, so the lock permits it. No spawn entry is added for it, because Alex's Mobs never targeted it for skreecher spawns (Deeper and Darker's own biome tags deliberately omit overcast_columns from the warden-eligibility tag described above) and it ships with zero native monster spawns of its own. Set skreecher.addOvercastColumnsSpawn=true in the TOML to add one deliberately (SPEC.md section 4.4).",
+    "spawn_rolls_note": "AMConfig.skreecherSpawnRolls is live at 1, which makes EntitySkreecher.checkSpawnRules' roll always pass. It is not a lever this bridge uses and is not touched.",
+    "sculk_requirement": "EntitySkreecher.checkSkreecherSpawnRules independently requires difficulty != PEACEFUL, darkness, and minecraft:sculk directly below the spawn position. That predicate is dimension-blind and unchanged by this bridge.",
+    "biome_list_source": "The four biomes listed below are deeperdarker:otherside's own multi_noise biome source (data/deeperdarker/dimension/otherside.json inside the shipped 1.3.3 jar), verified directly by unzipping that jar: deeplands, echoing_forest, blooming_caverns, overcast_columns. This is deliberately NOT Alex's Mobs' three-biome warden-eligibility tag described in dual_purpose_tag_trap above, which omits overcast_columns and must never be read or written by this spec.",
+    "deeplands_only_in_practice": "SPEC.md section 4.5.1 verifies from data/deeperdarker/worldgen/noise_settings/otherside.json's surface_rule, and from the configured/placed features under data/deeperdarker/worldgen/, that only deeplands's floor resolves to vanilla minecraft:sculk (it falls through the surface_rule to the terminal default, and deeplands is the only biome carrying the surface_sculk_stone / sculk_decoration placed features). echoing_forest floors to deeperdarker:echo_soil, blooming_caverns to deeperdarker:blooming_sculk_stone, and overcast_columns to deeperdarker:gloomy_sculk -- none of the three carries any feature that places vanilla sculk anywhere in its area. EntitySkreecher.checkSkreecherSpawnRules hard-requires minecraft:sculk directly below the spawn position (dimension- and biome-blind, unrelated to this bridge), so after this bridge ships, natural skreecher spawning works in deeperdarker:deeplands and NOWHERE ELSE in the game -- not echoing_forest, not blooming_caverns, not overcast_columns. This is pre-existing, not caused by this bridge (the spawn entry was equally dead in echoing_forest/blooming_caverns before it existed) and cannot be widened without out-of-scope Deeper and Darker worldgen changes or a mixin on Alex's Mobs' placement predicate (explicitly excluded, SPEC.md section 4.6). Do NOT treat a lack of natural spawns in echoing_forest or blooming_caverns as a bug in this bridge -- a negative result there proves nothing, per SPEC.md section 4.5 / the build plan's BP-6 acceptance check.",
+    "pre_existing_not_removed": "SPEC.md section 4.5.2: this bridge does not remove or despawn skreechers that already exist in a world. Layer 1 edits MobSpawnSettings, which NaturalSpawner consults only when considering a NEW spawn; Layer 2 vetoes MobSpawnEvent.SpawnPlacementCheck, which fires only on a NEW spawn attempt. Neither layer hooks entity NBT, chunk load/unload, or entity tick. Skreechers already roaming an existing world's overworld deep dark persist indefinitely: they survive chunk unload/reload and keep ticking, pathing, clapping and summoning wardens exactly as before. Only future natural spawn attempts are affected by this bridge. Use /kill @e[type=alexsmobs:skreecher] for a clean slate if that is wanted -- this spec does not do it automatically, on purpose.",
+    "config_gates": "Three TOML toggles from config/buildingbridges/alex-mobs-&-deeper-and-darker-skreecher.toml reach this file by name through SpawnConfigGates, registered in BuildingBridges' constructor. 'skreecher.enabled' drops the whole spec. 'skreecher.applyDeclarativeRemoval' drops only the biome-data half (needs a world reload to change, like all declarative work). 'skreecher.applyRuntimeLock' drops only the runtime veto and IS live on /reload. The framework itself knows nothing about skreechers -- it only resolves gate names."
+  },
+  "feature": "skreecher_otherside_lock",
+  "require_mods": [
+    "alexsmobs",
+    "deeperdarker"
+  ],
+  "config_gate": "skreecher.enabled",
+  "declarative_gate": "skreecher.applyDeclarativeRemoval",
+  "runtime_gate": "skreecher.applyRuntimeLock",
+  "entities": {
+    "ids": [
+      "alexsmobs:skreecher"
+    ]
+  },
+  "biomes": [
+    "deeperdarker:deeplands",
+    "deeperdarker:echoing_forest",
+    "deeperdarker:blooming_caverns",
+    "deeperdarker:overcast_columns"
+  ],
+  "dimensions": {
+    "allow": [
+      "deeperdarker:otherside"
+    ]
+  },
+  "spawn_reasons": [
+    "natural",
+    "chunk_generation"
+  ],
+  "operations": [
+    {
+      "op": "lock"
+    }
+  ]
+}

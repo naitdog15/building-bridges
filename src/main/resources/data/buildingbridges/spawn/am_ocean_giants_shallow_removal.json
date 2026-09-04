@@ -1,0 +1,20 @@
+{
+  "doc": {
+    "purpose": "Keeps Alex's Mobs cachalot whales and orcas out of shallow oceans; they remain in deep ocean.",
+    "replaces": "data/buildingbridges/forge/biome_modifier/remove_am_ocean_giants_shallow_spawns.json (deleted)",
+    "phase_note": "Runs in BiomeModifier.Phase.REMOVE. Alex's Mobs adds these in Phase.ADD via alexsmobs:am_mob_spawns, and Forge iterates phases in the OUTER loop, so this removal is guaranteed to run after AM's addition regardless of mod load order.",
+    "category_note": "The remove op scans every MobCategory bucket, matching RemoveSpawnsBiomeModifier exactly, so no assumption about cachalot_whale/orca's actual category (both WATER_CREATURE in Alex's Mobs) is made and none can regress.",
+    "selector_diff": "The biomes tree below (forge:and[#minecraft:is_ocean, forge:not(#minecraft:is_deep_ocean)]) was diffed character-for-character, including nesting order, against the deleted file's biomes block and is identical. See BP-5 acceptance report."
+  },
+  "feature": "am_ocean_giants_shallow_removal",
+  "require_mods": ["alexsmobs"],
+  "entities": { "ids": ["alexsmobs:cachalot_whale", "alexsmobs:orca"] },
+  "biomes": {
+    "type": "forge:and",
+    "values": [
+      "#minecraft:is_ocean",
+      { "type": "forge:not", "value": "#minecraft:is_deep_ocean" }
+    ]
+  },
+  "operations": [ { "op": "remove" } ]
+}

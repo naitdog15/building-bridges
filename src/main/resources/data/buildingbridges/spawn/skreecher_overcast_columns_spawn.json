@@ -1,0 +1,31 @@
+{
+  "feature": "skreecher_overcast_columns_spawn",
+  "require_mods": [
+    "alexsmobs",
+    "deeperdarker"
+  ],
+  "config_gate": "skreecher.addOvercastColumnsSpawn",
+  "entities": {
+    "ids": [
+      "alexsmobs:skreecher"
+    ]
+  },
+  "biomes": [
+    "deeperdarker:overcast_columns"
+  ],
+  "operations": [
+    {
+      "op": "add",
+      "category": "monster",
+      "weight": 3,
+      "min_count": 1,
+      "max_count": 1
+    }
+  ],
+  "doc": {
+    "purpose": "Optional companion to skreecher_otherside_lock.json, OFF by default. Adds a skreecher spawn entry to deeperdarker:overcast_columns, the one Otherside biome Deeper and Darker deliberately leaves out of the Alex's Mobs warden-eligibility biome tag (SPEC.md section 4.4; the tag's literal id is spelled nowhere in this repo on purpose -- a repo-wide grep for it is the regression gate proving this effort never touched that dual-purpose tag). The lock spec permits the whole Otherside dimension but never creates spawn entries -- a lock only subtracts -- so without this file overcast_columns simply has no skreecher entry to draw from.",
+    "gating": "Held off by the config gate 'skreecher.addOvercastColumnsSpawn', which resolves to the addOvercastColumnsSpawn key in config/buildingbridges/alex-mobs-&-deeper-and-darker-skreecher.toml and defaults to false. Both alexsmobs and deeperdarker must also be loaded or the spec is discarded outright. This is a separate FILE rather than a second operation inside the lock spec because a spec's biome selector is spec-level: adding this as an operation there would have added skreechers to all four Otherside biomes, not just this one.",
+    "weight_rationale": "weight 3 / count 1-1 mirrors what Alex's Mobs itself gives the skreecher in AMWorldRegistry.addBiomeSpawns (AMConfig.skreecherSpawnWeight defaults to 3; SpawnerData is constructed with minCount 1, maxCount 1), so enabling this reads as the same mob at the same rarity rather than a new balance decision.",
+    "known_limitation": "Turning this on will NOT by itself produce skreechers here. EntitySkreecher.checkSkreecherSpawnRules (EntitySkreecher.java:101) hard-requires vanilla minecraft:sculk directly beneath the spawn position, and overcast_columns' surface rule floors the biome with deeperdarker:gloomy_sculk; no Deeper and Darker feature places vanilla sculk in this biome. So the entry will exist in the biome's spawn list and be visible to /data and Jade, but the placement predicate will reject every attempt. Kept as a data file anyway because it costs nothing while off, it is the correct place for the behaviour if Deeper and Darker's terrain ever changes, and it documents the dead end rather than leaving the next reader to rediscover it. See SPEC.md section 4.5.1."
+  }
+}

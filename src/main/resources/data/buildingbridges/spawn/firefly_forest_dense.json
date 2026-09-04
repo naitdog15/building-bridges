@@ -1,0 +1,17 @@
+{
+  "doc": {
+    "purpose": "Adds BuildingBridges' own dense naturalist:firefly spawn entry to twilightforest:firefly_forest.",
+    "replaces": "data/buildingbridges/forge/biome_modifier/firefly_forest_dense.json (deleted)",
+    "category_verification": "naturalist:firefly is registered MobCategory.AMBIENT at NaturalistEntityTypes.java:28 (FIREFLY = CommonPlatformHelper.registerEntityType(\"firefly\", Firefly::new, MobCategory.AMBIENT, 0.7F, 0.6F, 8)). Verified 2026-09-04 by direct read of _reference/upstream/Naturalist-1.20.1-Arch/common/src/main/java/com/starfish_studios/naturalist/core/registry/NaturalistEntityTypes.java, not taken on trust.",
+    "two_entries_by_design": "Naturalist's own AddAnimalsBiomeModifier (naturalist:add_animals) independently appends a second naturalist:firefly SpawnerData (weight 3, min 1, max 6) to this same AMBIENT bucket in this same biome, driven by the BB-overridden data/naturalist/tags/worldgen/biome/has_firefly.json in META-INF/resourcepacks/firefly_overrides (untouched by this migration). Neither append dedups. This spec migrates ONLY BuildingBridges' own entry (weight 5, min 1, max 2); Naturalist's entry is not BB's data and is deliberately left alone. Net result after this migration: still two independent entries in this biome's AMBIENT list, same numbers as before.",
+    "not_migrated": "firefly_bush_forest_dense.json (a different file: forge:add_features, twilightforest:firefly_forest, minecraft:patch_firefly_bush_* features) is worldgen feature placement, has no spawn data, and is OUT OF SCOPE per SPEC.md section 0.1. It is not touched by this file or by any other BP-5 file.",
+    "behaviour_change": "Gains double-sided gating (require_mods: naturalist + twilightforest) for the first time. The old JSON was ungated."
+  },
+  "feature": "firefly_forest_dense",
+  "require_mods": ["naturalist", "twilightforest"],
+  "entities": { "ids": ["naturalist:firefly"] },
+  "biomes": "twilightforest:firefly_forest",
+  "operations": [
+    { "op": "add", "category": "ambient", "weight": 5, "min_count": 1, "max_count": 2 }
+  ]
+}

@@ -1,11 +1,21 @@
 package com.temog.notminelegacy.buildingbridges;
 
 import com.mojang.logging.LogUtils;
+import com.mojang.serialization.Codec;
 import com.temog.notminelegacy.buildingbridges.client.VariantCombinerHelper;
 import com.temog.notminelegacy.buildingbridges.client.VariantSoundRegistry;
 import com.temog.notminelegacy.buildingbridges.compat.FireflyBridgeCompat;
 import com.temog.notminelegacy.buildingbridges.collision.CollisionLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
+// The universal spawn framework imports nothing from any bridged mod — every cross-mod handle is a
+// ResourceLocation string inside a spec JSON (Deeper and Darker in particular is reached ONLY that
+// way and is deliberately not a compile dependency), so these four are safe to import
+// unconditionally, same reasoning as the LsoIntegration note below.
+import com.temog.notminelegacy.buildingbridges.spawn.BuildingBridgesSpawnBiomeModifier;
+import com.temog.notminelegacy.buildingbridges.spawn.SpawnConfigGates;
+import com.temog.notminelegacy.buildingbridges.spawn.SpawnDiagnostics;
+import com.temog.notminelegacy.buildingbridges.spawn.SpawnGuardEvents;
+import com.temog.notminelegacy.buildingbridges.spawn.SpawnLoader;
 import com.temog.notminelegacy.buildingbridges.events.CollisionBridgeHandler;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachSpiderEventHandler;
 import com.temog.notminelegacy.buildingbridges.events.AMRhinocerosChargeEvents;
@@ -71,6 +81,8 @@ import com.temog.notminelegacy.buildingbridges.config.NekomasBackportConfig;
 import com.temog.notminelegacy.buildingbridges.config.NekomasQuarkConfig;
 import com.temog.notminelegacy.buildingbridges.config.NekomasTrialsConfig;
 import com.temog.notminelegacy.buildingbridges.config.ShibaArmorConfig;
+import com.temog.notminelegacy.buildingbridges.config.SkreecherBridgeConfig;
+import com.temog.notminelegacy.buildingbridges.config.SpawnFrameworkConfig;
 import com.temog.notminelegacy.buildingbridges.config.TaxTreeGiantCompatConfig;
 import com.temog.notminelegacy.buildingbridges.config.VultureConfig;
 import com.temog.notminelegacy.buildingbridges.crafting.MobJarIngredient;
@@ -92,6 +104,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.crafting.CraftingHelper;
+import net.minecraftforge.common.world.BiomeModifier;
 import net.minecraftforge.event.AddPackFindersEvent;
 import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.event.TagsUpdatedEvent;
@@ -105,6 +118,7 @@ import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.nio.file.Path;
@@ -124,6 +138,13 @@ public class BuildingBridges {
     public static final String MODID = "buildingbridges";
     private static final Logger LOGGER = LogUtils.getLogger();
 
+    // Biome-modifier serializer registry for the universal spawn framework. Unlike the five
+    // DeferredRegisters above (blocks, features, POIs, particles, variant sounds) this one holds a
+    // single unit codec and has no registry class of its own, so it lives here beside the entry
+    // point that subscribes it.
+    private static final DeferredRegister<Codec<? extends BiomeModifier>> BB_BIOME_MODIFIERS =
+            DeferredRegister.create(ForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, MODID);
+
     @SuppressWarnings("removal")
     public BuildingBridges() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -133,6 +154,11 @@ public class BuildingBridges {
         BuildingBridgesFeatures.register(modEventBus);
         BuildingBridgesPOI.register(modEventBus);
         BuildingBridgesParticles.register(modEventBus);
+        // Spawn-framework biome-modifier codec. bootstrap() only fills the DeferredRegister; the
+        // register() call below is what subscribes it to the mod bus, so both must happen here in
+        // the constructor like every other DeferredRegister in this module.
+        BuildingBridgesSpawnBiomeModifier.bootstrap(BB_BIOME_MODIFIERS);
+        BB_BIOME_MODIFIERS.register(modEventBus);
         BuildingBridgesNetwork.register();
         AnimalVariantBridge.register(VariantCombinerHelper::forceRitualVariant);
 
@@ -203,6 +229,18 @@ public class BuildingBridges {
                 NekomasTrialsConfig.SPEC, "buildingbridges/nekomas-fixed-&-new-trials-wildfire.toml");
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
                 NekomasBackportConfig.SPEC, "buildingbridges/nekomas-fixed-&-vanilla-backport-content-audit.toml");
+        // Universal spawn framework — mod-agnostic, so it follows the single-name filename shape
+        // used by legendarysurvivaloverhaul-advisories.toml rather than a "-&-" mod pairing. Its
+        // companion file pairs the two mods the one shipped bridge connects (alphabetical slug
+        // order: alex-mobs < deeper-and-darker). Neither gets a ModConfigEvent listener: neither
+        // declares a cross-field invariant, so both follow the CrowConfig / NekomasBackportConfig
+        // precedent above. And neither value is READ here — the same "registerConfig only declares
+        // the spec" trap documented at the VultureConfig call site applies; every spawn-config read
+        // happens at SpawnLoader.apply() time or later, long after config load.
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                SpawnFrameworkConfig.SPEC, "buildingbridges/spawn-framework.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                SkreecherBridgeConfig.SPEC, "buildingbridges/alex-mobs-&-deeper-and-darker-skreecher.toml");
         if (ModList.get().isLoaded("quark") && ModList.get().isLoaded("vanillabackport")) {
             ShibaWolfArmorHandler.register();
             if (ModList.get().isLoaded("overdueoverhauls")) {
@@ -276,6 +314,24 @@ public class BuildingBridges {
         // Data-driven, mod-agnostic: reads EcosystemSpec sections by registry id only (no
         // compile-time mod classes), so it registers unconditionally like the collision handler.
         EcosystemDefenseEvents.register();
+        // Data-driven and mod-agnostic: reads spawn specs by registry id only, with every mod
+        // gate expressed inside the spec files themselves. Registers unconditionally, exactly
+        // like the collision and ecosystem handlers above — a ModList gate here would be the
+        // wrong layer and would disable the framework for every OTHER pack's specs too. Costs one
+        // volatile read per spawn-placement check when no spec is armed.
+        SpawnGuardEvents.register();
+        SpawnDiagnostics.register();
+        // Teach the (mod-agnostic) spawn framework what this bridge's gate names mean. The
+        // framework only ever resolves a string to a BooleanSupplier; the knowledge that
+        // "skreecher.enabled" is a skreecher toggle lives here, at the wiring layer, exactly like
+        // every other cross-mod fact in this class. Method references, NOT reads: a ForgeConfigSpec
+        // value is not readable during construction (the "Cannot get config value before config is
+        // loaded" trap VultureConfig and FlyConfig both document), and deferring the read is also
+        // what lets a mid-session TOML edit take effect on the next /reload.
+        SpawnConfigGates.register("skreecher.enabled", SkreecherBridgeConfig.ENABLED::get);
+        SpawnConfigGates.register("skreecher.applyDeclarativeRemoval", SkreecherBridgeConfig.APPLY_DECLARATIVE_REMOVAL::get);
+        SpawnConfigGates.register("skreecher.applyRuntimeLock", SkreecherBridgeConfig.APPLY_RUNTIME_LOCK::get);
+        SpawnConfigGates.register("skreecher.addOvercastColumnsSpawn", SkreecherBridgeConfig.ADD_OVERCAST_COLUMNS_SPAWN::get);
         // Vanilla entity classes (net.minecraft.world.entity.*) are always on the classpath
         // regardless of which compat mods are installed, so this also registers unconditionally
         // — no ModList compat gate is needed, unlike the AM/Naturalist ecosystem behavior events.
@@ -378,6 +434,7 @@ public class BuildingBridges {
     public static void onAddReloadListeners(AddReloadListenerEvent event) {
         event.addListener(new EcosystemLoader());
         event.addListener(new CollisionLoader());
+        event.addListener(new SpawnLoader());
     }
 
     // Tag honey items the moment a player Q-drops them so the bear can distinguish
@@ -496,6 +553,19 @@ public class BuildingBridges {
             if (ModList.get().isLoaded("nekomasfixed") && ModList.get().isLoaded("quark")) {
                 NekomasHollowLogUnify.init();
                 LOGGER.info("[buildingbridges] {} bridge active", "hollow-log-unify");
+            }
+            // Universal spawn framework. Nothing to initialise here — the loader, guard and
+            // diagnostics are all wired from the constructor — but the activation marker is
+            // emitted from common setup alongside every other one in this method so a single
+            // greppable block reports what is wired. Unconditional: the framework is mod-agnostic
+            // and always active.
+            LOGGER.info("[buildingbridges] {} bridge active", "spawn-framework");
+            // Skreecher limiter (alexsmobs x deeperdarker). Double-sided gate so the marker never
+            // appears for an inert bridge: with either mod absent the spec is discarded by its own
+            // require_mods and the bridge does no work at all. Neither mod id is imported here —
+            // Deeper and Darker is reached by ResourceLocation from JSON only.
+            if (ModList.get().isLoaded("alexsmobs") && ModList.get().isLoaded("deeperdarker")) {
+                LOGGER.info("[buildingbridges] {} bridge active", "skreecher-otherside-lock");
             }
         });
     }

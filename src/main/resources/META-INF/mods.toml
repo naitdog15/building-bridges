@@ -122,6 +122,22 @@ versionRange="[0,)"
 ordering="AFTER"
 side="BOTH"
 
+# Deeper and Darker — the other half of the skreecher-otherside-lock bridge (paired with alexsmobs
+# above). Declared here even though there is no compileOnly line for it in build.gradle and no jar in
+# run/mods_raw/: every DD reference in this module is a ResourceLocation string inside a spawn spec
+# JSON, exactly like twilightforest, supplementaries and particular already are.
+# versionRange MUST stay "[0,)". mandatory=false waives "must be installed"; it does NOT waive
+# "if installed, must satisfy the range" — FML enforces the range whenever the mod IS present, so a
+# narrower pin (e.g. "[1.3.0,)") would make a pack carrying an older DD jar fail the ENTIRE
+# buildingbridges mod, taking down every unrelated bridge, over a constraint no BB code uses
+# (ModList.isLoaded is version-blind). Spaced key=value form here follows SPEC section 3.7 (6) verbatim.
+[[dependencies.buildingbridges]]
+    modId = "deeperdarker"
+    mandatory = false
+    versionRange = "[0,)"
+    ordering = "AFTER"
+    side = "BOTH"
+
 [[dependencies.buildingbridges]]
 modId="naturalist"
 mandatory=false

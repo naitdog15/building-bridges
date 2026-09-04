@@ -1,0 +1,16 @@
+{
+  "doc": {
+    "purpose": "Adds naturalist:rattlesnake to every biome Naturalist tags as rattlesnake habitat.",
+    "replaces": "data/buildingbridges/forge/biome_modifier/add_rattlesnake_spawns.json (deleted)",
+    "equivalence": "forge:add_spawns with biomes=#naturalist:has_rattlesnake and one SpawnerData(naturalist:rattlesnake, 10, 1, 1). Category CREATURE is stated explicitly here; the stock modifier inferred it from EntityType.getCategory().",
+    "category_verification": "naturalist:rattlesnake is registered MobCategory.CREATURE at NaturalistEntityTypes.java:40 (RATTLESNAKE = CommonPlatformHelper.registerEntityType(\"rattlesnake\", Snake::new, MobCategory.CREATURE, 0.6F, 0.7F, 8)). Verified 2026-09-04 by direct read of _reference/upstream/Naturalist-1.20.1-Arch/common/src/main/java/com/starfish_studios/naturalist/core/registry/NaturalistEntityTypes.java, not taken on trust.",
+    "behaviour_change": "Gains double-sided gating (require_mods) for the first time. The old JSON was ungated and, per stock forge:add_spawns' non-optional registry codecs, logged a Forge biome-modifier decode error on every world load when Naturalist was absent. This spec discards cleanly at DEBUG instead."
+  },
+  "feature": "naturalist_rattlesnake_spawns",
+  "require_mods": ["naturalist"],
+  "entities": { "ids": ["naturalist:rattlesnake"] },
+  "biomes": "#naturalist:has_rattlesnake",
+  "operations": [
+    { "op": "add", "category": "creature", "weight": 10, "min_count": 1, "max_count": 1 }
+  ]
+}
