@@ -412,4 +412,34 @@ public interface IBearTameCompanion extends IPlayerTrustBridge {
 
     /** Server-side: sets/refreshes the wake-lock window (ticks). Set by {@code NaturalistBearHurtEvents}. */
     void buildingbridges$setWakeLock(int ticks);
+
+    // ── Shear cooldown ─────────────────────────────────────────────────────────
+
+    /**
+     * Remaining ticks before the bear can be sheared again (~5 min after a successful shear).
+     * Owned by {@code NaturalistBearTamingMixin} (dispatches onto vanilla {@code Mob}, ticked
+     * down in {@code aiStep}); read/written from {@code NaturalistBearMergedOverridesMixin}'s
+     * {@code mobInteract} merge (a separate mixin class scoped directly to the Bear target, since
+     * that merge cannot reach a {@code @Unique} field declared in a different mixin class) via
+     * this interface bridge.
+     */
+    int buildingbridges$getShearCooldown();
+
+    /** Server-side: sets the shear cooldown (ticks). */
+    void buildingbridges$setShearCooldown(int ticks);
+
+    // ── Steering / cub-protect bridges (same split-mixin rationale as shear cooldown above) ────
+
+    /**
+     * True during a temper-2 rider's "cooperative" steering window (see IS_STEER_COOP). Read by
+     * {@code NaturalistBearMergedOverridesMixin}'s {@code getControllingPassenger} merge.
+     */
+    boolean buildingbridges$isSteerCooperative();
+
+    /**
+     * Remaining ticks of the post-owner-hit-a-cub retaliation window (see
+     * {@link #buildingbridges$startCubProtect()}). Read by {@code NaturalistBearMergedOverridesMixin}'s
+     * {@code doHurtTarget} merge to decide whether the owner-damage-immunity exception applies.
+     */
+    int buildingbridges$getCubProtectTicks();
 }

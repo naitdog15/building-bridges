@@ -14,7 +14,7 @@ See `../../_tools/workspace-build.ps1` (to be added) and `MIGRATION_MAP.md` sect
 | vanillabackport-forge-1.20.1-1.1.5.1.jar | compile | original workspace `run/mods_raw/` or `run_cached/mods_raw` | 31256dff6ca13abfcaf8ac44c46e5df13015e812aa92879f2f71c44447e637e0 |
 | alexsmobs-1.22.9.jar | compile | original workspace `run/mods_raw/` or `run_cached/mods_raw` | 16bc5bcc19db9029c24f951346ec71098e6f5b0afef96e61894a2e9407aad37c |
 | citadel-2.6.3-1.20.1.jar | compile (Alex's Mobs pairs with Citadel) | original workspace `run/mods_raw/` or `run_cached/mods_raw` | 56c7ab87348a5292583aac787b6cf11b5193e77f02af1d17ea75a96f8640b3ce |
-| naturalist-5.0pre5+forge-1.20.1.jar | compile | original workspace `run/mods_raw/` or `run_cached/mods_raw` | 2cb0ec1143818a4827fb3b8a1d5fc7be627a0b72632c8a19cb0a5a363ecbfe5b |
+| naturalist-5.0pre4+forge-1.20.1.jar | compile | modrinth.com/mod/naturalist (updated 2026-09-11, was 5.0pre5) | 867c552a388691d8571d88609a93f757b14075838cfbf1d8484a60f392130903 |
 | jei-1.20.1-forge-15.20.0.112.jar | compile (client) | original workspace `run/mods_raw/` or `run_cached/mods_raw` | 2d3a86f503dbde51afa5142951525c37e227016ce8d9e7dfd10bbdd9233f0204 |
 | Quark-4.0-462.jar | compile | original workspace `run/mods_raw/` or `run_cached/mods_raw` | c90b96f049d92825c4a103721988c80d72e5ad380d17be46a0f53e114874c478 |
 | Zeta-1.0-31.jar | compile (Quark dependency) | original workspace `run/mods_raw/` or `run_cached/mods_raw` | cd1786902a79434f8fd762d741019d9c8a79725fef7e30a89c153c934e1e6a9e |

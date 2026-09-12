@@ -5,17 +5,18 @@ import com.temog.notminelegacy.buildingbridges.compat.naturalist.AlligatorBaskGo
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.AlligatorSwimMoveControl;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.IAlligatorSwimAnim;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.navigation.AmphibiousPathNavigation;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Ports vanilla Turtle's amphibious-reptile pattern onto Naturalist's {@code Alligator}: swaps its
@@ -33,9 +34,39 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * <p>Also adds an ambient basking goal ({@link AlligatorBaskGoal}, modeled on AM Crocodile's own
  * basking behavior) and tracks a smoothed 0..1 swim-progress value, both exposed to a client-side
  * animation mixin through {@link IAlligatorSwimAnim}.
+ *
+ * <p>Dispatch mixin onto vanilla {@code Mob} rather than the string-targeted {@code Alligator} —
+ * {@code aiStep}/{@code registerGoals} are genuine vanilla overrides and Mixin's refmap AP does
+ * not cover a vanilla-inherited method reached through a third-party class reference (see
+ * {@code NaturalistAlligatorNestTargetVetoMixin}'s javadoc). {@code createNavigation} is handled
+ * separately by {@code NaturalistAlligatorNavigationMixin} — Alligator's own override never calls
+ * {@code super.createNavigation()} (it constructs Naturalist's proprietary
+ * {@code MMPathNavigatorGround} directly), so a TAIL/HEAD inject on a shared vanilla ancestor
+ * would never fire; that mixin uses a plain merged override scoped to the {@code Alligator}
+ * target directly instead (same technique already used by this codebase for
+ * {@code canBeAffected}/{@code canMate} in {@code NaturalistSnakeCockroachPredationMixin}).
+ *
+ * <p>Not {@code extends Mob}: Mixin rejects a mixin whose Java supertype IS its own exact
+ * {@code @Mixin} target ("Super class of mixin was not found in the hierarchy of target class",
+ * confirmed empirically) — the declared supertype must be a proper ancestor, never the same
+ * class.
+ *
+ * <p><b>Correction (caught by an actual smoke-tested boot with a forced {@code --rerun-tasks}
+ * rebuild, not by compileJava):</b> {@code isInWater()} is declared on {@code Entity}, not
+ * {@code Mob} (confirmed absent from {@code Mob}'s own block in
+ * {@code build/createMcpToSrg/output.tsrg}) — {@code @Shadow}ing it against a {@code Mob} target
+ * throws the same FATAL "@Shadow ... was not located in the target class" that
+ * {@code entityData} did in the other Alligator/Bear mixins. Fixed by {@code extends LivingEntity}
+ * (a genuine ancestor of {@code Mob}) instead of no supertype, reaching {@code isInWater()} via
+ * ordinary inheritance. {@code goalSelector}/{@code moveControl} stay {@code @Shadow} — both
+ * confirmed genuinely declared on {@code Mob} via the same TSRG cross-reference.
  */
-@Mixin(targets = "com.starfish_studios.naturalist.common.entity.Alligator")
-public abstract class NaturalistAlligatorSwimMixin extends Animal implements IAlligatorSwimAnim {
+@Mixin(Mob.class)
+public abstract class NaturalistAlligatorSwimMixin extends LivingEntity implements IAlligatorSwimAnim {
+
+    protected NaturalistAlligatorSwimMixin(EntityType<? extends LivingEntity> entityType, Level level) {
+        super(entityType, level);
+    }
 
     @Unique private boolean bb$moveControlReady = false;
     @Unique private float bb$swimProgress = 0f;
@@ -43,25 +74,16 @@ public abstract class NaturalistAlligatorSwimMixin extends Animal implements IAl
     @Unique private int bb$baskingTimer = 0;
     @Unique private int bb$swimTimer = -1000;
 
-    protected NaturalistAlligatorSwimMixin(EntityType<? extends Animal> entityType, Level level) {
-        super(entityType, level);
-    }
-
-    // ================================================================
-    //  1. Aquatic navigation — swap MMPathNavigatorGround for vanilla's AmphibiousPathNavigation.
-    // ================================================================
-
-    @Inject(method = "createNavigation", at = @At("HEAD"), cancellable = true, remap = false)
-    private void bb$aquaticNavigation(Level level, CallbackInfoReturnable<PathNavigation> cir) {
-        cir.setReturnValue(new AmphibiousPathNavigation((net.minecraft.world.entity.Mob) (Object) this, level));
-    }
+    @Shadow public GoalSelector goalSelector;
+    @Shadow public MoveControl moveControl;
 
     // ================================================================
     //  2. Aquatic move control (lazy swap) + smoothed swim-progress tracking.
     // ================================================================
 
-    @Inject(method = "aiStep", at = @At("TAIL"), remap = false)
+    @Inject(method = "aiStep", at = @At("TAIL"))
     private void bb$swimTick(CallbackInfo ci) {
+        if (!(((Object) this) instanceof Alligator)) return;
         if (!bb$moveControlReady) {
             this.moveControl = new AlligatorSwimMoveControl((Alligator) (Object) this);
             bb$moveControlReady = true;
@@ -96,17 +118,18 @@ public abstract class NaturalistAlligatorSwimMixin extends Animal implements IAl
      * periodically hop back to the surface), but actively harmful now that Alligator has a real
      * aquatic move control. {@code FloatGoal.tick()} calls {@code jumpControl.jump()} every tick
      * while submerged; when that fires while the alligator's feet are on the shallow lake/river
-     * bed (routine under {@link AmphibiousPathNavigation}, which — like {@code Turtle}'s — lets it
+     * bed (routine under {@code AmphibiousPathNavigation}, which — like {@code Turtle}'s — lets it
      * walk the bottom), {@code LivingEntity}'s jump-in-fluid logic resolves to the full
      * {@code jumpFromGround()} launch impulse (a real jump, not a gentle swim-up nudge), producing
      * the wild out-of-water hops confirmed live in-game instead of a calm surface float. Neither
      * vanilla {@code Turtle} nor Alex's Mobs {@code Crocodile} register {@code FloatGoal} at all —
      * their dedicated aquatic move controllers make it redundant — so we strip it here to match.
      */
-    @Inject(method = "registerGoals", at = @At("TAIL"), remap = false)
+    @Inject(method = "registerGoals", at = @At("TAIL"))
     private void bb$addBaskGoal(CallbackInfo ci) {
+        if (!(((Object) this) instanceof Alligator self)) return;
         this.goalSelector.removeAllGoals(goal -> goal instanceof FloatGoal);
-        this.goalSelector.addGoal(6, new AlligatorBaskGoal((Alligator) (Object) this));
+        this.goalSelector.addGoal(6, new AlligatorBaskGoal(self));
     }
 
     // ================================================================

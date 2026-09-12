@@ -17,14 +17,14 @@
   "operations": [
     {
       "op": "set_weight",
-      "weight": 2
+      "weight": 1
     }
   ],
   "doc": {
-    "purpose": "Thins Naturalist firefly spawning in Twilight Forest's three late-game progression biomes -- highlands, thornlands and final_plateau -- from the dimension-wide baseline of 3 down to 2. A deliberate soft downgrade, not an exclusion: fireflies still appear in the barren endgame terrain, just noticeably less often than in the forested and wetland biomes.",
+    "purpose": "Thins Naturalist firefly spawning in Twilight Forest's three late-game progression biomes -- highlands, thornlands and final_plateau -- from Naturalist's uniform baseline of 3 down to 1, the sparsest tier in the dimension. Deliberately a downgrade rather than an exclusion: fireflies still appear in the barren endgame terrain, just rarely enough to read as a stray rather than as ambience.",
     "how_it_reaches_naturalists_entry": "Naturalist owns the firefly spawn entry: AddAnimalsBiomeModifier.modify() adds it during Phase.ADD (AddAnimalsBiomeModifier.java:22) for every biome in #naturalist:has_firefly not in #naturalist:blacklist_firefly, at NaturalistConfig.fireflySpawnWeight (live value 3 in _dev-env/config/naturalist.json, min group 1, max group 6). This spec's set_weight runs in Phase.MODIFY, which Forge applies after ADD, so it edits the SpawnerData Naturalist just created rather than competing with it. Group size is left alone -- only the frequency is dialled back.",
     "why_a_separate_file": "Naturalist's modifier applies one uniform weight to every biome carrying the has_firefly tag; it has no per-biome variance. Expressing the difference needs a second pass over those three biomes specifically, which is exactly what this framework's set_weight is for.",
-    "relationship_to_siblings": "firefly_forest_dense.json goes the other way, ADDING a second denser entry (weight 5, group 1-2) to twilightforest:firefly_forest so that biome stays the standout. This file touches only the three named biomes and cannot affect firefly_forest. Net result across the dimension: firefly_forest 3+5, eleven forested/wetland biomes 3, these three 2, and six blacklisted biomes none.",
+    "relationship_to_siblings": "Three weight tiers across the dimension, all mutually exclusive by biome so none can overwrite another: firefly_forest_dense.json ADDS a second entry (weight 5, group 1-2) to twilightforest:firefly_forest, which keeps Naturalist's full baseline 3 and is the only biome left at it; firefly_twilight_general_sparse.json takes the eleven ordinary forested/wetland biomes to 2; this file takes these three to 1. Net across the dimension: firefly_forest 3+5, eleven biomes 2, these three 1, six blacklisted none, overworld none.",
     "biome_set_source": "The dimension-wide baseline comes from the firefly_overrides pack replacing #naturalist:has_firefly with #twilightforest:in_twilight_forest (21 biomes), minus the six in that pack's blacklist_firefly override (dark_forest, dark_forest_center, snowy_forest, glacier, fire_swamp, underground), leaving 15. Fireflies remain absent from the overworld entirely -- that override uses replace:true, which drops Naturalist's native vanilla biome list."
   }
 }

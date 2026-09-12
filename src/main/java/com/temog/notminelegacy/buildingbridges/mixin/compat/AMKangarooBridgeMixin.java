@@ -1,9 +1,8 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.github.alexthe666.alexsmobs.entity.EntityKangaroo;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.AMKangarooJoeyDefenseGoal;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.Mob;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -24,15 +23,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Gated on {@code alexsmobs} only in {@code BuildingBridgesMixinPlugin}, same group as the
  * elephant/rhino bridge mixins.
  */
-@Mixin(targets = "com.github.alexthe666.alexsmobs.entity.EntityKangaroo", remap = false)
-public abstract class AMKangarooBridgeMixin extends TamableAnimal {
+/**
+ * Dispatch mixin onto vanilla {@code Mob} — see {@code NaturalistAlligatorNestTargetVetoMixin}'s
+ * javadoc for why a string-targeted {@code EntityKangaroo} reference fails at runtime.
+ */
+@Mixin(Mob.class)
+public abstract class AMKangarooBridgeMixin {
 
-    protected AMKangarooBridgeMixin(EntityType<? extends TamableAnimal> type, Level level) {
-        super(type, level);
-    }
-
-    @Inject(method = "registerGoals", at = @At("TAIL"), remap = false)
+    @Inject(method = "registerGoals", at = @At("TAIL"))
     private void bb$addJoeyDefenseGoal(CallbackInfo ci) {
-        this.targetSelector.addGoal(4, new AMKangarooJoeyDefenseGoal(this));
+        if (!(((Object) this) instanceof EntityKangaroo self)) return;
+        self.targetSelector.addGoal(4, new AMKangarooJoeyDefenseGoal(self));
     }
 }

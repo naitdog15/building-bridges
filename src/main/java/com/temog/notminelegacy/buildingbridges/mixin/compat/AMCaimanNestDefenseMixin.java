@@ -3,9 +3,7 @@ package com.temog.notminelegacy.buildingbridges.mixin.compat;
 import com.github.alexthe666.alexsmobs.entity.EntityCaiman;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.AMCaimanNestDefenseGoal;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.AMCaimanReturnToNestGoal;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.Mob;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -17,18 +15,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * EntityCaiman's targetSelector occupies priorities 1,2,3,5 (4 is free) and goalSelector
  * occupies 0-11 (ties at one priority number are already an established native pattern in this
  * exact class, so goalSelector priority 9 — tied with the native swim goal — is used here).
+ *
+ * <p>Dispatch mixin onto vanilla {@code Mob} — see {@code NaturalistAlligatorNestTargetVetoMixin}'s
+ * javadoc for why a string-targeted {@code EntityCaiman} reference fails at runtime.
  */
-@Mixin(targets = "com.github.alexthe666.alexsmobs.entity.EntityCaiman")
-public abstract class AMCaimanNestDefenseMixin extends TamableAnimal {
+@Mixin(Mob.class)
+public abstract class AMCaimanNestDefenseMixin {
 
-    protected AMCaimanNestDefenseMixin(EntityType<? extends TamableAnimal> entityType, Level level) {
-        super(entityType, level);
-    }
-
-    @Inject(method = "registerGoals", at = @At("TAIL"), remap = false)
+    @Inject(method = "registerGoals", at = @At("TAIL"))
     private void buildingbridges$addNestDefense(CallbackInfo ci) {
-        EntityCaiman self = (EntityCaiman) (Object) this;
-        this.goalSelector.addGoal(9, new AMCaimanReturnToNestGoal(self));
-        this.targetSelector.addGoal(4, new AMCaimanNestDefenseGoal(self));
+        if (!(((Object) this) instanceof EntityCaiman self)) return;
+        self.goalSelector.addGoal(9, new AMCaimanReturnToNestGoal(self));
+        self.targetSelector.addGoal(4, new AMCaimanNestDefenseGoal(self));
     }
 }

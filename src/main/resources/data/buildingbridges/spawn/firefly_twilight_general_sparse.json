@@ -1,0 +1,38 @@
+{
+  "feature": "firefly_twilight_general_sparse",
+  "require_mods": [
+    "naturalist",
+    "twilightforest"
+  ],
+  "entities": {
+    "ids": [
+      "naturalist:firefly"
+    ]
+  },
+  "biomes": [
+    "twilightforest:clearing",
+    "twilightforest:dense_forest",
+    "twilightforest:dense_mushroom_forest",
+    "twilightforest:enchanted_forest",
+    "twilightforest:forest",
+    "twilightforest:lake",
+    "twilightforest:mushroom_forest",
+    "twilightforest:oak_savannah",
+    "twilightforest:spooky_forest",
+    "twilightforest:stream",
+    "twilightforest:swamp"
+  ],
+  "operations": [
+    {
+      "op": "set_weight",
+      "weight": 2
+    }
+  ],
+  "doc": {
+    "purpose": "Thins Naturalist firefly spawning across Twilight Forest's eleven ordinary forested and wetland biomes from Naturalist's uniform baseline of 3 down to 2. Together with firefly_twilight_endgame_sparse.json (the three late-game biomes, down to 1) this makes twilightforest:firefly_forest the clear standout: it is the only biome left at full baseline weight, and the only one carrying the extra dense entry from firefly_forest_dense.json.",
+    "how_it_reaches_naturalists_entry": "Naturalist owns the entry: AddAnimalsBiomeModifier.modify() adds it during Phase.ADD (AddAnimalsBiomeModifier.java:22) for every biome in #naturalist:has_firefly not in #naturalist:blacklist_firefly, at NaturalistConfig.fireflySpawnWeight (live value 3 in _dev-env/config/naturalist.json), group 1-6. This spec's set_weight runs in Phase.MODIFY, which Forge applies after ADD, so it edits the SpawnerData Naturalist just created. Group size is untouched -- only frequency changes.",
+    "why_a_separate_file": "Naturalist applies ONE uniform weight to every biome carrying the has_firefly tag; it has no per-biome variance. Three different weights across the dimension therefore need the spawn framework, one spec per weight tier.",
+    "biome_list_is_explicit_by_design": "These eleven are listed individually rather than as a tag-minus-exceptions expression because the framework's biome selector has no set-subtraction operator, and because an explicit list makes the three-tier split auditable at a glance. The three tiers are mutually exclusive by construction -- firefly_forest appears in none of the set_weight specs, these eleven appear only here, and highlands/thornlands/final_plateau only in the endgame spec -- so no spec can overwrite another's result and their relative ordering within Phase.MODIFY is irrelevant.",
+    "if_the_biome_set_changes": "The fifteen spawning biomes come from the firefly_overrides pack replacing #naturalist:has_firefly with #twilightforest:in_twilight_forest (21 biomes) minus that pack's six-biome blacklist_firefly override. If Twilight Forest ever adds a biome, it joins in_twilight_forest and so starts spawning fireflies at Naturalist's full baseline of 3 without appearing in any list here -- add it to this file to keep it at 2."
+  }
+}

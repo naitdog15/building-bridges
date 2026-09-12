@@ -67,9 +67,23 @@ public abstract class AMGiantSquidGripMixin extends WaterAnimal {
         super(entityType, level);
     }
 
+    // method = "m_8119_" (tick's real SRG name): EntityGiantSquid's own compiled tick() override
+    // ships under this SRG name even in the "deobfuscated" dev jar — the literal name "tick"
+    // simply does not exist in the compiled class, so Mixin's target-method search (which needs
+    // an exact bytecode match, remap=false or not) fails silently/fatally against it. Confirmed
+    // via javap against run/mods_raw/alexsmobs-*.jar. Kept string-targeted at EntityGiantSquid
+    // itself (not redirected to a shared vanilla ancestor like Mob.class) because the @Redirect
+    // below must land inside THIS class's own tick() body — the setDeltaMovement call it targets
+    // is part of AM's own grab logic, not anything Mob.tick() contains, so redirecting onto Mob
+    // would simply never find a matching call site.
+    // The INVOKE target below also needs its real SRG name (m_20256_, not setDeltaMovement) —
+    // EntityGiantSquid's own compiled tick() body calls setDeltaMovement via that SRG-named
+    // method reference too (confirmed via javap -c against run/mods_raw/alexsmobs-*.jar: the
+    // call site itself is "invokevirtual ... Entity.m_20256_"), since the whole class was
+    // compiled against SRG-named vanilla APIs, not just its own overridden methods.
     @Redirect(
-        method = "tick",
-        at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V"),
+        method = "m_8119_",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;m_20256_(Lnet/minecraft/world/phys/Vec3;)V"),
         remap = false
     )
     private void bb$smoothGrabPull(Entity victim, Vec3 rawPull) {
@@ -80,7 +94,7 @@ public abstract class AMGiantSquidGripMixin extends WaterAnimal {
         victim.setDeltaMovement(eased);
     }
 
-    @Inject(method = "tick", at = @At("TAIL"), remap = false)
+    @Inject(method = "m_8119_", at = @At("TAIL"), remap = false)
     private void bb$gripImmobilizeTopUp(CallbackInfo ci) {
         EntityGiantSquid self = (EntityGiantSquid) (Object) this;
         if (self.level().isClientSide() || !self.isGrabbing()) return;

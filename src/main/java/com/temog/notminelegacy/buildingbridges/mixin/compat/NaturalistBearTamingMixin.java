@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.level.Level;
@@ -70,7 +71,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
@@ -89,6 +89,7 @@ import net.minecraftforge.common.Tags;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -109,11 +110,77 @@ import java.util.UUID;
  * Modifiers: honey eaten → temper−1; player nearby with weapon → temper+1 (every 60 ticks);
  *   nearby adult bear kills a cub → lockTemper() (temper locked at 5 forever).
  *
- * Six new EntityDataAccessors are registered at Bear class-load time via a {@code <clinit>}
- * injection so their IDs follow Bear's own fields without conflict.
+ * Six new EntityDataAccessors are registered at Bear class-load time via a plain static
+ * initializer so their IDs follow Bear's own fields without conflict.
+ *
+ * <p>Dispatch mixin onto vanilla {@code Mob} rather than the string-targeted {@code Bear} — most
+ * of these methods are genuine vanilla overrides and Mixin's refmap AP does not cover a
+ * vanilla-inherited method reached through a third-party class reference (see
+ * {@code NaturalistAlligatorNestTargetVetoMixin}'s javadoc). Confirmed via bytecode that each
+ * method kept here calls {@code super.xxx()} unconditionally on every code path, so a TAIL/HEAD
+ * inject on {@code Mob} still runs after/around Bear's native logic.
+ *
+ * <p>{@code hurt} lives in {@code NaturalistBearHurtMixin} (dispatches onto {@code Animal}, since
+ * {@code hurt} isn't declared on {@code Mob}). {@code pickUpItem}, {@code mobInteract}, and
+ * several pre-existing plain-merge overrides ({@code setInLove}, {@code canAddPassenger},
+ * {@code getControllingPassenger}, {@code doHurtTarget}, {@code getMaxAirSupply}, {@code travel},
+ * plus the two GeckoLib animation predicate injects) live in
+ * {@code NaturalistBearMergedOverridesMixin} (targets Bear directly) — either because Bear's own
+ * native body never calls super at all (so a redirect here would simply never fire), or because
+ * hosting a Bear-only override on the shared {@code Mob}/{@code Animal} ancestor would silently
+ * apply Bear-specific logic (and Bear-only interface casts) to every other mob in the game.
+ *
+ * <p>Not {@code extends Mob}: Mixin rejects a mixin whose Java supertype IS its own exact
+ * {@code @Mixin} target ("Super class of mixin was not found in the hierarchy of target class",
+ * confirmed empirically) — the declared supertype must be a proper ancestor, never the same
+ * class.
+ *
+ * <p><b>Correction #2 (caught by an actual smoke-tested boot with a forced {@code --rerun-tasks}
+ * rebuild — compileJava alone never catches this, and neither does a boot test run against a
+ * stale incremental build):</b> {@code @Shadow}'s resolution in this Mixin configuration requires
+ * the member to be LITERALLY declared on the exact {@code @Mixin} target class — confirmed via
+ * an actual FATAL {@code InvalidMixinException}: {@code "@Shadow field entityData was not located
+ * in the target class net.minecraft.world.entity.Mob"}. {@code entityData} is declared on
+ * {@code Entity}, not {@code Mob} — and it's {@code protected}, so (unlike the plain-cast fix
+ * used for genuinely-public Entity/LivingEntity members elsewhere in this pass) an external cast
+ * reference can't reach it either; protected access only works through real Java inheritance.
+ *
+ * <p>The fix: {@code extends LivingEntity} instead of no supertype at all. {@code LivingEntity}
+ * is a genuine ancestor of {@code Mob} (satisfying the "proper ancestor, never the exact target"
+ * rule above) AND it's where {@code entityData} becomes accessible via ordinary protected
+ * inheritance — no {@code @Shadow}, no cast needed for it or for any other Entity-/LivingEntity-
+ * declared member this class touches (distanceToSqr, getBbHeight/Width, getDeltaMovement,
+ * getLookAngle, getUUID, getX/Y/Z, getYRot, isBaby, isInWater, isSprinting, isUnderWater,
+ * isVehicle, level, onGround, playSound, position, setDeltaMovement, setSprinting, setYRot,
+ * spawnAtLocation, discard, blockPosition, getLastHurtByMob(Timestamp), getLastHurtMob(Timestamp),
+ * getMainHandItem, getRandom, tickCount, yBodyRot/O, yHeadRot — all reached via plain {@code this}
+ * again, same as before this whole redirect pass started). Genuinely Mob-only members
+ * (goalSelector/targetSelector/moveControl/navigation, clearRestriction/doHurtTarget/
+ * getItemBySlot/getNavigation/getTarget/restrictTo/setItemSlot/setTarget) — cross-referenced
+ * against {@code build/createMcpToSrg/output.tsrg}'s own {@code Mob} block, confirmed genuinely
+ * declared there — stay as {@code @Shadow}, since {@code LivingEntity} doesn't have them.
  */
-@Mixin(targets = "com.starfish_studios.naturalist.common.entity.Bear")
-public abstract class NaturalistBearTamingMixin extends Animal implements IBearTameCompanion {
+@Mixin(Mob.class)
+public abstract class NaturalistBearTamingMixin extends LivingEntity implements IBearTameCompanion {
+
+    protected NaturalistBearTamingMixin(net.minecraft.world.entity.EntityType<? extends LivingEntity> entityType, net.minecraft.world.level.Level level) {
+        super(entityType, level);
+    }
+
+    // ── Genuinely declared on Mob (confirmed via TSRG), not on LivingEntity — stays @Shadow ────
+    @Shadow public net.minecraft.world.entity.ai.goal.GoalSelector goalSelector;
+    @Shadow public net.minecraft.world.entity.ai.goal.GoalSelector targetSelector;
+    @Shadow public net.minecraft.world.entity.ai.control.MoveControl moveControl;
+    @Shadow protected net.minecraft.world.entity.ai.navigation.PathNavigation navigation;
+
+    @Shadow public abstract void clearRestriction();
+    @Shadow public abstract boolean doHurtTarget(net.minecraft.world.entity.Entity target);
+    @Shadow public abstract net.minecraft.world.item.ItemStack getItemBySlot(net.minecraft.world.entity.EquipmentSlot slot);
+    @Shadow public abstract net.minecraft.world.entity.ai.navigation.PathNavigation getNavigation();
+    @Shadow public abstract net.minecraft.world.entity.LivingEntity getTarget();
+    @Shadow public abstract void restrictTo(net.minecraft.core.BlockPos pos, int radius);
+    @Shadow public abstract void setItemSlot(net.minecraft.world.entity.EquipmentSlot slot, net.minecraft.world.item.ItemStack stack);
+    @Shadow public abstract void setTarget(@javax.annotation.Nullable net.minecraft.world.entity.LivingEntity target);
 
     @Unique private static EntityDataAccessor<Boolean>        buildingbridges$IS_TAME;
     @Unique private static EntityDataAccessor<Boolean>        buildingbridges$ORDERED_SIT;
@@ -145,11 +212,8 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
     @Unique private boolean buildingbridges$feedingCub;
     /** True while the fish-hunt goal is swimming for / carrying a catch — suppresses the force-eat. */
     @Unique private boolean buildingbridges$fishHunting;
-    /**
-     * Stashes the carried catch across native {@code Bear.hurt()} so the native spit-on-hurt
-     * drop is skipped while fish-hunting. Empty except for the duration of a single hurt() call.
-     */
-    @Unique private ItemStack buildingbridges$spitGuard = ItemStack.EMPTY;
+    // buildingbridges$spitGuard (stash-across-hurt() state) now lives in NaturalistBearHurtMixin,
+    // which dispatches onto Animal directly — hurt() moved there since it isn't declared on Mob.
     /** True while the fish-hunt goal is diving DOWN — read by NaturalistBearFloatGoal to stop floating. */
     @Unique private boolean buildingbridges$diving;
     /** True during APPROACH phase — FloatGoal reads this to allow surface float in open water. */
@@ -240,16 +304,14 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
     @Unique private float   buildingbridges$shakeAnimSrv;
     @Unique private float   buildingbridges$shakeAnimOSrv;
 
-    protected NaturalistBearTamingMixin(EntityType<? extends Animal> type, Level level) {
-        super(type, level);
-    }
-
     // ================================================================
-    //  1. Register accessor IDs at Bear class-load
+    //  1. Register accessor IDs — a plain static initializer, not an @Inject on Bear's own
+    //     <clinit> (this mixin's other members now dispatch onto vanilla Mob and a class can
+    //     only have one Mixin target — same pattern as NaturalistAlligatorBridgeMixin's own
+    //     static block).
     // ================================================================
 
-    @Inject(method = "<clinit>", at = @At("TAIL"), remap = false)
-    private static void buildingbridges$registerAccessors(CallbackInfo ci) {
+    static {
         var bear = com.starfish_studios.naturalist.common.entity.Bear.class;
         buildingbridges$IS_TAME       = SynchedEntityData.defineId(bear, EntityDataSerializers.BOOLEAN);
         buildingbridges$ORDERED_SIT   = SynchedEntityData.defineId(bear, EntityDataSerializers.BOOLEAN);
@@ -271,8 +333,9 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
     //  2. Default values per-instance
     // ================================================================
 
-    @Inject(method = "defineSynchedData", at = @At("TAIL"), remap = false)
+    @Inject(method = "defineSynchedData", at = @At("TAIL"))
     private void buildingbridges$defineData(CallbackInfo ci) {
+        if (!(((Object) this) instanceof com.starfish_studios.naturalist.common.entity.Bear)) return;
         this.entityData.define(buildingbridges$IS_TAME,       false);
         this.entityData.define(buildingbridges$ORDERED_SIT,   false);
         this.entityData.define(buildingbridges$OWNER,         Optional.empty());
@@ -291,8 +354,9 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
     //  3. NBT persistence
     // ================================================================
 
-    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"), remap = false)
+    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void buildingbridges$readNbt(CompoundTag tag, CallbackInfo ci) {
+        if (!(((Object) this) instanceof com.starfish_studios.naturalist.common.entity.Bear)) return;
         if (tag.hasUUID("BB_BearOwner")) {
             this.entityData.set(buildingbridges$OWNER, Optional.of(tag.getUUID("BB_BearOwner")));
             this.entityData.set(buildingbridges$IS_TAME, true);
@@ -354,8 +418,9 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
         buildingbridges$dominant = tag.getBoolean("BB_BearDominance");
     }
 
-    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"), remap = false)
+    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void buildingbridges$writeNbt(CompoundTag tag, CallbackInfo ci) {
+        if (!(((Object) this) instanceof com.starfish_studios.naturalist.common.entity.Bear)) return;
         this.entityData.get(buildingbridges$OWNER).ifPresent(o -> tag.putUUID("BB_BearOwner", o));
         tag.putBoolean("BB_BearSit", this.entityData.get(buildingbridges$ORDERED_SIT));
         int temper = this.entityData.get(buildingbridges$TEMPER);
@@ -394,11 +459,12 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
     //  3b. finalizeSpawn — anchor home territory to nearby den or spawn pos
     // ================================================================
 
-    @Inject(method = "finalizeSpawn", at = @At("RETURN"), remap = false)
+    @Inject(method = "finalizeSpawn", at = @At("RETURN"))
     private void buildingbridges$initHome(
             ServerLevelAccessor levelAccessor, DifficultyInstance difficulty,
             MobSpawnType spawnType, SpawnGroupData groupData, CompoundTag dataTag,
             CallbackInfoReturnable<SpawnGroupData> cir) {
+        if (!(((Object) this) instanceof com.starfish_studios.naturalist.common.entity.Bear)) return;
         if (levelAccessor.getLevel().isClientSide()) return;
         if (buildingbridges$isTame()) return;
 
@@ -409,12 +475,12 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
             // Defer the scan to the first aiStep tick — finalizeSpawn can run on a chunk-gen Worker
             // thread, where touching neighbour chunks would risk a deadlock. Discard is permitted.
             // Save spawn position as homePos fallback in case the world is saved before the scan fires.
-            buildingbridges$homePos = this.blockPosition();
+            buildingbridges$homePos = ((Entity)(Object) this).blockPosition();
             buildingbridges$needsDenScan = true;
             buildingbridges$denCanDiscard = true;
         } else {
             // Runtime spawn (server thread) — anchor home immediately. Not a real den, no chain.
-            buildingbridges$setHomePos(this.blockPosition());
+            buildingbridges$setHomePos(((Entity)(Object) this).blockPosition());
         }
     }
 
@@ -466,7 +532,7 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
      */
     @Unique
     private BlockPos buildingbridges$resolveDenHome(ServerLevel level) {
-        BlockPos pos = this.blockPosition();
+        BlockPos pos = ((Entity)(Object) this).blockPosition();
         if (!BearDenFeature.isDenBiome(level, pos)) {
             buildingbridges$lastResolveWasDen = false;
             return pos; // denless roamer — home = spawn pos
@@ -513,8 +579,9 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
     //  4. AI goals
     // ================================================================
 
-    @Inject(method = "registerGoals", at = @At("TAIL"), remap = false)
+    @Inject(method = "registerGoals", at = @At("TAIL"))
     private void buildingbridges$addTameGoals(CallbackInfo ci) {
+        if (!(((Object) this) instanceof com.starfish_studios.naturalist.common.entity.Bear)) return;
         PathfinderMob self = (PathfinderMob)(Object) this;
         // Replace Naturalist's native Bear$BearFloatGoal with one that stands down while the
         // fish-hunt goal is diving — the native float jump is the ONLY thing pinning the bear to
@@ -615,201 +682,23 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
     }
 
     // ================================================================
-    //  4b. No item pickup while eating — a bear mid-eat-animation cannot
-    //      receive (pick up) ANY item until the chew finishes. The pickup
-    //      goals already gate on isEating(); this also closes the native
-    //      collision/loot-pickup path so the rule holds for every item.
+    //  4b. Item pickup ("no pickup while eating" + block native pickup of our own food/honey/
+    //      berry items) and 4c. suppress native spit-on-hurt while carrying a fish catch, and
+    //      5. interaction (owner sit/mount controls + our own shear rules + hand-feed block) all
+    //      moved out: pickUpItem/mobInteract's native bodies never call super at all (confirmed
+    //      via bytecode), so a redirect onto a shared vanilla ancestor would never fire for them;
+    //      hurt lives on Animal, not Mob. See NaturalistBearMergedOverridesMixin (pickUpItem,
+    //      mobInteract) and NaturalistBearHurtMixin (hurt) for the relocated logic — unchanged in
+    //      substance, just moved to mixin classes targeting the right class for each.
     // ================================================================
-
-    @Inject(method = "pickUpItem", at = @At("HEAD"), cancellable = true, remap = false)
-    private void buildingbridges$blockNativePickup(
-            net.minecraft.world.entity.item.ItemEntity item, CallbackInfo ci) {
-        // Block ALL native pickup of our custom food/honey/berry items.
-        // Minecraft's native item-pickup path in aiStep() runs BEFORE GoalSelector.tick(),
-        // so if wantsToPickUp() returns true for cod/salmon/etc., the item is consumed by
-        // the native BearPickupFoodAndSitGoal before our GroundFoodGoal even scans for it.
-        // Our goals handle pickup directly (shrink the ItemEntity stack + set MAINHAND
-        // explicitly) and never call pickUpItem, so blocking it here doesn't affect them.
-        ItemStack stack = item.getItem();
-        if (NaturalistBearDevourHoneyGoal.isHoneyItem(stack)
-                || NaturalistBearDevourHoneyGoal.isBearFood(stack)
-                || NaturalistBearDevourHoneyGoal.isBearBerry(stack)) {
-            ci.cancel();
-            return;
-        }
-        // Also block all other items while mid-eat-animation.
-        if (((com.starfish_studios.naturalist.common.entity.Bear)(Object) this).isEating()) {
-            ci.cancel();
-        }
-    }
-
-    // ================================================================
-    //  4c. Suppress native spit-on-hurt while carrying a fish catch
-    // ================================================================
-
-    // Naturalist's Bear.hurt() spits whatever is in MAINHAND onto the ground on EVERY server-side
-    // hit (BEAR_SPIT + new ItemEntity + clear MAINHAND), then calls super.hurt(). During a fish
-    // hunt the catch lives in BOTH the goal's caughtStack field AND MAINHAND; the spit drops the
-    // MAINHAND copy, then the goal's RETURN reassert refills MAINHAND from caughtStack next tick →
-    // the dropped item PLUS the restored copy = a DUPLICATED fish. (This is the user-reported
-    // "the damage drops the item before the hold fish drops, so it duplicates".)
-    //
-    // Fix: stash + empty MAINHAND on hurt HEAD so the native spit branch (guarded by
-    // !getMainHandItem().isEmpty()) is skipped entirely, then restore it on hurt RETURN. The catch
-    // never enters the world via the spit, so there is nothing for the reassert to duplicate.
-    //
-    // Bear declares its own hurt() (the spit override), so this @Inject targets a method the class
-    // actually declares — safe under Mixin 0.8.5 (no inherited-method injection failure).
-    @Inject(method = "hurt", at = @At("HEAD"), remap = false)
-    private void buildingbridges$stashCatchBeforeHurt(
-            DamageSource src, float amount, CallbackInfoReturnable<Boolean> cir) {
-        if (buildingbridges$fishHunting && !this.getMainHandItem().isEmpty()) {
-            buildingbridges$spitGuard = this.getMainHandItem();
-            this.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
-        }
-    }
-
-    @Inject(method = "hurt", at = @At("RETURN"), remap = false)
-    private void buildingbridges$restoreCatchAfterHurt(
-            DamageSource src, float amount, CallbackInfoReturnable<Boolean> cir) {
-        if (buildingbridges$spitGuard.isEmpty()) return;
-        if (this.isDeadOrDying()) {
-            // The hit was lethal — die()/dropEquipment already ran while MAINHAND was empty, so the
-            // catch wasn't dropped by vanilla. Spit it out once here so a killing blow still yields
-            // exactly ONE fish (matching native behaviour), never zero and never two.
-            this.buildingbridges$spitOut(buildingbridges$spitGuard);
-        } else if (this.getMainHandItem().isEmpty()) {
-            // Bear survived — put the catch back. The goal's reassert then sees it present and
-            // does NOT re-grab from caughtStack, so no duplicate is created.
-            this.setItemSlot(EquipmentSlot.MAINHAND, buildingbridges$spitGuard);
-        }
-        buildingbridges$spitGuard = ItemStack.EMPTY;
-    }
-
-    // ================================================================
-    //  5. Interaction — owner controls only (sit/mount).
-    //     Honey, food, and berries must be DROPPED on the ground; the bear
-    //     picks them up via DevourHoneyGoal / GroundFoodGoal. Right-click
-    //     feeding is intentionally disabled for ALL bears (adults, cubs,
-    //     tamed, wild) so the ground-pickup flow is the only path.
-    // ================================================================
-
-    @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true, remap = false)
-    private void buildingbridges$handleInteract(
-            Player player, InteractionHand hand,
-            CallbackInfoReturnable<InteractionResult> cir) {
-
-        ItemStack item = player.getItemInHand(hand);
-
-        // Eating bears are entirely non-interactive — they're focused on food.
-        // Damage still reaches the bear normally; the eating goals handle interruption on hurt.
-        if (((com.starfish_studios.naturalist.common.entity.Bear)(Object) this).isEating()) {
-            cir.setReturnValue(InteractionResult.SUCCESS);
-            return;
-        }
-
-        // Shearing — adult bears only. Docile (1) and Calm (2) bears tolerate a shear (shear
-        // snip + a mild ambient grunt), stepping up one temper level each time. From Neutral (3)
-        // on, bears refuse outright: no fur, an aggressive warning growl instead of the shear
-        // sound/grunt, another temper bump, and — wild bears only — a chance they turn and
-        // attack the shearer. (Beast Fur is also obtainable as a naturalist:fur death-drop
-        // replacement — see NaturalistBearGrizzlyOverrideHandler#onFurDrop.) A sleeping bear
-        // never notices the shear enough to get riled up — it still yields fur (or refuses, per
-        // the same temper threshold) but the temper bump is skipped entirely while asleep.
-        if (item.is(Tags.Items.SHEARS) && !this.isBaby()) {
-            if (this.level().isClientSide()) { cir.setReturnValue(InteractionResult.SUCCESS); return; }
-
-            boolean asleep = ((com.starfish_studios.naturalist.common.entity.Bear)(Object) this).isSleeping();
-            int temperBeforeShear = buildingbridges$getTemper();
-            item.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
-
-            if (temperBeforeShear <= 2) {
-                if (buildingbridges$shearCooldown <= 0) {
-                    if (ModList.get().isLoaded("alexsmobs")) {
-                        net.minecraft.world.item.Item bearFur = ForgeRegistries.ITEMS
-                                .getValue(new ResourceLocation("alexsmobs", "bear_fur"));
-                        if (bearFur != null && bearFur != Items.AIR) {
-                            this.spawnAtLocation(new ItemStack(bearFur, this.getRandom().nextInt(3) + 1));
-                        }
-                    }
-                    buildingbridges$shearCooldown = 6000;
-                }
-                this.playSound(SoundEvents.SHEEP_SHEAR, 1.0f, 1.0f);
-                this.playSound(SoundEvents.POLAR_BEAR_AMBIENT, 1.0f,
-                        0.9f + this.getRandom().nextFloat() * 0.2f);
-                if (!asleep) {
-                    int cap = this.entityData.get(buildingbridges$IS_TAME) ? 3 : 4;
-                    this.entityData.set(buildingbridges$TEMPER, Math.min(temperBeforeShear + 1, cap));
-                }
-            } else {
-                // Neutral+ — refused, no fur regardless of cooldown state.
-                this.playSound(SoundEvents.POLAR_BEAR_WARNING, 1.0f, 0.9f);
-                if (!asleep && !this.entityData.get(buildingbridges$TEMPER_LOCKED)) {
-                    int cap = this.entityData.get(buildingbridges$IS_TAME) ? 3 : 4;
-                    this.entityData.set(buildingbridges$TEMPER, Math.min(temperBeforeShear + 1, cap));
-                }
-                if (!asleep && !this.buildingbridges$isTame()
-                        && this.getRandom().nextInt(100) < BearConfig.SHEAR_ATTACK_PERCENT.get()) {
-                    this.setTarget(player);
-                }
-            }
-            cir.setReturnValue(InteractionResult.SUCCESS);
-            return;
-        }
-
-        // Block hand-feeding for ALL bears, ALL item types, ALL states.
-        if (NaturalistBearDevourHoneyGoal.isHoneyItem(item)
-                || NaturalistBearDevourHoneyGoal.isBearFood(item)
-                || NaturalistBearDevourHoneyGoal.isBearBerry(item)) {
-            cir.setReturnValue(InteractionResult.SUCCESS);
-            return;
-        }
-
-        boolean tame = this.buildingbridges$isTame();
-
-        // Owner controls. Shears and native food fall through to Bear.
-        // Plain RMC   = mount  (no Shift → no immediate dismount conflict)
-        // Shift + RMC = toggle Sit ↔ Wander
-        if (tame
-                && player.getUUID().equals(this.buildingbridges$getOwnerUUID())
-                && !item.is(Tags.Items.SHEARS)
-                && !this.isFood(item)) {
-            if (this.level().isClientSide()) { cir.setReturnValue(InteractionResult.SUCCESS); return; }
-            if (player.isSecondaryUseActive()) {
-                // Shift+RMC: toggle Sit ↔ Wander
-                boolean nowSitting = !this.entityData.get(buildingbridges$ORDERED_SIT);
-                this.entityData.set(buildingbridges$ORDERED_SIT, nowSitting);
-                com.starfish_studios.naturalist.common.entity.Bear natBearRef =
-                    (com.starfish_studios.naturalist.common.entity.Bear)(Object) this;
-                if (nowSitting) {
-                    this.getNavigation().stop();
-                } else {
-                    if (natBearRef.isSleeping()) natBearRef.setSleeping(false);
-                    natBearRef.setSitting(false);
-                }
-                player.displayClientMessage(Component.literal(nowSitting ? "Sit." : "Wander."), true);
-            } else if (!this.isBaby() && this.getPassengers().isEmpty()
-                    && this.buildingbridges$getTemper() <= 2) {
-                // Plain RMC: mount.
-                // Wake + un-sit first: startRiding returns false on sleeping vehicles,
-                // and a sitting bear clips the player for one tick via positionRider.
-                com.starfish_studios.naturalist.common.entity.Bear natBearRef =
-                    (com.starfish_studios.naturalist.common.entity.Bear)(Object) this;
-                this.entityData.set(buildingbridges$ORDERED_SIT, false);
-                if (natBearRef.isSleeping()) natBearRef.setSleeping(false);
-                natBearRef.setSitting(false);
-                player.startRiding(this, true);
-            }
-            cir.setReturnValue(InteractionResult.SUCCESS);
-        }
-    }
 
     // ================================================================
     //  6. aiStep — countdowns + temper management
     // ================================================================
 
-    @Inject(method = "aiStep", at = @At("TAIL"), remap = false)
+    @Inject(method = "aiStep", at = @At("TAIL"))
     private void buildingbridges$tickTimers(CallbackInfo ci) {
+        if (!(((Object) this) instanceof com.starfish_studios.naturalist.common.entity.Bear)) return;
         if (this.level().isClientSide()) {
             // tickHeadTurn() runs inside aiStep() before this TAIL inject and overwrites
             // yBodyRot based on entity velocity — causing the bear to visually spin mid-standoff
@@ -837,7 +726,7 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
                         return;
                     }
                     // Loaded / pre-existing bear: never cull, anchor as a roamer at current position.
-                    buildingbridges$setHomePos(this.blockPosition());
+                    buildingbridges$setHomePos(((Entity)(Object) this).blockPosition());
                 } else if (buildingbridges$lastResolveWasDen) {
                     buildingbridges$setDenPos(buildingbridges$home); // real cave — hasDen() = true
                 } else {
@@ -850,7 +739,7 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
         // All per-tick/per-10-tick/per-60-tick callers below read from this cache.
         // Range-gated callers check distanceToSqr against their own radius after reading.
         if (this.tickCount % 10 == 0) {
-            buildingbridges$nearestPlayerCache = this.level().getNearestPlayer(this, 20.0);
+            buildingbridges$nearestPlayerCache = this.level().getNearestPlayer((net.minecraft.world.entity.Entity)(Object) this, 20.0);
         }
 
         // Lazy-init temper from UUID on first server tick after spawn/load.
@@ -1021,7 +910,7 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
                 && !buildingbridges$sniffBear.isSleeping()
                 && this.tickCount % 10 == 0) {
             Player buildingbridges$nearby = (buildingbridges$nearestPlayerCache != null
-                    && buildingbridges$nearestPlayerCache.distanceToSqr(this) <= 36.0)
+                    && buildingbridges$nearestPlayerCache.distanceToSqr((net.minecraft.world.entity.Entity)(Object) this) <= 36.0)
                     ? buildingbridges$nearestPlayerCache : null;
             boolean buildingbridges$shouldSniff = false;
             if (buildingbridges$nearby != null) {
@@ -1078,7 +967,7 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
             double buildingbridges$sniffRange = buildingbridges$snIsHoneyed ? 20.0 : 8.0;
             double buildingbridges$sniffRangeSq = buildingbridges$sniffRange * buildingbridges$sniffRange;
             Player buildingbridges$sniffP = (buildingbridges$nearestPlayerCache != null
-                    && buildingbridges$nearestPlayerCache.distanceToSqr(this) <= buildingbridges$sniffRangeSq)
+                    && buildingbridges$nearestPlayerCache.distanceToSqr((net.minecraft.world.entity.Entity)(Object) this) <= buildingbridges$sniffRangeSq)
                     ? buildingbridges$nearestPlayerCache : null;
             boolean buildingbridges$validSniff = false;
             if (buildingbridges$sniffP != null) {
@@ -1178,7 +1067,7 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
         }
 
         // Heart particles while in love mode.
-        if (this.level() instanceof ServerLevel sl && this.isInLove() && this.tickCount % 10 == 0) {
+        if (this.level() instanceof ServerLevel sl && ((Animal) (Object) this).isInLove() && this.tickCount % 10 == 0) {
             sl.sendParticles(ParticleTypes.HEART,
                 this.getX() + (this.getRandom().nextDouble() - 0.5D) * this.getBbWidth(),
                 this.getY() + this.getBbHeight() * 0.75D,
@@ -1217,7 +1106,7 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
                 && !buildingbridges$snIsLocked && this.tickCount % 60 == 0
                 && this.level().getDifficulty() != Difficulty.PEACEFUL) {
             Player nearby = (buildingbridges$nearestPlayerCache != null
-                    && buildingbridges$nearestPlayerCache.distanceToSqr(this) <= (double)(BearConfig.WEAPON_RAISE_RANGE.get() * BearConfig.WEAPON_RAISE_RANGE.get()))
+                    && buildingbridges$nearestPlayerCache.distanceToSqr((net.minecraft.world.entity.Entity)(Object) this) <= (double)(BearConfig.WEAPON_RAISE_RANGE.get() * BearConfig.WEAPON_RAISE_RANGE.get()))
                     ? buildingbridges$nearestPlayerCache : null;
             if (nearby != null && !nearby.isCreative() && !nearby.isSpectator()) {
                 ItemStack heldStack = nearby.getMainHandItem();
@@ -1347,7 +1236,7 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
         // technically in air (isInWater() = false) while crossing water. We detect that case by
         // checking the feet block and the block below for fluid, then apply all water-surface
         // effects consistently whether the entity is in the water or hovering just above it.
-        BlockPos buildingbridges$feetPos = this.blockPosition();
+        BlockPos buildingbridges$feetPos = ((Entity)(Object) this).blockPosition();
         boolean buildingbridges$overOrInWater = this.isInWater()
             || !this.level().getFluidState(buildingbridges$feetPos).isEmpty()
             || !this.level().getFluidState(buildingbridges$feetPos.below()).isEmpty();
@@ -1418,7 +1307,7 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
         } else if (buildingbridges$wasInWater
                 && !this.entityData.get(buildingbridges$IS_SHAKING)
                 && this.onGround()
-                && !this.isPathFinding()
+                && !((PathfinderMob) (Object) this).isPathFinding()
                 && !this.isBaby()
                 && !buildingbridges$fishHunting) {
             // Bear has left water and is standing still on solid ground — start the shake.
@@ -1516,13 +1405,10 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
     //  7. Taming: 1-in-3 roll, single attempt
     // ================================================================
 
-    // Blocks breeding for temper 3+ adults and for cubs (they grow instead).
-    // Intercepts every path that calls setInLove — Naturalist's own goals included.
-    @Override
-    public void setInLove(Player player) {
-        if (this.isBaby() || this.buildingbridges$getTemper() > 2) return;
-        super.setInLove(player);
-    }
+    // setInLove (breeding gate) moved to NaturalistBearMergedOverridesMixin — a Bear-only
+    // override of a real vanilla Animal method must stay scoped to the Bear target directly;
+    // hosting it on the shared Mob ancestor here would apply Bear-only IBearTameCompanion logic
+    // to every other Animal-family mob's breeding.
 
     @Override
     public void buildingbridges$attemptTame(Player tamer) {
@@ -1563,157 +1449,27 @@ public abstract class NaturalistBearTamingMixin extends Animal implements IBearT
     }
 
     // ================================================================
-    //  8. Passenger control — owner only
+    //  8. Passenger control, 8b. breath capacity, 9. owner damage immunity, 10. grab animation
+    //     hook — canAddPassenger/getControllingPassenger/travel/getMaxAirSupply/doHurtTarget and
+    //     the two GeckoLib animation predicate injects all moved to
+    //     NaturalistBearMergedOverridesMixin (unchanged in substance). Each overrides a method
+    //     vanilla dispatches on EVERY Mob/Entity (or, for the animation predicates, must stay on
+    //     a mixin class targeting Bear directly since "predicate"/"attackPredicate" only resolve
+    //     against Bear) — hosting them here on the shared Mob ancestor would silently apply
+    //     Bear-only logic (and Bear-only IBearTameCompanion casts) to every other mob.
     // ================================================================
-
-    @Override
-    protected boolean canAddPassenger(Entity passenger) {
-        return this.getPassengers().isEmpty()
-            && passenger instanceof Player player
-            && this.buildingbridges$isTame()
-            && player.getUUID().equals(this.buildingbridges$getOwnerUUID())
-            && this.buildingbridges$getTemper() <= 2; // temper 3 rejects riding
-    }
-
-    // Report the riding player as the controlling passenger so the client locks
-    // camera/input to the bear and the server receives zza/xxa correctly.
-    //
-    // This is a plain @Override merge, NOT an @Inject: Bear does not declare
-    // getControllingPassenger() itself (it inherits Entity's null-returning
-    // version), and Mixin 0.8.5 cannot @Inject into an inherited method — doing
-    // so throws "could not find any targets matching 'getControllingPassenger'".
-    // Merging an override gives Bear its own declaration. Returning null when not
-    // ridden matches Entity's default behaviour exactly.
-    @Override
-    public LivingEntity getControllingPassenger() {
-        Entity rider = this.getFirstPassenger();
-        if (rider instanceof Player player && this.buildingbridges$isTame()) {
-            // Temper 1: full WASD control at all times.
-            // Temper 2: semi-controllable — IS_STEER_COOP oscillates between cooperative
-            //           and stubborn windows (server-driven, synced to client).
-            int temper = this.buildingbridges$getTemper();
-            if (temper == 1) return player;
-            if (temper == 2 && this.entityData.get(buildingbridges$IS_STEER_COOP)) return player;
-        }
-        return null;
-    }
-
-    // Vehicle movement — mirrors vanilla Pig.travel() so the client can apply
-    // keyboard input to the bear. In 1.20.1, vehicle movement is client-authoritative:
-    // the client calls travel() when isControlledByLocalInstance() is true (which it
-    // is, because getControllingPassenger() returns the local player), then sends the
-    // vehicle's position to the server via ServerboundMoveVehiclePacket. Without this
-    // override, the bear's own AI zza/xxa (always 0 while ridden) are used instead.
-    @Override
-    public void travel(Vec3 travelVector) {
-        LivingEntity passenger = this.getControllingPassenger();
-        if (this.isVehicle() && passenger != null) {
-            this.setYRot(passenger.getYRot());
-            this.yRotO = this.getYRot();
-            this.setXRot(passenger.getXRot() * 0.5F);
-            this.setRot(this.getYRot(), this.getXRot());
-            this.yBodyRot = this.getYRot();
-            this.yHeadRot = this.yBodyRot;
-
-            // Input scaling matches Alex's Mobs Grizzly Bear: strafe ×0.25, forward ×0.5.
-            // Both species share MOVEMENT_SPEED=0.25 as the base attribute.
-            float strafe  = passenger.xxa * 0.25F;
-            float forward = passenger.zza * 0.5F;
-            if (forward <= 0.0F) forward *= 0.5F; // backward = zza × 0.25 total
-
-            this.setSpeed((float) this.getAttributeValue(Attributes.MOVEMENT_SPEED));
-            super.travel(new Vec3(strafe, travelVector.y, forward));
-        } else {
-            // In water during a hunt the SmoothSwimmingMoveControl drives movement through the
-            // normal water-physics path here — no manual velocity override needed.
-            super.travel(travelVector);
-        }
-    }
-
-    // ================================================================
-    //  8b. Breath capacity — long-diving swimmer
-    // ================================================================
-
-    // Bears are strong divers: give them twice the player's 300-tick air supply (600 ticks /
-    // 30 s) so the fish-hunt goal has a generous breath window before it must surface. Plain
-    // @Override merge — Bear inherits getMaxAirSupply() from Entity and doesn't declare its own.
-    @Override
-    public int getMaxAirSupply() {
-        return 600;
-    }
-
-    // ================================================================
-    //  9. Owner damage immunity
-    // ================================================================
-
-    // Plain @Override merge — Bear inherits doHurtTarget() from Mob and does not declare its own,
-    // so Mixin 0.8.5 cannot @Inject into it. Merging gives Bear its own declaration.
-    //
-    // The aiStep safety-net (setTarget → null) runs after the attack goal has already called
-    // doHurtTarget(), so it cannot prevent the damage from landing. Intercepting here guarantees
-    // no damage reaches the owner regardless of which goal set the target.
-    //
-    // The cub-protect window (owner struck a cub) is the ONE deliberate exception: while
-    // cubProtectTicks > 0, super.doHurtTarget() is allowed through normally.
-    @Override
-    public boolean doHurtTarget(Entity target) {
-        if (this.entityData.get(buildingbridges$IS_TAME) && target instanceof Player player) {
-            UUID buildingbridges$ownerUUID = this.entityData.get(buildingbridges$OWNER).orElse(null);
-            if (buildingbridges$ownerUUID != null
-                    && buildingbridges$ownerUUID.equals(player.getUUID())
-                    && buildingbridges$cubProtectTicks <= 0) {
-                this.setTarget(null);
-                return false;
-            }
-        }
-        return super.doHurtTarget(target);
-    }
-
-    // ================================================================
-    //  10. Grab animation hook
-    // ================================================================
-
-    // ── Movement animation — suppress locomotion at water surface ─────────────────────────
-
-    /**
-     * At the water surface, only suppress animation when the bear is completely still.
-     * When moving, walk cycles look like paddling and are far better than the
-     * "sliding on ice" look that PlayState.STOP produces while the bear is in motion.
-     */
-    @Inject(
-        method = "predicate(Lsoftware/bernie/geckolib/core/animation/AnimationState;)Lsoftware/bernie/geckolib/core/object/PlayState;",
-        at = @At("HEAD"), cancellable = true, remap = false
-    )
-    private <E extends com.starfish_studios.naturalist.common.entity.Bear> void buildingbridges$suppressSurfaceAnim(
-            software.bernie.geckolib.core.animation.AnimationState<E> state,
-            CallbackInfoReturnable<software.bernie.geckolib.core.object.PlayState> cir) {
-        if (this.isInWater() && !this.isUnderWater()) {
-            net.minecraft.world.phys.Vec3 vel = this.getDeltaMovement();
-            if (vel.x * vel.x + vel.z * vel.z <= 0.0005D) {
-                // Truly stationary at the surface — idle frame looks right, no slide.
-                state.getController().forceAnimationReset();
-                cir.setReturnValue(software.bernie.geckolib.core.object.PlayState.STOP);
-            }
-            // Moving → fall through to Naturalist's predicate (plays walk, looks like paddling)
-        }
-    }
-
-    @Inject(method = "attackPredicate", at = @At("HEAD"), cancellable = true, remap = false)
-    private <E extends com.starfish_studios.naturalist.common.entity.Bear> void buildingbridges$grabAnim(
-            software.bernie.geckolib.core.animation.AnimationState<E> state,
-            CallbackInfoReturnable<software.bernie.geckolib.core.object.PlayState> cir) {
-        if (this.buildingbridges$isGrabbing()) {
-            state.getController().setAnimation(
-                software.bernie.geckolib.core.animation.RawAnimation.begin()
-                    .thenPlay("animation.sf_nba.bear.attack")
-            );
-            cir.setReturnValue(software.bernie.geckolib.core.object.PlayState.CONTINUE);
-        }
-    }
 
     // ================================================================
     //  11. IBearTameCompanion implementation
     // ================================================================
+
+    // Bridges for state now read/written from NaturalistBearMergedOverridesMixin and
+    // NaturalistBearHurtMixin (split out of this class onto Bear/Animal directly — see this
+    // class's own javadoc), since those mixin classes cannot reach this class's @Unique fields.
+    @Override public int     buildingbridges$getShearCooldown()      { return buildingbridges$shearCooldown; }
+    @Override public void    buildingbridges$setShearCooldown(int t) { buildingbridges$shearCooldown = t; }
+    @Override public boolean buildingbridges$isSteerCooperative()    { return this.entityData.get(buildingbridges$IS_STEER_COOP); }
+    @Override public int     buildingbridges$getCubProtectTicks()    { return buildingbridges$cubProtectTicks; }
 
     @Override public boolean buildingbridges$isTame()          { return this.entityData.get(buildingbridges$IS_TAME); }
     @Override public boolean buildingbridges$isOrderedToSit()  { return this.entityData.get(buildingbridges$ORDERED_SIT); }

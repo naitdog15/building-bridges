@@ -63,7 +63,10 @@ public abstract class AMTerrapinWithdrawMixin extends Animal {
      * spin tick), and topping up the timer mid-spin would only extend a state the spin
      * already re-derives itself once it ends.
      */
-    @Inject(method = "tick", at = @At("TAIL"), remap = false)
+    // method = "m_8119_" (tick's real SRG name) — see AMGiantSquidGripMixin's javadoc note for
+    // why EntityTerrapin's own compiled tick() override is unreachable under the literal name
+    // "tick" (confirmed via javap against run/mods_raw/alexsmobs-*.jar).
+    @Inject(method = "m_8119_", at = @At("TAIL"), remap = false)
     private void buildingbridges$tickFearWithdraw(CallbackInfo ci) {
         if (this.level().isClientSide()) return;
         if (this.tickCount % 10 != 0) return;

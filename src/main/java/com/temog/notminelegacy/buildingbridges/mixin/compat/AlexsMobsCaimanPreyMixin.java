@@ -1,31 +1,32 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.github.alexthe666.alexsmobs.entity.EntityCaiman;
 import com.starfish_studios.naturalist.common.entity.Duck;
 import com.starfish_studios.naturalist.common.entity.Tortoise;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(targets = "com.github.alexthe666.alexsmobs.entity.EntityCaiman")
-public abstract class AlexsMobsCaimanPreyMixin extends TamableAnimal {
+/**
+ * Dispatch mixin onto vanilla {@code Mob} — see {@code NaturalistAlligatorNestTargetVetoMixin}'s
+ * javadoc for why a string-targeted {@code EntityCaiman} reference fails at runtime.
+ */
+@Mixin(Mob.class)
+public abstract class AlexsMobsCaimanPreyMixin {
 
-    protected AlexsMobsCaimanPreyMixin(EntityType<? extends TamableAnimal> entityType, Level level) {
-        super(entityType, level);
-    }
-
-    @Inject(method = "registerGoals", at = @At("TAIL"), remap = false)
+    @Inject(method = "registerGoals", at = @At("TAIL"))
     private void buildingbridges$addNaturalistPrey(CallbackInfo ci) {
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Duck.class, 5, true, false,
-            target -> !this.isOrderedToSit()));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Chicken.class, 5, true, false,
-            target -> !this.isOrderedToSit()));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Tortoise.class, 5, true, false,
-            target -> !this.isOrderedToSit() && !(target instanceof TamableAnimal t && t.isTame())));
+        if (!(((Object) this) instanceof EntityCaiman self)) return;
+        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Duck.class, 5, true, false,
+            target -> !self.isOrderedToSit()));
+        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Chicken.class, 5, true, false,
+            target -> !self.isOrderedToSit()));
+        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Tortoise.class, 5, true, false,
+            target -> !self.isOrderedToSit() && !(target instanceof TamableAnimal t && t.isTame())));
     }
 }

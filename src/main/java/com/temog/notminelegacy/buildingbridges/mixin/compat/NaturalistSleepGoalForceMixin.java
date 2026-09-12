@@ -36,14 +36,18 @@ public abstract class NaturalistSleepGoalForceMixin {
     // SleepGoal's `private final E mob` (E extends PathfinderMob) erases to PathfinderMob.
     @Shadow @Final private PathfinderMob mob;
 
-    @Inject(method = "canUse", at = @At("HEAD"), cancellable = true, remap = false)
+    // method = "m_8036_"/"m_8045_" (canUse/canContinueToUse's real SRG names) — Naturalist's
+    // SleepGoal is a third-party Goal subclass; its compiled overrides ship under these SRG
+    // names even in the "deobfuscated" dev jar (confirmed via javap against
+    // run/mods_raw/naturalist-*.jar), so the literal names fail to bind.
+    @Inject(method = "m_8036_", at = @At("HEAD"), cancellable = true, remap = false)
     private void bb$forceCanUse(CallbackInfoReturnable<Boolean> cir) {
         if (bb$isForcedWake())   { cir.setReturnValue(false); return; }
         if (bb$bearStaysAwake()) { cir.setReturnValue(false); return; } // gameplay wins over debug force-sleep
         if (bb$isForcedSleep())  { cir.setReturnValue(true); }
     }
 
-    @Inject(method = "canContinueToUse", at = @At("HEAD"), cancellable = true, remap = false)
+    @Inject(method = "m_8045_", at = @At("HEAD"), cancellable = true, remap = false)
     private void bb$forceCanContinue(CallbackInfoReturnable<Boolean> cir) {
         if (bb$isForcedWake())   { cir.setReturnValue(false); return; }
         if (bb$bearStaysAwake()) { cir.setReturnValue(false); return; }

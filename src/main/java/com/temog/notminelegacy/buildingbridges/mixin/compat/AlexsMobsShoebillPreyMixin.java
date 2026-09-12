@@ -1,33 +1,33 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
 import com.github.alexthe666.alexsmobs.entity.EntityCatfish;
+import com.github.alexthe666.alexsmobs.entity.EntityShoebill;
 import com.starfish_studios.naturalist.common.entity.Bass;
 import com.starfish_studios.naturalist.common.entity.Duck;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(targets = "com.github.alexthe666.alexsmobs.entity.EntityShoebill")
-public abstract class AlexsMobsShoebillPreyMixin extends Animal {
+/**
+ * Dispatch mixin onto vanilla {@code Mob} — see {@code NaturalistAlligatorNestTargetVetoMixin}'s
+ * javadoc for why a string-targeted {@code EntityShoebill} reference fails at runtime.
+ */
+@Mixin(Mob.class)
+public abstract class AlexsMobsShoebillPreyMixin {
 
-    protected AlexsMobsShoebillPreyMixin(EntityType<? extends Animal> entityType, Level level) {
-        super(entityType, level);
-    }
-
-    @Inject(method = "registerGoals", at = @At("TAIL"), remap = false)
+    @Inject(method = "registerGoals", at = @At("TAIL"))
     private void buildingbridges$addNaturalistPrey(CallbackInfo ci) {
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Duck.class, 5, true, false, null));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Bass.class, 5, true, false, null));
+        if (!(((Object) this) instanceof EntityShoebill self)) return;
+        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Duck.class, 5, true, false, null));
+        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Bass.class, 5, true, false, null));
         // alexsmobs:catfish is the canonical entity (naturalist:catfish is collision-suppressed
         // and never spawns naturally — see data/buildingbridges/collision/catfish.json), so this
         // must target AM's EntityCatfish, not Naturalist's. Capped to size == 0 (small only) —
         // a wading bird's catch, per catfish_small.json's fears list.
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, EntityCatfish.class, 5, true, false,
+        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, EntityCatfish.class, 5, true, false,
             target -> target instanceof EntityCatfish catfish && catfish.getCatfishSize() == 0));
     }
 }

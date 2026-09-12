@@ -65,7 +65,12 @@ public abstract class AMRaccoonBridgeMixin extends TamableAnimal implements IAMR
     //  Interaction — glow-berry pacify + trust grant
     // ================================================================
 
-    @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true, remap = false)
+    // method = "m_6071_"/"m_8119_" (mobInteract/tick's real SRG names) — AM's own compiled
+    // EntityRaccoon override ships under these SRG names even in the "deobfuscated" dev jar
+    // (confirmed via javap against run/mods_raw/alexsmobs-*.jar), so the literal readable names
+    // fail to bind at runtime. onGetItem is AM-original (never a vanilla override) and keeps its
+    // real, readable name. See NaturalistAlligatorNestTargetVetoMixin's javadoc.
+    @Inject(method = "m_6071_", at = @At("HEAD"), cancellable = true, remap = false)
     private void buildingbridges$handleInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         ItemStack item = player.getItemInHand(hand);
         EntityRaccoon self = (EntityRaccoon) (Object) this;
@@ -106,7 +111,7 @@ public abstract class AMRaccoonBridgeMixin extends TamableAnimal implements IAMR
     //  Team tick — mutual defense trigger, natural-damage split notify, target leash
     // ================================================================
 
-    @Inject(method = "tick", at = @At("TAIL"), remap = false)
+    @Inject(method = "m_8119_", at = @At("TAIL"), remap = false)
     private void buildingbridges$teamTick(CallbackInfo ci) {
         if (this.level().isClientSide()) {
             return;

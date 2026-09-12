@@ -1,6 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
 import com.starfish_studios.naturalist.common.entity.Tortoise;
+import com.temog.notminelegacy.buildingbridges.compat.naturalist.ITortoiseFearWithdraw;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemWithdrawSupport;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -50,7 +51,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * animation) for free.
  */
 @Mixin(targets = "com.starfish_studios.naturalist.common.entity.Tortoise", remap = false)
-public abstract class NaturalistTortoiseWithdrawMixin extends TamableAnimal {
+public abstract class NaturalistTortoiseWithdrawMixin extends TamableAnimal implements ITortoiseFearWithdraw {
 
     @Unique
     private static EntityDataAccessor<Boolean> buildingbridges$FEAR_WITHDRAW;
@@ -64,8 +65,16 @@ public abstract class NaturalistTortoiseWithdrawMixin extends TamableAnimal {
         buildingbridges$FEAR_WITHDRAW = SynchedEntityData.defineId(Tortoise.class, EntityDataSerializers.BOOLEAN);
     }
 
-    @Inject(method = "defineSynchedData", at = @At("TAIL"), remap = false)
-    private void buildingbridges$defineData(CallbackInfo ci) {
+    // <init> TAIL rather than a defineSynchedData inject: confirmed via bytecode that Tortoise's
+    // own defineSynchedData() unconditionally calls super.defineSynchedData() (so a Mob-targeted
+    // redirect would also work), but by the time Tortoise's own constructor body runs, the Entity
+    // constructor further up the chain has already called defineSynchedData() internally — so a
+    // TAIL inject here reaches entityData.define() at the same effective point, staying on the
+    // Tortoise target directly (matches canHide below, which must stay here — see its own
+    // javadoc) without needing a second dispatch class for this one field-defining step. <init>
+    // is JVM-reserved, never SRG-remapped.
+    @Inject(method = "<init>", at = @At("TAIL"), remap = false)
+    private void buildingbridges$defineData(EntityType<? extends TamableAnimal> entityType, Level level, CallbackInfo ci) {
         this.entityData.define(buildingbridges$FEAR_WITHDRAW, false);
     }
 
@@ -76,9 +85,15 @@ public abstract class NaturalistTortoiseWithdrawMixin extends TamableAnimal {
      * damage, animation) all tolerate a few ticks of staleness entering hide; leaving hide
      * already lingers for the rest of the native hide-goal's own cooldown, so the asymmetry
      * is unnoticeable in play.
+     *
+     * <p>Called from {@code NaturalistTortoiseTickMixin} (dispatches onto vanilla {@code Mob} —
+     * {@code aiStep} is a genuine vanilla override, confirmed via bytecode that Tortoise's own
+     * override unconditionally calls {@code super.aiStep()}) through the
+     * {@link ITortoiseFearWithdraw} bridge, since that dispatch class cannot reach this class's
+     * own {@code @Unique} accessor directly.
      */
-    @Inject(method = "aiStep", at = @At("TAIL"), remap = false)
-    private void buildingbridges$tickFearScan(CallbackInfo ci) {
+    @Override
+    public void buildingbridges$tickFearScan() {
         if (this.level().isClientSide()) return;
         if (this.tickCount % 10 != 0) return;
         this.entityData.set(buildingbridges$FEAR_WITHDRAW,

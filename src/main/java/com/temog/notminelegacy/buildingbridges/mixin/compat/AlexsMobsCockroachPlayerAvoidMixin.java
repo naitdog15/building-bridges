@@ -16,14 +16,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * <p>{@code toAvoid} is inherited from {@link AvoidEntityGoal}, not declared on the
  * anonymous {@code $1} class, so it cannot be {@code @Shadow}'d here (Mixin only resolves
  * fields declared on the target class). Instead it is read by casting to the goal and
- * accessing the field, which an access transformer makes public. The injected method is
- * {@code canUse} (the official name; {@code remap = false} matches the sibling
- * {@code AlexsMobsCockroachGapMixin} convention for this Alex's Mobs class).
+ * accessing the field, which an access transformer makes public.
+ *
+ * <p>The injected method is {@code canUse}'s real SRG name, {@code m_8036_} — the anonymous
+ * goal's compiled {@code canUse()} override ships under that name even in the "deobfuscated"
+ * dev jar (confirmed via javap against run/mods_raw/alexsmobs-*.jar), so the literal name
+ * "canUse" does not exist in the compiled class and fails to bind. {@code remap = false} keeps
+ * this a literal bytecode-name reference rather than a refmap lookup.
  */
 @Mixin(targets = "com.github.alexthe666.alexsmobs.entity.EntityCockroach$1")
 public abstract class AlexsMobsCockroachPlayerAvoidMixin {
 
-    @Inject(method = "canUse", at = @At("RETURN"), cancellable = true, remap = false)
+    @Inject(method = "m_8036_", at = @At("RETURN"), cancellable = true, remap = false)
     private void buildingbridges$ignoreCrouchingPlayers(CallbackInfoReturnable<Boolean> cir) {
         if (!cir.getReturnValueZ()) {
             return;

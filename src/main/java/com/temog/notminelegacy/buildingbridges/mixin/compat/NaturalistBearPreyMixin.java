@@ -1,16 +1,15 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.starfish_studios.naturalist.common.entity.Bear;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.IBearTameCompanion;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.NaturalistBearThreatTargetGoal;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.level.Level;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -41,20 +40,26 @@ import java.util.function.Predicate;
  * bearId and tame are resolved once per goal instance and captured as finals, so the
  * predicate lambda never holds a live reference to the mixin's dynamic 'this'.
  */
-@Mixin(targets = "com.starfish_studios.naturalist.common.entity.Bear")
-public abstract class NaturalistBearPreyMixin extends Animal {
+/**
+ * Dispatch mixin onto vanilla {@code Mob} — {@code registerGoals} is declared directly there;
+ * injecting into a string-targeted {@code Bear} reference fails at runtime because Mixin's
+ * refmap AP does not generate coverage for a vanilla-inherited method reached through a
+ * third-party class reference (see {@code NaturalistAlligatorNestTargetVetoMixin}'s javadoc).
+ * Confirmed via bytecode that {@code Bear.registerGoals()} unconditionally calls
+ * {@code super.registerGoals()} at its very first instruction, so a TAIL inject here still runs
+ * after every native goal is registered.
+ */
+@Mixin(Mob.class)
+public abstract class NaturalistBearPreyMixin {
 
-    protected NaturalistBearPreyMixin(EntityType<? extends Animal> entityType, Level level) {
-        super(entityType, level);
-    }
-
-    @Inject(method = "registerGoals", at = @At("TAIL"), remap = false)
+    @Inject(method = "registerGoals", at = @At("TAIL"))
     private void buildingbridges$addPreyTargets(CallbackInfo ci) {
-        PathfinderMob self = (PathfinderMob)(Object) this;
-        IBearTameCompanion tame = (IBearTameCompanion)(Object) this;
+        if (!(((Object) this) instanceof Bear bear)) return;
+        PathfinderMob self = bear;
+        IBearTameCompanion tame = (IBearTameCompanion) bear;
 
         // randomInterval=10 → ~10-tick average scan cadence, same as NaturalistBearFoodRaidTargetGoal.
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(
+        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(
             self, LivingEntity.class, 10, true, false,
             makeWildPreyPredicate(self, tame)
         ));
@@ -65,7 +70,7 @@ public abstract class NaturalistBearPreyMixin extends Animal {
         // not in spec "neutral" (see NaturalistBearThreatTargetGoal's own javadoc). The
         // "threats" list itself is consumed by NaturalistBearArmedRaiderReactGoal instead
         // (temper 1-3 axe-wielding-illager reaction).
-        this.targetSelector.addGoal(2, new NaturalistBearThreatTargetGoal(self));
+        self.targetSelector.addGoal(2, new NaturalistBearThreatTargetGoal(self));
     }
 
     // ------------------------------------------------------------------ //

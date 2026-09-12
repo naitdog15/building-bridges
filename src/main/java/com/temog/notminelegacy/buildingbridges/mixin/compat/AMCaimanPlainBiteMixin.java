@@ -3,9 +3,7 @@ package com.temog.notminelegacy.buildingbridges.mixin.compat;
 import com.github.alexthe666.alexsmobs.entity.EntityCaiman;
 import com.github.alexthe666.alexsmobs.entity.ai.CaimanAIMelee;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.AMCaimanPlainBiteGoal;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.Mob;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -16,18 +14,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * {@link AMCaimanPlainBiteGoal}), per explicit user request to give Caiman a straightforward melee
  * attack with a brief mouth-snap animation cue instead of Crocodile-style holding/dragging —
  * explicitly ruled out alongside the death-roll/forced-ride moves added to Alligator this session.
+ *
+ * <p>Dispatch mixin onto vanilla {@code Mob} — see {@code NaturalistAlligatorNestTargetVetoMixin}'s
+ * javadoc for why a string-targeted {@code EntityCaiman} reference fails at runtime.
  */
-@Mixin(targets = "com.github.alexthe666.alexsmobs.entity.EntityCaiman")
-public abstract class AMCaimanPlainBiteMixin extends TamableAnimal {
+@Mixin(Mob.class)
+public abstract class AMCaimanPlainBiteMixin {
 
-    protected AMCaimanPlainBiteMixin(EntityType<? extends TamableAnimal> entityType, Level level) {
-        super(entityType, level);
-    }
-
-    @Inject(method = "registerGoals", at = @At("TAIL"), remap = false)
+    @Inject(method = "registerGoals", at = @At("TAIL"))
     private void bb$replaceMelee(CallbackInfo ci) {
-        EntityCaiman self = (EntityCaiman) (Object) this;
-        this.goalSelector.removeAllGoals(goal -> goal instanceof CaimanAIMelee);
-        this.goalSelector.addGoal(2, new AMCaimanPlainBiteGoal(self));
+        if (!(((Object) this) instanceof EntityCaiman self)) return;
+        self.goalSelector.removeAllGoals(goal -> goal instanceof CaimanAIMelee);
+        self.goalSelector.addGoal(2, new AMCaimanPlainBiteGoal(self));
     }
 }

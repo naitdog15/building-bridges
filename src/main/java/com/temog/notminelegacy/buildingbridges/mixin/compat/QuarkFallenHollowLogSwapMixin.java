@@ -43,7 +43,7 @@ public abstract class QuarkFallenHollowLogSwapMixin {
             "hollow_acacia_log", "hollow_dark_oak_log", "hollow_mangrove_log", "hollow_cherry_log",
             "hollow_crimson_stem", "hollow_warped_stem");
 
-    @Inject(method = "getLogBlockForPos", at = @At("RETURN"), cancellable = true)
+    @Inject(method = "getLogBlockForPos", at = @At("RETURN"), cancellable = true, remap = false)
     private static void buildingbridges$swapToNekomasHollowLog(LevelAccessor level, BlockPos pos,
                                                                  CallbackInfoReturnable<Block> cir) {
         if (!NekomasQuarkConfig.swapQuarkHollowWorldgen()) {

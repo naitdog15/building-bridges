@@ -58,6 +58,15 @@ import java.util.function.Supplier;
  * an {@code @Inject} instead, or a merged declaration would collide with the existing one after
  * {@code reobfJar}.
  *
+ * <p><b>Correction (refmap/SRG fix):</b> the paragraph above about {@code getShape} keeping the
+ * default {@code remap = true} was WRONG in practice — {@code remap = true} does not give this
+ * inject working refmap coverage for a third-party class (confirmed by this exact inject
+ * crashing at runtime even with remap left at its default; see
+ * {@code NaturalistAlligatorNestTargetVetoMixin}'s javadoc for why). {@code HollowPillarBlock}'s
+ * compiled {@code getShape} override ships under its real SRG name, {@code m_5940_}, even in the
+ * "deobfuscated" dev jar (confirmed via javap against run/mods_raw/Quark-*.jar) — the fix below
+ * targets that literal name with {@code remap = false} instead.
+ *
  * <p>The private constructor below is never actually applied -- Mixin only weaves annotated members
  * into the target, and a class that {@code extends Block} needs some constructor to compile at all.
  */
@@ -193,7 +202,7 @@ public abstract class QuarkHollowLogStorageMixin extends Block implements Entity
      * constants, not a cross-mod lookup, so caching it doesn't run against the no-caching rule, and
      * it matters here because {@code getShape} is one of the hottest paths in the game.
      */
-    @Inject(method = "getShape", at = @At("RETURN"), cancellable = true)
+    @Inject(method = "m_5940_", at = @At("RETURN"), cancellable = true, remap = false)
     private void buildingbridges$sealFilledVerticalBore(BlockState state, BlockGetter level, BlockPos pos,
                                                           CollisionContext context,
                                                           CallbackInfoReturnable<VoxelShape> cir) {

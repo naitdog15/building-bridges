@@ -22,6 +22,7 @@ reference/
 references/
 reference_package/
 # Local agent state
+.claude/
 .claude/settings.local.json
 .claude/scheduled_tasks.lock
 eclipse/

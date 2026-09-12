@@ -1,15 +1,15 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.starfish_studios.naturalist.common.entity.Vulture;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.NaturalistVultureBeakFood;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
@@ -68,30 +68,39 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * #runFeedingCycle()}'s own mainhand-empty check on the giving side, which this mixin does not
  * touch at all.
  *
- * <p><b>Death-drop leak closed separately.</b> {@code dropAllDeathLoot} — also declared directly on
- * {@code Vulture}, so equally legal to inject — spawns whatever is currently in the mainhand
- * regardless of which goal (if any) was running, so a bird that dies mid-carry would otherwise
- * spawn a world item still carrying our NBT marker. Stripped at HEAD, before Naturalist's own body
- * runs, so the equipment-slot spawn loop later in that method reads the now-unmarked stack.
+ * <p><b>Death-drop leak closed separately.</b> {@code dropAllDeathLoot} — declared on vanilla
+ * {@code LivingEntity} (per this project's TSRG mapping), not on Vulture — moved to
+ * {@code NaturalistVultureDeathDropMixin} (dispatches onto {@code LivingEntity} directly, with an
+ * {@code instanceof Vulture} guard; confirmed via bytecode that Vulture's own
+ * {@code dropAllDeathLoot()} unconditionally calls {@code super.dropAllDeathLoot()} at its very
+ * first instruction, so a HEAD inject there still runs before Naturalist's own equipment-slot
+ * spawn loop). {@code canHoldItem} below stays here as a plain merge: confirmed via bytecode that
+ * Vulture's own {@code canHoldItem()} never calls super at all (its entire body is the
+ * FOOD_ITEMS/mainhand check quoted above), so an inject on any shared vanilla ancestor would
+ * never fire.
  */
 @Mixin(targets = "com.starfish_studios.naturalist.common.entity.Vulture", remap = false)
 public abstract class NaturalistVultureBeakGuardMixin extends PathfinderMob {
+
+    @Shadow @Final private static Ingredient FOOD_ITEMS;
 
     protected NaturalistVultureBeakGuardMixin(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
     }
 
-    @Inject(method = "canHoldItem", at = @At("HEAD"), cancellable = true, remap = false)
-    private void buildingbridges$blockVacuumWhileCarryingBeakFood(ItemStack pStack, CallbackInfoReturnable<Boolean> cir) {
-        // Deliberately ignores pStack entirely -- once the mainhand holds OUR marked food, nothing
-        // should be able to displace it, not just a non-matching item. See class javadoc.
+    /**
+     * Plain merged override (not an {@code @Inject}) — see class javadoc for why: Vulture's own
+     * {@code canHoldItem()} never delegates to super, so this fully re-implements its one-line
+     * native body ({@code FOOD_ITEMS.test(stack) && !FOOD_ITEMS.test(this.getMainHandItem())})
+     * plus our own beak-food guard, exactly matching the original inject's HEAD-cancellable
+     * intent. Deliberately ignores the incoming stack entirely when the mainhand already holds
+     * OUR marked food — nothing should be able to displace it, not just a non-matching item.
+     */
+    @Override
+    public boolean canHoldItem(ItemStack stack) {
         if (NaturalistVultureBeakFood.isMarkedBeakFood(this.getMainHandItem())) {
-            cir.setReturnValue(false);
+            return false;
         }
-    }
-
-    @Inject(method = "dropAllDeathLoot", at = @At("HEAD"), remap = false)
-    private void buildingbridges$stripBeakMarkerBeforeDeathDrop(DamageSource damageSource, CallbackInfo ci) {
-        NaturalistVultureBeakFood.stripBeakMarker(this.getMainHandItem());
+        return FOOD_ITEMS.test(stack) && !FOOD_ITEMS.test(this.getMainHandItem());
     }
 }

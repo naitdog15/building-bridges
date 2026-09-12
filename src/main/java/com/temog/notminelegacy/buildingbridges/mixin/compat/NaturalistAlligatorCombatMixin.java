@@ -15,12 +15,14 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -46,8 +48,36 @@ import java.util.List;
  * lower native base) still felt far too slow next to Crocodile on land, so this now overrides
  * Alligator's native 0.2 base outright rather than merely scaling it.
  */
-@Mixin(targets = "com.starfish_studios.naturalist.common.entity.Alligator")
-public abstract class NaturalistAlligatorCombatMixin extends Animal implements IAlligatorCombat {
+/**
+ * Dispatch mixin onto vanilla {@code Mob} rather than the string-targeted {@code Alligator} —
+ * {@code defineSynchedData}/{@code registerGoals}/{@code aiStep} are genuine vanilla overrides
+ * and Mixin's refmap AP does not cover a vanilla-inherited method reached through a third-party
+ * class reference (see {@code NaturalistAlligatorNestTargetVetoMixin}'s javadoc). Confirmed via
+ * bytecode that Alligator's own {@code aiStep()} unconditionally calls {@code super.aiStep()}
+ * (resolving through the empty {@code NaturalistAnimal} to {@code Animal.aiStep()}, which itself
+ * unconditionally calls further up to {@code Mob.aiStep()}), so a TAIL inject on {@code Mob}
+ * still fires every Alligator tick.
+ *
+ * <p>Not {@code extends Mob}: Mixin rejects a mixin whose Java supertype IS its own exact
+ * {@code @Mixin} target ("Super class of mixin was not found in the hierarchy of target class",
+ * confirmed empirically) — the declared supertype must be a proper ancestor, never the same
+ * class.
+ *
+ * <p><b>Correction (caught by an actual smoke-tested boot with a forced {@code --rerun-tasks}
+ * rebuild, not by compileJava):</b> {@code entityData} is declared on {@code Entity}, not
+ * {@code Mob} — {@code @Shadow}ing it against a {@code Mob} target throws a FATAL
+ * {@code InvalidMixinException} at boot, and it's {@code protected} so a plain cast can't reach
+ * it either. Fixed by {@code extends LivingEntity} (a genuine ancestor of {@code Mob}) instead of
+ * no supertype — {@code entityData} becomes reachable via ordinary protected inheritance.
+ * {@code goalSelector} stays {@code @Shadow} — confirmed genuinely declared on {@code Mob} via
+ * {@code build/createMcpToSrg/output.tsrg}.
+ */
+@Mixin(Mob.class)
+public abstract class NaturalistAlligatorCombatMixin extends LivingEntity implements IAlligatorCombat {
+
+    protected NaturalistAlligatorCombatMixin(EntityType<? extends LivingEntity> entityType, Level level) {
+        super(entityType, level);
+    }
 
     @Unique private static EntityDataAccessor<Integer> BB_STUN_TICKS;
 
@@ -56,17 +86,18 @@ public abstract class NaturalistAlligatorCombatMixin extends Animal implements I
     // -1 means "no active grip session." See GripEjectionSupport for the full session semantics.
     @Unique private float bb$gripStartHealth = -1F;
 
-    protected NaturalistAlligatorCombatMixin(EntityType<? extends Animal> entityType, Level level) {
-        super(entityType, level);
-    }
+    @Shadow public GoalSelector goalSelector;
 
-    @Inject(method = "<clinit>", at = @At("TAIL"), remap = false)
-    private static void bb$registerStunAccessor(CallbackInfo ci) {
+    // Plain static initializer, not an @Inject on Alligator's own <clinit> — this mixin's other
+    // members dispatch onto vanilla Mob, and a class can only have one Mixin target. See
+    // NaturalistAlligatorBridgeMixin's own static block for the same pattern/rationale.
+    static {
         BB_STUN_TICKS = SynchedEntityData.defineId(Alligator.class, EntityDataSerializers.INT);
     }
 
-    @Inject(method = "defineSynchedData", at = @At("TAIL"), remap = false)
+    @Inject(method = "defineSynchedData", at = @At("TAIL"))
     private void bb$initStunData(CallbackInfo ci) {
+        if (!(((Object) this) instanceof Alligator)) return;
         this.entityData.define(BB_STUN_TICKS, 0);
     }
 
@@ -78,17 +109,17 @@ public abstract class NaturalistAlligatorCombatMixin extends Animal implements I
     // ungated movement goals). The two goals are temporally exclusive: GripHoldGoal.canUse() goes
     // false the instant a passenger is released (same tick bb$fleeGoal.activate() is called), so
     // they never actually compete for the flags they share.
-    @Inject(method = "registerGoals", at = @At("TAIL"), remap = false)
+    @Inject(method = "registerGoals", at = @At("TAIL"))
     private void bb$addFleeGoal(CallbackInfo ci) {
-        Alligator self = (Alligator) (Object) this;
+        if (!(((Object) this) instanceof Alligator self)) return;
         bb$fleeGoal = new CrocodilianFleeGoal(self);
         this.goalSelector.addGoal(0, bb$fleeGoal);
         this.goalSelector.addGoal(0, new GripHoldGoal(self));
     }
 
-    @Inject(method = "aiStep", at = @At("TAIL"), remap = false)
+    @Inject(method = "aiStep", at = @At("TAIL"))
     private void bb$combatTick(CallbackInfo ci) {
-        Alligator self = (Alligator) (Object) this;
+        if (!(((Object) this) instanceof Alligator self)) return;
 
         if (!self.level().isClientSide()) {
             if (self.getPassengers().isEmpty()) {

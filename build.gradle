@@ -4,6 +4,17 @@ plugins {
     // Pinned (was '[6.0,6.2)' in the monorepo): a floating range makes an offline build depend on
     // whatever happened to be cached, and silently changes reobf/AT behaviour between machines.
     id 'net.minecraftforge.gradle' version '6.0.54'
+    // Generates a Mixin refmap at compile time and wires it into reobfJar's SRG remapping.
+    // Without this, mixin target selectors (written with official/MCP names for dev convenience)
+    // are never translated to SRG names for the shipped jar, and every @Inject/@Redirect etc.
+    // fails at runtime outside the ForgeGradle dev environment with "No refMap loaded" — harmless
+    // in dev (MC classes are already official-named there), fatal in a real Forge install.
+    id 'org.spongepowered.mixin' version '0.7.38'
+}
+
+mixin {
+    add sourceSets.main, 'buildingbridges.refmap.json'
+    config 'buildingbridges.mixins.json'
 }
 
 dependencies {
@@ -167,6 +178,10 @@ dependencies {
     // change packaging away from the golden reference for no runtime gain.
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.3.5"))
 
+    // Mixin annotation processor — generates the refmap (buildingbridges.refmap.json) at compile
+    // time from the org.spongepowered.mixin plugin configured above.
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+
     // --- Third-party compat jars (see DEV_JARS.md). Compile-only, remapped by fg.deobf from the
     // literal file in run/mods_raw. Every one of these is gated at runtime by a ModList check or a
     // mixin-plugin gate, so the module loads with them absent.
@@ -174,12 +189,14 @@ dependencies {
     compileOnly fg.deobf(files('run/mods_raw/vanillabackport-forge-1.20.1-1.1.5.1.jar'))
     compileOnly fg.deobf(files('run/mods_raw/alexsmobs-1.22.9.jar'))
     compileOnly fg.deobf(files('run/mods_raw/citadel-2.6.3-1.20.1.jar'))
-    compileOnly fg.deobf(files('run/mods_raw/naturalist-5.0pre5+forge-1.20.1.jar'))
+    compileOnly fg.deobf(files('run/mods_raw/naturalist-5.0pre4+forge-1.20.1.jar'))
     compileOnly fg.deobf(files('run/mods_raw/jei-1.20.1-forge-15.20.0.112.jar'))
     compileOnly fg.deobf(files('run/mods_raw/Zeta-1.0-31.jar'))
     compileOnly fg.deobf(files('run/mods_raw/Quark-4.0-462.jar'))
     compileOnly fg.deobf(files('run/mods_raw/Jade-1.20.1-Forge-11.13.2.jar'))
     compileOnly fg.deobf(files('run/mods_raw/geckolib-forge-1.20.1-4.8.2.jar'))
+    compileOnly fg.deobf(files('run/mods_raw/twilightforest-1.20.1-4.3.2508-universal.jar'))
+    compileOnly fg.deobf(files('run/mods_raw/nekomasfixed-0.5.2-1.20.1-all.jar'))
 
     // Legendary Survival Overhaul — compile-only for the LSO bridge (temperature modifiers +
     // LSO-targeting mixins). NOT redistributable: it lives at the gitignored repo-relative path

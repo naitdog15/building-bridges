@@ -22,7 +22,26 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
 
-@Mixin(targets = "com.starfish_studios.naturalist.common.entity.Lizard")
+/**
+ * Kept targeting {@code Lizard} directly (unlike the other Naturalist compat mixins fixed in
+ * this pass) — every method here (registerGoals-via-{@code <init>}, and the
+ * {@code buildingbridges$tickCockroachPredation} interface method called from a small dispatch
+ * mixin onto vanilla {@code Mob}) needs direct access to this class's own {@code @Unique} state
+ * (held cockroach, search/repath cooldowns), so splitting the STATE off to a shared vanilla
+ * ancestor was never an option — see {@code NaturalistLizardCockroachTickMixin} for the aiStep
+ * dispatch half.
+ *
+ * <p>{@code registerGoals} uses a {@code <init>} TAIL inject rather than a {@code registerGoals}
+ * inject: confirmed via bytecode that Lizard's own {@code registerGoals()} never calls
+ * {@code super.registerGoals()} at all (it fully replaces the native goal set), so an inject on
+ * ANY vanilla ancestor would never fire. {@code <init>} is a JVM-reserved method name (like
+ * {@code <clinit>}), never SRG-remapped, so it needs no refmap coverage at all — and by the time
+ * Lizard's own constructor body (anything after its {@code super(...)} call) runs, the Mob
+ * constructor further up the chain has already called {@code registerGoals()} internally, so a
+ * TAIL inject here reaches the goalSelector/targetSelector after every native goal is registered
+ * — functionally identical to the original TAIL-on-registerGoals design.
+ */
+@Mixin(targets = "com.starfish_studios.naturalist.common.entity.Lizard", remap = false)
 public abstract class NaturalistLizardCockroachPredationMixin extends TamableAnimal implements CockroachSpiderHolder {
     @Unique
     private LivingEntity buildingbridges$heldCockroach;
@@ -46,8 +65,8 @@ public abstract class NaturalistLizardCockroachPredationMixin extends TamableAni
         super(entityType, level);
     }
 
-    @Inject(method = "registerGoals", at = @At("TAIL"), remap = false)
-    private void buildingbridges$targetCockroaches(CallbackInfo ci) {
+    @Inject(method = "<init>", at = @At("TAIL"))
+    private void buildingbridges$targetCockroaches(EntityType<? extends TamableAnimal> entityType, Level level, CallbackInfo ci) {
         Class<? extends LivingEntity> cockroachClass = CockroachSpiderPredation.getCockroachClass();
         if (cockroachClass == null) {
             return;
@@ -66,8 +85,8 @@ public abstract class NaturalistLizardCockroachPredationMixin extends TamableAni
         ));
     }
 
-    @Inject(method = "aiStep", at = @At("TAIL"))
-    private void buildingbridges$tickCockroachPredation(CallbackInfo ci) {
+    @Override
+    public void buildingbridges$tickCockroachPredation() {
         if (this.level().isClientSide || !this.isAlive() || this.isOrderedToSit()) {
             return;
         }

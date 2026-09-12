@@ -1,10 +1,9 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.github.alexthe666.alexsmobs.entity.EntityGeladaMonkey;
 import com.temog.notminelegacy.buildingbridges.ecosystem.goal.EcosystemFearAvoidGoal;
 import com.temog.notminelegacy.buildingbridges.ecosystem.goal.EcosystemYoungThreatTargetGoal;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.Mob;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -41,21 +40,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  *       young_threats species merely loitering near a baby gelada).</li>
  * </ul>
  */
-@Mixin(targets = "com.github.alexthe666.alexsmobs.entity.EntityGeladaMonkey", remap = false)
-public abstract class AMGeladaMonkeyBridgeMixin extends Animal {
+/**
+ * Dispatch mixin onto vanilla {@code Mob} — see {@code NaturalistAlligatorNestTargetVetoMixin}'s
+ * javadoc for why a string-targeted {@code EntityGeladaMonkey} reference fails at runtime.
+ */
+@Mixin(Mob.class)
+public abstract class AMGeladaMonkeyBridgeMixin {
 
-    protected AMGeladaMonkeyBridgeMixin(EntityType<? extends Animal> entityType, Level level) {
-        super(entityType, level);
-    }
-
-    @Inject(method = "registerGoals", at = @At("TAIL"), remap = false)
+    @Inject(method = "registerGoals", at = @At("TAIL"))
     private void bb$addEcosystemGoals(CallbackInfo ci) {
+        if (!(((Object) this) instanceof EntityGeladaMonkey self)) return;
         // Flee radius/speeds match the size of an open-highland flight response; sprint modifier
         // mirrors AnimalAIHerdPanic's own 1.5D speed multiplier already used natively by this
         // entity, so a fear-triggered flee reads at the same pace as a hurt-triggered panic.
-        this.goalSelector.addGoal(1, new EcosystemFearAvoidGoal(this, 12.0D, 1.2D, 1.5D));
+        self.goalSelector.addGoal(1, new EcosystemFearAvoidGoal(self, 12.0D, 1.2D, 1.5D));
         // scanRange 24 / calfScanRadius 20 mirror AMRhinocerosCalfDefenseGoal's own
         // CALF_DEFENSE_RADIUS/CALF_SCAN_RADIUS (and AlexsMobsTigerPreyMixin's identical call).
-        this.targetSelector.addGoal(1, new EcosystemYoungThreatTargetGoal(this, 24, 20.0D));
+        self.targetSelector.addGoal(1, new EcosystemYoungThreatTargetGoal(self, 24, 20.0D));
     }
 }

@@ -41,7 +41,15 @@ public abstract class NaturalistAlligatorEggImprintMixin {
 
     private static final ResourceLocation CROCODILE_SCUTE_ID = new ResourceLocation("alexsmobs", "crocodile_scute");
 
-    @Inject(method = "randomTick", at = @At("TAIL"), remap = false)
+    // method = "m_213898_" (randomTick's real SRG name) — AlligatorEggBlock's compiled
+    // randomTick() override (inherited from vanilla TurtleEggBlock) ships under this SRG name
+    // even in the "deobfuscated" dev jar (confirmed via javap against
+    // run/mods_raw/naturalist-*.jar), so the literal readable name "randomTick" does not exist
+    // in the compiled class and fails to bind at runtime with remap=false. See
+    // NaturalistAlligatorNestTargetVetoMixin's javadoc for the general background on this bug
+    // class — it is not Naturalist-entity-specific or Mob-specific, it applies equally here to
+    // a Block subclass reached through a third-party mod's class.
+    @Inject(method = "m_213898_", at = @At("TAIL"), remap = false)
     private void bb$imprintOnHatch(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
         // Only the final crack (HATCH==2) can have hatched this call — anything below never
         // reaches removeBlock() in the vanilla-inherited randomTick body.

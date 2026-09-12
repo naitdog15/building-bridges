@@ -2,9 +2,7 @@ package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
 import com.starfish_studios.naturalist.common.entity.Alligator;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.AlligatorNestRaiderPreemptGoal;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.Mob;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -29,16 +27,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * established pattern on this exact native class (its own {@code registerGoals()} ties
  * {@code BabyHurtByTargetGoal} and its egg-box nest-defense goal at priority 1).
  */
-@Mixin(targets = "com.starfish_studios.naturalist.common.entity.Alligator")
-public abstract class NaturalistAlligatorNestRaiderMixin extends Animal {
+@Mixin(Mob.class)
+public abstract class NaturalistAlligatorNestRaiderMixin {
 
-    protected NaturalistAlligatorNestRaiderMixin(EntityType<? extends Animal> entityType, Level level) {
-        super(entityType, level);
-    }
-
-    @Inject(method = "registerGoals", at = @At("TAIL"), remap = false)
+    @Inject(method = "registerGoals", at = @At("TAIL"))
     private void buildingbridges$addNestRaiderPreempt(CallbackInfo ci) {
-        Alligator self = (Alligator) (Object) this;
-        this.targetSelector.addGoal(0, new AlligatorNestRaiderPreemptGoal(self));
+        if (!(((Object) this) instanceof Alligator self)) return;
+        self.targetSelector.addGoal(0, new AlligatorNestRaiderPreemptGoal(self));
     }
 }

@@ -98,7 +98,17 @@ import java.util.List;
  *       future mob automatically.</li>
  * </ol>
  */
-@Mixin(targets = "com.starfish_studios.naturalist.common.entity.Snake")
+/**
+ * Kept targeting {@code Snake} directly for everything that needs this class's own
+ * {@code @Unique} state or a full behavioural replacement — see per-member notes below for why
+ * each specific fix takes the form it does (a {@code <init>} TAIL inject for
+ * {@code registerGoals}, plain merges for {@code getBreedOffspring}/{@code getHurtSound}, and the
+ * {@link CockroachSpiderHolder} bridge method for the aiStep TAIL logic, dispatched from
+ * {@code NaturalistSnakeTickMixin}/{@code NaturalistSnakeCombatMixin} on vanilla {@code Mob}).
+ * {@code canRattle}/{@code canBeAffected}/{@code canMate} are untouched — Naturalist-original
+ * ({@code canRattle}) or already-correct pre-existing plain merges scoped to Snake directly.
+ */
+@Mixin(targets = "com.starfish_studios.naturalist.common.entity.Snake", remap = false)
 public abstract class NaturalistSnakeCockroachPredationMixin extends Animal implements CockroachSpiderHolder {
 
     @Unique
@@ -198,8 +208,17 @@ public abstract class NaturalistSnakeCockroachPredationMixin extends Animal impl
 
     // ── Goal registration ─────────────────────────────────────────────────────
 
-    @Inject(method = "registerGoals", at = @At("TAIL"), remap = false)
-    private void buildingbridges$addEcosystemTargeting(CallbackInfo ci) {
+    // <init> TAIL rather than a registerGoals inject: confirmed via bytecode that Snake's own
+    // registerGoals() unconditionally calls super.registerGoals() (so a Mob-targeted redirect
+    // WOULD also work) — but this stays on the <init> pattern for consistency/simplicity with
+    // NaturalistLizardCockroachPredationMixin's registerGoals fix, since neither this method's
+    // body nor its helpers (isRattlesnake()) touch any per-instance @Unique state, so there's no
+    // benefit to a separate dispatch class here. <init> is JVM-reserved, never SRG-remapped, and
+    // by the time Snake's own constructor body runs, the Mob constructor further up the chain has
+    // already called registerGoals() internally — functionally identical to the original
+    // TAIL-on-registerGoals design.
+    @Inject(method = "<init>", at = @At("TAIL"))
+    private void buildingbridges$addEcosystemTargeting(EntityType<? extends Animal> entityType, Level level, CallbackInfo ci) {
         // Cockroach: bespoke held-prey mechanic. Registered at priority 5 so the native
         // HurtByTargetGoal (priority 1) can preempt cockroach-hunting when the snake is hurt.
         Class<? extends LivingEntity> cockroachClass = CockroachSpiderPredation.getCockroachClass();
@@ -261,45 +280,31 @@ public abstract class NaturalistSnakeCockroachPredationMixin extends Animal impl
     }
 
     // ── FX-07f Phase 2: AM behaviour grafts ──────────────────────────────────
-
-    /**
-     * Roadrunner "meepMeep" courtesy (HEAD, cancels): a rattlesnake bite on a roadrunner
-     * deals a flat 1.0 damage and skips both the native 2 s poison and the serious venom
-     * below (the RETURN inject never runs on a cancelled call).
-     */
-    @Inject(method = "doHurtTarget", at = @At("HEAD"), cancellable = true)
-    private void buildingbridges$roadrunnerCourtesy(Entity entity, CallbackInfoReturnable<Boolean> cir) {
-        if (buildingbridges$isRattlesnake() && entity instanceof LivingEntity living
-                && BUILDINGBRIDGES_ROADRUNNER_ID.equals(ForgeRegistries.ENTITY_TYPES.getKey(living.getType()))) {
-            cir.setReturnValue(living.hurt(this.damageSources().mobAttack(this), 1.0F));
-        }
-    }
-
-    /**
-     * Serious venom: upgrade the rattlesnake's native token 2 s / amp 0 poison (applied
-     * before super in the native method, so it's already on the target) to AM's
-     * 15 s / amp 2 — amp 4 from babies. Higher amplifier replaces lower outright.
-     * Only on a landed hit, unlike the native unconditional application.
-     */
-    @Inject(method = "doHurtTarget", at = @At("RETURN"))
-    private void buildingbridges$seriousVenom(Entity entity, CallbackInfoReturnable<Boolean> cir) {
-        if (buildingbridges$isRattlesnake() && cir.getReturnValueZ() && entity instanceof LivingEntity living) {
-            living.addEffect(new MobEffectInstance(MobEffects.POISON, BUILDINGBRIDGES_VENOM_TICKS,
-                    this.isBaby() ? 4 : 2));
-        }
-    }
+    //
+    // Roadrunner "meepMeep" courtesy + serious venom (both originally doHurtTarget injects) now
+    // live in NaturalistSnakeCombatMixin (dispatches onto vanilla Mob — doHurtTarget is a genuine
+    // vanilla override and Mixin's refmap AP doesn't cover a vanilla-inherited method reached
+    // through a third-party class reference; confirmed via bytecode that Snake's own
+    // doHurtTarget() unconditionally calls super.doHurtTarget() with no early-return bypass).
+    // Neither inject touched per-instance state (only buildingbridges$isRattlesnake(), a
+    // stateless registry-key check re-derived there), so no interface bridge was needed.
 
     /**
      * Breeding graft: upstream returns null (snakes can never breed). Offspring is a
      * fresh entity of this snake's own exact type.
+     *
+     * <p>Plain merged override, not an {@code @Inject}: confirmed via bytecode that Snake's own
+     * {@code getBreedOffspring()} is a trivial {@code return null;} with no super call at all —
+     * and {@code AgeableMob.getBreedOffspring} is abstract in vanilla (no concrete implementation
+     * anywhere in the ancestry to redirect an inject onto), so a plain merge scoped to Snake
+     * directly (same technique as {@code canBeAffected}/{@code canMate} below) is the only
+     * mechanical fix available, and is a safe one since Snake's own native body has nothing worth
+     * preserving.
      */
-    @Inject(method = "getBreedOffspring", at = @At("HEAD"), cancellable = true)
-    private void buildingbridges$breedOffspring(ServerLevel level, AgeableMob partner,
-                                                CallbackInfoReturnable<AgeableMob> cir) {
+    @Override
+    public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob partner) {
         Entity child = this.getType().create(level);
-        if (child instanceof AgeableMob ageable) {
-            cir.setReturnValue(ageable);
-        }
+        return child instanceof AgeableMob ageable ? ageable : null;
     }
 
     /**
@@ -307,15 +312,25 @@ public abstract class NaturalistSnakeCockroachPredationMixin extends Animal impl
      * targets LivingEntity.getHurtSound and never fires here because Snake overrides
      * the method; this mirrors it at the override. "death" needs no twin — nothing in
      * Snake's hierarchy overrides getDeathSound, so the generic mixin handles it.
+     *
+     * <p>Plain merged override, not an {@code @Inject}: confirmed via bytecode that Snake's own
+     * {@code getHurtSound()} never calls super at all (a trivial direct return of its own sound
+     * constant), so an inject on {@code LivingEntity} (the declaring vanilla class) would never
+     * fire. A plain merge scoped to Snake directly re-implements the one-line native body plus
+     * our collision-spec override, exactly matching the original inject's cancellable-RETURN
+     * intent.
      */
-    @Inject(method = "getHurtSound", at = @At("RETURN"), cancellable = true)
-    private void buildingbridges$collisionHurtSound(DamageSource source, CallbackInfoReturnable<SoundEvent> cir) {
+    @Override
+    public SoundEvent getHurtSound(DamageSource source) {
         CollisionSpec spec = CollisionLoader.getByCanonical(this.getType());
-        if (spec == null || spec.soundOverrides == null) return;
-        ResourceLocation rl = spec.soundOverrides.get("hurt");
-        if (rl == null) return;
-        SoundEvent override = ForgeRegistries.SOUND_EVENTS.getValue(rl);
-        if (override != null) cir.setReturnValue(override);
+        if (spec != null && spec.soundOverrides != null) {
+            ResourceLocation rl = spec.soundOverrides.get("hurt");
+            if (rl != null) {
+                SoundEvent override = ForgeRegistries.SOUND_EVENTS.getValue(rl);
+                if (override != null) return override;
+            }
+        }
+        return com.starfish_studios.naturalist.core.registry.NaturalistSoundEvents.SNAKE_HURT.get();
     }
 
     /**
@@ -348,9 +363,18 @@ public abstract class NaturalistSnakeCockroachPredationMixin extends Animal impl
      * {@link #buildingbridges$stepCooldown}) rather than gating on any goal, since this is a
      * passive reflex that should fire regardless of what the snake's AI is currently doing —
      * hunting, fleeing, sleeping, or idle.
+     *
+     * <p>Both this and {@link #buildingbridges$tickCockroachPredation()} below were originally
+     * separate {@code aiStep} TAIL injects. Both moved to the {@link CockroachSpiderHolder}
+     * bridge method (dispatched from {@code NaturalistSnakeTickMixin} on vanilla {@code Mob} —
+     * {@code aiStep} is a genuine vanilla override and Mixin's refmap AP doesn't cover a
+     * vanilla-inherited method reached through a third-party class reference; confirmed via
+     * bytecode that Snake's own {@code aiStep()} unconditionally calls {@code super.aiStep()}) —
+     * bundled into the one bridge call since both are stateful TAIL bookkeeping needing this
+     * class's own {@code @Unique} fields, and Mixin only allows one dispatch target per class.
      */
-    @Inject(method = "aiStep", at = @At("TAIL"))
-    private void buildingbridges$tickStepOnSnake(CallbackInfo ci) {
+    @Unique
+    private void buildingbridges$tickStepOnSnake() {
         if (this.level().isClientSide || !this.isAlive()) {
             return;
         }
@@ -401,8 +425,10 @@ public abstract class NaturalistSnakeCockroachPredationMixin extends Animal impl
 
     // ── Cockroach hold mechanics ──────────────────────────────────────────────
 
-    @Inject(method = "aiStep", at = @At("TAIL"))
-    private void buildingbridges$tickCockroachPredation(CallbackInfo ci) {
+    @Override
+    public void buildingbridges$tickCockroachPredation() {
+        buildingbridges$tickStepOnSnake();
+
         if (this.level().isClientSide || !this.isAlive()) {
             return;
         }

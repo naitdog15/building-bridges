@@ -1,8 +1,8 @@
 package com.temog.notminelegacy.buildingbridges.mixin.client;
 
+import com.github.alexthe666.alexsmobs.entity.EntityCockroach;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachBurrowState;
-import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -25,13 +25,18 @@ public abstract class AlexsMobsCockroachRendererMixin {
         buildingbridges$setRendererFloat(this, "shadowStrength", 0.0F);
     }
 
+    // The generic MobRenderer<T, M>.scale(T, PoseStack, float) override here is specialized to
+    // EntityCockroach, not the erased LivingEntity — confirmed via javap against
+    // run/mods_raw/alexsmobs-*.jar (RenderCockroach declares exactly one scale() overload, taking
+    // EntityCockroach directly, no synthetic LivingEntity-erased bridge). The previous descriptor
+    // (LivingEntity) never matched any real method, so this inject silently never fired — masked
+    // by require = 0. Fixed to the real descriptor and require dropped back to its default (1).
     @Inject(
-            method = "scale(Lnet/minecraft/world/entity/LivingEntity;Lcom/mojang/blaze3d/vertex/PoseStack;F)V",
+            method = "scale(Lcom/github/alexthe666/alexsmobs/entity/EntityCockroach;Lcom/mojang/blaze3d/vertex/PoseStack;F)V",
             at = @At("HEAD"),
-            require = 0,
             remap = false
     )
-    private void buildingbridges$flattenBurrowingCockroach(LivingEntity entity, PoseStack poseStack,
+    private void buildingbridges$flattenBurrowingCockroach(EntityCockroach entity, PoseStack poseStack,
                                                            float partialTick, CallbackInfo ci) {
         if (entity instanceof CockroachBurrowState burrowState && burrowState.buildingbridges$isBurrowing()) {
             poseStack.scale(1.35F, 0.18F, 1.35F);

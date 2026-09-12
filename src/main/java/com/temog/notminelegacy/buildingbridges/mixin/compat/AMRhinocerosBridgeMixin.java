@@ -184,7 +184,15 @@ public abstract class AMRhinocerosBridgeMixin extends Animal implements IRhinoce
     //     defineSynchedData — declared in EntityRhinoceros (m_8097_ in SRG, tick at runtime)
     // ================================================================
 
-    @Inject(method = "defineSynchedData", at = @At("TAIL"), remap = false)
+    // NOTE (refmap/SRG fix): every @Inject below that targets a genuine vanilla-declared
+    // override (defineSynchedData, registerGoals, tick, addAdditionalSaveData,
+    // readAdditionalSaveData, getAmbientSound) uses that method's real SRG name — AM's own
+    // compiled EntityRhinoceros override ships under the SRG name even in the "deobfuscated"
+    // dev jar (confirmed via javap against run/mods_raw/alexsmobs-*.jar), so the literal
+    // readable name fails to bind at runtime. attackWithPotion/launch are AM-original private
+    // methods (never vanilla overrides) and keep their real, readable names, as does trusts().
+    // See NaturalistAlligatorNestTargetVetoMixin's javadoc for the general background.
+    @Inject(method = "m_8097_", at = @At("TAIL"), remap = false)
     private void bb$initData(CallbackInfo ci) {
         this.entityData.define(BB_IS_PREPARING, false);
         this.entityData.define(BB_IS_CHARGING,  false);
@@ -208,7 +216,7 @@ public abstract class AMRhinocerosBridgeMixin extends Animal implements IRhinoce
     //     flags on all three — no conflict with FloatGoal (JUMP only).
     // ================================================================
 
-    @Inject(method = "registerGoals", at = @At("TAIL"), remap = false)
+    @Inject(method = "m_8099_", at = @At("TAIL"), remap = false)
     private void bb$addChargeGoals(CallbackInfo ci) {
         EntityRhinoceros self = (EntityRhinoceros)(Object) this;
         // Drop AM's stock MeleeAttackGoal (priority 1). On AM's Citadel async navigator it can't
@@ -266,7 +274,7 @@ public abstract class AMRhinocerosBridgeMixin extends Animal implements IRhinoce
     @Unique private static final double BB$STUN_G = 0.5137254901960784D;
     @Unique private static final double BB$STUN_B = 0.5725490196078431D;
 
-    @Inject(method = "tick", at = @At("TAIL"), remap = false)
+    @Inject(method = "m_8119_", at = @At("TAIL"), remap = false)
     private void bb$tickCountdowns(CallbackInfo ci) {
         if (this.level().isClientSide()) return;
 
@@ -529,7 +537,7 @@ public abstract class AMRhinocerosBridgeMixin extends Animal implements IRhinoce
      * Restores the grudge memory across a chunk reload/relog. Only written while a grudge is
      * actually held ({@code bb$grudgeTicks > 0}) — an expired/absent grudge simply omits the tag.
      */
-    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"), remap = false)
+    @Inject(method = "m_7378_", at = @At("TAIL"), remap = false)
     private void bb$writeTargetMemory(CompoundTag tag, CallbackInfo ci) {
         if (bb$grudgeTarget != null && bb$grudgeTicks > 0) {
             tag.putUUID("BB_RhinoGrudgeTarget", bb$grudgeTarget);
@@ -537,7 +545,7 @@ public abstract class AMRhinocerosBridgeMixin extends Animal implements IRhinoce
         }
     }
 
-    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"), remap = false)
+    @Inject(method = "m_7380_", at = @At("TAIL"), remap = false)
     private void bb$readTargetMemory(CompoundTag tag, CallbackInfo ci) {
         if (tag.hasUUID("BB_RhinoGrudgeTarget")) {
             bb$grudgeTarget = tag.getUUID("BB_RhinoGrudgeTarget");
@@ -590,7 +598,7 @@ public abstract class AMRhinocerosBridgeMixin extends Animal implements IRhinoce
     //  the normal ambient interval, which keeps ticking while asleep.
     // ================================================================
 
-    @Inject(method = "getAmbientSound", at = @At("HEAD"), cancellable = true, remap = false)
+    @Inject(method = "m_7515_", at = @At("HEAD"), cancellable = true, remap = false)
     private void bb$sleepAmbientSound(CallbackInfoReturnable<SoundEvent> cir) {
         if (this.entityData.get(BB_IS_SLEEPING)) {
             cir.setReturnValue(VariantSoundRegistry.RHINOCEROS_SLEEP.get());

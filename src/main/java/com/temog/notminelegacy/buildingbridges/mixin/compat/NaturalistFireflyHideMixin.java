@@ -15,6 +15,8 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.slf4j.Logger;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -30,22 +32,64 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  *
  * <p>Requires naturalist (target class). If vanillabackport is absent the
  * firefly_bush lookup returns null and the injection silently no-ops.
+ *
+ * <p>Dispatch mixin onto vanilla {@code MoveToBlockGoal} rather than the string-targeted
+ * {@code Firefly$FireflyHideInGrassGoal} — {@code tick} is declared directly there (overriding
+ * {@code Goal}), and Mixin's refmap AP does not cover a vanilla-inherited method reached through
+ * a third-party class reference (see {@code NaturalistAlligatorNestTargetVetoMixin}'s javadoc).
+ * Confirmed via bytecode that {@code FireflyHideInGrassGoal.tick()} unconditionally calls
+ * {@code super.tick()} as its very first instruction, so a TAIL inject here still runs after the
+ * native tick logic.
+ *
+ * <p>The target inner class is package-private (no {@code public}/{@code protected} modifier),
+ * so it cannot be named directly in an {@code instanceof} check from this package — resolved via
+ * {@link Class#forName} + {@link Class#isInstance}, cached once. This mixin's own body never
+ * needs to read any of that class's private fields (only the inherited, protected
+ * {@code mob}/{@code blockPos} from {@code MoveToBlockGoal} itself, reached via {@code @Shadow}
+ * below — NOT via {@code extends MoveToBlockGoal}, which Mixin rejects when the mixin's own
+ * target class IS {@code MoveToBlockGoal} itself: "Super class of mixin was not found in the
+ * hierarchy of target class", confirmed empirically — the mixin's declared Java supertype must be
+ * a PROPER ancestor of the target, never the exact same class), so no further reflection is
+ * needed beyond the identity check.
  */
-@Mixin(targets = "com.starfish_studios.naturalist.common.entity.Firefly$FireflyHideInGrassGoal")
-public abstract class NaturalistFireflyHideMixin extends MoveToBlockGoal {
+@Mixin(MoveToBlockGoal.class)
+public abstract class NaturalistFireflyHideMixin {
+    @Unique
     private static final Logger LOGGER = LogUtils.getLogger();
+    @Unique
     private static final ResourceLocation FIREFLY_BUSH_ID =
             new ResourceLocation("minecraft", "firefly_bush");
 
+    @Unique
     private static Block buildingbridges$fireflyBush;
+    @Unique
     private static boolean buildingbridges$resolved;
 
-    public NaturalistFireflyHideMixin(PathfinderMob mob, double speed, int range, int verticalRange) {
-        super(mob, speed, range, verticalRange);
+    @Shadow protected PathfinderMob mob;
+    @Shadow protected BlockPos blockPos;
+    @Shadow protected abstract boolean isReachedTarget();
+
+    @Unique
+    private static Class<?> buildingbridges$hideGoalClass;
+    @Unique
+    private static boolean buildingbridges$hideGoalClassResolved;
+
+    private static boolean buildingbridges$isFireflyHideGoal(Object o) {
+        if (!buildingbridges$hideGoalClassResolved) {
+            buildingbridges$hideGoalClassResolved = true;
+            try {
+                buildingbridges$hideGoalClass = Class.forName(
+                        "com.starfish_studios.naturalist.common.entity.Firefly$FireflyHideInGrassGoal");
+            } catch (ClassNotFoundException e) {
+                buildingbridges$hideGoalClass = null;
+            }
+        }
+        return buildingbridges$hideGoalClass != null && buildingbridges$hideGoalClass.isInstance(o);
     }
 
-    @Inject(method = "tick", at = @At("TAIL"), remap = false)
+    @Inject(method = "tick", at = @At("TAIL"))
     private void buildingbridges$convertHideTargetToFireflyBush(CallbackInfo ci) {
+        if (!buildingbridges$isFireflyHideGoal(this)) return;
         if (!this.isReachedTarget()) {
             return;
         }

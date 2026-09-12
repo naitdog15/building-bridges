@@ -4,28 +4,34 @@ import com.starfish_studios.naturalist.common.entity.Vulture;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(targets = "com.starfish_studios.naturalist.common.entity.Vulture")
-public abstract class NaturalistVulturePreyMixin extends PathfinderMob {
+/**
+ * Dispatch mixin onto vanilla {@code Mob} — {@code registerGoals} is declared directly there;
+ * injecting into a string-targeted {@code Vulture} reference fails at runtime (Mixin's refmap AP
+ * does not generate coverage for a vanilla-inherited method reached through a third-party class
+ * reference). Confirmed via bytecode that {@code Vulture.registerGoals()} unconditionally calls
+ * {@code super.registerGoals()} (landing on {@code PathfinderMob} → {@code Mob}) at its very
+ * first instruction, so a TAIL inject here still runs after every native goal is registered.
+ */
+@Mixin(Mob.class)
+public abstract class NaturalistVulturePreyMixin {
 
     /** vulture.json's own key — resolved once, never cached alongside the spec itself. */
+    @Unique
     private static final ResourceLocation VULTURE_ID = new ResourceLocation("naturalist", "vulture");
 
-    protected NaturalistVulturePreyMixin(EntityType<? extends PathfinderMob> entityType, Level level) {
-        super(entityType, level);
-    }
-
-    @Inject(method = "registerGoals", at = @At("TAIL"), remap = false)
+    @Inject(method = "registerGoals", at = @At("TAIL"))
     private void buildingbridges$addPreyTargets(CallbackInfo ci) {
+        if (!(((Object) this) instanceof Vulture self)) return;
+
         // No goalSelector combat goal is added here: native priority-1 VultureAttackGoal already
         // attacks whatever this.mob.getTarget() is set to (including the wounded-Animal target
         // below) via its doHurtTarget(enemy) branch for any non-Player target, AND it already
@@ -42,8 +48,8 @@ public abstract class NaturalistVulturePreyMixin extends PathfinderMob {
         // documents 16 in vulture.json (matching live behaviour), and this goal makes it LIVE
         // data by overriding getFollowDistance() to read the spec — the same pattern as
         // EcosystemThreatTargetGoal. The reroll interval stays the original literal 5.
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(
-            this, Animal.class, 5, true, false,
+        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(
+            self, Animal.class, 5, true, false,
             target -> {
                 EcosystemSpec spec = EcosystemLoader.get(VULTURE_ID);
                 EcosystemSpec.WoundedPrey woundedPrey = spec != null ? spec.woundedPrey : null;

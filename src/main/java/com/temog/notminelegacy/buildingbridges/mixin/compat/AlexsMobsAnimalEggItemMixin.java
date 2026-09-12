@@ -19,9 +19,21 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+/**
+ * {@code method = "m_7203_"} (use's real SRG name), {@code remap = false}: ItemAnimalEgg's
+ * compiled {@code use} override (inherited from vanilla {@code Item}) ships under this SRG name
+ * even in the "deobfuscated" dev jar (confirmed via javap against
+ * run/mods_raw/alexsmobs-*.jar) — the literal readable name "use" does not exist in the
+ * compiled class, and {@code remap = true} does not fix this either (Mixin's own refmap has no
+ * entry for a third-party class it never compiled against with obfuscation awareness — confirmed
+ * by this exact mixin crashing with remap=true before this fix). See
+ * {@code NaturalistAlligatorNestTargetVetoMixin}'s javadoc for the general background on this bug
+ * class — it is not Naturalist-specific or entity-specific, it applies equally here to a
+ * completely different mod's (AlexsMobs) Item subclass.
+ */
 @Mixin(targets = "com.github.alexthe666.alexsmobs.item.ItemAnimalEgg")
 public abstract class AlexsMobsAnimalEggItemMixin {
-    @Inject(method = "use", at = @At("HEAD"), cancellable = true, remap = true)
+    @Inject(method = "m_7203_", at = @At("HEAD"), cancellable = true, remap = false)
     private void buildingbridges$throwCockroachOothecaItemEntity(Level level, Player player, InteractionHand hand,
             CallbackInfoReturnable<InteractionResultHolder<ItemStack>> cir) {
         ItemStack stack = player.getItemInHand(hand);

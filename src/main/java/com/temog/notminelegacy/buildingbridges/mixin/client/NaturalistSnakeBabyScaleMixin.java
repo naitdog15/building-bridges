@@ -25,13 +25,21 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
  * (same containment Naturalist's own renderers rely on when they scale before
  * {@code super.render}).
  *
+ * <p>{@code method = "m_7392_"} (render's real SRG name): unlike the AlexsMobs/Naturalist entity
+ * classes elsewhere in this bug class, GeckoLib's own {@code GeoEntityRenderer} is compiled
+ * against SRG-named vanilla parent classes even in the "deobfuscated" dev jar (confirmed via
+ * javap against run/mods_raw/geckolib-forge-*.jar — {@code EntityRenderer.render}'s override
+ * here is literally named {@code m_7392_}, not {@code render}), so the literal readable name
+ * fails to bind with {@code remap = false}. See {@code NaturalistAlligatorNestTargetVetoMixin}'s
+ * javadoc for the general background.
+ *
  * <p>Gated on {@code naturalist} in {@code BuildingBridgesMixinPlugin}; GeckoLib is a
  * hard dependency of Naturalist, so the target class is guaranteed present.
  */
 @Mixin(value = GeoEntityRenderer.class, remap = false)
 public abstract class NaturalistSnakeBabyScaleMixin {
 
-    @Inject(method = "render", at = @At("HEAD"))
+    @Inject(method = "m_7392_", at = @At("HEAD"), remap = false)
     private void buildingbridges$scaleBabySnake(Entity entity, float entityYaw, float partialTick,
                                                 PoseStack poseStack, MultiBufferSource bufferSource,
                                                 int packedLight, CallbackInfo ci) {
