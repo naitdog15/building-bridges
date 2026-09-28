@@ -15,6 +15,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.projectile.ThrownPotion;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
@@ -31,6 +32,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.living.BabyEntitySpawnEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.ProjectileImpactEvent;
@@ -435,6 +437,22 @@ public final class CockroachSpiderEventHandler {
         return total;
     }
 
+    /** Cockroaches reproduce through oothecae: a bred pair gets the vanilla breeding payoff
+     *  (hearts, stat/advancement, XP, love reset and cooldown) but no baby — parent A goes
+     *  egg-ready instead and walks off to lay at a safe site. */
+    @SubscribeEvent
+    public static void onCockroachBred(BabyEntitySpawnEvent event) {
+        if (!(event.getParentA() instanceof CockroachBreedingState breeder)
+                || !(event.getParentA() instanceof Animal parentA)
+                || !(event.getParentB() instanceof Animal parentB)
+                || !(parentA.level() instanceof ServerLevel level)) {
+            return;
+        }
+        event.setCanceled(true);
+        parentA.finalizeSpawnChildFromBreeding(level, parentB, null);
+        breeder.buildingbridges$queueBredOotheca();
+    }
+
     @SubscribeEvent
     public static void onContainerBroken(BlockEvent.BreakEvent event) {
         if (event.getLevel() instanceof ServerLevel level) {
@@ -512,6 +530,11 @@ public final class CockroachSpiderEventHandler {
         if (campers.isEmpty()) {
             return;
         }
+
+        // The respawned entities are discard()+type.create() fresh (no NBT carried over), so any
+        // per-entity cooldown would not survive this; stamp the position itself so the fresh
+        // cockroaches can't immediately re-enter what is (or was) this same container.
+        CockroachGapNavigation.markContainerExited(level, pos);
 
         int index = 0;
         for (LivingEntity camper : campers) {

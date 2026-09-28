@@ -13,6 +13,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
@@ -48,8 +49,8 @@ public final class BuildingBridgesJadePlugin implements IWailaPlugin {
     public void register(IWailaCommonRegistration registration) {
         registration.registerBlockDataProvider(ContainerCockroachProvider.INSTANCE, BlockEntity.class);
         if (ModList.get().isLoaded("naturalist")) {
-            registration.registerEntityDataProvider(BearTemperProvider.INSTANCE,
-                com.starfish_studios.naturalist.common.entity.Bear.class);
+            Class<? extends net.minecraft.world.entity.Entity> bearClass = buildingbridges$naturalistBearClass();
+            if (bearClass != null) registration.registerEntityDataProvider(BearTemperProvider.INSTANCE, bearClass);
         }
     }
 
@@ -59,8 +60,18 @@ public final class BuildingBridgesJadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(OothecaProvider.INSTANCE, CockroachOothecaBlock.class);
         registration.registerBlockComponent(TurtleEggProvider.INSTANCE, TurtleEggBlock.class);
         if (ModList.get().isLoaded("naturalist")) {
-            registration.registerEntityComponent(BearTemperProvider.INSTANCE,
-                com.starfish_studios.naturalist.common.entity.Bear.class);
+            Class<? extends net.minecraft.world.entity.Entity> bearClass = buildingbridges$naturalistBearClass();
+            if (bearClass != null) registration.registerEntityComponent(BearTemperProvider.INSTANCE, bearClass);
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Class<? extends net.minecraft.world.entity.Entity> buildingbridges$naturalistBearClass() {
+        try {
+            return (Class<? extends net.minecraft.world.entity.Entity>)
+                    Class.forName("com.starfish_studios.naturalist.common.entity.Bear");
+        } catch (ClassNotFoundException ignored) {
+            return null;
         }
     }
 
@@ -213,8 +224,9 @@ public final class BuildingBridgesJadePlugin implements IWailaPlugin {
 
         @Override
         public void appendServerData(CompoundTag data, EntityAccessor accessor) {
-            if (!(accessor.getEntity() instanceof com.starfish_studios.naturalist.common.entity.Bear bear)
-                    || bear.isBaby()) return;
+            if (!(accessor.getEntity() instanceof AgeableMob bear) || bear.isBaby()) return;
+            if (!new ResourceLocation("naturalist", "bear").equals(
+                    net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(bear.getType()))) return;
             if (!(bear instanceof
                     com.temog.notminelegacy.buildingbridges.compat.naturalist.IBearTameCompanion tame)) return;
             int temper = tame.buildingbridges$getTemper();

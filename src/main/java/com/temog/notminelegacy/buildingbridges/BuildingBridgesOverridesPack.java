@@ -1,6 +1,7 @@
 package com.temog.notminelegacy.buildingbridges;
 
 import com.mojang.logging.LogUtils;
+import com.temog.notminelegacy.buildingbridges.compat.FireflyBridgeCompat;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PathPackResources;
@@ -21,6 +22,13 @@ import java.nio.file.Path;
  * twilightforest's and naturalist's own resources. Forge's default mod
  * resource ordering depends on mod load order, which is fragile across
  * multi-mod jars; this explicit registration sidesteps that.
+ *
+ * <p>Mounted ONLY when Naturalist and Twilight Forest are both loaded
+ * ({@link FireflyBridgeCompat#isCoreBlanketLinked()}), because every override here presumes both:
+ * the twilightforest firefly loot tables drop {@code naturalist:glow_goop}, and the biome tags are
+ * {@code replace: true} lists of {@code twilightforest:*} biomes that, without Twilight Forest,
+ * would replace Naturalist's and Vanilla Backport's own tags with unresolvable ones. With either
+ * mod missing the pack is not contributed at all.
  */
 @Mod.EventBusSubscriber(modid = BuildingBridges.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class BuildingBridgesOverridesPack {
@@ -33,6 +41,12 @@ public final class BuildingBridgesOverridesPack {
 
     @SubscribeEvent
     public static void onAddPackFinders(AddPackFindersEvent event) {
+        if (!FireflyBridgeCompat.isCoreBlanketLinked()) {
+            // Naturalist or TwilightForest missing: leave each mod's own firefly content, loot and
+            // biome tags completely untouched by not contributing this pack at all.
+            return;
+        }
+
         try {
             IModFile modFile = ModList.get().getModFileById(BuildingBridges.MODID).getFile();
             Path resourcePath = modFile.findResource("META-INF", "resourcepacks", "firefly_overrides");

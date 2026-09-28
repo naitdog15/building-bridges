@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
@@ -42,7 +43,6 @@ import org.slf4j.Logger;
  * {@link com.temog.notminelegacy.buildingbridges.compat.AlexsMobsSupplementariesCompat}, which
  * does the identical soap detection for the Alex's Mobs soap-wash features.
  */
-@Mod.EventBusSubscriber(modid = BuildingBridges.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class NaturalistBearSoapCompatHandler {
 
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -59,6 +59,10 @@ public final class NaturalistBearSoapCompatHandler {
     private static ParticleType<?> sudsParticle;
 
     private NaturalistBearSoapCompatHandler() {}
+
+    public static void register() {
+        MinecraftForge.EVENT_BUS.register(NaturalistBearSoapCompatHandler.class);
+    }
 
     private static boolean isActive() {
         if (!resolved) {

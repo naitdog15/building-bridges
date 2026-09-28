@@ -156,7 +156,7 @@ public abstract class AMElephantBridgeMixin extends TamableAnimal implements IEl
     // against run/mods_raw/alexsmobs-*.jar), so the literal readable name fails to bind at runtime
     // with remap=false. setTusked is AM-original (never a vanilla override) and keeps its real,
     // readable name. See NaturalistAlligatorNestTargetVetoMixin's javadoc for the background.
-    @Inject(method = "m_8097_", at = @At("TAIL"), remap = false)
+    @Inject(method = "defineSynchedData", at = @At("TAIL"))
     private void bb$initData(CallbackInfo ci) {
         this.entityData.define(BB_IS_DIRTY, false);
         this.entityData.define(BB_IS_SLEEPING, false);
@@ -167,7 +167,7 @@ public abstract class AMElephantBridgeMixin extends TamableAnimal implements IEl
     //  1. Goal registration — ecosystem foraging + the grafted water-drinking pair
     // ================================================================
 
-    @Inject(method = "m_8099_", at = @At("TAIL"), remap = false)
+    @Inject(method = "registerGoals", at = @At("TAIL"))
     private void bb$addBridgeGoals(CallbackInfo ci) {
         EntityElephant self = (EntityElephant) (Object) this;
         this.goalSelector.addGoal(5, new AMElephantEcosystemForageGoal(self));
@@ -204,7 +204,7 @@ public abstract class AMElephantBridgeMixin extends TamableAnimal implements IEl
     //     can't fight the entity body over the animation slot this tick.)
     // ================================================================
 
-    @Inject(method = "m_8119_", at = @At("TAIL"), remap = false)
+    @Inject(method = "tick", at = @At("TAIL"))
     private void bb$tickWallowAndThirst(CallbackInfo ci) {
         if (this.level().isClientSide()) return;
 
@@ -412,7 +412,7 @@ public abstract class AMElephantBridgeMixin extends TamableAnimal implements IEl
     //  Mob.aiStep on the normal ambient interval, which keeps ticking while asleep.
     // ================================================================
 
-    @Inject(method = "m_7515_", at = @At("HEAD"), cancellable = true, remap = false)
+    @Inject(method = "getAmbientSound", at = @At("HEAD"), cancellable = true)
     private void bb$sleepAmbientSound(CallbackInfoReturnable<SoundEvent> cir) {
         if (this.entityData.get(BB_IS_SLEEPING)) {
             cir.setReturnValue(VariantSoundRegistry.ELEPHANT_SLEEP.get());
@@ -424,14 +424,14 @@ public abstract class AMElephantBridgeMixin extends TamableAnimal implements IEl
     //     persisted DirtyTicks too). Drinking state is deliberately transient.
     // ================================================================
 
-    @Inject(method = "m_7378_", at = @At("TAIL"), remap = false)
+    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void bb$writeWallowState(CompoundTag tag, CallbackInfo ci) {
         if (bb$dirtyCountdown > 0) {
             tag.putInt("BB_ElephantDirtyTicks", bb$dirtyCountdown);
         }
     }
 
-    @Inject(method = "m_7380_", at = @At("TAIL"), remap = false)
+    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void bb$readWallowState(CompoundTag tag, CallbackInfo ci) {
         if (tag.contains("BB_ElephantDirtyTicks", 99)) {
             buildingbridges$setDirtyTicks(tag.getInt("BB_ElephantDirtyTicks"));

@@ -9,6 +9,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import org.apache.logging.log4j.LogManager;
@@ -34,6 +35,11 @@ import java.util.concurrent.ConcurrentHashMap;
  * This class lives in the NotMineLegacy umbrella as a chain tool linking
  * VB and Quark animal variants. Remnant Stars' ritual system calls into
  * {@link #forceRitualVariant} via the SyncRitualVariant packet.
+ *
+ * Wolf has no VB/Quark texture list to combine (neither mod offers wolf variants) but still
+ * receives ritual-forced textures through this same {@link #forceRitualVariant} path — see
+ * {@link #getCombinedWolfTexture} for why it is resolved separately from the cow/pig/chicken
+ * {@link #getCombined} pipeline.
  */
 public final class VariantCombinerHelper {
     private static final Logger LOGGER = LogManager.getLogger("NotMineLegacy/VariantCombiner");
@@ -260,14 +266,15 @@ public final class VariantCombinerHelper {
 
     /**
      * Dispatches to whichever of {@link #getCombinedCowTexture}/{@link #getCombinedPigTexture}/
-     * {@link #getCombinedChickenTexture} applies to this entity, or null for anything else.
-     * Used by MixedBlessings' Masquerade to resolve a partner's true texture without needing to
-     * know which of the three species it actually is.
+     * {@link #getCombinedChickenTexture}/{@link #getCombinedWolfTexture} applies to this entity,
+     * or null for anything else. Used by MixedBlessings' Masquerade to resolve a partner's true
+     * texture without needing to know which of the four species it actually is.
      */
     public static ResourceLocation getCombinedTexture(LivingEntity entity) {
         if (entity instanceof Cow cow) return getCombinedCowTexture(cow);
         if (entity instanceof Pig pig) return getCombinedPigTexture(pig);
         if (entity instanceof Chicken chicken) return getCombinedChickenTexture(chicken);
+        if (entity instanceof Wolf wolf) return getCombinedWolfTexture(wolf);
         return null;
     }
 
@@ -302,6 +309,28 @@ public final class VariantCombinerHelper {
     public static ResourceLocation getCombinedChickenTexture(Chicken chicken) {
         init();
         return getCombined(chicken, VANILLA_CHICKEN, QUARK_CHICKEN_TEXTURES);
+    }
+
+    /**
+     * Returns the ritual-forced (or Masquerade-forced) texture for a Wolf, or null to let vanilla's
+     * own {@code WolfRenderer#getTextureLocation} run.
+     *
+     * <p>Unlike cow/pig/chicken, wolf does NOT go through {@link #getCombined}: neither Quark's
+     * {@code VariantAnimalTexturesModule} nor Vanilla Backport's variant API offer a wolf texture
+     * list (verified against both mods' own sources — Quark's module only registers COW/PIG/CHICKEN
+     * texture pools, and VB has no wolf variant support at all), so there is no herd/biome list to
+     * combine here — only the two frame-scoped overrides apply. Just as importantly, vanilla's own
+     * {@code getTextureLocation(Wolf)} isn't a single fixed texture like cow/pig/chicken's — it
+     * branches on {@code isTame()}/{@code isAngry()} to pick between {@code WOLF_TAME_LOCATION},
+     * {@code WOLF_ANGRY_LOCATION} and {@code WOLF_LOCATION} — so returning null here (rather than a
+     * hardcoded vanilla fallback) is load-bearing: it lets {@code WolfRendererMixin} skip cancelling
+     * the injection entirely when no override applies, leaving that tame/angry/wild branch intact.
+     */
+    public static ResourceLocation getCombinedWolfTexture(Wolf wolf) {
+        init();
+        ResourceLocation masqueradeForced = MASQUERADE_FORCED_TEXTURES.get(wolf.getId());
+        if (masqueradeForced != null) return masqueradeForced;
+        return RITUAL_FORCED_TEXTURES.get(wolf.getId());
     }
 
     /**

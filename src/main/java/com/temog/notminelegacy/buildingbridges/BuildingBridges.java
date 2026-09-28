@@ -18,6 +18,7 @@ import com.temog.notminelegacy.buildingbridges.spawn.SpawnGuardEvents;
 import com.temog.notminelegacy.buildingbridges.spawn.SpawnLoader;
 import com.temog.notminelegacy.buildingbridges.events.CollisionBridgeHandler;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachSpiderEventHandler;
+import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachBedEventHandler;
 import com.temog.notminelegacy.buildingbridges.events.AMRhinocerosChargeEvents;
 import com.temog.notminelegacy.buildingbridges.events.AMRhinocerosCalfHurtEvents;
 import com.temog.notminelegacy.buildingbridges.events.AMRhinocerosTargetGuardEvents;
@@ -39,6 +40,10 @@ import com.temog.notminelegacy.buildingbridges.events.AMEcosystemBehaviorEvents;
 import com.temog.notminelegacy.buildingbridges.events.VanillaEcosystemBehaviorEvents;
 import com.temog.notminelegacy.buildingbridges.events.EcosystemDefenseEvents;
 import com.temog.notminelegacy.buildingbridges.compat.chestvariants.ChestVariantBridge;
+// ReachMergeGate imports nothing from any bridged mod, so it is safe to load unconditionally;
+// ReachMergeBridge imports Aether directly and is only ever touched behind ReachMergeGate#isOpen.
+import com.temog.notminelegacy.buildingbridges.compat.deepaether.ReachMergeBridge;
+import com.temog.notminelegacy.buildingbridges.compat.deepaether.ReachMergeGate;
 import com.temog.notminelegacy.buildingbridges.compat.lso.LsoBridge;
 // Importing LsoIntegration here is safe even when LSO is absent: an import alone never
 // classloads a class, only executing code that references it does. Every reference to
@@ -80,6 +85,7 @@ import com.temog.notminelegacy.buildingbridges.config.LsoBridgeConfig;
 import com.temog.notminelegacy.buildingbridges.config.NekomasBackportConfig;
 import com.temog.notminelegacy.buildingbridges.config.NekomasQuarkConfig;
 import com.temog.notminelegacy.buildingbridges.config.NekomasTrialsConfig;
+import com.temog.notminelegacy.buildingbridges.config.ReachMergeConfig;
 import com.temog.notminelegacy.buildingbridges.config.ShibaArmorConfig;
 import com.temog.notminelegacy.buildingbridges.config.SkreecherBridgeConfig;
 import com.temog.notminelegacy.buildingbridges.config.SpawnFrameworkConfig;
@@ -241,6 +247,12 @@ public class BuildingBridges {
                 SpawnFrameworkConfig.SPEC, "buildingbridges/spawn-framework.toml");
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
                 SkreecherBridgeConfig.SPEC, "buildingbridges/alex-mobs-&-deeper-and-darker-skreecher.toml");
+        // Deep Aether x Overdue Overhauls Reach merge. Registered unconditionally like every spec
+        // above — Forge requires specs declared during construction. No key is read here, and no
+        // ModConfigEvent listener is needed: there is no cross-field invariant (the CrowConfig
+        // precedent above).
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                ReachMergeConfig.SPEC, "buildingbridges/deep-aether-&-overdue-overhauls-reach.toml");
         if (ModList.get().isLoaded("quark") && ModList.get().isLoaded("vanillabackport")) {
             ShibaWolfArmorHandler.register();
             if (ModList.get().isLoaded("overdueoverhauls")) {
@@ -279,13 +291,14 @@ public class BuildingBridges {
 
         if (ModList.get().isLoaded("alexsmobs")) {
             CockroachSpiderEventHandler.register();
+            CockroachBedEventHandler.register();
             AMRhinocerosChargeEvents.register();
             AMRhinocerosCalfHurtEvents.register();
             AMRhinocerosTargetGuardEvents.register();
             AMElephantCalfHurtEvents.register();
             AMEcosystemBehaviorEvents.register();
             AlexsMobsFrogPredationEvents.register();
-            LOGGER.debug("[BuildingBridges] Alex's Mobs event handlers registered (cockroach, rhino charge, rhino calf hurt, rhino target guard, elephant calf hurt, ecosystem behaviors, frog fly hunt)");
+            LOGGER.debug("[BuildingBridges] Alex's Mobs event handlers registered (cockroach, cockroach bed hiding, rhino charge, rhino calf hurt, rhino target guard, elephant calf hurt, ecosystem behaviors, frog fly hunt)");
 
             // WhatRemainsFlyCorpseEvents imports whatremains classes directly (CorpseEntity,
             // DecayStage) and wires AMFlyCorpseAttractionGoal (also a whatremains importer) onto
@@ -354,6 +367,7 @@ public class BuildingBridges {
 
         if (ModList.get().isLoaded("naturalist")) {
             NaturalistPredationEvents.register();
+            com.temog.notminelegacy.buildingbridges.events.NaturalistBearSoapCompatHandler.register();
             NaturalistEcosystemBehaviorEvents.register();
             NaturalistBearCubDeathEvents.register();
             NaturalistBearHurtEvents.register();
@@ -393,6 +407,7 @@ public class BuildingBridges {
         // here (not internally) so LsoIntegration is only ever classloaded when LSO is present.
         if (ModList.get().isLoaded("legendarysurvivaloverhaul")) {
             LsoIntegration.registerModifiers(modEventBus);
+            com.temog.notminelegacy.buildingbridges.compat.lso.audit.LsoSereneSeasonsAudit.register();
             LOGGER.debug("[BuildingBridges] LSO temperature modifier DeferredRegister subscribed");
         }
 
@@ -421,6 +436,20 @@ public class BuildingBridges {
             LOGGER.info("[buildingbridges] {} bridge active", "wildfire-trial-rewards");
             NekomasWildfireDropLoot.register();
             LOGGER.info("[buildingbridges] {} bridge active", "wildfire-breeze-drops");
+        }
+
+        // Deep Aether x Overdue Overhauls — one Reach enchantment across tools and Aether gloves.
+        // Both sides plus everything each depends on (Not Mine Legacy; Aether, AeroBlender; Curios)
+        // must be loaded: ReachMergeBridge and ReachMergeHandler import Aether and Curios directly.
+        // BuildingBridgesMixinPlugin gates the loot-swap mixin on the same list, so this block and
+        // that mixin can never disagree about whether the feature is on.
+        if (ReachMergeGate.isOpen()) {
+            ReachMergeBridge.register(modEventBus);
+            LOGGER.info("[buildingbridges] {} bridge active", "reach-merge");
+        } else if (ModList.get().isLoaded(ReachMergeGate.OO_MODID)
+                && ModList.get().isLoaded(ReachMergeGate.DEEP_AETHER_MODID)) {
+            LOGGER.debug("[BuildingBridges] Reach merge bridge skipped — required mods missing: {}",
+                    ReachMergeGate.missing());
         }
 
         LOGGER.info("[BuildingBridges] Initialized — cross-mod bridge features active");
@@ -586,9 +615,27 @@ public class BuildingBridges {
 
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
+            if (ModList.get().isLoaded("alexsmobs")) {
+                com.temog.notminelegacy.buildingbridges.client.CrocodileDeathRollCameraEvents.register();
+                LOGGER.debug("[BuildingBridges] Alex's Mobs crocodile death-roll camera handler registered");
+            }
             if (ModList.get().isLoaded("quark")) {
                 QuarkPickarangInputHandler.register();
                 LOGGER.debug("[BuildingBridges] Quark Pickarang charge LMB-cancel handler registered");
+            }
+            // Naturalist bundles midnightlib as a JarInJar dep; midnightlib's own OptionsScreen
+            // mixin crashes in this mappings environment — see MidnightLibOptionsFix's javadoc.
+            // Checked on either mod's presence, not just midnightlib's, since it's midnightlib's
+            // classes specifically that the fix needs and Naturalist is what actually brings it in.
+            // Skipped when shuturmod is present — it carries the exact same fix and applies it
+            // unconditionally, so only one of the two needs to actually run it. Not gated the other
+            // way around (shuturmod requiring BB) on purpose: shuturmod stays a standalone fix for
+            // any pack that has Naturalist/midnightlib without BB installed at all.
+            if ((ModList.get().isLoaded("midnightlib") || ModList.get().isLoaded("naturalist"))
+                    && !ModList.get().isLoaded("shuturmod")) {
+                com.temog.notminelegacy.buildingbridges.compat.midnightlib.MidnightLibOptionsFix.apply();
+            } else if (ModList.get().isLoaded("shuturmod")) {
+                LOGGER.debug("[BuildingBridges] MidnightLib OptionsScreen fix skipped — shuturmod is present and already applies it");
             }
         }
 

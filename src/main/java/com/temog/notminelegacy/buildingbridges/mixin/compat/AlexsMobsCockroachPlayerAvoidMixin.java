@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(targets = "com.github.alexthe666.alexsmobs.entity.EntityCockroach$1")
 public abstract class AlexsMobsCockroachPlayerAvoidMixin {
 
-    @Inject(method = "m_8036_", at = @At("RETURN"), cancellable = true, remap = false)
+    @Inject(method = "canUse", at = @At("RETURN"), cancellable = true)
     private void buildingbridges$ignoreCrouchingPlayers(CallbackInfoReturnable<Boolean> cir) {
         if (!cir.getReturnValueZ()) {
             return;

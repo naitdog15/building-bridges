@@ -88,19 +88,22 @@ public abstract class AMCrocodileGripStateMixin extends TamableAnimal {
     // Priority 3 is the one free goalSelector slot in AM's own listing (0 Sit, 1 Mate/LayEgg,
     // 2 BreathAir/FindWater/LeaveWater, 4 CrocodileAIMelee, 5 CrocodileAIRandomSwimming,
     // 6 RandomLookAround, 7 LookAtPlayer) — high enough precedence to preempt the melee goal (4).
-    // NOTE (refmap/SRG fix): every @Inject below targets a genuine vanilla-declared override
-    // (registerGoals, tick, hurt, positionRider) — AM's own compiled EntityCrocodile override
-    // ships under that method's real SRG name even in the "deobfuscated" dev jar (confirmed via
-    // javap against run/mods_raw/alexsmobs-*.jar), so the literal readable name does not exist in
-    // the compiled class and fails to bind at runtime with remap=false. See
-    // NaturalistAlligatorNestTargetVetoMixin's javadoc for the general background.
-    @Inject(method = "m_8099_", at = @At("TAIL"), remap = false)
+    // Correction (caught by an actual runClient boot, not by compileJava): the four vanilla
+    // overrides below (registerGoals, tick, hurt, positionRider) are declared directly on
+    // EntityCrocodile.class with their normal readable names in the fg.deobf'd dev jar actually
+    // loaded at runtime (confirmed via javap against the mapped_official jar under
+    // .gradle/caches/forge_gradle/deobf_dependencies, not the raw run/mods_raw jar) — the earlier
+    // remap=false + raw SRG id (e.g. m_8099_) was checked against the wrong jar and crashed Mixin's
+    // config load with "could not find any targets matching 'm_8099_'". Whether this needs the
+    // dispatch-onto-vanilla-ancestor pattern instead (see NaturalistAlligatorCombatMixin) for
+    // production correctness against AlexsMobs' real SRG-obfuscated release jar is still open.
+    @Inject(method = "registerGoals", at = @At("TAIL"))
     private void bb$addFleeGoal(CallbackInfo ci) {
         bb$fleeGoal = new CrocodilianFleeGoal((EntityCrocodile) (Object) this);
         this.goalSelector.addGoal(3, bb$fleeGoal);
     }
 
-    @Inject(method = "m_8119_", at = @At("TAIL"), remap = false)
+    @Inject(method = "tick", at = @At("TAIL"))
     private void bb$gripStateTick(CallbackInfo ci) {
         EntityCrocodile self = (EntityCrocodile) (Object) this;
         if (self.level().isClientSide()) return;
@@ -157,7 +160,7 @@ public abstract class AMCrocodileGripStateMixin extends TamableAnimal {
         }
     }
 
-    @Inject(method = "m_6469_", at = @At("HEAD"), remap = false)
+    @Inject(method = "hurt", at = @At("HEAD"))
     private void bb$cancelFleeOnHit(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         if (bb$fleeGoal == null || !bb$fleeGoal.isActive()) return;
         Entity attacker = source.getEntity();
@@ -177,10 +180,9 @@ public abstract class AMCrocodileGripStateMixin extends TamableAnimal {
     // anywhere in the body" one — the earlier blanket version rejected the seat near ordinary
     // underwater terrain constantly, breaking the death roll's own dive into open water.
     @Inject(
-        method = "m_19956_(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity$MoveFunction;)V",
+        method = "positionRider(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity$MoveFunction;)V",
         at = @At("HEAD"),
-        cancellable = true,
-        remap = false
+        cancellable = true
     )
     private void bb$safeSeatOrEject(Entity passenger, Entity.MoveFunction moveFunc, CallbackInfo ci) {
         EntityCrocodile self = (EntityCrocodile) (Object) this;

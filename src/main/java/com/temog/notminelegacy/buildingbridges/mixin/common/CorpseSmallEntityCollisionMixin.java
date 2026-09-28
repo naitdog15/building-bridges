@@ -12,9 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * Makes a corpse a non-solid obstacle for entities too small to plausibly be blocked by one — a
  * fly, a baby mob, etc. can't push a body (see {@link CorpseEntity#push(Entity)}), and per direct
  * user request they shouldn't be physically stopped by one either. {@code whatremains} is a
- * first-party module bundled in this same jar (not an optional external mod — see CLAUDE.md's
- * modId table), so {@link CorpseEntity} is imported directly with no runtime gate, same precedent
- * as every other BuildingBridges class already touching it.
+ * an optional sibling module, so this mixin is disabled by BuildingBridgesMixinPlugin whenever
+ * What Remains is absent.
  *
  * <p>Targets {@code Entity#canCollideWith(Entity)} — the actual per-pair gate vanilla's real-time
  * movement collision consults ({@code EntityGetter#getEntityCollisions} calls

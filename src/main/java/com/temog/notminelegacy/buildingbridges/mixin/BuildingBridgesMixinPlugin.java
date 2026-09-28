@@ -36,12 +36,21 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
     /** Mirrors remnantstars' own modid as a private literal — mixin plugins run before mod classes
      *  are safely loadable, so nothing here may touch that class. */
     private static final String REMNANTSTARS_MODID   = "remnantstars";
+    private static final String WHATREMAINS_MODID    = "whatremains";
     /** Mirrors LsoBridge.LSO_MODID as a private literal — mixin plugins run before mod classes
      *  are safely loadable, so nothing here may touch that class. */
     private static final String LSO_MODID            = "legendarysurvivaloverhaul";
     private static final String SERENESEASONS_MODID  = "sereneseasons";
     private static final String OCULUS_MODID         = "oculus";
     private static final String IRIS_MODID           = "iris";
+    /** The Deep Aether x Overdue Overhauls Reach merge bridge needs all of these (plus AETHER_MODID
+     *  above). Mirrors ReachMergeGate's list as private literals — a mixin plugin runs before mod
+     *  classes are safely loadable, so nothing here may touch that class. Change one, change both. */
+    private static final String OVERDUEOVERHAULS_MODID = "overdueoverhauls";
+    private static final String NOTMINELEGACY_MODID    = "notminelegacy";
+    private static final String DEEP_AETHER_MODID      = "deep_aether";
+    private static final String AEROBLENDER_MODID      = "aeroblender";
+    private static final String CURIOS_MODID           = "curios";
     /** The one LSO build the LSO mixins below are ABI-matched against. LSO declares its version as
      *  "1.20.1-2.4.6" (its build.gradle prefixes mod_version with the MC version), so the match
      *  accepts the bare number and that prefixed form. Mirrors the pinned versionRange in both
@@ -49,6 +58,8 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
      *  dependency resolution is observable. */
     private static final String LSO_SUPPORTED_VERSION = "2.4.6";
 
+    private static final String CORPSE_SMALL_ENTITY_COLLISION_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.common.CorpseSmallEntityCollisionMixin";
     private static final String SHIBA_ARMOR_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.common.ShibaArmorMixin";
     private static final String SHIBA_RENDERER_MIXIN =
@@ -61,6 +72,23 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
             "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsCockroachPlayerAvoidMixin";
     private static final String ALEXSMOBS_COCKROACH_RENDERER_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.client.AlexsMobsCockroachRendererMixin";
+    // cockroach-behaviours-2026-09-27 (plan §3.5): all six new mixins are gated on alexsmobs alone,
+    // including the vanilla-target ones (CockroachBedSleepEjectMixin/CockroachBedRemovalMixin
+    // target LivingEntity/BlockBehaviour, CatCockroachHuntMixin targets Cat,
+    // CockroachWallClimbRenderMixin targets LivingEntityRenderer) — every one of them exists only
+    // to serve BB's own cockroach behaviours, so with Alex's Mobs absent none of them may load.
+    private static final String ALEXSMOBS_COCKROACH_MOVEMENT_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsCockroachMovementStateMixin";
+    private static final String COCKROACH_BED_SLEEP_EJECT_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.common.CockroachBedSleepEjectMixin";
+    private static final String COCKROACH_BED_REMOVAL_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.common.CockroachBedRemovalMixin";
+    private static final String CAT_COCKROACH_HUNT_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.common.CatCockroachHuntMixin";
+    private static final String COCKROACH_FLIGHT_MODEL_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.CockroachFlightModelMixin";
+    private static final String COCKROACH_WALL_CLIMB_RENDER_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.CockroachWallClimbRenderMixin";
     private static final String ALEXSMOBS_ANIMAL_EGG_ITEM_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsAnimalEggItemMixin";
     private static final String SPIDER_COCKROACH_PREDATION_MIXIN =
@@ -122,6 +150,8 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
             "com.temog.notminelegacy.buildingbridges.mixin.client.NaturalistVultureAnimationResourceMixin";
     private static final String NATURALIST_VULTURE_BEAK_GUARD_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistVultureBeakGuardMixin";
+    private static final String NATURALIST_VULTURE_DEATH_DROP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistVultureDeathDropMixin";
     private static final String AM_CROCODILE_PREY_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsCrocodilePreyMixin";
     private static final String AM_TIGER_PREY_MIXIN =
@@ -274,6 +304,8 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
             "com.temog.notminelegacy.buildingbridges.mixin.compat.QuarkHollowLogStorageMixin";
     private static final String QUARK_FALLEN_HOLLOW_LOG_SWAP_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.compat.QuarkFallenHollowLogSwapMixin";
+    private static final String DEEP_AETHER_REACH_LOOT_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.DeepAetherReachLootMixin";
     private static final String LSO_SERENE_SEASONS_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoSereneSeasonsMixin";
     private static final String LSO_BLOCK_MODIFIER_MIXIN =
@@ -306,6 +338,9 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (CORPSE_SMALL_ENTITY_COLLISION_MIXIN.equals(mixinClassName)) {
+            return EarlyModCheck.isModLoadedEarlySafe(WHATREMAINS_MODID);
+        }
         // Patches the >1-simultaneous-effect fallback to vanilla's blended swirl. Must not touch
         // LivingEntity#tickEffects at all when Particle Effects isn't installed — with the mod
         // absent there is nothing to swap to and vanilla's single blended particle is correct.
@@ -322,7 +357,13 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
                 || ALEXSMOBS_ANIMAL_EGG_ITEM_MIXIN.equals(mixinClassName)
                 || SPIDER_COCKROACH_PREDATION_MIXIN.equals(mixinClassName)
                 || COCKROACH_OOTHECA_ITEM_ENTITY_MIXIN.equals(mixinClassName)
-                || AM_ELDER_GUARDIAN_GIANT_SQUID_MIXIN.equals(mixinClassName)) {
+                || AM_ELDER_GUARDIAN_GIANT_SQUID_MIXIN.equals(mixinClassName)
+                || ALEXSMOBS_COCKROACH_MOVEMENT_STATE_MIXIN.equals(mixinClassName)
+                || COCKROACH_BED_SLEEP_EJECT_MIXIN.equals(mixinClassName)
+                || COCKROACH_BED_REMOVAL_MIXIN.equals(mixinClassName)
+                || CAT_COCKROACH_HUNT_MIXIN.equals(mixinClassName)
+                || COCKROACH_FLIGHT_MODEL_MIXIN.equals(mixinClassName)
+                || COCKROACH_WALL_CLIMB_RENDER_MIXIN.equals(mixinClassName)) {
             return EarlyModCheck.isModLoadedEarlySafe(ALEXSMOBS_MODID);
         }
         if (TWILIGHTFOREST_FIREFLY_RENDERER_MIXIN.equals(mixinClassName)
@@ -355,6 +396,7 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
                 || NATURALIST_VULTURE_ANIMATION_MIXIN.equals(mixinClassName)
                 || NATURALIST_VULTURE_ANIMATION_RESOURCE_MIXIN.equals(mixinClassName)
                 || NATURALIST_VULTURE_BEAK_GUARD_MIXIN.equals(mixinClassName)
+                || NATURALIST_VULTURE_DEATH_DROP_MIXIN.equals(mixinClassName)
                 || NATURALIST_ALLIGATOR_BRIDGE_MIXIN.equals(mixinClassName)
                 || NATURALIST_ALLIGATOR_EGG_IMPRINT_MIXIN.equals(mixinClassName)
                 || NATURALIST_ALLIGATOR_TAME_INTERACT_MIXIN.equals(mixinClassName)
@@ -369,6 +411,14 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
                 || ALLIGATOR_LIVING_ENTITY_MIXIN.equals(mixinClassName)
                 || ALLIGATOR_GRAB_RIDER_MIXIN.equals(mixinClassName)
                 || NATURALIST_FOREST_DASHER_POTION_MIXIN.equals(mixinClassName)) {
+            return EarlyModCheck.isModLoadedEarlySafe(NATURALIST_MODID);
+        }
+        // Safety net for Naturalist mixins added after the explicit audited list above. Their
+        // class names deliberately carry the integration owner, so absence can never regress into
+        // a ClassMetadataNotFoundException merely because a new constant was missed here.
+        if (mixinClassName.startsWith("com.temog.notminelegacy.buildingbridges.mixin.compat.Naturalist")
+                || mixinClassName.startsWith("com.temog.notminelegacy.buildingbridges.mixin.common.Naturalist")
+                || mixinClassName.startsWith("com.temog.notminelegacy.buildingbridges.mixin.client.Naturalist")) {
             return EarlyModCheck.isModLoadedEarlySafe(NATURALIST_MODID);
         }
         if (CROCODILIAN_GRIP_STEAL_MIXIN.equals(mixinClassName)) {
@@ -483,6 +533,18 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
                 || AM_FLY_LANDED_FLUTTER_MIXIN.equals(mixinClassName)
                 || AM_FLY_HIT_PANIC_MIXIN.equals(mixinClassName)) {
             return EarlyModCheck.isModLoadedEarlySafe(ALEXSMOBS_MODID);
+        }
+        if (DEEP_AETHER_REACH_LOOT_MIXIN.equals(mixinClassName)) {
+            // Swaps a Deep Aether loot roll for Overdue Overhauls' Reach, so it needs BOTH sides and
+            // everything each side depends on, exactly like ReachMergeGate#isOpen: OO + Not Mine
+            // Legacy, Deep Aether + Aether + AeroBlender, and Curios (Aether's gloves live there).
+            // Applying it on either mod alone would swap a roll for an enchantment that isn't there.
+            return EarlyModCheck.isModLoadedEarlySafe(OVERDUEOVERHAULS_MODID)
+                && EarlyModCheck.isModLoadedEarlySafe(NOTMINELEGACY_MODID)
+                && EarlyModCheck.isModLoadedEarlySafe(DEEP_AETHER_MODID)
+                && EarlyModCheck.isModLoadedEarlySafe(AETHER_MODID)
+                && EarlyModCheck.isModLoadedEarlySafe(AEROBLENDER_MODID)
+                && EarlyModCheck.isModLoadedEarlySafe(CURIOS_MODID);
         }
         // LSO_CONFIG_PATCH_MIXIN, LSO_WORLD_UTIL_MIXIN and LSO_CONFIG_VALIDATOR_MIXIN join
         // LSO_BLOCK_MODIFIER_MIXIN, LSO_SPREAD_POINT_MIXIN, LSO_TEMPERATURE_BLOCK_LISTENER_MIXIN,

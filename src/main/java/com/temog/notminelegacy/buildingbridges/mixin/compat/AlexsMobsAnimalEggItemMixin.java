@@ -33,7 +33,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(targets = "com.github.alexthe666.alexsmobs.item.ItemAnimalEgg")
 public abstract class AlexsMobsAnimalEggItemMixin {
-    @Inject(method = "m_7203_", at = @At("HEAD"), cancellable = true, remap = false)
+    @Inject(method = "use", at = @At("HEAD"), cancellable = true)
     private void buildingbridges$throwCockroachOothecaItemEntity(Level level, Player player, InteractionHand hand,
             CallbackInfoReturnable<InteractionResultHolder<ItemStack>> cir) {
         ItemStack stack = player.getItemInHand(hand);

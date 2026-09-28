@@ -43,10 +43,10 @@ versionRange="[${mod_version},)"
 ordering="NONE"
 side="BOTH"
 
-# Migration deviation (Sol F2): whatremains is a hard compile+runtime dependency of this module
+# Optional corpse/vulture bridge; every What Remains reference is runtime-gated.
 [[dependencies.buildingbridges]]
 modId="whatremains"
-mandatory=true
+mandatory=false
 versionRange="[${mod_version},)"
 ordering="AFTER"
 side="BOTH"
@@ -223,6 +223,31 @@ side="BOTH"
 
 [[dependencies.buildingbridges]]
 modId="aetherii"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+# Deep Aether x Overdue Overhauls Reach merge (compat/deepaether + mixin/compat/DeepAetherReachLootMixin).
+# Loads only when overdueoverhauls, notminelegacy, deep_aether, aether, aeroblender and curios are ALL
+# present (ReachMergeGate#isOpen); the ids not already declared elsewhere in this file are declared
+# here so a missing one is a clean skip, never an ordering surprise.
+[[dependencies.buildingbridges]]
+modId="deep_aether"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="curios"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="aeroblender"
 mandatory=false
 versionRange="[0,)"
 ordering="AFTER"

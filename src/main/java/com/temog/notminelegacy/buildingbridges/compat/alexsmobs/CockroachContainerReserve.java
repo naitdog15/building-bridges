@@ -237,10 +237,16 @@ public final class CockroachContainerReserve {
                     updateClients = true;
                 }
             } else {
-                Vec3 releasePos = release(level, pos, entry, false, i);
-                if (releasePos != null && level.random.nextDouble() < CockroachConfig.containerOothecaChance()) {
-                    CockroachOothecaHelper.spawnDroppedOotheca(level, releasePos);
+                // Fix 1f: queue instead of dropping a loose item at the release position — roll
+                // BEFORE release() and stamp the flag onto `entry` (the same entity tag release()
+                // reads), the same QUEUE_OOTHECA_AFTER_RELEASE_KEY hook release() already checks and
+                // acts on (nothing ever set it true before now). release() then calls
+                // buildingbridges$queueOothecaAfterContainerRelease on the freshly-released roach,
+                // which walks it to a validated site instead of an ootheca ItemEntity ever spawning.
+                if (level.random.nextDouble() < CockroachConfig.containerOothecaChance()) {
+                    entry.putBoolean(QUEUE_OOTHECA_AFTER_RELEASE_KEY, true);
                 }
+                release(level, pos, entry, false, i);
                 reserve.remove(i);
                 updateClients = true;
             }
@@ -347,6 +353,10 @@ public final class CockroachContainerReserve {
             cockroach.setDeltaMovement(dx * 0.35D, 0.0D, dz * 0.35D);
         }
         level.addFreshEntity(cockroach);
+        // Released next to the container it just left — without this, the fresh entity re-passes
+        // buildingbridges$canEnterContainerCamp on its very next tick (it round-trips through NBT,
+        // so any per-entity cooldown would not survive this anyway).
+        CockroachGapNavigation.markContainerExited(level, pos);
         playContainerEffects(level, pos);
         return spawnPos;
     }

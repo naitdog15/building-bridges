@@ -79,7 +79,7 @@ public abstract class AMFlyLandedStateMixin extends Animal implements IAMFlyLand
     // method = "m_8097_" (defineSynchedData's real SRG name) — AM's own compiled EntityFly
     // override ships under this SRG name even in the "deobfuscated" dev jar (confirmed via
     // javap against run/mods_raw/alexsmobs-*.jar), so the literal readable name fails to bind.
-    @Inject(method = "m_8097_", at = @At("TAIL"), remap = false)
+    @Inject(method = "defineSynchedData", at = @At("TAIL"))
     private void buildingbridges$defineData(CallbackInfo ci) {
         this.entityData.define(buildingbridges$LANDED, false);
     }
@@ -129,7 +129,7 @@ public abstract class AMFlyLandedStateMixin extends Animal implements IAMFlyLand
         return source;
     }
 
-    @Inject(method = "m_7515_", at = @At("HEAD"), cancellable = true, remap = false)
+    @Inject(method = "getAmbientSound", at = @At("HEAD"), cancellable = true)
     private void buildingbridges$suckingSoundWhileLanded(CallbackInfoReturnable<SoundEvent> cir) {
         if (this.buildingbridges$isLandedOnCorpse()) {
             cir.setReturnValue(VariantSoundRegistry.FLY_SUCKING.get());

@@ -202,7 +202,7 @@ public abstract class QuarkHollowLogStorageMixin extends Block implements Entity
      * constants, not a cross-mod lookup, so caching it doesn't run against the no-caching rule, and
      * it matters here because {@code getShape} is one of the hottest paths in the game.
      */
-    @Inject(method = "m_5940_", at = @At("RETURN"), cancellable = true, remap = false)
+    @Inject(method = "getShape", at = @At("RETURN"), cancellable = true)
     private void buildingbridges$sealFilledVerticalBore(BlockState state, BlockGetter level, BlockPos pos,
                                                           CollisionContext context,
                                                           CallbackInfoReturnable<VoxelShape> cir) {

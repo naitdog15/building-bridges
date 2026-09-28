@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ViewportEvent;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -31,15 +32,15 @@ import net.minecraftforge.fml.common.Mod;
  * direction as the rest of their body — if it reads backwards in-game, flip this sign alongside the
  * model's (see that class's own note).
  *
- * <p>Registered unconditionally (no {@code alexsmobs}-presence gate): unlike a mixin, a plain event
- * subscriber referencing a compile-time-only-optional mod class is safe to always register — the
- * {@code instanceof EntityCrocodile} check below simply never matches when the mod isn't loaded,
- * since no instances of that type can exist.
+ * <p>Registered manually from BuildingBridges' client setup only when Alex's Mobs is present, so this class's direct EntityCrocodile reference is never resolved on an Alex's-Mobs-free client.
  */
-@Mod.EventBusSubscriber(modid = BuildingBridges.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class CrocodileDeathRollCameraEvents {
 
     private CrocodileDeathRollCameraEvents() {}
+
+    public static void register() {
+        MinecraftForge.EVENT_BUS.register(CrocodileDeathRollCameraEvents.class);
+    }
 
     @SubscribeEvent
     public static void onCameraSetup(ViewportEvent.ComputeCameraAngles event) {

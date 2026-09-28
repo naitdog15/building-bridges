@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.StairBlock;
@@ -292,6 +293,43 @@ public class CockroachGapNavigation extends GroundPathNavigation {
         return List.of(pos.immutable());
     }
 
+    /** How long a container stays "just vacated" after a cockroach exits/is released from it — see
+     *  {@link #markContainerExited} / {@link #isContainerReentryOnCooldown}. Without this, a
+     *  released cockroach is placed touching-adjacent to the container it just left and passes the
+     *  entry check on its very next tick, producing an instant re-enter/eject loop (and, since the
+     *  entry/exit sound+particles are unthrottled, a burst of block-break effects with it). */
+    public static final int CONTAINER_REENTRY_COOLDOWN_TICKS = 60;
+    private static final int CONTAINER_EXIT_TIME_CACHE_LIMIT = 512;
+    private static final Map<String, Long> CONTAINER_EXIT_TIMES = new HashMap<>();
+
+    /** Stamps {@code pos} and, for a double chest, its linked half as just-vacated at the current
+     *  game time. Called from every place a cockroach leaves a container camp: the live mixin exit,
+     *  the NBT reserve release, and the container-break respawn — the latter two discard/recreate
+     *  the entity, so this cooldown has to live outside it to survive them. */
+    public static void markContainerExited(Level level, BlockPos pos) {
+        if (level.isClientSide || pos == null) {
+            return;
+        }
+        long gameTime = level.getGameTime();
+        for (BlockPos containerPos : getCockroachStorageContainerPositions(level, pos)) {
+            CONTAINER_EXIT_TIMES.put(containerExitKey(level, containerPos), gameTime);
+        }
+        if (CONTAINER_EXIT_TIMES.size() > CONTAINER_EXIT_TIME_CACHE_LIMIT) {
+            CONTAINER_EXIT_TIMES.entrySet().removeIf(entry -> entry.getValue() + 200L < gameTime);
+        }
+    }
+
+    /** True while {@code pos} is still within {@link #CONTAINER_REENTRY_COOLDOWN_TICKS} of its last
+     *  {@link #markContainerExited} call. */
+    public static boolean isContainerReentryOnCooldown(Level level, BlockPos pos) {
+        Long lastExit = CONTAINER_EXIT_TIMES.get(containerExitKey(level, pos));
+        return lastExit != null && level.getGameTime() - lastExit < CONTAINER_REENTRY_COOLDOWN_TICKS;
+    }
+
+    private static String containerExitKey(Level level, BlockPos pos) {
+        return level.dimension().location() + ":" + pos.asLong();
+    }
+
     private static boolean isCoralBlock(BlockState state, String path) {
         return state.is(BlockTags.CORAL_BLOCKS)
                 || path.endsWith("_coral_block")
@@ -332,14 +370,19 @@ public class CockroachGapNavigation extends GroundPathNavigation {
                 && level.getBlockState(pos.relative(getEntryFace(pos, from))).isAir();
     }
 
+    /** A9/A2 amendment: threats only. This used to also fire on raw block/sky light > 7, but once
+     *  {@code Integer.MIN_VALUE} memo-stamp overflow is fixed elsewhere (A2) every roach standing
+     *  under open sky would satisfy that raw-light clause and this method would veto
+     *  {@code CockroachDarknessGuiderGoal} in favour of sprinting to a container on every single
+     *  roll. Light-driven shelter-seeking is owned by {@code seekShelterFromLight} and the guider;
+     *  this predicate is reserved for genuine emergencies — a target, aggression, fire, a live
+     *  recent attacker within 16 blocks, or a bug pheromone threat. */
     public static boolean isEmergencyContainerShelter(Mob mob) {
         return mob.getTarget() != null
                 || mob.isAggressive()
                 || mob.isOnFire()
                 || (mob.getLastHurtByMob() != null && mob.getLastHurtByMob().isAlive()
                         && mob.distanceToSqr(mob.getLastHurtByMob()) <= 256.0D)
-                || mob.level().getBrightness(net.minecraft.world.level.LightLayer.BLOCK, mob.blockPosition()) > 7
-                || mob.level().getBrightness(net.minecraft.world.level.LightLayer.SKY, mob.blockPosition()) > 7
                 || CockroachPheromoneHelper.hasBugPheromoneSourceNearby(mob, 8.0D);
     }
 
@@ -477,6 +520,13 @@ public class CockroachGapNavigation extends GroundPathNavigation {
         ResourceLocation blockId = ForgeRegistries.BLOCKS.getKey(block);
         String namespace = blockId == null ? "" : blockId.getNamespace();
         String path = blockId == null ? "" : blockId.getPath();
+        // Fix 2a: a door's collision shape is a thin panel at one edge of the block, not a real
+        // gap — the 0.3-0.7 centre-column test below reads that as "room to squeeze through" even
+        // though a closed door has no through-passage at all, and an open door is already normal
+        // walkable terrain (openPath, above) with no need for the 0.25x gap-steering slowdown
+        // either. Every door state — any half, any facing, open or closed — is excluded from both
+        // squeeze mechanics; door crossing is CockroachDarknessGuiderGoal's job, not this class's.
+        boolean isDoor = block instanceof DoorBlock || state.is(BlockTags.DOORS);
         boolean storageContainer = block instanceof ChestBlock
                 || block instanceof BarrelBlock
                 || path.endsWith("_chest")
@@ -485,8 +535,8 @@ public class CockroachGapNavigation extends GroundPathNavigation {
         boolean hollowLog = isHollowLogState(state, path);
         VoxelShape blockShape = state.getCollisionShape(level, pos);
         boolean shapeEmpty = blockShape.isEmpty();
-        boolean hasGap = shapeEmpty || hasCockroachGap(blockShape);
-        boolean step = !shapeEmpty && ((blockShape.max(Direction.Axis.Y) > 0.0D && blockShape.max(Direction.Axis.Y) <= 0.6D)
+        boolean hasGap = !isDoor && (shapeEmpty || hasCockroachGap(blockShape));
+        boolean step = !isDoor && !shapeEmpty && ((blockShape.max(Direction.Axis.Y) > 0.0D && blockShape.max(Direction.Axis.Y) <= 0.6D)
                 || block instanceof StairBlock);
         boolean burrow = !openPath && (state.is(BlockTags.LEAVES)
                 || block instanceof LeavesBlock

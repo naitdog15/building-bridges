@@ -54,13 +54,13 @@ public abstract class ShibaArmorMixin implements ShibaWolfArmorData {
     // javap against run/mods_raw/Quark-*.jar), so the literal readable name fails to bind at
     // runtime. See NaturalistAlligatorNestTargetVetoMixin's javadoc for the general background.
 
-    @Inject(method = "m_8097_", at = @At("TAIL"), remap = false)
+    @Inject(method = "defineSynchedData", at = @At("TAIL"))
     private void buildingbridges$defineCrackData(CallbackInfo ci) {
         buildingbridges$getData().define(buildingbridges$WOLF_ARMOR_CRACK, 0);
     }
 
     /** Restore the synced crack level after the entity loads its saved data. */
-    @Inject(method = "m_7380_", at = @At("TAIL"), remap = false)
+    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void buildingbridges$syncCrackOnLoad(CompoundTag tag, CallbackInfo ci) {
         Shiba self = (Shiba) (Object) this;
         if (self.level().isClientSide()) return;
@@ -84,7 +84,7 @@ public abstract class ShibaArmorMixin implements ShibaWolfArmorData {
 
     // ── Client-side hand-swing (mobInteract HEAD) ────────────────────────
 
-    @Inject(method = "m_6071_", at = @At("HEAD"), cancellable = true, remap = false)
+    @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
     private void temog$armorInteract(Player player, InteractionHand hand,
                                      CallbackInfoReturnable<InteractionResult> cir) {
         if (!ShibaArmorConfig.SHIBA_ARMOR_ENABLED.get()) return;

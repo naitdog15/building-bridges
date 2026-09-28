@@ -15,12 +15,15 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CocoaBlock;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.SugarCaneBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
@@ -43,6 +46,9 @@ public final class CockroachOothecaHelper {
     private static final String HATCH_POS_Z_KEY = "BuildingBridgesContainerOothecaZ";
     private static final String HATCH_LAST_TICK_KEY = "BuildingBridgesContainerOothecaLastTick";
     private static final int CONTAINER_COUNT_CACHE_TICKS = 10;
+    /** Minimum {@link #shelterScore} a candidate needs to count as sheltered for laying/stacking
+     *  an ootheca — see {@link #canLayOothecaAt}. */
+    private static final int OOTHECA_MIN_SHELTER_SCORE = 2;
     private static final Map<ResourceKey<Level>, Set<BlockPos>> ACTIVE_CONTAINER_OOTHECAS = new HashMap<>();
     private static final int CONTAINER_OOTHECA_BATCH_TICKS = 5;
     private static final int CONTAINER_OOTHECA_SWARM_BATCH_TICKS = 20;
@@ -78,19 +84,6 @@ public final class CockroachOothecaHelper {
         return item == null ? ItemStack.EMPTY : new ItemStack(item, count);
     }
 
-    public static boolean spawnDroppedOotheca(ServerLevel level, Vec3 pos) {
-        ItemStack stack = createAlexsMobsOothecaStack(1);
-        if (stack.isEmpty()) {
-            return false;
-        }
-        ItemEntity itemEntity = new ItemEntity(level, pos.x, pos.y + 0.1D, pos.z, stack);
-        itemEntity.setDeltaMovement(
-                (level.random.nextDouble() - 0.5D) * 0.08D,
-                0.05D,
-                (level.random.nextDouble() - 0.5D) * 0.08D);
-        return level.addFreshEntity(itemEntity);
-    }
-
     public static boolean tryPlantDroppedOotheca(ServerLevel level, Entity itemEntity) {
         BlockPos pos = itemEntity.blockPosition();
         BlockState existing = level.getBlockState(pos);
@@ -120,14 +113,17 @@ public final class CockroachOothecaHelper {
         BlockState state = level.getBlockState(pos);
         return state.is(BuildingBridgesBlocks.COCKROACH_OOTHECA.get())
                 && state.getValue(CockroachOothecaBlock.EGGS) < 3
-                && hasValidEnvironment(level, pos);
+                && canLayOothecaAt(level, pos);
     }
 
+    /** A4: routes through {@link #canStackWorldOotheca} (which itself routes through {@link
+     *  #canLayOothecaAt}) instead of only checking EGGS &lt; 3 — no stacking onto an existing
+     *  world ootheca without the full environment/food/shelter/water check passing too. */
     private static boolean tryStackWorldOotheca(ServerLevel level, BlockPos pos, BlockState existing, Entity itemEntity) {
-        int eggs = existing.getValue(CockroachOothecaBlock.EGGS);
-        if (eggs >= 3) {
+        if (!canStackWorldOotheca(level, pos)) {
             return false;
         }
+        int eggs = existing.getValue(CockroachOothecaBlock.EGGS);
         level.setBlock(pos, existing.setValue(CockroachOothecaBlock.EGGS, eggs + 1), 3);
         return shrinkOothecaItem(itemEntity);
     }
@@ -164,12 +160,14 @@ public final class CockroachOothecaHelper {
     }
 
     public static boolean isValidWorldOothecaSite(Level level, BlockPos pos) {
-        if (level.getBlockState(pos).isAir()) {
-            return hasValidEnvironment(level, pos);
-        }
-        return false;
+        return level.getBlockState(pos).isAir() && canLayOothecaAt(level, pos);
     }
 
+    /** Environment-only rules for a single ootheca block position: light/sky, dryness, empty
+     *  collision above and a sturdy floor below, and (last — see the class-level cost-order note)
+     *  water within {@code OOTHECA_WATER_RADIUS}. Used standalone by block hatching ({@code
+     *  CockroachOothecaBlock#buildingbridges$advanceHatch}), which is independent of EGGS/food/
+     *  shelter — see {@link #canLayOothecaAt} for the full laying/stacking predicate. */
     public static boolean hasValidEnvironment(Level level, BlockPos pos) {
         if (lightAt(level, pos) > CockroachConfig.OOTHECA_MAX_LIGHT.get() || level.canSeeSky(pos)) {
             return false;
@@ -177,14 +175,64 @@ public final class CockroachOothecaHelper {
         if (!level.getFluidState(pos).isEmpty() || !level.getFluidState(pos.above()).isEmpty()) {
             return false;
         }
-        if (!hasWaterNear(level, pos)) {
-            return false;
-        }
 
         BlockState above = level.getBlockState(pos.above());
         BlockState below = level.getBlockState(pos.below());
-        return above.getCollisionShape(level, pos.above()).isEmpty()
-                && below.isFaceSturdy(level, pos.below(), Direction.UP);
+        if (!above.getCollisionShape(level, pos.above()).isEmpty()
+                || !below.isFaceSturdy(level, pos.below(), Direction.UP)) {
+            return false;
+        }
+        // Expensive radius^3 water scan LAST — every cheaper gate above must pass first.
+        return hasWaterNear(level, pos);
+    }
+
+    /** A4/1a/1b: the ONE canonical predicate for whether an ootheca can be laid (fresh block) or
+     *  stacked (existing block, EGGS &lt; 3) at {@code pos} — the roach AI's site search ({@code
+     *  AlexsMobsCockroachGapMixin#buildingbridges$isSafeOothecaSite}) and every world-item planting
+     *  path ({@link #isValidWorldOothecaSite}, {@link #canStackWorldOotheca}) route through this
+     *  same check, so a site the roach picks is always a site an ootheca can actually land on.
+     *  Cost order (cheapest first, matching {@link #hasValidEnvironment}'s own order): light /
+     *  canSeeSky / fluid dryness / geometry, then nearby food, then shelter score, then the
+     *  expensive radius^3 water scan LAST. */
+    public static boolean canLayOothecaAt(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        boolean stackable = state.is(BuildingBridgesBlocks.COCKROACH_OOTHECA.get())
+                && state.getValue(CockroachOothecaBlock.EGGS) < 3;
+        if (!stackable && !state.isAir()) {
+            return false;
+        }
+        if (lightAt(level, pos) > CockroachConfig.OOTHECA_MAX_LIGHT.get() || level.canSeeSky(pos)) {
+            return false;
+        }
+        if (!level.getFluidState(pos).isEmpty() || !level.getFluidState(pos.above()).isEmpty()) {
+            return false;
+        }
+        BlockState above = level.getBlockState(pos.above());
+        BlockState below = level.getBlockState(pos.below());
+        if (!above.getCollisionShape(level, pos.above()).isEmpty()
+                || !below.isFaceSturdy(level, pos.below(), Direction.UP)) {
+            return false;
+        }
+        if (!hasNearbyFood(level, pos) || shelterScore(level, pos) < OOTHECA_MIN_SHELTER_SCORE) {
+            return false;
+        }
+        return hasWaterNear(level, pos);
+    }
+
+    /** 1b: places (flag 3) or stacks (EGGS+1 only, HATCH untouched) an ootheca directly as a
+     *  world block — never as a loose {@code ItemEntity}. Used by the roach-side drop gate
+     *  ({@code AlexsMobsCockroachGapMixin}'s {@code spawnAtLocation} wrap) so the only way an egg
+     *  leaves a roach is already a placed/stacked block on a canonical site. */
+    public static boolean tryLayOothecaAt(ServerLevel level, BlockPos pos) {
+        if (!canLayOothecaAt(level, pos)) {
+            return false;
+        }
+        BlockState state = level.getBlockState(pos);
+        if (state.is(BuildingBridgesBlocks.COCKROACH_OOTHECA.get())) {
+            int eggs = state.getValue(CockroachOothecaBlock.EGGS);
+            return level.setBlock(pos, state.setValue(CockroachOothecaBlock.EGGS, eggs + 1), 3);
+        }
+        return level.setBlock(pos, BuildingBridgesBlocks.COCKROACH_OOTHECA.get().defaultBlockState(), 3);
     }
 
     public static boolean tryPlaceContainerOotheca(Container container, ServerLevel level, BlockPos containerPos) {
@@ -443,6 +491,52 @@ public final class CockroachOothecaHelper {
 
     private static int lightAt(Level level, BlockPos pos) {
         return Math.max(level.getBrightness(LightLayer.BLOCK, pos), level.getBrightness(LightLayer.SKY, pos));
+    }
+
+    /** A4: moved out of {@code AlexsMobsCockroachGapMixin} so {@link #canLayOothecaAt} (and the
+     *  roach's own site-preference scoring, which still calls this directly) share one copy. */
+    public static boolean hasNearbyFood(Level level, BlockPos pos) {
+        for (BlockPos check : BlockPos.betweenClosed(pos.offset(-4, -2, -4), pos.offset(4, 2, 4))) {
+            if (isFoodSource(level, check)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean isFoodSource(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof CropBlock
+                || state.getBlock() instanceof CocoaBlock
+                || state.getBlock() instanceof SugarCaneBlock
+                || state.is(Blocks.SPAWNER)) {
+            return true;
+        }
+
+        Container container = CockroachGapNavigation.getCockroachStorageContainer(level, pos);
+        if (container == null) {
+            return false;
+        }
+
+        for (int slot = 0; slot < container.getContainerSize(); slot++) {
+            if (CockroachContainerFoodHelper.isContainerFood(container.getItem(slot))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** A4: moved out of {@code AlexsMobsCockroachGapMixin} — shared by {@link #canLayOothecaAt}
+     *  and the roach's own dark/site-preference scoring (light-shelter search, site ranking). */
+    public static int shelterScore(Level level, BlockPos pos) {
+        int score = level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty() ? 0 : 2;
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            BlockPos side = pos.relative(direction);
+            if (!level.getBlockState(side).getCollisionShape(level, side).isEmpty()) {
+                score++;
+            }
+        }
+        return score;
     }
 
     private record CountCache(long countedAt, int count) {}

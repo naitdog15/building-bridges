@@ -16,6 +16,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraftforge.event.TagsUpdatedEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
@@ -64,7 +65,6 @@ import java.util.TreeMap;
  * project at all; its two biome tags are consumed by {@link ResourceLocation} and its dimension
  * whitelist is read through LSO's own accessor rather than by reflection or by parsing the toml.
  */
-@Mod.EventBusSubscriber(modid = BuildingBridges.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class LsoSereneSeasonsAudit {
 
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -107,6 +107,10 @@ public final class LsoSereneSeasonsAudit {
     private static boolean auditedThisSession;
 
     private LsoSereneSeasonsAudit() {}
+
+    public static void register() {
+        MinecraftForge.EVENT_BUS.register(LsoSereneSeasonsAudit.class);
+    }
 
     @SubscribeEvent
     public static void onServerStarted(ServerStartedEvent event) {

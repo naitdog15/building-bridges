@@ -40,14 +40,14 @@ public abstract class AMElephantCaravanMixin {
     // is a third-party Goal subclass; its compiled canUse()/canContinueToUse() overrides ship under
     // these SRG names even in the "deobfuscated" dev jar, so the literal names fail to bind.
     // Confirmed via javap against run/mods_raw/alexsmobs-*.jar.
-    @Inject(method = "m_8036_", at = @At("HEAD"), cancellable = true, remap = false)
+    @Inject(method = "canUse", at = @At("HEAD"), cancellable = true)
     private void bb$yieldToDrinkOnUse(CallbackInfoReturnable<Boolean> cir) {
         if (((IElephantBridge) this.elephant).buildingbridges$hasDrinkIntent()) {
             cir.setReturnValue(false);
         }
     }
 
-    @Inject(method = "m_8045_", at = @At("HEAD"), cancellable = true, remap = false)
+    @Inject(method = "canContinueToUse", at = @At("HEAD"), cancellable = true)
     private void bb$yieldToDrinkOnContinue(CallbackInfoReturnable<Boolean> cir) {
         if (((IElephantBridge) this.elephant).buildingbridges$hasDrinkIntent()) {
             cir.setReturnValue(false);

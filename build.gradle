@@ -186,10 +186,32 @@ dependencies {
     // literal file in run/mods_raw. Every one of these is gated at runtime by a ModList check or a
     // mixin-plugin gate, so the module loads with them absent.
     compileOnly fg.deobf(files('run/mods_raw/aether-1.20.1-1.5.2-neoforge.jar'))
+    // Aether's gloves are Curios items: GlovesItem / EquipmentUtil#getGloves expose Curios types
+    // (SlotContext, SlotResult), so javac needs the API to compile the Reach merge bridge.
+    compileOnly fg.deobf(files('run/mods_raw/curios-forge-5.14.1+1.20.1.jar'))
     compileOnly fg.deobf(files('run/mods_raw/vanillabackport-forge-1.20.1-1.1.5.1.jar'))
+    // vanillabackport declares a mandatory dependency on 'platform' (>=1.2.11) in its own
+    // mods.toml. Without it staged too, FML's ModSorter reports a missing-mandatory-dependency
+    // error at boot ("Mod ID: 'platform', Requested by: 'vanillabackport'") — same failure already
+    // fixed in remnant-stars' runClient smoke test 2026-09-11. Staged as a runtime/compat dependency only.
+    compileOnly fg.deobf(files('run/mods_raw/Platform-forge-1.20.1-1.2.11.3.jar'))
     compileOnly fg.deobf(files('run/mods_raw/alexsmobs-1.22.9.jar'))
     compileOnly fg.deobf(files('run/mods_raw/citadel-2.6.3-1.20.1.jar'))
     compileOnly fg.deobf(files('run/mods_raw/naturalist-5.0pre4+forge-1.20.1.jar'))
+    // Naturalist embeds midnightlib-1.4.2-forge.jar (META-INF/jars/) as a JarInJar dependency, and
+    // that exact version's own bundled mixin (eu.midnightdust.core.mixin.MixinOptionsScreen)
+    // crashes OptionsScreen with NoSuchFieldError: f_96543_ in this mappings=official dev
+    // environment (hardcoded SRG ids, no refmap loaded). Tried and reverted two jar-level dev-env
+    // workarounds (staging a newer real midnightlib — same bug persists, just moved; a classless
+    // stub — breaks Naturalist's own construction, since NaturalistConfig directly extends
+    // midnightlib's MidnightConfig). The real fix is a runtime patch, not a jar swap:
+    // MidnightLibOptionsFix (compat/midnightlib), applied from FMLClientSetupEvent, reflectively
+    // sets MidnightLibConfig.config_screen_list to FALSE — decompiled bytecode confirms this makes
+    // midnightlib$init return before the crashing field access, disabling only the "add a config
+    // button to OptionsScreen" feature. This protects any real install of BB, not just this dev
+    // environment, so no jar in run/mods_raw needs patching — Naturalist stays exactly as shipped.
+    // See MidnightLibOptionsFix's javadoc for the full story. Confirmed via runClient boot
+    // 2026-09-27 with Naturalist's ORIGINAL unmodified embedded midnightlib-1.4.2 back in place.
     compileOnly fg.deobf(files('run/mods_raw/jei-1.20.1-forge-15.20.0.112.jar'))
     compileOnly fg.deobf(files('run/mods_raw/Zeta-1.0-31.jar'))
     compileOnly fg.deobf(files('run/mods_raw/Quark-4.0-462.jar'))

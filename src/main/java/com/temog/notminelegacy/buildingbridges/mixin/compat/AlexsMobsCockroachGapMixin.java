@@ -1,15 +1,29 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.github.alexthe666.alexsmobs.entity.EntityCentipedeHead;
+import com.github.alexthe666.alexsmobs.entity.EntityCockroach;
+import com.github.alexthe666.alexsmobs.entity.ai.AnimalAIFleeLight;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachBedHide;
+import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachBreedingState;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachBurrowState;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachContainerCampState;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachContainerReserve;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachContainerFoodHelper;
+import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachDarknessGuiderGoal;
+import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachFlightWanderGoal;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachGapNavigation;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachHeldState;
+import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachMoveMode;
+import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachMovementState;
+import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachShelterActivityState;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.LightShelterCache;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachOothecaHelper;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachPheromoneHelper;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachSwarmPressure;
+import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachThreats;
+import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachWallClimbGoal;
 import com.temog.notminelegacy.buildingbridges.config.CockroachConfig;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -21,22 +35,22 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
+import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.Container;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CocoaBlock;
-import net.minecraft.world.level.block.CropBlock;
-import net.minecraft.world.level.block.SugarCaneBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -49,12 +63,15 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Mixin(targets = "com.github.alexthe666.alexsmobs.entity.EntityCockroach")
 public abstract class AlexsMobsCockroachGapMixin extends Animal
-        implements CockroachBurrowState, CockroachHeldState, CockroachContainerCampState {
+        implements CockroachBurrowState, CockroachHeldState, CockroachContainerCampState,
+        CockroachShelterActivityState, CockroachBreedingState {
     private static final EntityDimensions BUILDINGBRIDGES_COCKROACH_CRAWL_SIZE =
             EntityDimensions.scalable(0.4F, 0.3F);
     private static final EntityDimensions BUILDINGBRIDGES_COCKROACH_DANCE_SIZE =
@@ -133,11 +150,45 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
     @Unique
     private static final int BUILDINGBRIDGES_LIGHT_SHELTER_CACHE_CELL_SHIFT = 3;
 
+    /** Fix 3a: replaces the old flat 1.65D pursuit speed. Applied when {@code
+     *  buildingbridges$lightShelterTarget} is a container — closing on a container from range was
+     *  the "race to it far too fast" complaint. */
+    @Unique
+    private static final double BUILDINGBRIDGES_CONTAINER_APPROACH_SPEED = 1.0D;
+    /** Fix 3a: applied when the light-shelter target is a plain dark block instead of a container. */
+    @Unique
+    private static final double BUILDINGBRIDGES_DARK_SHELTER_APPROACH_SPEED = 1.15D;
+    /** Fix 3a: {@code seekEmergencyContainerShelter} only — a genuine emergency (spider grab, on
+     *  fire, recent attacker, pheromones), not routine light-avoidance, so it keeps the fastest
+     *  approach of the three. */
+    @Unique
+    private static final double BUILDINGBRIDGES_EMERGENCY_SHELTER_SPEED = 1.3D;
+
+    /** #4c: a held {@code buildingbridges$lightShelterTarget} (either method below — they share the
+     *  field) that hasn't closed this many blocks within {@link
+     *  #BUILDINGBRIDGES_LIGHT_SHELTER_STALL_TICKS} — e.g. reachable at search time and no longer is
+     *  — is dropped instead of parked against forever, mirroring the ootheca A6 stall check. */
+    @Unique
+    private static final double BUILDINGBRIDGES_LIGHT_SHELTER_STALL_DISTANCE = 0.5D;
+    @Unique
+    private static final int BUILDINGBRIDGES_LIGHT_SHELTER_STALL_TICKS = 100;
+
     @Unique
     private static final int BUILDINGBRIDGES_OOTHECA_SEARCH_INTERVAL = 40;
     /** Longer cooldown after a FAILED ootheca-site search — avoids re-running the heavy nested
      *  block/water scan every 40 ticks for an egg-ready cockroach in a base with no valid site. */
     private static final int BUILDINGBRIDGES_OOTHECA_FAIL_INTERVAL = 200;
+    /** A6: at most this many ranked candidates from {@link #buildingbridges$findSafeOothecaSiteCandidates}
+     *  get an actual {@code createPath} reachability probe per search — a scored-best site that a
+     *  roach cannot actually path to is worthless, but probing every candidate in the search box
+     *  would be far too expensive. */
+    @Unique
+    private static final int BUILDINGBRIDGES_OOTHECA_PATH_PROBE_LIMIT = 4;
+    /** A6: an ootheca target the roach has made no progress toward (never gotten closer) for this
+     *  many ticks is dropped and the FAIL cooldown applies, rather than parking against it forever
+     *  (e.g. a "reachable at search time" site that a player has since walled off). */
+    @Unique
+    private static final int BUILDINGBRIDGES_OOTHECA_STALL_TICKS = 100;
 
     @Unique
     private static final int BUILDINGBRIDGES_PASSAGE_SEARCH_INTERVAL = 5;
@@ -239,6 +290,16 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
     @Unique
     private int buildingbridges$lightShelterSearchCooldown;
 
+    /** #4c progress tracking for the currently-held {@link #buildingbridges$lightShelterTarget} —
+     *  mirrors the ootheca A6 progress fields further down. A target that differs from {@code
+     *  lightShelterProgressTarget} means "start tracking fresh", not "stalled". */
+    @Unique
+    private BlockPos buildingbridges$lightShelterProgressTarget;
+    @Unique
+    private double buildingbridges$lightShelterBestDistance;
+    @Unique
+    private int buildingbridges$lightShelterProgressTick;
+
     @Unique
     private int buildingbridges$oothecaSearchCooldown;
 
@@ -268,14 +329,68 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
     private int buildingbridges$oothecaCheckedPosTick = Integer.MIN_VALUE;
     @Unique
     private int buildingbridges$oothecaTargetValidTick = Integer.MIN_VALUE;
+    /** 1d/A5: set by the {@code spawnAtLocation} wrap when AM's own tick tried to drop an egg but
+     *  no canonical site was available at this exact position (the HEAD pre-gate below should
+     *  normally prevent reaching that point at all — this is the backstop). Consumed and cleared by
+     *  {@link #buildingbridges$rearmDeferredEggTimer} at RETURN, same tick. */
+    @Unique
+    private boolean buildingbridges$eggDeferred;
+    /** A6 progress tracking for the current {@link #buildingbridges$oothecaTarget} — the target
+     *  these three fields describe progress for; a different {@code oothecaTarget} means "start
+     *  tracking fresh", not "stalled". */
+    @Unique
+    private BlockPos buildingbridges$oothecaProgressTarget;
+    @Unique
+    private double buildingbridges$oothecaBestDistanceSqr;
+    @Unique
+    private int buildingbridges$oothecaProgressTick;
 
     @Inject(method = "<init>", at = @At("TAIL"), remap = false)
     private void buildingbridges$refreshSmallCockroachSize(EntityType<?> entityType, Level level, CallbackInfo ci) {
+        // Native centipede avoidance sits at 4, below BreedGoal(2) — a running goal can only be
+        // preempted by a strictly lower number, so a roach walking to its mate ignored a closing
+        // centipede. Re-register it at 1 beside PanicGoal. Matched by exact class + priority: the
+        // native player-avoid at 4 is an anonymous subclass, and BB's own avoids are added below.
+        WrappedGoal nativeCentipedeAvoid = null;
+        for (WrappedGoal wrapped : this.goalSelector.getAvailableGoals()) {
+            if (wrapped.getPriority() == 4 && wrapped.getGoal().getClass() == AvoidEntityGoal.class) {
+                nativeCentipedeAvoid = wrapped;
+                break;
+            }
+        }
+        if (nativeCentipedeAvoid != null) {
+            this.goalSelector.removeGoal(nativeCentipedeAvoid.getGoal());
+            this.goalSelector.addGoal(1, new AvoidEntityGoal<>(this, EntityCentipedeHead.class, 16.0F, 1.3D, 1.0D));
+        }
         this.goalSelector.addGoal(0, new AvoidEntityGoal<>(this, Spider.class, 10.0F, 1.35D, 1.55D));
         this.goalSelector.addGoal(0, new AvoidEntityGoal<>(this, Player.class,
                 CockroachPheromoneHelper::hasBugPheromones,
                 8.0F, 1.45D, 1.65D,
                 entity -> entity instanceof Player player && !player.isCreative() && !player.isSpectator()));
+        // Native AnimalAIFleeLight is registered at this same priority 5 by EntityCockroach's own
+        // registerGoals(), which the Mob constructor runs via the super(...) call above — strictly
+        // before this TAIL inject runs. GoalSelector.availableGoals is a plain LinkedHashSet
+        // iterated in insertion order, and WrappedGoal.canBeReplacedBy requires a STRICTLY lower
+        // priority number to preempt a running goal, so a same-priority tie never preempts either
+        // way: whichever of the two independently rolls true first simply wins the MOVE flag and
+        // holds it until its own walk finishes, regardless of insertion order. Leaving both in
+        // place would let AnimalAIFleeLight's cruder, !canSeeSky-unaware, doorless light-avoidance
+        // hijack MOVE for a real fraction of daytime activations. CockroachDarknessGuiderGoal's
+        // Tier 2 (shade sampling) fully supersedes it, so remove the native goal outright instead
+        // of leaving the two to race.
+        this.goalSelector.removeAllGoals(goal -> goal instanceof AnimalAIFleeLight);
+        // Priority 5 sits strictly above native RandomStrollGoal(6)/LookAtPlayerGoal(7)/
+        // RandomLookAroundGoal(8), so its potent-mode high roll chance can preempt idle wandering
+        // as intended; priorities 0-4 (panic/breed/tempt/avoid) always keep precedence over it
+        // regardless. See CockroachDarknessGuiderGoal's class doc.
+        this.goalSelector.addGoal(5, new CockroachDarknessGuiderGoal((EntityCockroach) (Object) this));
+        // H1 (cockroach-behaviours plan §4.5): threat-avoid goals first, then the two priority-6
+        // wander-tier alt-locomotion goals (tie with native RandomStrollGoal, added after it here).
+        // These are CockroachThreatAvoidGoal subclasses, never the exact AvoidEntityGoal.class the
+        // removal loop above matches on, so ordering relative to that loop doesn't matter.
+        CockroachThreats.registerThreatGoals(this, this.goalSelector);
+        this.goalSelector.addGoal(6, new CockroachFlightWanderGoal((EntityCockroach) (Object) this));
+        this.goalSelector.addGoal(6, new CockroachWallClimbGoal((EntityCockroach) (Object) this));
         this.refreshDimensions();
     }
 
@@ -291,11 +406,30 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         return BUILDINGBRIDGES_EGG_TIMER_BASE;
     }
 
-    @Inject(method = "m_8119_", at = @At("HEAD"), remap = false)
+    @Inject(method = "tick", at = @At("HEAD"))
     private void buildingbridges$seekSafeOothecaSite(CallbackInfo ci) {
         if (this.level().isClientSide || this.buildingbridges$burrowBlock != null || this.buildingbridges$isHeldBySpider()
                 || !this.isAlive() || this.isBaby()
                 || this.timeUntilNextEgg > BUILDINGBRIDGES_EGG_READY_HOLD_TICKS) {
+            return;
+        }
+        // H2 (cockroach-behaviours plan §4.5): no eggs on walls or mid-air — the ootheca window
+        // itself vetoes starting an alt mode via buildingbridges$isPursuingBbShelterOrSite, but a
+        // roach can still be mid-flight/mid-climb when its egg timer independently expires.
+        CockroachMovementState ms = (CockroachMovementState) (Object) this;
+        if (ms.buildingbridges$getMoveMode() != CockroachMoveMode.WALK) {
+            this.timeUntilNextEgg = BUILDINGBRIDGES_EGG_READY_HOLD_TICKS;
+            return;
+        }
+        // A5: this HEAD inject runs BEFORE super.tick() (movement) and before AM's own
+        // decrement-and-drop check later in the same tick. If that decrement is about to hit <=0
+        // THIS tick and the roach's current block can't take an egg right now, pin to HOLD before
+        // any of that runs — buildingbridges$rearmDeferredEggTimer (the spawnAtLocation wrap's
+        // RETURN-tick backstop) still covers the case where the site becomes invalid later in the
+        // very same tick, but there is no reason to reach it when we already know the answer here.
+        if (this.timeUntilNextEgg <= 1
+                && !CockroachOothecaHelper.canLayOothecaAt(this.level(), this.blockPosition())) {
+            this.timeUntilNextEgg = BUILDINGBRIDGES_EGG_READY_HOLD_TICKS;
             return;
         }
         if (this.buildingbridges$shouldUseVanillaCockroachLogic()) {
@@ -331,6 +465,9 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         BlockPos current = this.blockPosition();
         if (this.buildingbridges$isCurrentPosSafeOothecaSite(current)) {
             this.buildingbridges$oothecaTarget = null;
+            // 1e: hold still on the validated site while the 120-tick timer runs out — otherwise
+            // RandomStroll (still eligible for MOVE here) can walk the roach off it mid-hold.
+            this.getNavigation().stop();
             if (this.buildingbridges$queuedChestOotheca) {
                 this.buildingbridges$queuedChestOotheca = false;
                 this.timeUntilNextEgg = 1;
@@ -344,7 +481,8 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
                 return;
             }
             this.buildingbridges$oothecaSearchCooldown = BUILDINGBRIDGES_OOTHECA_SEARCH_INTERVAL;
-            this.buildingbridges$oothecaTarget = buildingbridges$findSafeOothecaSite();
+            // A6: reachability-checked, not just best-scored — see buildingbridges$findReachableSafeOothecaSite.
+            this.buildingbridges$oothecaTarget = this.buildingbridges$findReachableSafeOothecaSite();
             // Freshly found sites were just validated inside the search — don't re-scan next tick.
             this.buildingbridges$oothecaTargetValidTick = this.tickCount;
             if (this.buildingbridges$oothecaTarget == null) {
@@ -354,21 +492,65 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
                 // egg-ready cockroach with nowhere to lay simply waits longer between attempts.
                 // Site selection is unchanged — when a valid site exists it is still found.
                 this.buildingbridges$oothecaSearchCooldown = BUILDINGBRIDGES_OOTHECA_FAIL_INTERVAL;
+            } else {
+                this.buildingbridges$resetOothecaProgress(this.buildingbridges$oothecaTarget);
             }
         }
 
         if (this.buildingbridges$oothecaTarget != null) {
-            this.getNavigation().moveTo(
-                    this.buildingbridges$oothecaTarget.getX() + 0.5D,
-                    this.buildingbridges$oothecaTarget.getY(),
-                    this.buildingbridges$oothecaTarget.getZ() + 0.5D,
-                    1.0D
-            );
+            if (this.buildingbridges$hasOothecaTargetStalled()) {
+                // A6: no progress toward this target in BUILDINGBRIDGES_OOTHECA_STALL_TICKS (e.g. it
+                // was reachable at search time and no longer is) — drop it and back off exactly like
+                // a failed search, instead of parking against it forever.
+                this.buildingbridges$oothecaTarget = null;
+                this.buildingbridges$oothecaSearchCooldown = BUILDINGBRIDGES_OOTHECA_FAIL_INTERVAL;
+            } else {
+                // A6: accuracy-0 path + moveTo(path, speed), not the accuracy-1 xyz overload — a
+                // path that merely ends within 1 block of the target no longer counts as arrived.
+                Path path = this.getNavigation().createPath(this.buildingbridges$oothecaTarget, 0);
+                if (path != null && path.canReach()) {
+                    this.getNavigation().moveTo(path, 1.0D);
+                }
+            }
         }
         this.timeUntilNextEgg = BUILDINGBRIDGES_EGG_READY_HOLD_TICKS;
     }
 
-    @Inject(method = "m_7378_", at = @At("TAIL"), remap = false)
+    /** A6: resets progress tracking for a newly-adopted ootheca target — see {@link
+     *  #buildingbridges$hasOothecaTargetStalled}. */
+    @Unique
+    private void buildingbridges$resetOothecaProgress(BlockPos target) {
+        this.buildingbridges$oothecaProgressTarget = target;
+        this.buildingbridges$oothecaBestDistanceSqr = this.blockPosition().distSqr(target);
+        this.buildingbridges$oothecaProgressTick = this.tickCount;
+    }
+
+    /** A6: true once {@link #buildingbridges$oothecaTarget} has gone {@code
+     *  BUILDINGBRIDGES_OOTHECA_STALL_TICKS} ticks without the roach getting any closer to it. A
+     *  target that differs from the one progress is currently tracked for (e.g. one just queued by
+     *  {@code buildingbridges$queueChestOothecaAfterExit}) starts tracking fresh instead of being
+     *  reported as stalled. */
+    @Unique
+    private boolean buildingbridges$hasOothecaTargetStalled() {
+        BlockPos target = this.buildingbridges$oothecaTarget;
+        if (!target.equals(this.buildingbridges$oothecaProgressTarget)) {
+            this.buildingbridges$resetOothecaProgress(target);
+            return false;
+        }
+        double distanceSqr = this.blockPosition().distSqr(target);
+        if (distanceSqr < this.buildingbridges$oothecaBestDistanceSqr) {
+            this.buildingbridges$oothecaBestDistanceSqr = distanceSqr;
+            this.buildingbridges$oothecaProgressTick = this.tickCount;
+            return false;
+        }
+        return this.tickCount - this.buildingbridges$oothecaProgressTick >= BUILDINGBRIDGES_OOTHECA_STALL_TICKS;
+    }
+
+    // A1 fix (Astra review, verified): these two injectors' method targets were reversed — the
+    // writer just below (tag.put...) was hooked to readAdditionalSaveData (the LOAD method) and
+    // the reader below it (tag.get...) to addAdditionalSaveData (the SAVE method), so neither ever
+    // actually ran where it needed to. Swapped; method bodies unchanged.
+    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void buildingbridges$saveContainerCamp(CompoundTag tag, CallbackInfo ci) {
         tag.putBoolean("BuildingBridgesQueuedChestOotheca", this.buildingbridges$queuedChestOotheca);
         tag.putInt("BuildingBridgesChestOothecaExitDelay", this.buildingbridges$chestOothecaExitDelay);
@@ -399,7 +581,7 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         tag.putBoolean("BuildingBridgesContainerEmergencyShelter", this.buildingbridges$containerCampEmergencyShelter);
     }
 
-    @Inject(method = "m_7380_", at = @At("TAIL"), remap = false)
+    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void buildingbridges$loadContainerCamp(CompoundTag tag, CallbackInfo ci) {
         this.buildingbridges$queuedChestOotheca = tag.getBoolean("BuildingBridgesQueuedChestOotheca");
         this.buildingbridges$chestOothecaExitDelay = tag.getInt("BuildingBridgesChestOothecaExitDelay");
@@ -409,6 +591,13 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
                     tag.getInt("BuildingBridgesOothecaTargetY"),
                     tag.getInt("BuildingBridgesOothecaTargetZ")
             );
+            // A2: oothecaTargetValidTick is @Unique/transient (never saved) — explicitly stamp it
+            // "never validated" rather than trust its fresh-instance default, so
+            // isOothecaTargetStillValid's MIN_VALUE guard forces a real re-check on this roach's
+            // next tick instead of trusting a loaded target forever.
+            this.buildingbridges$oothecaTargetValidTick = Integer.MIN_VALUE;
+        } else {
+            this.buildingbridges$oothecaTarget = null;
         }
         if (!tag.getBoolean("BuildingBridgesContainerCamp")) {
             return;
@@ -434,7 +623,7 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         this.setPersistenceRequired();
     }
 
-    @Inject(method = "m_8119_", at = @At("HEAD"), cancellable = true, remap = false)
+    @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
     private void buildingbridges$tickContainerCampOnly(CallbackInfo ci) {
         if (this.buildingbridges$containerCampBlock == null) {
             return;
@@ -444,7 +633,46 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         ci.cancel();
     }
 
-    @Inject(method = "m_8119_", at = @At("RETURN"), remap = false)
+    /**
+     * Fix 1d: the ONLY {@code spawnAtLocation(ItemLike)} call in AM's {@code tick()} — the egg
+     * drop root cause (see the plan's Fix 1). Never calls {@code original}: an egg leaves a roach
+     * only as a placed/stacked block ({@link CockroachOothecaHelper#tryLayOothecaAt}) on a
+     * canonical site, never as a loose {@code ItemEntity}. AM's own gate already restricts this
+     * call to the server side (its {@code tick()} checks {@code !level().isClientSide} before
+     * ever reaching this call), so no client-side branch is needed here.
+     */
+    @WrapOperation(method = "tick", at = @At(value = "INVOKE",
+            target = "Lcom/github/alexthe666/alexsmobs/entity/EntityCockroach;spawnAtLocation(Lnet/minecraft/world/level/ItemLike;)Lnet/minecraft/world/entity/item/ItemEntity;"))
+    private ItemEntity buildingbridges$gateOothecaDrop(EntityCockroach roach, ItemLike item, Operation<ItemEntity> original) {
+        if (this.level() instanceof ServerLevel serverLevel
+                && CockroachOothecaHelper.tryLayOothecaAt(serverLevel, this.blockPosition())) {
+            return null;
+        }
+        // No canonical site here right now (the HEAD pre-gate above should normally have caught
+        // this first) — defer instead of losing the egg; buildingbridges$rearmDeferredEggTimer
+        // below re-pins the timer at RETURN, same tick.
+        this.buildingbridges$eggDeferred = true;
+        return null;
+    }
+
+    /**
+     * A5: restores {@code timeUntilNextEgg} to the hold value when {@link
+     * #buildingbridges$gateOothecaDrop} deferred an egg this tick — AM's own code resets the timer
+     * unconditionally right after {@code spawnAtLocation} returns, so without this the egg would
+     * simply be lost (timer already reset, no block ever placed). MUST run BEFORE {@link
+     * #buildingbridges$assistHorizontalGapPassage}, which can start a container camp / reserve
+     * store — Mixin applies same-point injectors in declaration order, so this is declared above
+     * it in the file for exactly that reason.
+     */
+    @Inject(method = "tick", at = @At("RETURN"))
+    private void buildingbridges$rearmDeferredEggTimer(CallbackInfo ci) {
+        if (this.buildingbridges$eggDeferred) {
+            this.buildingbridges$eggDeferred = false;
+            this.timeUntilNextEgg = BUILDINGBRIDGES_EGG_READY_HOLD_TICKS;
+        }
+    }
+
+    @Inject(method = "tick", at = @At("RETURN"))
     private void buildingbridges$assistHorizontalGapPassage(CallbackInfo ci) {
         if (this.level().isClientSide || this.buildingbridges$isHeldBySpider() || !this.isAlive()) {
             return;
@@ -457,7 +685,18 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
             this.buildingbridges$clearCustomBehaviorMemory();
             return;
         }
+        // H3 (cockroach-behaviours plan §4.5): the state mixin owns forced drops; nothing here may
+        // push an alt-moving (CLIMB/FLY) roach.
+        CockroachMovementState ms = (CockroachMovementState) (Object) this;
+        if (ms.buildingbridges$getMoveMode() != CockroachMoveMode.WALK) {
+            return;
+        }
         if (this.buildingbridges$tryEnterTouchedContainerCamp(false)) {
+            return;
+        }
+        // H3b (cockroach-behaviours plan §4.5): bed hiding, right after the touched-container
+        // attempt already failed for this roach this tick.
+        if (CockroachBedHide.tryEnterTouchedBed(this, this.buildingbridges$isEmergencyContainerShelter())) {
             return;
         }
         if (this.buildingbridges$shouldUseSwarmRandomTickLogic()
@@ -483,6 +722,12 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
 
         if (this.buildingbridges$containerCampBlock != null) {
             this.buildingbridges$tickContainerCamp();
+            return;
+        }
+
+        // Courting (love mode): don't start a new burrow/gap squeeze that would pull the pair
+        // apart before BreedGoal's adjacency timer completes. An active session still finishes.
+        if (this.buildingbridges$burrowBlock == null && this.isInLove()) {
             return;
         }
 
@@ -567,7 +812,8 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
     @Unique
     private boolean buildingbridges$seekShelterFromLight() {
         if (this.buildingbridges$burrowBlock != null || this.buildingbridges$containerCampBlock != null
-                || this.isDancing() || !buildingbridges$isScaredByLight(this.level(), this.blockPosition())) {
+                || this.isDancing() || this.isInLove()
+                || !buildingbridges$isScaredByLight(this.level(), this.blockPosition())) {
             this.buildingbridges$lightShelterTarget = null;
             return false;
         }
@@ -579,16 +825,53 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         if (this.buildingbridges$lightShelterTarget == null
                 || !this.buildingbridges$isUsableLightShelter(this.buildingbridges$lightShelterTarget)) {
             if (this.buildingbridges$lightShelterSearchCooldown > 0) {
-                this.buildingbridges$franticLightJitter();
-                return true;
+                // No shelter target yet and still on cooldown before the next search — mirror
+                // vanilla AnimalAIFleeLight's canUse()==false-when-no-shelter behaviour instead of
+                // nudging with a raw per-tick velocity push (that push never engaged the
+                // nav/moveControl pipeline, so the entity drifted without turning to face its
+                // motion or playing a walk animation). Fall through to whatever lower-priority
+                // logic is next.
+                return false;
             }
             this.buildingbridges$lightShelterSearchCooldown = BUILDINGBRIDGES_LIGHT_SHELTER_SEARCH_INTERVAL;
-            this.buildingbridges$lightShelterTarget = this.buildingbridges$findLightShelter();
+            BlockPos found = this.buildingbridges$findLightShelter();
+            // #4a: a fresh DARK-BLOCK find while the roach is sun-exposed belongs to
+            // CockroachDarknessGuiderGoal, not this routine light-avoidance path — claiming it here
+            // held lightShelterTarget != null and vetoed the guider (buildingbridges$
+            // isPursuingBbShelterOrSite) indefinitely even when it never made progress. A container
+            // find is unaffected: the guider never targets storage blocks.
+            // H5d (cockroach-behaviours plan §4.5): a storage container OR a hideable bed are
+            // treated identically here — neither is the guider's business.
+            if (found != null && buildingbridges$isSunExposedForLightShelter()
+                    && !CockroachGapNavigation.isCockroachStorageContainerBlock(this.level(), found)
+                    && !CockroachBedHide.isHideableBed(this.level(), found)) {
+                found = null;
+            }
+            // #4b: an unreachable find is the same as "not found" — never hold a target this roach
+            // cannot actually path to.
+            if (found != null && !this.buildingbridges$isLightShelterTargetReachable(found)) {
+                found = null;
+            }
+            this.buildingbridges$lightShelterTarget = found;
+            if (found != null) {
+                this.buildingbridges$resetLightShelterProgress(found);
+            }
         }
 
         if (this.buildingbridges$lightShelterTarget == null) {
-            this.buildingbridges$franticLightJitter();
-            return true;
+            // Search just ran and still found no reachable shelter — same as above, do not jitter.
+            return false;
+        }
+
+        // #4a: also release an already-held dark-block target the instant the roach becomes
+        // sun-exposed mid-pursuit (e.g. it steps out from under cover) — same reasoning as above.
+        // H5d (cockroach-behaviours plan §4.5): same container-or-bed treatment as the #4a find
+        // above, for an already-held target.
+        if (buildingbridges$isSunExposedForLightShelter()
+                && !CockroachGapNavigation.isCockroachStorageContainerBlock(this.level(), this.buildingbridges$lightShelterTarget)
+                && !CockroachBedHide.isHideableBed(this.level(), this.buildingbridges$lightShelterTarget)) {
+            this.buildingbridges$lightShelterTarget = null;
+            return false;
         }
 
         if (this.buildingbridges$tryEnterLightShelterContainer(this.buildingbridges$lightShelterTarget)) {
@@ -596,19 +879,95 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
             return true;
         }
 
+        // #4c: dropped the same way a stalled ootheca target is — see
+        // buildingbridges$hasLightShelterTargetStalled.
+        if (this.buildingbridges$hasLightShelterTargetStalled()) {
+            this.buildingbridges$lightShelterTarget = null;
+            this.buildingbridges$lightShelterSearchCooldown = BUILDINGBRIDGES_LIGHT_SHELTER_SEARCH_INTERVAL;
+            return false;
+        }
+
         int repathInterval = this.buildingbridges$shouldUseSwarmRandomTickLogic()
                 ? BUILDINGBRIDGES_SWARM_REPATH_INTERVAL
                 : BUILDINGBRIDGES_LIGHT_SHELTER_REPATH_INTERVAL;
         if (this.tickCount % repathInterval == 0 || this.getNavigation().isDone()) {
-            this.getNavigation().moveTo(
-                    this.buildingbridges$lightShelterTarget.getX() + 0.5D,
-                    this.buildingbridges$lightShelterTarget.getY(),
-                    this.buildingbridges$lightShelterTarget.getZ() + 0.5D,
-                    1.65D
-            );
+            // Fix 3a: container target vs plain dark-block target get their own, slower speeds —
+            // the flat 1.65D was the "race to it far too fast" complaint.
+            // H5d (cockroach-behaviours plan §4.5): a hideable bed gets the container speed too.
+            double speed = CockroachGapNavigation.isCockroachStorageContainerBlock(this.level(), this.buildingbridges$lightShelterTarget)
+                    || CockroachBedHide.isHideableBed(this.level(), this.buildingbridges$lightShelterTarget)
+                    ? BUILDINGBRIDGES_CONTAINER_APPROACH_SPEED
+                    : BUILDINGBRIDGES_DARK_SHELTER_APPROACH_SPEED;
+            // #4: accuracy-0 path + moveTo(path, speed), not the accuracy-1 xyz overload — mirrors
+            // the ootheca A6 fix so "arrived" means actually at the target block, not merely within
+            // 1 block of it.
+            // H5f (cockroach-behaviours plan §4.5): beds aren't pathfindable — route through the
+            // nearest free floor cell instead of the bed block itself.
+            Path path = this.getNavigation().createPath(
+                    CockroachBedHide.pathTargetFor(this.level(), this.buildingbridges$lightShelterTarget, this.position()), 0);
+            if (path == null || !path.canReach()) {
+                // Target went unreachable mid-pursuit: drop it now rather than re-running createPath
+                // every tick (isDone() stays true) until the stall timeout fires.
+                this.buildingbridges$lightShelterTarget = null;
+                this.buildingbridges$lightShelterSearchCooldown = BUILDINGBRIDGES_LIGHT_SHELTER_SEARCH_INTERVAL;
+                return false;
+            }
+            this.getNavigation().moveTo(path, speed);
         }
-        this.buildingbridges$franticLightJitter();
         return true;
+    }
+
+    /** #4a: "sun-exposed" per the plan's Fix 4a — full daylight AND the roach's own block can see
+     *  the sky (one leaf/roof block overhead already ends it). Mirrors {@code
+     *  CockroachDarknessGuiderGoal#isSunExposed}; duplicated rather than shared because that method
+     *  is private and this mixin does not otherwise reach into the goal. Distinct from {@link
+     *  #buildingbridges$isScaredByLight}, which reads raw sky light and is also true at night under
+     *  open sky — that gate is unchanged and out of scope here. */
+    @Unique
+    private boolean buildingbridges$isSunExposedForLightShelter() {
+        return this.level().isDay() && this.level().canSeeSky(this.blockPosition());
+    }
+
+    /** #4b: a light-shelter find (dark block or container) this roach cannot actually path to is
+     *  worthless — require an accuracy-0 path that {@link Path#canReach()} before ever holding it. */
+    @Unique
+    private boolean buildingbridges$isLightShelterTargetReachable(BlockPos target) {
+        // H5f (cockroach-behaviours plan §4.5): beds aren't pathfindable — route through the
+        // nearest free floor cell instead of the bed block itself.
+        Path path = this.getNavigation().createPath(
+                CockroachBedHide.pathTargetFor(this.level(), target, this.position()), 0);
+        return path != null && path.canReach();
+    }
+
+    /** #4c: resets progress tracking for a newly-held light-shelter target — mirrors {@link
+     *  #buildingbridges$resetOothecaProgress}. */
+    @Unique
+    private void buildingbridges$resetLightShelterProgress(BlockPos target) {
+        this.buildingbridges$lightShelterProgressTarget = target;
+        this.buildingbridges$lightShelterBestDistance = Math.sqrt(this.blockPosition().distSqr(target));
+        this.buildingbridges$lightShelterProgressTick = this.tickCount;
+    }
+
+    /** #4c: true once {@link #buildingbridges$lightShelterTarget} has gone {@link
+     *  #BUILDINGBRIDGES_LIGHT_SHELTER_STALL_TICKS} ticks without the roach closing at least {@link
+     *  #BUILDINGBRIDGES_LIGHT_SHELTER_STALL_DISTANCE} blocks on it — e.g. a target that was
+     *  reachable at search time and no longer is. Mirrors {@link
+     *  #buildingbridges$hasOothecaTargetStalled}; shared by both {@code seekShelterFromLight} and
+     *  {@code seekEmergencyContainerShelter} since they drive the same target field. */
+    @Unique
+    private boolean buildingbridges$hasLightShelterTargetStalled() {
+        BlockPos target = this.buildingbridges$lightShelterTarget;
+        if (!target.equals(this.buildingbridges$lightShelterProgressTarget)) {
+            this.buildingbridges$resetLightShelterProgress(target);
+            return false;
+        }
+        double distance = Math.sqrt(this.blockPosition().distSqr(target));
+        if (distance <= this.buildingbridges$lightShelterBestDistance - BUILDINGBRIDGES_LIGHT_SHELTER_STALL_DISTANCE) {
+            this.buildingbridges$lightShelterBestDistance = distance;
+            this.buildingbridges$lightShelterProgressTick = this.tickCount;
+            return false;
+        }
+        return this.tickCount - this.buildingbridges$lightShelterProgressTick >= BUILDINGBRIDGES_LIGHT_SHELTER_STALL_TICKS;
     }
 
     @Unique
@@ -643,6 +1002,16 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
                     bestContainer = candidate.immutable();
                 }
                 continue;
+            } else if (CockroachBedHide.isHideableBed(this.level(), candidate)) {
+                // H5a (cockroach-behaviours plan §4.5): beds compete in the SAME best-container slot
+                // at base 900 (containers keep 1000, so a similarly close container still wins).
+                int score = 900 - (int) candidate.distSqr(origin)
+                        - buildingbridges$lightAt(this.level(), candidate) * 4;
+                if (score > bestContainerScore) {
+                    bestContainerScore = score;
+                    bestContainer = candidate.immutable();
+                }
+                continue;
             }
 
             if (!buildingbridges$isDarkLightShelter(this.level(), candidate)) {
@@ -650,7 +1019,7 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
             }
 
             int darkness = BUILDINGBRIDGES_DARK_SHELTER_THRESHOLD - buildingbridges$lightAt(this.level(), candidate);
-            int shelter = buildingbridges$shelterScore(this.level(), candidate);
+            int shelter = CockroachOothecaHelper.shelterScore(this.level(), candidate);
             int score = darkness * 12 + shelter * 6 - (int) candidate.distSqr(origin);
             if (score > bestDarkBlockScore) {
                 bestDarkBlockScore = score;
@@ -670,7 +1039,9 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
     @Unique
     private boolean buildingbridges$isUsableLightShelter(BlockPos pos) {
         return CockroachGapNavigation.isCockroachStorageContainerBlock(this.level(), pos)
-                || buildingbridges$isDarkLightShelter(this.level(), pos);
+                || buildingbridges$isDarkLightShelter(this.level(), pos)
+                // H5b (cockroach-behaviours plan §4.5).
+                || CockroachBedHide.isHideableBed(this.level(), pos);
     }
 
     @Unique
@@ -684,17 +1055,27 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         for (BlockPos candidate : BlockPos.betweenClosed(
                 origin.offset(-radius, -verticalRadius, -radius),
                 origin.offset(radius, verticalRadius, radius))) {
-            if (!CockroachGapNavigation.isCockroachStorageContainerBlock(this.level(), candidate)
-                    || !this.buildingbridges$hasContainerCampEntry(candidate, true)
-                    || CockroachOothecaHelper.countContainerCockroaches(this.level(), candidate)
-                    >= CockroachConfig.CONTAINER_MAX_POPULATION.get()) {
+            if (CockroachGapNavigation.isCockroachStorageContainerBlock(this.level(), candidate)
+                    && this.buildingbridges$hasContainerCampEntry(candidate, true)
+                    && CockroachOothecaHelper.countContainerCockroaches(this.level(), candidate)
+                    < CockroachConfig.CONTAINER_MAX_POPULATION.get()) {
+                int score = 1000 - (int) candidate.distSqr(origin)
+                        - buildingbridges$lightAt(this.level(), candidate) * 4;
+                if (score > bestScore) {
+                    bestScore = score;
+                    best = candidate.immutable();
+                }
                 continue;
             }
-            int score = 1000 - (int) candidate.distSqr(origin)
-                    - buildingbridges$lightAt(this.level(), candidate) * 4;
-            if (score > bestScore) {
-                bestScore = score;
-                best = candidate.immutable();
+            // H5c (cockroach-behaviours plan §4.5): beds accepted as emergency-shelter candidates
+            // too, at the same base-900 score as findLightShelter's H5a slot.
+            if (CockroachBedHide.isHideableBed(this.level(), candidate)) {
+                int score = 900 - (int) candidate.distSqr(origin)
+                        - buildingbridges$lightAt(this.level(), candidate) * 4;
+                if (score > bestScore) {
+                    bestScore = score;
+                    best = candidate.immutable();
+                }
             }
         }
         return best;
@@ -702,6 +1083,11 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
 
     @Unique
     private boolean buildingbridges$tryEnterLightShelterContainer(BlockPos pos) {
+        // H5g (cockroach-behaviours plan §4.5): a bed target is deliberate entry, not a container
+        // camp — hand off to CockroachBedHide entirely.
+        if (CockroachBedHide.isHideableBed(this.level(), pos)) {
+            return CockroachBedHide.tryEnterBed(this, pos, this.buildingbridges$isEmergencyContainerShelter());
+        }
         if (!CockroachGapNavigation.isCockroachStorageContainerBlock(this.level(), pos)) {
             return false;
         }
@@ -739,16 +1125,7 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         return buildingbridges$isScaredByLight(this.level(), this.blockPosition());
     }
 
-    @Unique
-    private void buildingbridges$franticLightJitter() {
-        Vec3 motion = this.getDeltaMovement();
-        double angle = this.random.nextDouble() * Math.PI * 2.0D;
-        Vec3 push = new Vec3(Math.cos(angle) * 0.035D, 0.0D, Math.sin(angle) * 0.035D);
-        this.setDeltaMovement(motion.x + push.x, motion.y, motion.z + push.z);
-        this.hurtMarked = true;
-    }
-
-    @Inject(method = "m_7023_", at = @At("HEAD"), remap = false)
+    @Inject(method = "travel", at = @At("HEAD"))
     private void buildingbridges$enableBurrowCollision(Vec3 travelVector, CallbackInfo ci) {
         this.buildingbridges$wasNoPhysics = this.noPhysics;
         if (this.buildingbridges$burrowBlock != null || this.buildingbridges$containerCampBlock != null) {
@@ -756,7 +1133,7 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         }
     }
 
-    @Inject(method = "m_7023_", at = @At("RETURN"), remap = false)
+    @Inject(method = "travel", at = @At("RETURN"))
     private void buildingbridges$restoreBurrowCollision(Vec3 travelVector, CallbackInfo ci) {
         this.noPhysics = this.buildingbridges$burrowBlock != null || this.buildingbridges$containerCampBlock != null
                 || this.buildingbridges$wasNoPhysics;
@@ -805,6 +1182,11 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
     public void buildingbridges$setHeldBySpider(LivingEntity spider) {
         this.buildingbridges$heldBySpider = spider;
         if (spider != null) {
+            // H6 (cockroach-behaviours plan §4.5): spider = any predator holder (cats too).
+            // NoGravity must never survive into a held roach the way it must never survive into a
+            // container-camp store — force WALK before anything else runs.
+            CockroachMovementState ms = (CockroachMovementState) (Object) this;
+            ms.buildingbridges$forceWalk();
             this.buildingbridges$clearBurrow();
             this.buildingbridges$clearContainerCamp();
             this.getNavigation().stop();
@@ -834,6 +1216,29 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
             return true;
         }
         return super.requiresCustomPersistence();
+    }
+
+    @Override
+    public boolean buildingbridges$isPursuingBbShelterOrSite() {
+        // Everything here is already O(1)/memoised (see each check's own javadoc) — cheap enough
+        // for CockroachDarknessGuiderGoal to call on every idle roll. Covers both directions of
+        // the tick-order clobber risk between this mixin's own HEAD/RETURN moveTo(...) calls and
+        // the goal selector: the RETURN-tick shelter/flee logic (isEmergencyContainerShelter, or a
+        // light/emergency shelter target actually held — NOT isScaredByLight, which reads raw sky
+        // light and so is true under any open sky, day or night, and would veto the guider exactly
+        // where it is needed) and the HEAD-tick ootheca-site seek (the egg-ready window, gated the
+        // same way buildingbridges$seekSafeOothecaSite gates it — not camping, since a camping
+        // roach's tick is cancelled outright and never reaches the goal selector at all).
+        return this.buildingbridges$isEmergencyContainerShelter()
+                || this.buildingbridges$lightShelterTarget != null
+                // Egg-ready only vetoes while the ootheca logic actually owns movement: walking to a
+                // found site, or standing on a safe one while the timer runs out. seekSafeOothecaSite
+                // re-pins the timer at the hold value whenever no site exists (often forever in a dry
+                // base), so gating on the timer alone would switch the guider off for good.
+                || (this.timeUntilNextEgg <= BUILDINGBRIDGES_EGG_READY_HOLD_TICKS
+                        && this.buildingbridges$containerCampBlock == null
+                        && (this.buildingbridges$oothecaTarget != null
+                                || this.buildingbridges$isCurrentPosSafeOothecaSite(this.blockPosition())));
     }
 
     @Override
@@ -884,6 +1289,10 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         if (emergencyOnly && !emergencyShelter) {
             return false;
         }
+        // Courting roaches only take a container when it is a genuine emergency.
+        if (!emergencyShelter && this.isInLove()) {
+            return false;
+        }
 
         BlockPos min = BlockPos.containing(bounds.minX, bounds.minY, bounds.minZ);
         BlockPos max = BlockPos.containing(bounds.maxX, bounds.maxY, bounds.maxZ);
@@ -913,13 +1322,24 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         if (this.buildingbridges$lightShelterSearchCooldown > 0) {
             this.buildingbridges$lightShelterSearchCooldown--;
         }
+        // H5e (cockroach-behaviours plan §4.5): accept a held bed target like a container.
         if (this.buildingbridges$lightShelterTarget == null
-                || !CockroachGapNavigation.isCockroachStorageContainerBlock(this.level(), this.buildingbridges$lightShelterTarget)) {
+                || !(CockroachGapNavigation.isCockroachStorageContainerBlock(this.level(), this.buildingbridges$lightShelterTarget)
+                        || CockroachBedHide.isHideableBed(this.level(), this.buildingbridges$lightShelterTarget))) {
             if (this.buildingbridges$lightShelterSearchCooldown > 0) {
                 return false;
             }
             this.buildingbridges$lightShelterSearchCooldown = BUILDINGBRIDGES_LIGHT_SHELTER_SEARCH_INTERVAL;
-            this.buildingbridges$lightShelterTarget = this.buildingbridges$findEmergencyContainerShelter();
+            // #4b: an unreachable find is the same as "not found", same reasoning as
+            // seekShelterFromLight (no #4a sun check here — this target is always a container or bed).
+            BlockPos found = this.buildingbridges$findEmergencyContainerShelter();
+            if (found != null && !this.buildingbridges$isLightShelterTargetReachable(found)) {
+                found = null;
+            }
+            this.buildingbridges$lightShelterTarget = found;
+            if (found != null) {
+                this.buildingbridges$resetLightShelterProgress(found);
+            }
         }
         if (this.buildingbridges$lightShelterTarget == null) {
             return false;
@@ -928,16 +1348,33 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
             this.buildingbridges$lightShelterTarget = null;
             return true;
         }
+        // #4c: same no-progress drop as seekShelterFromLight — a genuine emergency target that
+        // stops being reachable (e.g. the container gets walled off) must not be parked against
+        // forever either.
+        if (this.buildingbridges$hasLightShelterTargetStalled()) {
+            this.buildingbridges$lightShelterTarget = null;
+            this.buildingbridges$lightShelterSearchCooldown = BUILDINGBRIDGES_LIGHT_SHELTER_SEARCH_INTERVAL;
+            return false;
+        }
         int repathInterval = this.buildingbridges$shouldUseSwarmRandomTickLogic()
                 ? BUILDINGBRIDGES_SWARM_REPATH_INTERVAL
                 : BUILDINGBRIDGES_LIGHT_SHELTER_REPATH_INTERVAL;
         if (this.tickCount % repathInterval == 0 || this.getNavigation().isDone()) {
-            this.getNavigation().moveTo(
-                    this.buildingbridges$lightShelterTarget.getX() + 0.5D,
-                    this.buildingbridges$lightShelterTarget.getY(),
-                    this.buildingbridges$lightShelterTarget.getZ() + 0.5D,
-                    1.65D
-            );
+            // Fix 3a: genuine emergency (spider/fire/attacker/pheromone) — keeps the fastest of the
+            // three speeds, unlike routine light-avoidance above.
+            // #4: accuracy-0 path + moveTo(path, speed), not the accuracy-1 xyz overload.
+            // H5f (cockroach-behaviours plan §4.5): beds aren't pathfindable — route through the
+            // nearest free floor cell instead of the bed block itself.
+            Path path = this.getNavigation().createPath(
+                    CockroachBedHide.pathTargetFor(this.level(), this.buildingbridges$lightShelterTarget, this.position()), 0);
+            if (path == null || !path.canReach()) {
+                // Target went unreachable mid-pursuit: drop it now rather than re-running createPath
+                // every tick (isDone() stays true) until the stall timeout fires.
+                this.buildingbridges$lightShelterTarget = null;
+                this.buildingbridges$lightShelterSearchCooldown = BUILDINGBRIDGES_LIGHT_SHELTER_SEARCH_INTERVAL;
+                return false;
+            }
+            this.getNavigation().moveTo(path, BUILDINGBRIDGES_EMERGENCY_SHELTER_SPEED);
         }
         return true;
     }
@@ -995,6 +1432,11 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
 
     @Unique
     private void buildingbridges$startContainerCamp(BlockPos pos, boolean emergencyShelter) {
+        // H7 (cockroach-behaviours plan §4.5): NoGravity must never reach
+        // CockroachContainerReserve.store's NBT — force WALK before anything else, including the
+        // reserve-store attempt itself.
+        CockroachMovementState ms = (CockroachMovementState) (Object) this;
+        ms.buildingbridges$forceWalk();
         if (this.level() instanceof ServerLevel serverLevel && CockroachContainerReserve.store(serverLevel, pos, this, emergencyShelter)) {
             this.discard();
             return;
@@ -1024,6 +1466,14 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
     @Unique
     private boolean buildingbridges$canEnterContainerCamp(BlockPos pos) {
         if (CockroachOothecaHelper.countContainerCockroaches(this.level(), pos) >= CockroachConfig.CONTAINER_MAX_POPULATION.get()) {
+            return false;
+        }
+        // A cockroach that just exited/was released from this container is placed touching-adjacent
+        // to it, so without this it re-passes every check below on its very next tick — instant
+        // re-enter/eject loop with unthrottled sound+particles on both ends. This is the single
+        // choke point all entry paths share (touched/nearby/light-shelter camp entry, burrow
+        // session), so gating it here closes the loop everywhere at once.
+        if (CockroachGapNavigation.isContainerReentryOnCooldown(this.level(), pos)) {
             return false;
         }
         long gameTime = this.level().getGameTime();
@@ -1058,14 +1508,21 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         // Memoised: the RETURN-tick path asks this up to three times per tick (touched-camp entry,
         // emergency seek, burrow session) and each ask was a fresh 8-block Spider AABB query plus
         // the pheromone entity scan. Re-evaluated every BUILDINGBRIDGES_EMERGENCY_SHELTER_CACHE_TICKS.
-        if (this.tickCount - this.buildingbridges$emergencyShelterCacheTick
+        // A2: the MIN_VALUE != check is required — tickCount - Integer.MIN_VALUE overflows to a
+        // negative number, which is always < the interval, so a never-yet-computed cache used to
+        // return its Java-default `false` forever instead of ever actually computing.
+        if (this.buildingbridges$emergencyShelterCacheTick != Integer.MIN_VALUE
+                && this.tickCount - this.buildingbridges$emergencyShelterCacheTick
                 < BUILDINGBRIDGES_EMERGENCY_SHELTER_CACHE_TICKS) {
             return this.buildingbridges$emergencyShelterCached;
         }
         this.buildingbridges$emergencyShelterCacheTick = this.tickCount;
         this.buildingbridges$emergencyShelterCached = CockroachGapNavigation.isEmergencyContainerShelter(this)
                 || !this.level().getEntitiesOfClass(Spider.class, this.getBoundingBox().inflate(8.0D),
-                spider -> spider.isAlive() && !spider.isSpectator()).isEmpty();
+                spider -> spider.isAlive() && !spider.isSpectator()).isEmpty()
+                // H4 (cockroach-behaviours plan §4.5): a hunted roach sprints for a container or bed,
+                // same treatment as an 8-block Spider above.
+                || CockroachThreats.isHuntingCatNearby(this, 8.0D);
         return this.buildingbridges$emergencyShelterCached;
     }
 
@@ -1073,7 +1530,10 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
      *  new block or after BUILDINGBRIDGES_OOTHECA_SITE_RECHECK_TICKS, never every tick. */
     @Unique
     private boolean buildingbridges$isCurrentPosSafeOothecaSite(BlockPos current) {
+        // A2: MIN_VALUE != guard — see buildingbridges$isEmergencyContainerShelter's javadoc for
+        // why an un-guarded `tickCount - stamp < N` is unsafe against the MIN_VALUE sentinel.
         if (current.equals(this.buildingbridges$oothecaCheckedPos)
+                && this.buildingbridges$oothecaCheckedPosTick != Integer.MIN_VALUE
                 && this.tickCount - this.buildingbridges$oothecaCheckedPosTick
                 < BUILDINGBRIDGES_OOTHECA_SITE_RECHECK_TICKS) {
             return this.buildingbridges$oothecaCheckedPosSafe;
@@ -1092,7 +1552,12 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         if (target == null) {
             return false;
         }
-        if (this.tickCount - this.buildingbridges$oothecaTargetValidTick
+        // A2: this is the exact bug Astra flagged — without the MIN_VALUE != guard, a just-loaded
+        // target (oothecaTargetValidTick reset to MIN_VALUE on load, see buildingbridges$loadContainerCamp)
+        // had tickCount - MIN_VALUE overflow negative, permanently < the recheck interval, so a
+        // loaded target was trusted forever and never actually re-validated.
+        if (this.buildingbridges$oothecaTargetValidTick != Integer.MIN_VALUE
+                && this.tickCount - this.buildingbridges$oothecaTargetValidTick
                 < BUILDINGBRIDGES_OOTHECA_SITE_RECHECK_TICKS) {
             return true;
         }
@@ -1178,12 +1643,15 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
                 return;
             }
 
-            if (this.level() instanceof ServerLevel serverLevel
-                    && this.random.nextDouble() < CockroachConfig.containerOothecaChance()) {
-                Vec3 dropPos = this.buildingbridges$getContainerExitTarget(campBlock);
-                CockroachOothecaHelper.spawnDroppedOotheca(serverLevel, dropPos == null ? this.position() : dropPos);
-            }
+            // Fix 1f: roll BEFORE exiting, exit, THEN queue — buildingbridges$clearContainerCamp
+            // (called inside exitContainerCamp) never touches the queued-ootheca fields, so queuing
+            // after it is safe. No more loose ootheca item dropped at the exit position: the roach
+            // now walks to and lays on a canonical, validated site instead.
+            boolean queueOotheca = this.random.nextDouble() < CockroachConfig.containerOothecaChance();
             this.buildingbridges$exitContainerCamp(false, true);
+            if (queueOotheca) {
+                this.buildingbridges$queueChestOothecaAfterExit(campBlock);
+            }
             return;
         }
     }
@@ -1202,14 +1670,25 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         this.buildingbridges$queuedChestOotheca = true;
         this.buildingbridges$oothecaTarget = this.buildingbridges$findSafeOothecaSiteNear(food);
         this.buildingbridges$oothecaTargetValidTick = this.tickCount;
+        if (this.buildingbridges$oothecaTarget != null) {
+            this.buildingbridges$resetOothecaProgress(this.buildingbridges$oothecaTarget);
+        }
         this.buildingbridges$chestOothecaExitDelay = BUILDINGBRIDGES_CHEST_OOTHECA_EXIT_DELAY;
         this.timeUntilNextEgg = BUILDINGBRIDGES_EGG_READY_HOLD_TICKS;
-        this.setPersistenceRequired();
+        // A7: setPersistenceRequired() removed — requiresCustomPersistence() already returns true
+        // while buildingbridges$queuedChestOotheca is set, just above.
     }
 
     @Override
     public void buildingbridges$queueOothecaAfterContainerRelease(BlockPos food) {
         this.buildingbridges$queueChestOothecaAfterExit(food);
+    }
+
+    @Override
+    public void buildingbridges$queueBredOotheca() {
+        // Drop straight into the egg-ready window: seekSafeOothecaSite takes over next tick,
+        // walks to a safe site and lets the timer run out there (AM's own tick drops the ootheca).
+        this.timeUntilNextEgg = Math.min(this.timeUntilNextEgg, BUILDINGBRIDGES_EGG_READY_HOLD_TICKS);
     }
 
     @Unique
@@ -1286,6 +1765,7 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
 
         BlockPos campBlock = this.buildingbridges$containerCampBlock;
         Vec3 exitTarget = this.buildingbridges$getContainerExitTarget(campBlock);
+        CockroachGapNavigation.markContainerExited(this.level(), campBlock);
         this.buildingbridges$clearContainerCamp();
         this.noPhysics = false;
         this.setNoAi(false);
@@ -1489,14 +1969,16 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
                 14, 0.55D, 0.55D, 0.55D, 0.04D);
     }
 
+    /** A6: ranked (best-score-first) candidates, capped at {@link
+     *  #BUILDINGBRIDGES_OOTHECA_PATH_PROBE_LIMIT} — the caller only ever probes that many for
+     *  actual reachability, so the finder never needs to hand back more. */
     @Unique
-    private BlockPos buildingbridges$findSafeOothecaSite() {
+    private List<BlockPos> buildingbridges$findSafeOothecaSiteCandidates() {
         BlockPos origin = this.blockPosition();
-        BlockPos best = null;
-        int bestScore = Integer.MIN_VALUE;
+        List<BuildingBridgesOothecaCandidate> ranked = new ArrayList<>(BUILDINGBRIDGES_OOTHECA_PATH_PROBE_LIMIT);
 
         for (BlockPos food : BlockPos.betweenClosed(origin.offset(-12, -4, -12), origin.offset(12, 4, 12))) {
-            if (!buildingbridges$isFoodSource(this.level(), food)) {
+            if (!CockroachOothecaHelper.isFoodSource(this.level(), food)) {
                 continue;
             }
 
@@ -1508,17 +1990,70 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
                 int distanceToCockroach = (int) candidate.distSqr(origin);
                 int distanceToFood = (int) candidate.distSqr(food);
                 int darkness = CockroachConfig.OOTHECA_MAX_LIGHT.get() - buildingbridges$lightAt(this.level(), candidate);
-                int shelter = buildingbridges$shelterScore(this.level(), candidate);
+                int shelter = CockroachOothecaHelper.shelterScore(this.level(), candidate);
                 int stackBonus = CockroachOothecaHelper.canStackWorldOotheca(this.level(), candidate) ? 1000 : 0;
                 int score = stackBonus + darkness * 8 + shelter * 6 - distanceToFood * 2 - distanceToCockroach;
-                if (score > bestScore) {
-                    bestScore = score;
-                    best = candidate.immutable();
-                }
+                buildingbridges$insertRankedOothecaCandidate(ranked, candidate.immutable(), score);
             }
         }
 
-        return best;
+        List<BlockPos> result = new ArrayList<>(ranked.size());
+        for (BuildingBridgesOothecaCandidate scored : ranked) {
+            result.add(scored.pos());
+        }
+        return result;
+    }
+
+    /** A6/#6: keeps {@code ranked} sorted descending by score and capped at {@link
+     *  #BUILDINGBRIDGES_OOTHECA_PATH_PROBE_LIMIT} entries — a simple bounded insertion sort, since
+     *  the cap is tiny (4). #6: the same physical site can be rescanned once per nearby food block
+     *  the outer loop visits (overlapping food searches) — dedupe by position, keeping only its
+     *  highest score, BEFORE the cap can be reached, otherwise one popular site near several food
+     *  blocks occupies every slot on its own and excludes other reachable sites entirely. */
+    @Unique
+    private static void buildingbridges$insertRankedOothecaCandidate(
+            List<BuildingBridgesOothecaCandidate> ranked, BlockPos pos, int score) {
+        for (int i = 0; i < ranked.size(); i++) {
+            if (ranked.get(i).pos().equals(pos)) {
+                if (score <= ranked.get(i).score()) {
+                    // Already ranked at least as high under a different food block — nothing to do.
+                    return;
+                }
+                ranked.remove(i);
+                break;
+            }
+        }
+        int insertAt = ranked.size();
+        for (int i = 0; i < ranked.size(); i++) {
+            if (score > ranked.get(i).score()) {
+                insertAt = i;
+                break;
+            }
+        }
+        if (insertAt >= BUILDINGBRIDGES_OOTHECA_PATH_PROBE_LIMIT) {
+            return;
+        }
+        ranked.add(insertAt, new BuildingBridgesOothecaCandidate(pos, score));
+        if (ranked.size() > BUILDINGBRIDGES_OOTHECA_PATH_PROBE_LIMIT) {
+            ranked.remove(ranked.size() - 1);
+        }
+    }
+
+    private record BuildingBridgesOothecaCandidate(BlockPos pos, int score) {}
+
+    /** A6: tries each ranked candidate's actual reachability (accuracy-0 {@code createPath} +
+     *  {@code canReach()}), up to {@link #BUILDINGBRIDGES_OOTHECA_PATH_PROBE_LIMIT} probes, and
+     *  returns the first reachable one — a best-scored site the roach cannot actually path to is
+     *  worthless. */
+    @Unique
+    private BlockPos buildingbridges$findReachableSafeOothecaSite() {
+        for (BlockPos candidate : buildingbridges$findSafeOothecaSiteCandidates()) {
+            Path path = this.getNavigation().createPath(candidate, 0);
+            if (path != null && path.canReach()) {
+                return candidate;
+            }
+        }
+        return null;
     }
 
     @Unique
@@ -1533,7 +2068,7 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
 
             int distanceToFood = (int) candidate.distSqr(food);
             int darkness = CockroachConfig.OOTHECA_MAX_LIGHT.get() - buildingbridges$lightAt(this.level(), candidate);
-            int shelter = buildingbridges$shelterScore(this.level(), candidate);
+            int shelter = CockroachOothecaHelper.shelterScore(this.level(), candidate);
             int stackBonus = CockroachOothecaHelper.canStackWorldOotheca(this.level(), candidate) ? 1000 : 0;
             int score = stackBonus + darkness * 8 + shelter * 6 - distanceToFood * 2;
             if (score > bestScore) {
@@ -1545,88 +2080,12 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         return best;
     }
 
+    /** A4: one-line delegate — {@link CockroachOothecaHelper#canLayOothecaAt} is now the ONE
+     *  canonical predicate (environment + food + shelter + water), so the roach's own site search
+     *  no longer duplicates any of that logic here. */
     @Unique
     private static boolean buildingbridges$isSafeOothecaSite(Level level, BlockPos pos) {
-        if (buildingbridges$lightAt(level, pos) > CockroachConfig.OOTHECA_MAX_LIGHT.get() || level.canSeeSky(pos)) {
-            return false;
-        }
-        if (!level.getFluidState(pos).isEmpty() || !level.getFluidState(pos.above()).isEmpty()) {
-            return false;
-        }
-
-        // Cheap geometric + food + shelter validity FIRST. The water-proximity scan
-        // (buildingbridges$hasWaterNearOothecaSite) is a radius^3 fluid scan — up to ~390k
-        // cells at the default radius — so it MUST run last, only for sites that already
-        // passed every cheaper gate. Reordering is behaviour-exact (same boolean result):
-        // a site is valid iff it is dark, dry, geometrically sound, near food, sheltered,
-        // AND near water — order of the && terms does not change the outcome, only cost.
-        BlockState above = level.getBlockState(pos.above());
-        BlockState below = level.getBlockState(pos.below());
-        boolean siteOk;
-        if (CockroachOothecaHelper.canStackWorldOotheca(level, pos)) {
-            siteOk = above.getCollisionShape(level, pos.above()).isEmpty()
-                    && below.isFaceSturdy(level, pos.below(), Direction.UP)
-                    && buildingbridges$hasNearbyFood(level, pos)
-                    && buildingbridges$shelterScore(level, pos) >= 2;
-        } else {
-            BlockState state = level.getBlockState(pos);
-            siteOk = state.getCollisionShape(level, pos).isEmpty()
-                    && state.isAir()
-                    && above.getCollisionShape(level, pos.above()).isEmpty()
-                    && below.isFaceSturdy(level, pos.below(), Direction.UP)
-                    && buildingbridges$hasNearbyFood(level, pos)
-                    && buildingbridges$shelterScore(level, pos) >= 2;
-        }
-        if (!siteOk) {
-            return false;
-        }
-        // Expensive water-proximity scan LAST.
-        return buildingbridges$hasWaterNearOothecaSite(level, pos);
-    }
-
-    @Unique
-    private static boolean buildingbridges$hasWaterNearOothecaSite(Level level, BlockPos pos) {
-        int radius = CockroachConfig.OOTHECA_WATER_RADIUS.get();
-        for (BlockPos check : BlockPos.betweenClosed(pos.offset(-radius, -radius, -radius), pos.offset(radius, radius, radius))) {
-            if (check.distSqr(pos) <= radius * radius
-                    && level.getFluidState(check).is(FluidTags.WATER)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Unique
-    private static boolean buildingbridges$hasNearbyFood(Level level, BlockPos pos) {
-        for (BlockPos check : BlockPos.betweenClosed(pos.offset(-4, -2, -4), pos.offset(4, 2, 4))) {
-            if (buildingbridges$isFoodSource(level, check)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Unique
-    private static boolean buildingbridges$isFoodSource(Level level, BlockPos pos) {
-        BlockState state = level.getBlockState(pos);
-        if (state.getBlock() instanceof CropBlock
-                || state.getBlock() instanceof CocoaBlock
-                || state.getBlock() instanceof SugarCaneBlock
-                || state.is(Blocks.SPAWNER)) {
-            return true;
-        }
-
-        Container container = CockroachGapNavigation.getCockroachStorageContainer(level, pos);
-        if (container == null) {
-            return false;
-        }
-
-        for (int slot = 0; slot < container.getContainerSize(); slot++) {
-            if (CockroachContainerFoodHelper.isContainerFood(container.getItem(slot))) {
-                return true;
-            }
-        }
-        return false;
+        return CockroachOothecaHelper.canLayOothecaAt(level, pos);
     }
 
     @Unique
@@ -1664,15 +2123,4 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
                 + "," + (pos.getZ() >> BUILDINGBRIDGES_LIGHT_SHELTER_CACHE_CELL_SHIFT);
     }
 
-    @Unique
-    private static int buildingbridges$shelterScore(Level level, BlockPos pos) {
-        int score = level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty() ? 0 : 2;
-        for (Direction direction : Direction.Plane.HORIZONTAL) {
-            BlockPos side = pos.relative(direction);
-            if (!level.getBlockState(side).getCollisionShape(level, side).isEmpty()) {
-                score++;
-            }
-        }
-        return score;
-    }
 }

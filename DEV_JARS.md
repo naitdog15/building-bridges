@@ -11,6 +11,7 @@ See `../../_tools/workspace-build.ps1` (to be added) and `MIGRATION_MAP.md` sect
 | overdueoverhauls-1.0.0.jar | compileOnly (optional coupling) | `../../_tools/built-jars/` | 5639e324fd2bc9ba6c9557ea9123b8950694a81ef8250c08e9b09db048b2c461 |
 | remnantstars-1.0.0.jar | compileOnly (optional coupling — compile-time cycle with this module, Sol F1) | `../../_tools/built-jars/` | a5c1c947b2595b04b96f8405533fa3f4ac04e868475fed4646e5ac69927c21c0 |
 | aether-1.20.1-1.5.2-neoforge.jar | compile | original workspace `run/mods_raw/` (`C:/Users/Nathan/Documents/Minecraft/Temog3Workspace/temog-port/modern_1.20.1/run/mods_raw/`) or `run_cached/mods_raw` | 5cb64ab1f27e78e8338fe67f9c766578904aad9bc1f8bcc90f306ea52aea3fc5 |
+| curios-forge-5.14.1+1.20.1.jar | compile (Aether gloves API, for the Deep Aether x Overdue Overhauls Reach merge) | `../../_dev-env/mods/` | 1e817919a35b37cf30524aaec73f0ca5130452f23f168f844854df282eb8e51f |
 | vanillabackport-forge-1.20.1-1.1.5.1.jar | compile | original workspace `run/mods_raw/` or `run_cached/mods_raw` | 31256dff6ca13abfcaf8ac44c46e5df13015e812aa92879f2f71c44447e637e0 |
 | alexsmobs-1.22.9.jar | compile | original workspace `run/mods_raw/` or `run_cached/mods_raw` | 16bc5bcc19db9029c24f951346ec71098e6f5b0afef96e61894a2e9407aad37c |
 | citadel-2.6.3-1.20.1.jar | compile (Alex's Mobs pairs with Citadel) | original workspace `run/mods_raw/` or `run_cached/mods_raw` | 56c7ab87348a5292583aac787b6cf11b5193e77f02af1d17ea75a96f8640b3ce |
