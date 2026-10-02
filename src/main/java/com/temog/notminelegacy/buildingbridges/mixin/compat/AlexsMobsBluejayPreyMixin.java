@@ -4,6 +4,8 @@ import com.github.alexthe666.alexsmobs.entity.EntityBlueJay;
 import com.starfish_studios.naturalist.common.entity.Butterfly;
 import com.starfish_studios.naturalist.common.entity.Caterpillar;
 import com.starfish_studios.naturalist.common.entity.Snail;
+import com.temog.notminelegacy.buildingbridges.ecosystem.CritterPrey;
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import com.temog.notminelegacy.buildingbridges.ecosystem.goal.EcosystemSmallPreyTargetGoal;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
@@ -26,6 +28,8 @@ public abstract class AlexsMobsBluejayPreyMixin {
         self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Caterpillar.class, 5, true, false, null));
         self.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(self, Butterfly.class, 5, true, false, null));
         self.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(self, Snail.class, 5, true, false, null));
+        if (CritterPrey.cacLoaded()) self.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(self, Mob.class, 5, true, false,
+                e -> CritterPrey.isCritterSnail(e) && !EcosystemTameGuard.isProtectedPet(e)));
         // data/buildingbridges/ecosystem/blue_jay.json's small_prey (fly/dragonfly/cockroach/
         // leafcutter_ant) alongside — not replacing — the hardcoded goals above, so editing that
         // JSON actually changes hunt behaviour.

@@ -7,7 +7,7 @@
     "alexsmobs:terrapin", "alexsmobs:rain_frog", "alexsmobs:sugar_glider", "alexsmobs:banana_slug"
   ],
   "large_prey": [],
-  "water_prey": ["minecraft:tropical_fish", "minecraft:cod", "minecraft:salmon", "minecraft:axolotl", "alexsmobs:catfish", "alexsmobs:flying_fish", "alexsmobs:triops"],
+  "water_prey": ["minecraft:tropical_fish", "minecraft:cod", "minecraft:salmon", "minecraft:axolotl", "alexsmobs:catfish", "alexsmobs:flying_fish", "alexsmobs:triops", "crittersandcompanions:koi_fish", "crittersandcompanions:otter", "capybara_uam:capybara"],
 
   "threats": [],
   "young_threats": ["naturalist:lizard", "alexsmobs:raccoon"],
@@ -19,6 +19,8 @@
   "nest_raiders": ["naturalist:lizard", "alexsmobs:raccoon"],
 
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
+    "capybara_water_prey_note": "water_prey += capybara_uam:capybara (documented caiman prey). This list currently has no BB consumer; any future consumer must call EcosystemTameGuard.isProtectedPet.",
     "expansion_2026_07_10": "DATA-ONLY (no consumer reads caiman fears; AMCaimanNestDefenseGoal reads only neutral): fears += anaconda + tiger (both native-tag-grounded prey-side reciprocals — anaconda_targets and tiger_targets each name alexsmobs:caiman); young_threats += naturalist:lizard (tegu-analogue) + raccoon (classic neotropical caiman-nest raiders; raccoon.json reciprocates by fearing alexsmobs:caiman). Documentation only.",
     "canonical_source": "Native caiman_targets entity-type tag (targetSelector priority 5, wild-only) already covers all of the above; small_prey/water_prey split mirrors it as DATA only, no new hunt goal.",
     "food": "caiman_breedables widened (data/alexsmobs/tags/items/caiman_breedables.json override, replace:false) to add minecraft:rotten_flesh alongside raw/cooked catfish - fish stays secondary/available per the user's fallback instruction. caiman_foodstuffs (tame-heal tag) similarly widened to add minecraft:rotten_flesh alongside its existing #minecraft:fishes reference, for parity with Crocodile's own any-meat tamed-heal.",

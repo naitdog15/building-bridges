@@ -238,7 +238,11 @@ public final class CollisionLoader extends SimpleJsonResourceReloadListener {
     @SuppressWarnings("removal")
     @Nullable
     private static EntityType<?> resolveType(String id, ResourceLocation fileId, String field) {
-        EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(id));
+        ResourceLocation rl = new ResourceLocation(id);
+        // Forge trap: ENTITY_TYPES.getValue(unknownId) returns the registry default (minecraft:pig),
+        // not null, so a null check alone is dead; containsKey gates ids from absent mods.
+        EntityType<?> type = ForgeRegistries.ENTITY_TYPES.containsKey(rl)
+                ? ForgeRegistries.ENTITY_TYPES.getValue(rl) : null;
         if (type == null) {
             LOGGER.debug("[BuildingBridges/Collision] {} — '{}' entity '{}' not found (mod not loaded?), skipping",
                     fileId, field, id);

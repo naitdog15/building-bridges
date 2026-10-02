@@ -20,6 +20,19 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
     private static final String ALEXSMOBS_MODID       = "alexsmobs";
     private static final String TWILIGHTFOREST_MODID  = "twilightforest";
     private static final String NATURALIST_MODID      = "naturalist";
+    private static final String CRITTERS_MODID        = "crittersandcompanions";
+    /** Needs BOTH crittersandcompanions and naturalist (palette reference textures). */
+    private static final String CRITTER_SNAIL_TEXTURE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.CritterSnailTextureMixin";
+    /** Needs BOTH crittersandcompanions and naturalist (palette reference textures). */
+    private static final String CRITTER_DRAGONFLY_RENDERER_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.CritterDragonflyRendererMixin";
+    /** Needs BOTH crittersandcompanions and naturalist (REPLACE mode silences CAC's dragonfly hum for Naturalist's loop). */
+    private static final String CRITTER_DRAGONFLY_HUM_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.CritterDragonflyHumMixin";
+    /** Needs BOTH crittersandcompanions and naturalist (bucket colour round trip). */
+    private static final String NATURALIST_SNAIL_BUCKET_DATA_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistSnailBucketDataMixin";
     private static final String AETHER_MODID          = "aether";
     private static final String AETHER_II_MODID        = "aether_ii";
     private static final String AETHER_II_ALT_MODID    = "aetherii";
@@ -338,6 +351,20 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (CRITTER_SNAIL_TEXTURE_MIXIN.equals(mixinClassName)
+                || CRITTER_DRAGONFLY_RENDERER_MIXIN.equals(mixinClassName)
+                || CRITTER_DRAGONFLY_HUM_MIXIN.equals(mixinClassName)
+                || NATURALIST_SNAIL_BUCKET_DATA_MIXIN.equals(mixinClassName)) {
+            return EarlyModCheck.isModLoadedEarlySafe(CRITTERS_MODID)
+                    && EarlyModCheck.isModLoadedEarlySafe(NATURALIST_MODID);
+        }
+        // Critters and Companions mixins (Critter* name prefix is the safety net).
+        if (mixinClassName.equals("com.temog.notminelegacy.buildingbridges.mixin.common.CritterSnailGaryMixin")
+                || mixinClassName.startsWith("com.temog.notminelegacy.buildingbridges.mixin.compat.Critter")
+                || mixinClassName.startsWith("com.temog.notminelegacy.buildingbridges.mixin.common.Critter")
+                || mixinClassName.startsWith("com.temog.notminelegacy.buildingbridges.mixin.client.Critter")) {
+            return EarlyModCheck.isModLoadedEarlySafe("crittersandcompanions");
+        }
         if (CORPSE_SMALL_ENTITY_COLLISION_MIXIN.equals(mixinClassName)) {
             return EarlyModCheck.isModLoadedEarlySafe(WHATREMAINS_MODID);
         }

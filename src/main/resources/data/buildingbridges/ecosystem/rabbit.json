@@ -16,13 +16,15 @@
     "naturalist:coral_snake",
     "naturalist:lion",
     "naturalist:rattlesnake",
-    "naturalist:snake"
+    "naturalist:snake",
+    "crittersandcompanions:ferret"
   ],
   "neutral": [
     "minecraft:rabbit"
   ],
   "defense_response": "flee",
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "note": "Most-hunted vanilla mob in the corpus (16 distinct predators across the 87 files). Vanilla Rabbit has no proactive predator-avoidance beyond hurt-panic — pure gap closure, no native AI to duplicate."
   }
 }

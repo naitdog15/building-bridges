@@ -3,6 +3,8 @@ package com.temog.notminelegacy.buildingbridges.mixin.compat;
 import com.github.alexthe666.alexsmobs.entity.EntityManedWolf;
 import com.starfish_studios.naturalist.common.entity.Caterpillar;
 import com.starfish_studios.naturalist.common.entity.Snail;
+import com.temog.notminelegacy.buildingbridges.ecosystem.CritterPrey;
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.AlexsMobsPreyClassHelper;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -31,6 +33,8 @@ public abstract class AlexsMobsManedWolfPreyMixin {
         self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Rabbit.class, 5, true, false, null));
         self.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(self, Caterpillar.class, 5, true, false, null));
         self.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(self, Snail.class, 5, true, false, null));
+        if (CritterPrey.cacLoaded()) self.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(self, Mob.class, 5, true, false,
+                e -> CritterPrey.isCritterSnail(e) && !EcosystemTameGuard.isProtectedPet(e)));
         Class<? extends LivingEntity> jerboa = AlexsMobsPreyClassHelper.getJerboaClass();
         if (jerboa != null) {
             self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, jerboa, 5, true, false, null));

@@ -2,6 +2,7 @@ package com.temog.notminelegacy.buildingbridges.ecosystem.goal;
 
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
@@ -54,6 +55,7 @@ public class EcosystemSmallPreyTargetGoal extends NearestAttackableTargetGoal<Li
      * (unlike {@code juvenile_prey}/{@code young_threats}, which are baby-scoped by design).
      */
     private boolean isEcosystemSmallPrey(LivingEntity target) {
+        if (EcosystemTameGuard.isProtectedPet(target)) return false; // never hunt a tamed CAC pet
         if (this.mob.isBaby()) return false;
         EcosystemSpec spec = mobTypeId != null ? EcosystemLoader.get(mobTypeId) : null;
         return spec != null && spec.isSmallPrey(target.getType());

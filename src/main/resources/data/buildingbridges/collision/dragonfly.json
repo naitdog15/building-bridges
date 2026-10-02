@@ -1,0 +1,15 @@
+{
+  "canonical":               "crittersandcompanions:dragonfly",
+  "suppressed":              "naturalist:dragonfly",
+  "require_mods":            ["crittersandcompanions", "naturalist"],
+  "suppress_natural_spawns": true,
+  "replace_spawns":          false,
+
+  "mirror_advancements": [],
+
+  "sound_overrides": {},
+
+  "grafts": [],
+
+  "item_interactions": []
+}

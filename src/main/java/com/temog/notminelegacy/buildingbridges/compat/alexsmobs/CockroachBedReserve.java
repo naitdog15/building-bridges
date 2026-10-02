@@ -362,7 +362,10 @@ public final class CockroachBedReserve {
     private static LivingEntity releaseEntry(ServerLevel level, BlockPos halfPos, CompoundTag entry, boolean frantic) {
         Optional<Entity> created = EntityType.create(entry.getCompound(ENTITY_KEY), level);
         Entity entity = created.orElseGet(() -> {
-            EntityType<?> fallbackType = ForgeRegistries.ENTITY_TYPES.getValue(ALEX_COCKROACH);
+            // Forge trap: ENTITY_TYPES.getValue(unknownId) returns the registry default (minecraft:pig),
+            // not null, so a null check alone is dead; containsKey gates ids from absent mods.
+            EntityType<?> fallbackType = ForgeRegistries.ENTITY_TYPES.containsKey(ALEX_COCKROACH)
+                    ? ForgeRegistries.ENTITY_TYPES.getValue(ALEX_COCKROACH) : null;
             return fallbackType == null ? null : fallbackType.create(level);
         });
         if (!(entity instanceof LivingEntity cockroach)) {

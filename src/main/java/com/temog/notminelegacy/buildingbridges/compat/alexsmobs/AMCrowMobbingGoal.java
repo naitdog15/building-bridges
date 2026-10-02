@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.compat.alexsmobs;
 
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import com.github.alexthe666.alexsmobs.entity.EntityCrow;
 import com.github.alexthe666.alexsmobs.misc.AMSoundRegistry;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
@@ -307,7 +308,7 @@ public class AMCrowMobbingGoal extends Goal {
     private LivingEntity findNearestMobbingTarget(ServerLevel level, EcosystemSpec spec) {
         List<LivingEntity> candidates = level.getEntitiesOfClass(LivingEntity.class,
                 crow.getBoundingBox().inflate(14.0),
-                e -> e != crow && e.isAlive() && spec.isMobbingTarget(e.getType()));
+                e -> e != crow && e.isAlive() && !EcosystemTameGuard.isProtectedPet(e) && spec.isMobbingTarget(e.getType()));
 
         LivingEntity nearest = null;
         double nearestDistSq = Double.MAX_VALUE;

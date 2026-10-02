@@ -1,0 +1,37 @@
+{
+  "entity_type": "crittersandcompanions:otter",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "crittersandcompanions:otter",
+    "alexsmobs:platypus",
+    "capybara_uam:capybara",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "naturalist:alligator",
+    "alexsmobs:crocodile",
+    "alexsmobs:caiman",
+    "minecraft:wolf"
+  ],
+  "water_prey": [
+    "crittersandcompanions:koi_fish",
+    "naturalist:bass",
+    "alexsmobs:catfish",
+    "minecraft:tadpole",
+    "alexsmobs:triops"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "rivers (weight 1), same habitat as alexsmobs:platypus, alligator, croc/caiman, bass, catfish. TamableAnimal-based, OtterNavigation (amphibious).",
+    "diet": "piscivore: CAC natively hunts schooling fish and accepts #minecraft:fishes + clam (otter_food). water_prey here is the ecosystem version. alexsmobs:catfish is the real entity id (catfish_small is a synthetic profile key); only SMALL catfish are plausible prey, a size filter is a P2 task.",
+    "fears_note": "Alligator, crocodile, caiman and wolf (standing in for coyote); fox and bear were removed (not credible adult-otter predators; bear predation too exceptional). Reciprocals: crocodile/caiman/alligator predator lists and bass/tadpole/triops/catfish_small fears; bear's otter small_prey was removed; wolf predator-side NOT edited.",
+    "neutral_note": "own id first; alexsmobs:platypus neutral (shared habitat; platypus.json neutral edited reciprocally). creeper/enderman per predator convention.",
+    "consumer_status": "DATA ONLY. EcosystemPreyHuntGoal excludes water_prey by design; a water-hunt goal is a new P2 hard task. CAC's native otter hunt goal ignores this.",
+    "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
+    "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
+  }
+}

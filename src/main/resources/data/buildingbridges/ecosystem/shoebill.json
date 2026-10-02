@@ -12,7 +12,8 @@
     "naturalist:catfish",
     "alexsmobs:mudskipper",
     "alexsmobs:triops",
-    "alexsmobs:terrapin"
+    "alexsmobs:terrapin",
+    "crittersandcompanions:koi_fish"
   ],
   "threats": [],
   "young_threats": [],
@@ -39,6 +40,7 @@
     "minecraft:turtle"
   ],
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "habitat": "freshwater marsh / swamp shallows — a semi-aquatic ambush wader (native switches to a wide ground navigator on land, wades and fishes in water). Hunting happens in/at water, so prey lives in water_prey rather than small/large_prey.",
     "diet": "piscivore + opportunist: real shoebills eat lungfish, catfish, tilapia, water snakes, frogs, turtles and — famously — baby crocodilians.",
     "water_prey_note": "Native targets ALL AbstractFish indiscriminately; the listed fish set is the freshwater-marsh-plausible subset (minecraft:salmon, naturalist:bass, alexsmobs:mudskipper/triops, minecraft:tadpole) rather than dumping ocean fish (cod/pufferfish/blobfish deliberately excluded for habitat realism). alexsmobs:catfish RECIPROCATES catfish_small.json's fears listing of shoebill; the hardcoded AlexsMobsShoebillPreyMixin gates it to getCatfishSize()==0 (small only) — naturalist:catfish is its collision-suppressed twin, listed per convention though it never spawns. naturalist:duck + naturalist:bass are the mixin's other two added targets. BABY-ONLY catches (native TARGET_BABY predicate) — minecraft:turtle, alexsmobs:alligator_snapping_turtle, alexsmobs:crocodile, alexsmobs:caiman — now live in the first-class juvenile_prey field and have been REMOVED from this list; alexsmobs:terrapin is caught at any age (native EntityAINearestTarget3D), so it stays here. Note crocodile + caiman appear in BOTH juvenile_prey (as babies it hunts) and fears (as adults it flees) — that age asymmetry is intentional and real.",

@@ -3,7 +3,8 @@
   "small_prey": [
     "minecraft:rabbit",
     "alexsmobs:jerboa",
-    "naturalist:duck"
+    "naturalist:duck",
+    "crittersandcompanions:ferret"
   ],
   "large_prey": [
     "alexsmobs:raccoon",
@@ -18,7 +19,8 @@
     "alexsmobs:triops",
     "minecraft:salmon",
     "minecraft:cod",
-    "minecraft:tropical_fish"
+    "minecraft:tropical_fish",
+    "crittersandcompanions:koi_fish"
   ],
   "threats": [],
   "young_threats": [
@@ -33,6 +35,7 @@
   ],
   "fears": [],
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "habitat": "North-American forests, mountains and shorelines near open freshwater/coast. AM spawn is config-gated (EntityBaldEagle.checkSpawnRules -> AMEntityRegistry.rollSpawn(AMConfig.baldEagleSpawnRolls); canEagleSpawn requires raw brightness > 8). I did NOT read AM's biome placement JSON, so the exact spawn biomes are stated from real-life range, not source.",
     "diet": "opportunistic raptor: fish snatched from open water (its staple), small ground mammals and waterfowl, larger bold catches, plus kleptoparasitism/carrion in real life. Mapped here onto AM's own bald_eagle_targets tag plus this repo's hardcoded prey mixin.",
     "native_audit": "Read EntityBaldEagle.java (source-verified): targetSelector priority 4 is EntityAINearestTarget3D over LivingEntity filtered by the alexsmobs:bald_eagle_targets tag (range 55, only when !isLaunched() && getCommand()==0). Read tags/entity_types/bald_eagle_targets.json — its members are minecraft:rabbit, minecraft:salmon, alexsmobs:raccoon, alexsmobs:jerboa, alexsmobs:catfish, alexsmobs:flying_fish, alexsmobs:triops. The AITackle inner goal (source lines ~1112-1179) splits targets by hitbox: 'smallPrey' (bbHeight < 1 && bbWidth < 0.7, or any AbstractFish, excluding another bald eagle) is grabbed and carried as a passenger; anything larger is struck for 5 damage. tags/items/bald_eagle_foodstuffs.json = #minecraft:fishes (heal item), bald_eagle_breedables/tameables read for completeness (fish_oil / rotten_flesh feed & tame). No native AvoidEntityGoal exists — the eagle never flees, hence fears is empty.",

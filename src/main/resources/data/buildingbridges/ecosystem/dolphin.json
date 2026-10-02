@@ -8,9 +8,11 @@
   ],
   "defense_response": "flee",
   "water_prey": [
-    "alexsmobs:mimic_octopus"
+    "alexsmobs:mimic_octopus",
+    "crittersandcompanions:dumbo_octopus"
   ],
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "habitat": "ocean",
     "note": "fears=orca (orca.json water_prey-hunts dolphin — a real, well-documented relationship). Gains needs_hunt_goal=true: water_prey=[alexsmobs:mimic_octopus] — mimic_octopus.json already fears dolphin, real dolphins are known octopus predators, and vanilla Dolphin has zero native hunting AI (it only assists players / plays with items), so this is a clean new single-species consumer goal, directly analogous to polar_bear/seal."
   }

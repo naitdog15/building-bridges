@@ -3,6 +3,7 @@ package com.temog.notminelegacy.buildingbridges.compat.naturalist;
 import com.temog.notminelegacy.buildingbridges.config.BearConfig;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -773,7 +774,7 @@ public class NaturalistBearFishHuntGoal extends Goal {
 
     private boolean hasFishTarget() {
         if (fishItemTarget != null && fishItemTarget.isAlive()) return true;
-        return fish != null; // include recently-dead for one-tick dead-fish recovery
+        return fish != null && !EcosystemTameGuard.isProtectedPet(fish); // include recently-dead for one-tick dead-fish recovery
     }
 
     private boolean isDrowning() {
@@ -818,7 +819,7 @@ public class NaturalistBearFishHuntGoal extends Goal {
         double r = BearConfig.FISH_HUNT_SCAN_RADIUS.get();
         List<LivingEntity> candidates = bear.level().getEntitiesOfClass(LivingEntity.class,
             bear.getBoundingBox().inflate(r, 4.0D, r),
-            e -> e.isAlive() && e.isInWater() && spec.isWaterPrey(e.getType()));
+            e -> e.isAlive() && e.isInWater() && !EcosystemTameGuard.isProtectedPet(e) && spec.isWaterPrey(e.getType()));
         LivingEntity best = null;
         double bestSq = Double.MAX_VALUE;
         for (LivingEntity e : candidates) {

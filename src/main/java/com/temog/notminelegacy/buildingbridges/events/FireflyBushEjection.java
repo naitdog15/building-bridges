@@ -63,7 +63,10 @@ public final class FireflyBushEjection {
         if (!FireflyBridgeCompat.canUseNaturalistFireflies()) {
             return null;
         }
-        EntityType<?> t = ForgeRegistries.ENTITY_TYPES.getValue(NATURALIST_FIREFLY_ID);
+        // Forge trap: ENTITY_TYPES.getValue(unknownId) returns the registry default (minecraft:pig),
+        // not null, so a null check alone is dead; containsKey gates ids from absent mods.
+        EntityType<?> t = ForgeRegistries.ENTITY_TYPES.containsKey(NATURALIST_FIREFLY_ID)
+                ? ForgeRegistries.ENTITY_TYPES.getValue(NATURALIST_FIREFLY_ID) : null;
         if (t != null) {
             fireflyType = t;
             LOGGER.info("[BuildingBridges] Resolved naturalist:firefly EntityType for firefly bush ejection");

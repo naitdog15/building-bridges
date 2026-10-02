@@ -1,0 +1,65 @@
+{
+  "doc": {
+    "purpose": "Maps the habitat vacated by critters_snail_supersede_removal.json to crittersandcompanions:snail, but only where CAC does not already spawn snails (no density doubling).",
+    "naturalist_source": "Biome set = #naturalist:has_snail minus #naturalist:blacklist/blacklist_snail (AddAnimalsBiomeModifier: biome.is(HAS_SNAIL) && !biome.is(BLACKLIST_SNAIL)). Weight/group mirror the pack's config/naturalist.json: snailSpawnWeight 3, snailSpawnMinGroupSize 2, snailSpawnMaxGroupSize 3 (Forge upstream defaults are 10/2/3).",
+    "cac_native_excluded": "CAC default snail biomes (CACCommonConfig.SpawningConfig.snail): #minecraft:is_forest weight 5 (1-2), minecraft:swamp weight 10 (1-2), minecraft:lush_caves weight 8 (1-2; applied by LushCaveSpawnHandler, never in the biome list). CAC adds its own entries through Architectury BiomeModifications at its own time; those are config-driven and cannot be read here, so if the user edits crittersandcompanions-common.json5 this exclusion must be edited to match.",
+    "cac_predicate_excluded": "CAC snail placement (CACEntities.checkBugSpawnRules) needs the block below in crittersandcompanions:bug_spawn_ground (moss_block, grass_block, podzol, rooted_dirt) and raw light >= 5. Dripstone caves, mushroom fields and generic underground/mushroom tagged biomes never satisfy that, so they are left unmapped instead of adding picks that always fail.",
+    "category": "ambient, not Naturalist's creature: crittersandcompanions:snail is registered MobCategory.AMBIENT and CAC itself adds it under type.getCategory(). Ambient spawns therefore share the ambient mob cap (bats, fireflies) and spawn continuously, unlike Naturalist's chunk-gen creature spawns. Expect a different feel/density than Naturalist.",
+    "gate": "config_gate 'critters.supersedeSnailSpawns' (CrittersBridgeConfig [spawns]); world restart to take effect."
+  },
+  "feature": "critters_snail_supersede_mapping",
+  "require_mods": [
+    "crittersandcompanions",
+    "naturalist"
+  ],
+  "config_gate": "critters.supersedeSnailSpawns",
+  "entities": {
+    "ids": [
+      "crittersandcompanions:snail"
+    ]
+  },
+  "biomes": {
+    "type": "forge:and",
+    "values": [
+      "#naturalist:has_snail",
+      {
+        "type": "forge:not",
+        "value": "#naturalist:blacklist/blacklist_snail"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "type": "forge:or",
+          "values": [
+            "#minecraft:is_forest",
+            "minecraft:swamp",
+            "minecraft:lush_caves"
+          ]
+        }
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "type": "forge:or",
+          "values": [
+            "minecraft:dripstone_caves",
+            "minecraft:mushroom_fields",
+            "#forge:is_underground",
+            "#c:underground",
+            "#forge:is_mushroom",
+            "#c:mushroom"
+          ]
+        }
+      }
+    ]
+  },
+  "operations": [
+    {
+      "op": "add",
+      "category": "ambient",
+      "weight": 3,
+      "min_count": 2,
+      "max_count": 3
+    }
+  ]
+}

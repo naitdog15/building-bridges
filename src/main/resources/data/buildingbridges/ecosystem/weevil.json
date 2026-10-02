@@ -1,0 +1,45 @@
+{
+  "entity_type": "crittersandcompanions:weevil",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "crittersandcompanions:weevil"
+  ],
+  "fears": [
+    "alexsmobs:blue_jay",
+    "naturalist:bluejay",
+    "naturalist:robin",
+    "naturalist:cardinal",
+    "naturalist:sparrow",
+    "naturalist:finch",
+    "naturalist:canary",
+    "alexsmobs:crow",
+    "naturalist:lizard",
+    "minecraft:frog",
+    "minecraft:spider",
+    "minecraft:cave_spider",
+    "crittersandcompanions:jumping_spider",
+    "alexsmobs:roadrunner"
+  ],
+  "scavenge_items": {
+    "items": [
+      "crittersandcompanions:acorn"
+    ],
+    "tags": [],
+    "heal_amount": 1.0,
+    "cooldown_ticks": 600,
+    "triggers_breeding": false
+  },
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "forest. TamableAnimal + RangedAttackMob, tameable with acorn (weevil_food tag = crittersandcompanions:acorn, verified in the jar), tamed ranged mud ball 3.0.",
+    "diet": "acorns as dropped-item foraging (scavenge_items; crittersandcompanions:acorn is an ITEM id).",
+    "fears_note": "Birds, lizards, frogs, spiders and roadrunner (re-applied reciprocal of roadrunner ground-insect predation). Predator-side small_prey edits: blue_jay, crow, lizard, roadrunner.",
+    "neutral_note": "own id only.",
+    "consumer_status": "DATA ONLY. No goal attached; the owner friendly-fire fix is P4.",
+    "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
+    "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
+  }
+}

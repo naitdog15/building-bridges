@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.compat.alexsmobs;
 
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
 import net.minecraft.resources.ResourceLocation;
@@ -17,6 +18,7 @@ import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.animal.frog.Frog;
 import net.minecraft.world.phys.AABB;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import javax.annotation.Nullable;
 import java.util.EnumSet;
@@ -128,6 +130,7 @@ public class FrogFlyHuntGoal extends Goal {
         // the instant target.isAlive() goes false would cut the retract animation short and snap
         // the pose back one tick after the catch instead of finishing the strike naturally.
         if (striking) return true;
+        if (isProtected(target)) return false;
         return target.isAlive() && frog.distanceToSqr(target) <= MAX_CHASE_RANGE * MAX_CHASE_RANGE;
     }
 
@@ -140,6 +143,8 @@ public class FrogFlyHuntGoal extends Goal {
 
     @Override
     public void stop() {
+        // Covers canContinueToUse() ending the chase (target became protected / out of range).
+        frog.getNavigation().stop();
         if (frog.getPose() == Pose.USING_TONGUE) {
             frog.setPose(Pose.STANDING);
         }
@@ -155,6 +160,12 @@ public class FrogFlyHuntGoal extends Goal {
         if (target == null) return;
 
         if (!striking) {
+            if (isProtected(target)) {
+                // armour/taming appeared mid-chase: abort (stop() clears the target)
+                frog.getNavigation().stop();
+                target = null;
+                return;
+            }
             frog.getLookControl().setLookAt(target, 30.0F, 30.0F);
             if (frog.distanceToSqr(target) <= STRIKE_RANGE * STRIKE_RANGE) {
                 beginStrike();
@@ -234,10 +245,14 @@ public class FrogFlyHuntGoal extends Goal {
 
     private void catchTarget() {
         if (target == null || !target.isAlive()) return;
+        // Final protection recheck immediately before damage (armour/taming may have changed since targeting).
+        if (isProtected(target)) return;
         EntityType<?> preyType = target.getType();
         frog.level().playSound(null, frog, SoundEvents.FROG_EAT, SoundSource.NEUTRAL, 2.0F, 1.0F);
         frog.doHurtTarget(target);
-        if (target.isAlive()) {
+        // CAC dragonflies take normal frog-attributed damage only (vanilla death/loot events fire) and a
+        // survivor is left alive; other prey keep the old forced removal.
+        if (target.isAlive() && !isCritterDragonfly(target)) {
             target.remove(Entity.RemovalReason.KILLED);
         }
         applyToxicityIfNeeded(preyType);
@@ -256,11 +271,20 @@ public class FrogFlyHuntGoal extends Goal {
         frog.addEffect(new MobEffectInstance(MobEffects.POISON, TOXIC_POISON_DURATION_TICKS, TOXIC_POISON_AMPLIFIER));
     }
 
+    private static boolean isProtected(LivingEntity e) {
+        return EcosystemTameGuard.isProtectedPet(e) || EcosystemTameGuard.isArmouredCritterDragonfly(e);
+    }
+
+    private static boolean isCritterDragonfly(LivingEntity e) {
+        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
+        return id != null && "crittersandcompanions".equals(id.getNamespace()) && "dragonfly".equals(id.getPath());
+    }
+
     @Nullable
     private LivingEntity findTarget(EcosystemSpec spec) {
         AABB box = frog.getBoundingBox().inflate(SEARCH_RANGE);
         List<LivingEntity> candidates = frog.level().getEntitiesOfClass(LivingEntity.class, box,
-                e -> e.isAlive() && spec.isAirPrey(e.getType()) && isAirborne(e));
+                e -> e.isAlive() && !EcosystemTameGuard.isProtectedPet(e) && !EcosystemTameGuard.isArmouredCritterDragonfly(e) && spec.isAirPrey(e.getType()) && isAirborne(e));
 
         LivingEntity nearest = null;
         double nearestDistSq = Double.MAX_VALUE;

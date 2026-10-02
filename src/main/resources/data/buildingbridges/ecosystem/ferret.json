@@ -1,0 +1,39 @@
+{
+  "entity_type": "crittersandcompanions:ferret",
+  "small_prey": [
+    "minecraft:rabbit",
+    "minecraft:chicken"
+  ],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "crittersandcompanions:ferret",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "minecraft:fox",
+    "minecraft:wolf",
+    "alexsmobs:bald_eagle"
+  ],
+  "scavenge_items": {
+    "items": [
+      "minecraft:egg"
+    ],
+    "tags": [],
+    "heal_amount": 2.0,
+    "cooldown_ticks": 600,
+    "triggers_breeding": false
+  },
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "forest and plains (CAC spawning, group 2-3). TamableAnimal, tameable with chicken, digs loot (FerretDigGoal), sits on chests/furnaces/beds.",
+    "diet": "carnivore: CAC natively hunts UNTAMED Chicken and Rabbit (melee 3.0). small_prey aligns BB data with that; BB must not add a second hunt goal that duplicates it. scavenge_items (eggs) is the plan's coop-raid idea expressed as dropped-item foraging.",
+    "fears_note": "Fox, wolf and bald eagle; the snake family was removed (small game snakes are prey/competitors, not credible adult-ferret predators). Only bald_eagle small_prey carries the reciprocal; fox/wolf/cat/ocelot small_prey were not edited.",
+    "neutral_note": "own id first; creeper/enderman per predator convention.",
+    "consumer_status": "DATA ONLY from BB. CAC already hunts untamed chicken/rabbit with its own goal; scavenge_items has no consumer attached for the ferret.",
+    "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
+    "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
+  }
+}

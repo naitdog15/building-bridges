@@ -1,0 +1,39 @@
+{
+  "entity_type": "capybara_uam:capybara",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "capybara_uam:capybara",
+    "crittersandcompanions:otter",
+    "crittersandcompanions:koi_fish",
+    "crittersandcompanions:snail",
+    "naturalist:snail",
+    "crittersandcompanions:dragonfly",
+    "naturalist:dragonfly",
+    "crittersandcompanions:ladybug",
+    "alexsmobs:platypus",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:elephant",
+    "naturalist:elephant",
+    "alexsmobs:rhinoceros",
+    "naturalist:rhino"
+  ],
+  "fears": [
+    "alexsmobs:anaconda",
+    "naturalist:bear",
+    "alexsmobs:caiman"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "swamp and mangrove swamp (forge:add_spawns weight 30, group 1-4; the swamp modifier is skipped when vanillabackport is loaded), CREATURE category, spawns on grass/mud/mangrove roots/muddy mangrove roots (#capybara_uam:capybaras_spawn_on) with a light check. 0.8x1.1 hitbox, 14 max health, speed 0.2, block speed factor 0.65. Rare albino variant (natural/chunk-gen spawns only, 1 in 20 by default). TamableAnimal + Saddleable + MenuProvider (can wear chests/ender chest/shulker shells and armour).",
+    "diet": "Real in-mod diet is only the item tag #capybara_uam:capybara_food = minecraft:melon + minecraft:melon_slice: it tempts, tames (non-tamed), breeds and heals tamed capybaras. The capybara has NO block-foraging goal and NO item-pickup goal, so there is deliberately no herbivore_food_targets and no scavenge_items here (a data-only entry would invent a diet the mob does not have). Goals (priority): Panic 2.0, SitWhenOrdered, Breed, Tempt(melon), FollowParent, CapybaraFollowOwner, RandomStroll, LookAtPlayer, RandomLookAround, CapybaraAnimalAttraction. No target selector, so it never hunts anything.",
+    "carry_note": "CapybaraAnimalAttractionGoal / Capybara.canCarry: an adult, dry capybara with no passengers draws small mobs within 5 blocks (vanilla and modded Mobs) that then ride on its back as passengers (hitbox width AND height <= 0.85 of the capybara's, not water category, not bosses, not leashed/targeting/sitting, 600-tick reboard cooldown after leaving, #capybara_uam:cannot_ride_capybara/#rests_on_capybara_back tags are empty). Mounted mobs hop off randomly (config). Any BB code that kills/discards/targets a capybara or one of its riders interacts with that; none does today.",
+    "fears_note": "Predator-side prey lists naming capybara_uam:capybara: anaconda (small_prey), bear (large_prey, kept consistent with bear.json) and caiman (water_prey, documented predator; that list currently has no BB consumer). Elephant, maned_wolf and rhinoceros list it in NEUTRAL only. The mod only panics when hurt, so fears here is DATA ONLY.",
+    "neutral_note": "own id first. otter / koi_fish / snail / dragonfly / ladybug (both Naturalist and CAC ids where a twin exists): swamp and river neighbours that share the capybara's habitat or are small enough to be carried; platypus: same shared water habitat; maned_wolf, elephant, rhinoceros: reciprocal of their existing neutral entries for capybara_uam:capybara. No creeper/enderman: those are the predator-side 'won't pick fights' convention and the capybara is not a predator. Predator-side lists (other than the five that already had it) were NOT touched: no new hunt exposure.",
+    "consumer_status": "DATA ONLY. No BB goal reads this file for the capybara; it is read passively by predators that list it (anaconda small_prey, bear large_prey; caiman water_prey has no consumer). Tamed capybaras are shielded from guarded hunts by EcosystemTameGuard.isProtectedPet (Java, not this file).",
+    "tame_guard_note": "Capybaras are TamableAnimals that can be tamed (melon) and ridden/saddled by the owner. EcosystemTameGuard.isProtectedPet protects every tamed TamableAnimal in the crittersandcompanions namespace AND (user ruling 2026-10-02) tamed capybara_uam:capybara, matched by exact registry id, so TAMED CAPYBARAS ARE NOW COVERED: consumers that check the guard (anaconda small_prey, bear large_prey and the other hunt/target goals) will not hunt or target them, and EcosystemTameGuard.mustNotAct stops BB fear/scavenge goals from running on them (BB goals only; the mod's own follow-owner and carry/animal-attraction goals are untouched). Wild capybaras remain valid prey. A tamed capybara carrying passengers would still drop/lose its riders if killed by something that bypasses the guard.",
+    "native_audit": "Read from capybara-uam source (Capybara.java, CapybaraConfig, CapybaraTags, biome_modifier jsons, tags). The registry id capybara_uam:capybara is real. The mod's own source is not a BB dependency; this profile is data only."
+  }
+}

@@ -2,6 +2,7 @@ package com.temog.notminelegacy.buildingbridges.ecosystem.goal;
 
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.PathfinderMob;
@@ -107,6 +108,7 @@ public class EcosystemScavengeItemsGoal extends Goal {
 
     @Override
     public boolean canUse() {
+        if (EcosystemTameGuard.mustNotAct(mob)) return false;
         EcosystemSpec.ScavengeItems items = spec();
         if (items == null || items.isEmpty()) return false;
         if (mob.tickCount < eatCooldownUntil) return false;
@@ -142,6 +144,7 @@ public class EcosystemScavengeItemsGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
+        if (EcosystemTameGuard.mustNotAct(mob)) return false;
         EcosystemSpec.ScavengeItems items = spec();
         return items != null && !items.isEmpty() && targetEntity != null && targetEntity.isAlive();
     }

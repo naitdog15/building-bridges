@@ -61,6 +61,7 @@
   ],
 
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "note": "Shared diet for Naturalist's coral snake — same base list as rattlesnake.json minus the roadrunner rivalry (that is rattlesnake-specific). Coral snakes keep their native 2s poison bite from Snake.doHurtTarget; see rattlesnake.json's doc block for the snake_hostiles overlap rationale.",
     "fears_note": "Same adult-fear/baby-hunt roster as rattlesnake.json — see that file's fears_note for the full rationale. Consumed by SnakeYoungHuntGoal (registered for all three snake variants, not rattlesnake-only).",
     "neutral_note": "minecraft:creeper and minecraft:enderman added per explicit user feedback (2026-07-07) — see rattlesnake.json's neutral_note for the full rationale.",

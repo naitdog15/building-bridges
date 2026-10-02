@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "alexsmobs:gorilla", "required": false },
+    { "id": "alexsmobs:tarantula_hawk", "required": false },
+    { "id": "alexsmobs:shoebill", "required": false },
+    { "id": "alexsmobs:crocodile", "required": false },
+    { "id": "alexsmobs:bison", "required": false },
+    { "id": "alexsmobs:rhinoceros", "required": false },
+    { "id": "alexsmobs:tusklin", "required": false },
+    { "id": "naturalist:tortoise", "required": false },
+    { "id": "naturalist:dragonfly", "required": false },
+    { "id": "naturalist:rhino", "required": false },
+    { "id": "deep_aether:windfly", "required": false },
+    { "id": "nekomasfixed:moobloom", "required": false }
+  ]
+}

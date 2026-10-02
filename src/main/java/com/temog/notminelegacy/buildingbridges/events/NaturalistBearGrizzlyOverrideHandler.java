@@ -139,7 +139,10 @@ public final class NaturalistBearGrizzlyOverrideHandler {
         StarwellBlockEntity starwell = findActiveStarwell(sLevel, playerPos);
         if (starwell == null) return;
 
-        EntityType<?> bearType = ForgeRegistries.ENTITY_TYPES.getValue(NATURALIST_BEAR_RL);
+        // Forge trap: ENTITY_TYPES.getValue(unknownId) returns the registry default (minecraft:pig),
+        // not null, so a null check alone is dead; containsKey gates ids from absent mods.
+        EntityType<?> bearType = ForgeRegistries.ENTITY_TYPES.containsKey(NATURALIST_BEAR_RL)
+                ? ForgeRegistries.ENTITY_TYPES.getValue(NATURALIST_BEAR_RL) : null;
         if (bearType == null) return;
 
         // Eject a Brown Bear Cub reward through the stable cross-module API (WP-A2). BuildingBridges

@@ -13,7 +13,14 @@
     "alexsmobs:jerboa",
     "minecraft:frog",
     "alexsmobs:rain_frog",
-    "naturalist:lizard"
+    "naturalist:lizard",
+    "crittersandcompanions:dragonfly",
+    "crittersandcompanions:ladybug",
+    "crittersandcompanions:leaf_insect",
+    "crittersandcompanions:stick_bug",
+    "crittersandcompanions:weevil",
+    "crittersandcompanions:roly_poly",
+    "crittersandcompanions:snail"
   ],
   "large_prey": [],
   "threats": [],
@@ -57,6 +64,7 @@
     "minecraft:fox"
   ],
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "habitat": "open land / farmland / edge-of-forest — a flying but ground-foraging omnivore. AM spawns it in bright light (EntityCrow.canCrowSpawn checks isBrightEnoughToSpawn); no collision twin exists (Naturalist has no crow), so it is a single-mod species, not a canonical/suppressed pair.",
     "diet": "highly intelligent omnivore/scavenger: insects, slugs/snails, small amphibians and lizards, tiny rodents, carrion, eggs, seeds, berries and standing grain. small_prey here is the invertebrate + tiny-vertebrate half of that diet; the grain/berry half is expressed via herbivore_food_targets.",
     "native_audit": "Read reference EntityCrow.java: extends TamableAnimal implements ITargetsDroppedItems. registerGoals() has NO prey targetSelector — targetSelector holds only AITargetItems (dropped-item pickup), OwnerHurtByTargetGoal, OwnerHurtTargetGoal, and HurtByTargetGoal(Player). CrowAIMelee is a plain target-agnostic peck goal (ATTACK_DAMAGE 1.0, MAX_HEALTH 8.0) used only once something else assigns a target. Wild crows are timid: AIScatter flees the #alexsmobs:scatters_crows entity tag (verified = #alexsmobs:neutral_land_animals) plus any non-creative player, and AIAvoidPumpkins flees the #alexsmobs:crow_fears block tag (verified = carved_pumpkin, jack_o_lantern — the scarecrow mechanic). CrowAICircleCrops merely circles crops, it does not consume them.",

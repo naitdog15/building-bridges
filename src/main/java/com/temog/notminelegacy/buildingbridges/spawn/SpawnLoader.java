@@ -318,7 +318,10 @@ public final class SpawnLoader extends SimpleJsonResourceReloadListener {
         if (entitiesJson.has("ids")) {
             for (JsonElement el : entitiesJson.getAsJsonArray("ids")) {
                 ResourceLocation id = new ResourceLocation(el.getAsString());
-                EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(id);
+                // Forge trap: ENTITY_TYPES.getValue(unknownId) returns the registry default (minecraft:pig),
+                // not null, so a null check alone is dead; containsKey gates ids from absent mods.
+                EntityType<?> type = ForgeRegistries.ENTITY_TYPES.containsKey(id)
+                        ? ForgeRegistries.ENTITY_TYPES.getValue(id) : null;
                 if (type != null) {
                     ids.add(type);
                 } else {

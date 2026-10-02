@@ -7,7 +7,13 @@
     "naturalist:caterpillar",
     "naturalist:dragonfly",
     "naturalist:firefly",
-    "naturalist:butterfly"
+    "naturalist:butterfly",
+    "crittersandcompanions:dragonfly",
+    "crittersandcompanions:ladybug",
+    "crittersandcompanions:leaf_insect",
+    "crittersandcompanions:stick_bug",
+    "crittersandcompanions:weevil",
+    "crittersandcompanions:roly_poly"
   ],
   "large_prey": [],
   "threats": [],
@@ -33,6 +39,7 @@
     "minecraft:cat"
   ],
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "habitat": "Naturalist Lizard.finalizeSpawn keys variant off biome: SAVANNA, IS_JUNGLE, DESERT, else default — warm land biomes. TamableAnimal, insectivore.",
     "diet": "Real-life insectivore (crickets, flies, small ground invertebrates). Mapped onto the allowed universe as small flying/crawling bugs: alexsmobs:fly + alexsmobs:cockroach (the crickets-analogue), minecraft:silverfish (literal insect), and the Naturalist ambient bugs naturalist:caterpillar/dragonfly/firefly/butterfly. Native has NO diet-hunting goal (see native_audit); this list is ecological documentation only.",
     "prey_notes": "alexsmobs:cockroach overlaps the live hardcoded NaturalistLizardCockroachPredationMixin (grab/pin/poison held-prey pipeline), which is NOT EcosystemLoader-driven — it targets only the AM cockroach class via its own NearestAttackableTargetGoal and never reads this file. The overlap is documentation, not a second targeting path. large_prey empty: an 8 HP lizard takes nothing bigger than an insect.",

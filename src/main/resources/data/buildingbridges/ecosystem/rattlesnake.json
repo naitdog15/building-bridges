@@ -62,6 +62,7 @@
   ],
 
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "fx07f_note": "FX-07f canonical rattlesnake (Naturalist model wins). AM's alexsmobs:rattlesnake is spawn-suppressed via data/buildingbridges/collision/rattlesnake.json; this spec drives the ecosystem prey goal added by NaturalistSnakeCockroachPredationMixin.",
     "prey_notes": "rabbit/chicken/silverfish/snail mirror Naturalist's own snake_hostiles tag (the native tag goal still runs at target priority 3 — overlap is intentional, this file is the self-documenting superset). Bird species + jerboa carry over the old hardcoded goals. roadrunner is the AM rivalry: AM's rattlesnake targeted roadrunners at short range; AM also dealt them reduced damage and no poison (the 'meepMeep' courtesy) — that courtesy is an unported graft candidate.",
     "not_in_data": "Cockroach predation stays in the bespoke held-prey pipeline (grab/pin/poison), and tiny-slime targeting stays in Naturalist's native goal (an 'isTiny' size check cannot be expressed as an entity-type entry). Close-range player aggression is a behaviour goal, not diet data.",

@@ -18,13 +18,15 @@
     "naturalist:coral_snake",
     "naturalist:lion",
     "naturalist:rattlesnake",
-    "naturalist:snake"
+    "naturalist:snake",
+    "crittersandcompanions:ferret"
   ],
   "neutral": [
     "minecraft:chicken"
   ],
   "defense_response": "flee",
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "habitat": "Farmland and grasslands. Vanilla Chicken entity with zero native hunting AI; gains caterpillar prey (real-life avid insectivores) via new peck/forage goal. 15 cross-mod predators; attach priority 7 ensures predator mixin decorators fire before the hunt goal.",
     "fears_note": "15 predators feed into fears list. Caterpillar.json's own fears list already names chicken, establishing the reciprocal hunt relationship.",
     "consumer_status": "needs_hunt_goal=true triggers creation of a new chicken-specific hunt goal to consume small_prey (caterpillar). Vanilla Chicken has no native prey-hunting goals to hook, so this is data-driven behaviour from scratch."

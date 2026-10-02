@@ -1,4 +1,5 @@
 {
+  "message.buildingbridges.nautilus_shell.too_big": "%s looks too big for the shell",
   "subtitles.aether.entity.aerbunny.ambient": "Aerbunny chirrups",
   "subtitles.aether.entity.aerbunny.jump": "Aerbunny leaps",
   "subtitles.aether.entity.aerbunny.lift": "Aerbunny lifts off",
@@ -8,6 +9,7 @@
   "subtitles.buildingbridges.entity.fly.sucking": "Fly sucks",
   "subtitles.buildingbridges.entity.vulture.purr": "Vulture purrs",
   "subtitles.buildingbridges.entity.soul_vulture.purr": "Soul Vulture hisses",
+  "subtitles.buildingbridges.entity.cac_snail.lay_egg": "Snail lays egg",
 
   "block.buildingbridges.cockroach_ootheca": "Cockroach Ootheca",
   "block.buildingbridges.firefly_tall_grass": "Firefly Tall Grass",

@@ -223,5 +223,12 @@
       { "name": "buildingbridges:entity/soul_vulture/purr2", "volume": 1.0 },
       { "name": "buildingbridges:entity/soul_vulture/purr3", "volume": 1.0 }
     ]
+  },
+  "entity.cac_snail.lay_egg": {
+    "subtitle": "subtitles.buildingbridges.entity.cac_snail.lay_egg",
+    "sounds": [
+      { "name": "minecraft:mob/turtle/egg/drop_egg1", "volume": 0.7, "pitch": 1.2 },
+      { "name": "minecraft:mob/turtle/egg/drop_egg2", "volume": 0.7, "pitch": 1.2 }
+    ]
   }
 }

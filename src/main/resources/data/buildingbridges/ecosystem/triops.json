@@ -13,7 +13,8 @@
     "naturalist:catfish",
     "alexsmobs:crocodile",
     "naturalist:alligator",
-    "alexsmobs:caiman"
+    "alexsmobs:caiman",
+    "crittersandcompanions:otter"
   ],
   "scavenge_items": {
     "items": [
@@ -27,6 +28,7 @@
     "triggers_breeding": true
   },
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "habitat": "freshwater pools / shallow bottoms. WaterAnimal, 4 HP, MobType.ARTHROPOD; AnimalAISwimBottom bottom-dweller, dries out on land (handleAirSupply). Source-verified.",
     "diet": "opportunistic pool omnivore / detritivore. Native food is ITEM-based, not entity hunting: ITargetsDroppedItems via CreatureAITargetItems (targetSelector 1) picking up TRIOPS_BREEDABLES (minecraft:carrot / #forge:crops/carrot, source-verified) and alexsmobs:mosquito_larva; any edible dropped item heals 5 and can trigger breeding (canTargetItem/onGetItem, source-verified).",
     "prey_notes": "small_prey/large_prey empty (aquatic — land fields omitted in spirit, kept as empty arrays per schema). water_prey EMPTY: despite real triops being cannibalistic micro-omnivores that eat mosquito larvae and tiny organisms, the entity has NO mob-hunting target goal — its only targetSelector is CreatureAITargetItems (dropped ITEMS, not entities). Modelling it as hunting tadpoles/etc would be invented behaviour, so water_prey is left empty and the omnivory is documented as item-based.",

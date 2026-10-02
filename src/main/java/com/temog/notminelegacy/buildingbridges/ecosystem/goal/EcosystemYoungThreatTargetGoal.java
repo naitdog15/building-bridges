@@ -2,6 +2,7 @@ package com.temog.notminelegacy.buildingbridges.ecosystem.goal;
 
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
@@ -74,6 +75,7 @@ public class EcosystemYoungThreatTargetGoal extends NearestAttackableTargetGoal<
      * both cheap checks does it fall through to the nearby-baby scan.
      */
     private boolean isYoungThreatCandidate(LivingEntity target) {
+        if (EcosystemTameGuard.isProtectedPet(target)) return false; // never aggro a tamed CAC pet
         if (this.mob.isBaby()) return false; // a cub doesn't guard cubs
         EcosystemSpec spec = mobTypeId != null ? EcosystemLoader.get(mobTypeId) : null;
         if (spec == null || !spec.isYoungThreat(target.getType())) return false;

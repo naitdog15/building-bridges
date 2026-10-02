@@ -9,7 +9,8 @@
     "minecraft:frog",
     "naturalist:lizard",
     "minecraft:chicken",
-    "alexsmobs:banana_slug"
+    "alexsmobs:banana_slug",
+    "crittersandcompanions:snail"
   ],
   "large_prey": [],
   "water_prey": [
@@ -65,6 +66,7 @@
     "heal_amount": 2
   },
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "habitat": "North American woodland / wetland / urban fringe; in-game rides AM's own spawn placement (AMConfig.raccoonSpawnRolls).",
     "diet": "omnivorous opportunist - native breedable bread (RACCOON_BREEDABLES), foodstuffs #forge:eggs + sugar (RACCOON_FOODSTUFFS), teaming food glow_berries (RACCOON_TEAMING_FOODS, blue-jay bond), tameable #forge:eggs (RACCOON_TAMEABLES - tames after WASHING an egg in water, 30% roll). isRaccoonFood = any edible + foodstuffs; washes food before eating (RaccoonAIWash), loots chests (AnimalAILootChests), steals from villagers (AIStealFromVillagers, aborts near an iron golem), and destroys turtle eggs (TameableAIDestroyTurtleEggs).",
     "prey_notes": "Native targetSelector has NO prey-hunt goal - only CreatureAITargetItems, AnimalAIHurtByTargetNotBaby and owner-defense (verified EntityRaccoon.registerGoals). The pre-existing hardcoded AlexsMobsRaccoonPreyMixin adds hunting of Naturalist Caterpillar/Firefly/Butterfly/Snail, each gated !isOrderedToSit. small_prey documents the fuller insect/small-vertebrate/poultry forage set; water_prey covers the semi-aquatic crayfish (lobster)/small-fish/tadpole foraging that fits the native RaccoonAIWash water affinity (catfish twin-listed alexsmobs:catfish + naturalist:catfish). minecraft:turtle is deliberately NOT listed - the native DestroyTurtleEggs targets the EGG BLOCK, not the turtle mob.",

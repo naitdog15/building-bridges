@@ -2,6 +2,7 @@ package com.temog.notminelegacy.buildingbridges.ecosystem.goal;
 
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
@@ -74,6 +75,7 @@ public class EcosystemThreatTargetGoal extends NearestAttackableTargetGoal<Livin
      * loader at all — juveniles never inherit adult sight-aggro regardless of species data.
      */
     private boolean isEcosystemThreat(LivingEntity target) {
+        if (EcosystemTameGuard.isProtectedPet(target)) return false; // never aggro a tamed CAC pet
         if (this.mob.isBaby()) return false;
         EcosystemSpec spec = mobTypeId != null ? EcosystemLoader.get(mobTypeId) : null;
         if (spec == null || !spec.isThreat(target.getType())) return false;

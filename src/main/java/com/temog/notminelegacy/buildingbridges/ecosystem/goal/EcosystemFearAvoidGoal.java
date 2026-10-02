@@ -2,6 +2,7 @@ package com.temog.notminelegacy.buildingbridges.ecosystem.goal;
 
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
@@ -89,5 +90,16 @@ public class EcosystemFearAvoidGoal extends AvoidEntityGoal<LivingEntity> {
                     return !(candidate.isBaby() && spec.isJuvenilePrey(candidate.getType()));
                 });
         this.mobTypeId = resolvedTypeId;
+    }
+
+    // A tamed/sitting CAC pet never runs ecosystem fear behaviour.
+    @Override
+    public boolean canUse() {
+        return !EcosystemTameGuard.mustNotAct(this.mob) && super.canUse();
+    }
+
+    @Override
+    public boolean canContinueToUse() {
+        return !EcosystemTameGuard.mustNotAct(this.mob) && super.canContinueToUse();
     }
 }

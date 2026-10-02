@@ -1,0 +1,47 @@
+{
+  "entity_type": "crittersandcompanions:stick_bug",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "crittersandcompanions:stick_bug"
+  ],
+  "fears": [
+    "alexsmobs:blue_jay",
+    "naturalist:bluejay",
+    "naturalist:robin",
+    "naturalist:cardinal",
+    "naturalist:sparrow",
+    "naturalist:finch",
+    "naturalist:canary",
+    "alexsmobs:crow",
+    "naturalist:lizard",
+    "minecraft:frog",
+    "alexsmobs:rain_frog",
+    "minecraft:spider",
+    "minecraft:cave_spider",
+    "crittersandcompanions:jumping_spider",
+    "alexsmobs:roadrunner"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [],
+    "tags": [
+      "minecraft:leaves"
+    ],
+    "animation": "none",
+    "consume_behavior": "browse",
+    "cooldown_ticks": 600,
+    "heal_amount": 1.0
+  },
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "forest, jungle. TamableAnimal, tameable with leaves; illagers flee it natively (AbstractIllagerMixin, keep).",
+    "diet": "leaves, non-destructive 'browse'.",
+    "fears_note": "Birds, lizards, frogs, spiders and roadrunner (roadrunner re-applied as the reciprocal of its large-insect prey).",
+    "neutral_note": "own id only.",
+    "consumer_status": "DATA ONLY. No goal attached; the baby-speed fix is P4.",
+    "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
+    "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
+  }
+}

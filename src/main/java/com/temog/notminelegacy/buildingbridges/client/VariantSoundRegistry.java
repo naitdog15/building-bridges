@@ -88,6 +88,9 @@ public final class VariantSoundRegistry {
     public static final RegistryObject<SoundEvent> VULTURE_PURR      = reg("entity.vulture.purr");
     public static final RegistryObject<SoundEvent> SOUL_VULTURE_PURR = reg("entity.soul_vulture.purr");
 
+    // ── CAC snail egg laying (replaces vanilla turtle lay-egg sound/subtitle) ─────
+    public static final RegistryObject<SoundEvent> CAC_SNAIL_LAY_EGG = reg("entity.cac_snail.lay_egg");
+
     private static RegistryObject<SoundEvent> reg(String name) {
         return SOUNDS.register(name,
                 () -> SoundEvent.createVariableRangeEvent(

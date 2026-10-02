@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.events;
 
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
 import net.minecraft.resources.ResourceLocation;
@@ -133,6 +134,7 @@ public final class EcosystemDefenseEvents {
         if (retaliation == null || !retaliation.whenHurt || retaliation.escalationRadius <= 0) return;
 
         if (!(event.getSource().getEntity() instanceof LivingEntity attacker)) return;
+        if (EcosystemTameGuard.isProtectedPet(attacker)) return; // never rally a group against a tamed CAC pet
         // A creative/spectator player is never a legitimate provocation source — mirrors the
         // spirit of vanilla's own universal-anger player carve-outs (HurtByTargetGoal's
         // GameRules.RULE_UNIVERSAL_ANGER check, NeutralMob's isAngryAtAllPlayers gate).

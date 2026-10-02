@@ -3,7 +3,7 @@
 
   "small_prey": ["alexsmobs:kangaroo", "alexsmobs:gelada_monkey"],
   "large_prey": [],
-  "water_prey": ["alexsmobs:catfish", "alexsmobs:triops", "alexsmobs:caiman"],
+  "water_prey": ["alexsmobs:catfish", "alexsmobs:triops", "alexsmobs:caiman", "crittersandcompanions:koi_fish", "crittersandcompanions:otter"],
 
   "threats": [],
   "young_threats": ["alexsmobs:shoebill", "naturalist:vulture", "alexsmobs:komodo_dragon"],
@@ -15,6 +15,7 @@
   "nest_raiders": ["alexsmobs:raccoon", "naturalist:lizard", "alexsmobs:komodo_dragon", "alexsmobs:shoebill", "naturalist:vulture", "naturalist:boar"],
 
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "expansion_2026_07_10": "DATA-ONLY additions (no consumer reads crocodile young_threats/fears — AMCrocodileNestDefenseGoal reads only neutral): fears += naturalist:hippo (the crocodile-side reciprocal of the schema's canonical hippo-vs-crocodile territorial example); young_threats += shoebill/vulture/komodo_dragon (documented hatchling/egg predators). Reciprocity documentation only.",
     "canonical_source": "AM's own targetSelector already covers hunting natively (wild-vs-player range via FOLLOW_RANGE, wild-vs-crocodile_targets-tag, tamed-vs-Monster-excl-Creeper). small_prey/large_prey/water_prey here are DATA documenting the native crocodile_targets.json tag's concrete entries (kangaroo, gelada_monkey, catfish, caiman) - no BB hunt goal consumes these for crocodile.",
     "taming": "Native AM imprint-on-hatch (BlockReptileEgg.randomTick, nearest player within 20 blocks at hatch moment auto-tames via TamableAnimal.tame()) - untouched, not a BB mechanic. Confirmed by direct source read 2026-07-07.",

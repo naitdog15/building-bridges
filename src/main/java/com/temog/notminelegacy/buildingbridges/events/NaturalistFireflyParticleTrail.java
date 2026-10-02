@@ -90,7 +90,10 @@ public final class NaturalistFireflyParticleTrail {
 
     private static boolean isNaturalistFirefly(LivingEntity entity) {
         if (fireflyType == null) {
-            fireflyType = ForgeRegistries.ENTITY_TYPES.getValue(FIREFLY_ENTITY_ID);
+            // Forge trap: ENTITY_TYPES.getValue(unknownId) returns the registry default (minecraft:pig),
+            // not null, so a null check alone is dead; containsKey gates ids from absent mods.
+            fireflyType = ForgeRegistries.ENTITY_TYPES.containsKey(FIREFLY_ENTITY_ID)
+                    ? ForgeRegistries.ENTITY_TYPES.getValue(FIREFLY_ENTITY_ID) : null;
         }
         return fireflyType != null && entity.getType() == fireflyType;
     }

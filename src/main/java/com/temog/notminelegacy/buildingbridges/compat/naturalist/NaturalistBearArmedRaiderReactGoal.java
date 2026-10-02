@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.compat.naturalist;
 
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
 import net.minecraft.resources.ResourceLocation;
@@ -70,6 +71,7 @@ public class NaturalistBearArmedRaiderReactGoal extends TargetGoal {
         List<LivingEntity> candidates = sl.getEntitiesOfClass(LivingEntity.class,
             bear.getBoundingBox().inflate(REACT_RADIUS, 4.0, REACT_RADIUS),
             e -> e.isAlive() && e != bear
+                && !EcosystemTameGuard.isProtectedPet(e)
                 && e instanceof Mob
                 && isThreatRaider(e, spec)
                 && e.getMainHandItem().getItem() instanceof AxeItem);

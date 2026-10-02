@@ -1,0 +1,51 @@
+{
+  "doc": {
+    "purpose": "Maps the habitat vacated by critters_dragonfly_supersede_removal.json to crittersandcompanions:dragonfly, but only where CAC does not already spawn dragonflies (no density doubling).",
+    "naturalist_source": "Biome set = #naturalist:has_dragonfly (minecraft:swamp, minecraft:mangrove_swamp, optional #forge:is_swamp, #c:swamp) minus #naturalist:blacklist/blacklist_dragonfly (icy/snowy). Weight/group mirror the pack's config/naturalist.json: dragonflySpawnWeight 3, dragonflySpawnMinGroupSize 2, dragonflySpawnMaxGroupSize 5 (Forge upstream defaults are 10/2/4). Category ambient, same as both entity types.",
+    "cac_native_excluded": "CAC default dragonfly biomes (CACCommonConfig.SpawningConfig.dragonfly): #minecraft:is_river weight 4, minecraft:swamp 5, minecraft:mangrove_swamp 5, minecraft:lush_caves 10 (all 1-1). Swamp and mangrove swamp are therefore already covered by CAC, so the net effect of this file is only modded swamp biomes reached through the #forge:is_swamp / #c:swamp tags. CAC's entries are config-driven (crittersandcompanions-common.json5) and cannot be read here; edit this exclusion if that config changes.",
+    "cac_predicate": "CAC dragonfly placement (DragonflyEntity.checkDragonflySpawnRules): NO_RESTRICTIONS type, y in (sea level - 10, sea level + 16], the spawn block must be air, raw light > 8. Naturalist's own rule needed a #naturalist:dragonflies_spawnable_on block underneath; CAC has no floor rule, so ordinary swamp surfaces pass.",
+    "gate": "config_gate 'critters.supersedeDragonflySpawns' (CrittersBridgeConfig [spawns]); world restart to take effect."
+  },
+  "feature": "critters_dragonfly_supersede_mapping",
+  "require_mods": [
+    "crittersandcompanions",
+    "naturalist"
+  ],
+  "config_gate": "critters.supersedeDragonflySpawns",
+  "entities": {
+    "ids": [
+      "crittersandcompanions:dragonfly"
+    ]
+  },
+  "biomes": {
+    "type": "forge:and",
+    "values": [
+      "#naturalist:has_dragonfly",
+      {
+        "type": "forge:not",
+        "value": "#naturalist:blacklist/blacklist_dragonfly"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "type": "forge:or",
+          "values": [
+            "minecraft:swamp",
+            "minecraft:mangrove_swamp",
+            "#minecraft:is_river",
+            "minecraft:lush_caves"
+          ]
+        }
+      }
+    ]
+  },
+  "operations": [
+    {
+      "op": "add",
+      "category": "ambient",
+      "weight": 3,
+      "min_count": 2,
+      "max_count": 5
+    }
+  ]
+}

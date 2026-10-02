@@ -335,7 +335,10 @@ public final class CockroachContainerReserve {
     private static Vec3 release(ServerLevel level, BlockPos pos, CompoundTag entry, boolean frantic, int index) {
         Optional<Entity> created = EntityType.create(entry.getCompound(ENTITY_KEY), level);
         Entity entity = created.orElseGet(() -> {
-            EntityType<?> fallbackType = ForgeRegistries.ENTITY_TYPES.getValue(ALEX_COCKROACH);
+            // Forge trap: ENTITY_TYPES.getValue(unknownId) returns the registry default (minecraft:pig),
+            // not null, so a null check alone is dead; containsKey gates ids from absent mods.
+            EntityType<?> fallbackType = ForgeRegistries.ENTITY_TYPES.containsKey(ALEX_COCKROACH)
+                    ? ForgeRegistries.ENTITY_TYPES.getValue(ALEX_COCKROACH) : null;
             return fallbackType == null ? null : fallbackType.create(level);
         });
         if (!(entity instanceof LivingEntity cockroach)) {

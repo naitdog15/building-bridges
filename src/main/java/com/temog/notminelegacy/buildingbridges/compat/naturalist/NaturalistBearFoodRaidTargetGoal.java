@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.compat.naturalist;
 
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
 import net.minecraft.resources.ResourceLocation;
@@ -38,6 +39,7 @@ public class NaturalistBearFoodRaidTargetGoal extends NearestAttackableTargetGoa
             if (tame.buildingbridges$isForagingBreakoff()) return false; // broke off to eat — don't re-aggro
             if (tame.buildingbridges$getTemper() < 3) return false;
             if (entity == bear) return false;
+            if (EcosystemTameGuard.isProtectedPet(entity)) return false; // never raid a tamed CAC pet
 
             // Neutral-species check via ecosystem (replaces hardcoded instanceof Bear).
             // EcosystemLoader.get() is called live so data-pack reloads are reflected.

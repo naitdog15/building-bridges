@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.ecosystem.goal;
 
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
 import net.minecraft.resources.ResourceLocation;
@@ -170,7 +171,7 @@ public class EcosystemDefensiveKickGoal extends Goal {
     private LivingEntity findKickTarget(EcosystemSpec spec) {
         List<LivingEntity> nearby = mob.level().getEntitiesOfClass(LivingEntity.class,
                 mob.getBoundingBox().inflate(SCAN_PAD),
-                candidate -> candidate != mob && candidate.isAlive() && spec.isFear(candidate.getType()));
+                candidate -> candidate != mob && candidate.isAlive() && !EcosystemTameGuard.isProtectedPet(candidate) && spec.isFear(candidate.getType()));
 
         LivingEntity closest = null;
         double closestDistSqr = Double.MAX_VALUE;

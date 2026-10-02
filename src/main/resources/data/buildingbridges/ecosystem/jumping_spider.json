@@ -1,0 +1,44 @@
+{
+  "entity_type": "crittersandcompanions:jumping_spider",
+  "small_prey": [
+    "minecraft:endermite",
+    "minecraft:silverfish",
+    "crittersandcompanions:dragonfly",
+    "naturalist:dragonfly",
+    "alexsmobs:fly",
+    "alexsmobs:cockroach"
+  ],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "crittersandcompanions:jumping_spider",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "alexsmobs:blue_jay",
+    "naturalist:bluejay",
+    "naturalist:robin",
+    "naturalist:cardinal",
+    "naturalist:sparrow",
+    "naturalist:finch",
+    "naturalist:canary",
+    "alexsmobs:crow",
+    "alexsmobs:roadrunner",
+    "alexsmobs:potoo",
+    "naturalist:lizard",
+    "minecraft:frog",
+    "alexsmobs:rain_frog"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "forest, jungle, lush caves. TamableAnimal, tameable with dragonfly_wing, melee 8.0, leap goal. Spawn predicate is '-> true' (catalog defect; the runtime spawn guard is a later task, not data).",
+    "diet": "CAC natively targets untamed Endermite, Silverfish and CAC Dragonfly (NonTameRandomTargetGoal). Extended here with naturalist:dragonfly, alexsmobs:fly and cockroach as plausible small prey (per plan).",
+    "fears_note": "Songbirds, lizard and frogs; alexsmobs:tarantula_hawk was removed (it specialises on tarantulas, not tiny salticids). 'Vanilla predators' from the plan not listed (no verified hunter).",
+    "neutral_note": "own id first; creeper/enderman per predator convention.",
+    "consumer_status": "DATA ONLY. Native NonTameRandomTargetGoal ignores this data; extending it to the ecosystem list is a P2/P5 goal.",
+    "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
+    "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
+  }
+}

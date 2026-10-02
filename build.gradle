@@ -410,6 +410,21 @@ tasks.matching { it.name.startsWith('prepareRun') }.configureEach {
     dependsOn(tasks.named('stageRunMods'))
 }
 
+// The JVM opens its -Xlog and JFR output files before anything else runs and refuses to start
+// when the parent directory is missing. On a fresh clone run/logs/ does not exist yet, which made
+// runClient unlaunchable (same fix overdue-overhauls already carries).
+def runLogsDir = layout.projectDirectory.dir('run/logs').asFile
+tasks.matching { it.name == 'runClient' }.configureEach {
+    doFirst {
+        if (runLogsDir.exists() && !runLogsDir.isDirectory()) {
+            throw new GradleException("Run log path is not a directory: ${runLogsDir}")
+        }
+        if (!runLogsDir.exists() && !runLogsDir.mkdirs()) {
+            throw new GradleException("Could not create run log directory: ${runLogsDir}")
+        }
+    }
+}
+
 // Running runClient/runServer directly does not necessarily execute prepareRun* tasks.
 // Ensure the staged local Maven repo is refreshed before any run task resolves runtimeClasspath.
 tasks.matching { it.name == 'runClient' || it.name == 'runServer' || it.name == 'runData' || it.name == 'runGameTestServer' }.configureEach {

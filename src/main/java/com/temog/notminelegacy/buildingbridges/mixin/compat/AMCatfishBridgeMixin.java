@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import com.github.alexthe666.alexsmobs.entity.EntityCatfish;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.AMCatfishHuntMeleeGoal;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.ICatfishHuntBridge;
@@ -68,6 +69,7 @@ public abstract class AMCatfishBridgeMixin extends WaterAnimal implements ICatfi
         this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(self, LivingEntity.class, 10, true, false,
             target -> {
                 if (target == self) return false;
+                if (EcosystemTameGuard.isProtectedPet(target)) return false;
                 EcosystemSpec spec = EcosystemLoader.get(bb$sizeKey(self));
                 if (spec == null || spec.hasNoWaterPrey()) return false;
                 if (spec.isNeutral(target.getType())) return false;

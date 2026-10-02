@@ -5,6 +5,8 @@ import com.starfish_studios.naturalist.common.entity.Butterfly;
 import com.starfish_studios.naturalist.common.entity.Caterpillar;
 import com.starfish_studios.naturalist.common.entity.Firefly;
 import com.starfish_studios.naturalist.common.entity.Snail;
+import com.temog.notminelegacy.buildingbridges.ecosystem.CritterPrey;
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -35,5 +37,7 @@ public abstract class AlexsMobsRaccoonPreyMixin {
             target -> !self.isOrderedToSit()));
         self.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(self, Snail.class, 5, true, false,
             target -> !self.isOrderedToSit()));
+        if (CritterPrey.cacLoaded()) self.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(self, Mob.class, 5, true, false,
+            e -> CritterPrey.isCritterSnail(e) && !EcosystemTameGuard.isProtectedPet(e) && !self.isOrderedToSit()));
     }
 }

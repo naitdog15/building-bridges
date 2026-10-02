@@ -5,6 +5,7 @@ import com.temog.notminelegacy.buildingbridges.compat.naturalist.IBearTameCompan
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.NaturalistBearThreatTargetGoal;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -80,6 +81,7 @@ public abstract class NaturalistBearPreyMixin {
         // bearId resolved once at goal registration; bear.getType() is invariant.
         final ResourceLocation bearId = ForgeRegistries.ENTITY_TYPES.getKey(bear.getType());
         return target -> {
+            if (EcosystemTameGuard.isProtectedPet(target)) return false;
             if (bear.isBaby()) return false;
             if (tame.buildingbridges$isTame()) return false;      // tamed bears have NaturalistBearWanderPreyTargetGoal
             if (tame.buildingbridges$getHuntCooldown() > 0) return false;

@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.compat.naturalist;
 
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import com.starfish_studios.naturalist.common.entity.Bear;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
@@ -97,6 +98,7 @@ public class NaturalistBearThreatTargetGoal extends TargetGoal {
      *   - living entities that are neither a mob nor a player (e.g. armor stands)
      */
     private boolean isHostileToward(LivingEntity e, @Nullable EcosystemSpec spec) {
+        if (EcosystemTameGuard.isProtectedPet(e)) return false;  // never aggro a tamed CAC pet
         EntityType<?> type = e.getType();
         if (spec != null && spec.isNeutral(type)) return false;   // bears (→ standoff), creepers, endermen
         if (e instanceof Player p) return !p.isCreative() && !p.isSpectator();

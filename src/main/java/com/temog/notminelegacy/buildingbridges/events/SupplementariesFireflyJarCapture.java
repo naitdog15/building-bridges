@@ -340,7 +340,10 @@ public final class SupplementariesFireflyJarCapture {
 
     private static EntityType<?> resolveFireflyType() {
         if (fireflyType == null) {
-            fireflyType = ForgeRegistries.ENTITY_TYPES.getValue(NATURALIST_FIREFLY_ID);
+            // Forge trap: ENTITY_TYPES.getValue(unknownId) returns the registry default (minecraft:pig),
+            // not null, so a null check alone is dead; containsKey gates ids from absent mods.
+            fireflyType = ForgeRegistries.ENTITY_TYPES.containsKey(NATURALIST_FIREFLY_ID)
+                    ? ForgeRegistries.ENTITY_TYPES.getValue(NATURALIST_FIREFLY_ID) : null;
         }
         return fireflyType;
     }

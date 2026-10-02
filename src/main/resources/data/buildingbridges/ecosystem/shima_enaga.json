@@ -1,0 +1,44 @@
+{
+  "entity_type": "crittersandcompanions:shima_enaga",
+  "small_prey": [
+    "naturalist:caterpillar",
+    "alexsmobs:fly"
+  ],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "crittersandcompanions:shima_enaga"
+  ],
+  "fears": [
+    "naturalist:snake",
+    "alexsmobs:crow",
+    "minecraft:cat",
+    "minecraft:ocelot",
+    "minecraft:fox",
+    "alexsmobs:raccoon",
+    "alexsmobs:blue_jay",
+    "naturalist:bluejay"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:grass",
+      "minecraft:tall_grass"
+    ],
+    "tags": [],
+    "animation": "peck",
+    "consume_behavior": "peck",
+    "cooldown_ticks": 300,
+    "heal_amount": 1.0
+  },
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "snow biomes. TamableAnimal + FlyingAnimal, tameable with seeds (shima_enaga_food), loot feather.",
+    "diet": "Long-tailed-tit analogue: gleans caterpillars and flies (small_prey, data only) and pecks grass non-destructively; the crops tag was removed.",
+    "fears_note": "Snake, crow, blue jays, cat, ocelot, fox and raccoon (corvids/jays raid nests); the American snakes and bald eagle were removed for lack of range/niche overlap. Predator-side: bald_eagle, coral_snake and rattlesnake small_prey entries removed.",
+    "neutral_note": "own id only (songbird convention).",
+    "consumer_status": "DATA ONLY. The Nat songbird peck/fear attach is Naturalist-handler specific; nothing is attached to the CAC bird yet (P2).",
+    "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
+    "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
+  }
+}

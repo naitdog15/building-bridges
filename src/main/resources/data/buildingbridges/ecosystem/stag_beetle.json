@@ -1,0 +1,34 @@
+{
+  "entity_type": "crittersandcompanions:stag_beetle",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "crittersandcompanions:stag_beetle",
+    "minecraft:creeper",
+    "minecraft:enderman"
+  ],
+  "fears": [
+    "alexsmobs:blue_jay",
+    "naturalist:bluejay",
+    "naturalist:robin",
+    "naturalist:cardinal",
+    "naturalist:sparrow",
+    "naturalist:finch",
+    "naturalist:canary",
+    "alexsmobs:crow",
+    "naturalist:lizard",
+    "minecraft:frog"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "forest, lush caves. TamableAnimal, tameable with berries, owner-defender melee 4.0 with wind-up.",
+    "diet": "Sap/fruit drinker (larvae eat rotten wood); no ecosystem prey is modelled.",
+    "fears_note": "Birds, lizards and frogs; bear was removed. Keeps its native tamed owner-defender role.",
+    "neutral_note": "own id first; creeper/enderman per predator convention.",
+    "consumer_status": "DATA ONLY. Native AI attacks only via owner-defence; there is no ecosystem prey.",
+    "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
+    "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
+  }
+}

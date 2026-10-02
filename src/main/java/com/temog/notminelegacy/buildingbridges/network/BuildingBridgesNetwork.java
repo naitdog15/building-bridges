@@ -23,7 +23,7 @@ import net.minecraft.world.effect.MobEffect;
  */
 public final class BuildingBridgesNetwork {
 
-    private static final String VERSION = "4";
+    private static final String VERSION = "5";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(BuildingBridges.MODID, "sync"),
             () -> VERSION,
@@ -50,6 +50,12 @@ public final class BuildingBridgesNetwork {
                 .decoder(EntityEffectVisualsPacket::decode)
                 .encoder(EntityEffectVisualsPacket::encode)
                 .consumerMainThread(EntityEffectVisualsPacket::handle)
+                .add();
+
+        CHANNEL.messageBuilder(CritterColourSyncPacket.class, 3, NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(CritterColourSyncPacket::decode)
+                .encoder(CritterColourSyncPacket::encode)
+                .consumerMainThread(CritterColourSyncPacket::handle)
                 .add();
 
     }
@@ -82,5 +88,17 @@ public final class BuildingBridgesNetwork {
             ServerPlayer player, int entityId, Map<MobEffect, Boolean> effects) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
                 new EntityEffectVisualsPacket(entityId, effects));
+    }
+
+    /** Sends a CAC snail colour (kind 0) / dragonfly variant (kind 1) to everyone tracking the entity. */
+    public static void sendCritterColourToTracking(Entity entity, byte kind, int value) {
+        CHANNEL.send(PacketDistributor.TRACKING_ENTITY.with(() -> entity),
+                new CritterColourSyncPacket(entity.getId(), kind, value));
+    }
+
+    /** Catch-up sync of a CAC snail colour / dragonfly variant to one player (StartTracking). */
+    public static void sendCritterColourToPlayer(ServerPlayer player, int entityId, byte kind, int value) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
+                new CritterColourSyncPacket(entityId, kind, value));
     }
 }

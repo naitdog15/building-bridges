@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.compat.naturalist;
 
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
 import net.minecraft.resources.ResourceLocation;
@@ -147,7 +148,7 @@ public class NaturalistBearCubReactionGoal extends Goal {
         List<LivingEntity> candidates = sl.getEntitiesOfClass(
             LivingEntity.class,
             bear.getBoundingBox().inflate(SCAN_RADIUS, 4.0, SCAN_RADIUS),
-            e -> e.isAlive() && e != bear && isThreat(e, bear, spec));
+            e -> e.isAlive() && e != bear && !EcosystemTameGuard.isProtectedPet(e) && isThreat(e, bear, spec));
 
         LivingEntity nearest  = null;
         double       minDistSq = Double.MAX_VALUE;

@@ -1,0 +1,25 @@
+{
+  "doc": {
+    "purpose": "Removes naturalist:snail from every biome spawn list when Critters and Companions supersedes it (CAC_NAT_SUPERSEDE_DESIGN.md). Avoids wasted weighted picks that the collision/snail.json FinalizeSpawn suppression would cancel anyway; that suppression stays as the backstop.",
+    "phase_note": "Runs in Phase.REMOVE, after Naturalist's naturalist:add_animals adds its entry in Phase.ADD (phase-major iteration in ModifiableBiomeInfo.applyBiomeModifiers), regardless of mod load order. Naturalist's spawn is a datapack biome modifier (data/naturalist/forge/biome_modifier/add_animals.json, unit codec), not chunk-gen or structure code, so this reaches it.",
+    "biomes_omitted": "No biomes key = all biomes, so entries added through any tag (#naturalist:has_snail, pack overrides, other mods) are removed. remove scans every MobCategory bucket (Naturalist registers it in MobCategory.CREATURE).",
+    "gate": "config_gate 'critters.supersedeSnailSpawns' (CrittersBridgeConfig [spawns]); read at datapack load, so a change needs a world restart. Gate off = Naturalist entries stay and only the (ungated) collision suppression cancels them.",
+    "companion": "critters_snail_supersede_mapping.json"
+  },
+  "feature": "critters_snail_supersede_removal",
+  "require_mods": [
+    "crittersandcompanions",
+    "naturalist"
+  ],
+  "config_gate": "critters.supersedeSnailSpawns",
+  "entities": {
+    "ids": [
+      "naturalist:snail"
+    ]
+  },
+  "operations": [
+    {
+      "op": "remove"
+    }
+  ]
+}

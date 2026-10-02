@@ -1,0 +1,15 @@
+{
+  "_comment": "Rules and colour numbers only (no art). Applied at runtime to CAC's own dragonfly.png; see docs/cac/dragonfly_texture_generator.md.",
+  "textureSize": 64,
+  "rules": { "requiredAlpha": 255, "minGreenOverRed": 50, "minSaturationPct": 40 },
+  "bones": [
+    { "name": "body",  "cubes": [[3, 3, 5, 28, 29], [3, 3, 5, 28, 37]] },
+    { "name": "body2", "cubes": [[2, 2, 11, 0, 24], [2, 2, 11, 0, 50]] },
+    { "name": "head",  "cubes": [[4, 3, 3, 0, 37], [4, 3, 3, 0, 44]] }
+  ],
+  "variants": {
+    "blue":  [[20,78,103],[23,95,128],[32,127,151],[45,142,185],[45,163,185],[75,185,184],[101,217,216]],
+    "green": [[52,63,19],[70,86,23],[96,118,29],[134,139,32],[147,158,35],[169,182,47],[205,212,70]],
+    "red":   [[120,23,21],[142,27,23],[171,33,29],[201,44,39],[234,60,55],[250,101,73]]
+  }
+}

@@ -2,6 +2,7 @@ package com.temog.notminelegacy.buildingbridges.compat.naturalist;
 
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -283,6 +284,7 @@ public class SnakeYoungHuntGoal extends Goal {
         List<LivingEntity> nearby = this.snake.level().getEntitiesOfClass(LivingEntity.class,
                 this.snake.getBoundingBox().inflate(SEARCH_RADIUS),
                 entity -> entity.isAlive() && entity.isBaby()
+                        && !EcosystemTameGuard.isProtectedPet(entity)
                         && spec.isFear(entity.getType())
                         && !spec.isNeutral(entity.getType()));
         return this.nearest(nearby);

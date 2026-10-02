@@ -545,7 +545,10 @@ public class BearDenFeature extends Feature<NoneFeatureConfiguration> {
 
     private static EntityType<?> bearType() {
         if (!bearTypeResolved) {
-            cachedBearType = ForgeRegistries.ENTITY_TYPES.getValue(BEAR_TYPE_ID);
+            // Forge trap: ENTITY_TYPES.getValue(unknownId) returns the registry default (minecraft:pig),
+            // not null, so a null check alone is dead; containsKey gates ids from absent mods.
+            cachedBearType = ForgeRegistries.ENTITY_TYPES.containsKey(BEAR_TYPE_ID)
+                    ? ForgeRegistries.ENTITY_TYPES.getValue(BEAR_TYPE_ID) : null;
             bearTypeResolved = true;
         }
         return cachedBearType;

@@ -11,7 +11,12 @@
     "alexsmobs:fly",
     "alexsmobs:cockroach",
     "alexsmobs:jerboa",
-    "minecraft:silverfish"
+    "minecraft:silverfish",
+    "crittersandcompanions:snail",
+    "crittersandcompanions:roly_poly",
+    "crittersandcompanions:stick_bug",
+    "crittersandcompanions:weevil",
+    "crittersandcompanions:leaf_insect"
   ],
   "large_prey": [],
   "threats": [],
@@ -34,6 +39,7 @@
     "alexsmobs:bald_eagle"
   ],
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "habitat": "desert / arid scrub (native canRoadrunnerSpawn requires #alexsmobs:roadrunner_spawns = #alexsmobs:am_spawns and light > 8). Cursorial ground bird — water_prey omitted.",
     "diet": "real roadrunners are famous generalist ground predators: snakes (including rattlesnakes), lizards, large insects, scorpions, small rodents and the odd small bird. Native breedables/isFood = #alexsmobs:insect_items.",
     "prey_notes": "THE RATTLESNAKE RIVALRY IS LIVE BOTH DIRECTIONS AND HARDCODED (not this file): AlexsMobsRoadrunnerPreyMixin re-points AM's original EntityRattlesnake target goal — which went dead when AM's rattlesnake was spawn-suppressed — onto the naturalist Snake class filtered to entity id naturalist:rattlesnake ONLY (interval 55, mustSee+mustReach), and adds live Caterpillar + Snail target goals. The reciprocal courtesy lives in NaturalistSnakeCockroachPredationMixin: a rattlesnake's bite on a roadrunner is HEAD-cancelled to a flat 1.0 damage with NO poison/venom (the 'meepMeep courtesy'), and a roadrunner within 4 blocks triggers the snake's rattle display. So naturalist:rattlesnake here is documenting an already-live hunt; alexsmobs:rattlesnake is its collision-suppressed twin, listed per convention. naturalist:caterpillar + naturalist:snail are the mixin's other live targets. The rest (naturalist:snake, naturalist:coral_snake, naturalist:lizard, alexsmobs:fly, alexsmobs:cockroach, alexsmobs:jerboa the desert rodent, minecraft:silverfish the scorpion/arthropod stand-in) are honest DATA-ONLY ecological additions matching the real desert diet — no goal consumes them.",

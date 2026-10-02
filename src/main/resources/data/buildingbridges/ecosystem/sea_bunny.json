@@ -1,0 +1,22 @@
+{
+  "entity_type": "crittersandcompanions:sea_bunny",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "crittersandcompanions:sea_bunny"
+  ],
+  "fears": [
+    "minecraft:axolotl"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "ocean / warm / lukewarm. AgeableWaterAnimal (Animal, not Tameable), wall climber, bottle slime harvest. Distinct from aerbunny/blightbunny.",
+    "diet": "Jorunna eats toxic sponges and sequesters their defences; kelp/seagrass block-foraging was removed and none is modelled.",
+    "fears_note": "Axolotl only, retained because CAC natively enforces that gameplay relationship; catfish, lobster and mantis shrimp were removed as unsupported predators. 'Squid hunters' from the plan omitted: no verified id.",
+    "neutral_note": "own id only.",
+    "consumer_status": "DATA ONLY. No goal attached; the harvestCooldown fix is a separate P4 task.",
+    "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "entity_type": "crittersandcompanions:red_panda",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "crittersandcompanions:red_panda"
+  ],
+  "fears": [
+    "alexsmobs:snow_leopard",
+    "minecraft:wolf"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:bamboo",
+      "minecraft:sweet_berry_bush"
+    ],
+    "tags": [],
+    "animation": "none",
+    "consume_behavior": "browse",
+    "cooldown_ticks": 600,
+    "heal_amount": 1.0
+  },
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "jungle (weight 8). TamableAnimal, tameable with bamboo, sits; AlertGoal scares Bee/Enderman/IronGolem/Llama/PolarBear/Spider/Vex/Wolf/ZombifiedPiglin natively when tame+alert (keep).",
+    "diet": "bamboo and sweet berries, non-destructive 'browse' (plan: never destroy the plant).",
+    "fears_note": "Snow leopard (documented predator) and wolf; tiger was removed as speculative (tiger small_prey red_panda removed; snow_leopard small_prey kept). CAC's NeutralMobsMixin makes wolves flee tame alert red pandas, so the wolf fear matters only for untamed pandas.",
+    "neutral_note": "own id only.",
+    "consumer_status": "DATA ONLY. EcosystemNonDestructiveForageGoal is not attached yet (P2); that goal already skips sitting TamableAnimals.",
+    "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
+    "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
+  }
+}

@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.compat.alexsmobs;
 
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import com.github.alexthe666.alexsmobs.entity.EntityRhinoceros;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
@@ -68,7 +69,7 @@ public class AMRhinocerosThreatGoal extends TargetGoal {
 
         List<LivingEntity> candidates = sl.getEntitiesOfClass(LivingEntity.class,
             rhino.getBoundingBox().inflate(SCAN_RADIUS, 4.0, SCAN_RADIUS),
-            e -> e.isAlive() && e != rhino && spec.isThreat(e.getType()));
+            e -> e.isAlive() && e != rhino && !EcosystemTameGuard.isProtectedPet(e) && spec.isThreat(e.getType()));
 
         LivingEntity nearest = null;
         double nearestDist = Double.MAX_VALUE;

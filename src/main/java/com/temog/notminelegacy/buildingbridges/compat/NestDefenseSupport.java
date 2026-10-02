@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.compat;
 
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -74,6 +75,6 @@ public final class NestDefenseSupport {
      * (braces), so it can never be broken by a missing/edited datapack file.
      */
     public static boolean isExcludedFromNestAggro(LivingEntity target) {
-        return target instanceof Creeper || target instanceof EnderMan;
+        return target instanceof Creeper || target instanceof EnderMan || EcosystemTameGuard.isProtectedPet(target);
     }
 }

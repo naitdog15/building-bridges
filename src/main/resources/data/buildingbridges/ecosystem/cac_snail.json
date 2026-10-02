@@ -1,0 +1,58 @@
+{
+  "entity_type": "crittersandcompanions:snail",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "crittersandcompanions:snail",
+    "naturalist:snail",
+    "capybara_uam:capybara"
+  ],
+  "fears": [
+    "naturalist:snake",
+    "alexsmobs:blue_jay",
+    "naturalist:bluejay",
+    "alexsmobs:roadrunner",
+    "alexsmobs:raccoon",
+    "alexsmobs:maned_wolf",
+    "alexsmobs:crow"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:moss_carpet",
+      "minecraft:moss_block",
+      "minecraft:glow_lichen",
+      "minecraft:brown_mushroom",
+      "minecraft:red_mushroom",
+      "minecraft:fern"
+    ],
+    "tags": [
+      "minecraft:leaves"
+    ],
+    "animation": "none",
+    "consume_behavior": "eat",
+    "cooldown_ticks": 400,
+    "heal_amount": 1
+  },
+  "scavenge_items": {
+    "items": [
+      "minecraft:rotten_flesh"
+    ],
+    "tags": [],
+    "heal_amount": 1.0,
+    "cooldown_ticks": 400,
+    "triggers_breeding": false
+  },
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "forest, swamp, lush caves. TamableAnimal, tameable with carrot, wall climber, slime harvest, 'Gary'.",
+    "diet": "clone of the naturalist:snail profile (moss, lichen, fungi, leaves; rotten flesh).",
+    "fears_note": "Generic snake, blue jays, crow, roadrunner, raccoon and maned wolf; coral snakes and rattlesnakes were removed as poor mollusc predators. The four hardcoded AlexsMobs PreyMixins target Naturalist Snail only, while the hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.",
+    "neutral_note": "own id first; naturalist:snail listed as the exact-species twin. This is NOT a collision decision (D2 is open; no collision JSON created).",
+    "herbivore_food_notes": "DATA ONLY; 'eat' is destructive, a consumer lacking it must skip, never destroy (plan prefers non-destructive for CAC; revisit when D2 is decided).",
+    "consumer_status": "Hardcoded CAC-snail consumers exist and are guarded by EcosystemTameGuard; the herbivore_food_targets/scavenge_items sections here are DATA ONLY (no goal attached).",
+    "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
+    "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. BB attaches EcosystemFearAvoidGoal (goal priority 6) and EcosystemScavengeItemsGoal (target priority 1) to this mob via CrittersEcosystemBehaviorEvents, both guarded by EcosystemTameGuard."
+  }
+}

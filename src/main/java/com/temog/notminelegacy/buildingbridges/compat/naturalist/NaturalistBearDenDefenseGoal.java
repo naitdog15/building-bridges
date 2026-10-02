@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.compat.naturalist;
 
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -91,6 +92,7 @@ public class NaturalistBearDenDefenseGoal extends Goal {
             denBounds,
             e -> e.isAlive()
                 && e != bear
+                && !EcosystemTameGuard.isProtectedPet(e)
                 && isInsideDenBounds(e, denBounds)
                 && !sl.canSeeSky(e.blockPosition())   // must be underground, not on the open surface
                 && isIntruder(e));

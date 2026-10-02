@@ -3,6 +3,8 @@ package com.temog.notminelegacy.buildingbridges.mixin.compat;
 import com.github.alexthe666.alexsmobs.entity.EntityRoadrunner;
 import com.starfish_studios.naturalist.common.entity.Caterpillar;
 import com.starfish_studios.naturalist.common.entity.Snail;
+import com.temog.notminelegacy.buildingbridges.ecosystem.CritterPrey;
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import com.starfish_studios.naturalist.common.entity.Snake;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Mob;
@@ -37,5 +39,7 @@ public abstract class AlexsMobsRoadrunnerPreyMixin {
                 entity -> BUILDINGBRIDGES_RATTLESNAKE_ID.equals(ForgeRegistries.ENTITY_TYPES.getKey(entity.getType()))));
         self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Caterpillar.class, 5, true, false, null));
         self.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(self, Snail.class, 5, true, false, null));
+        if (CritterPrey.cacLoaded()) self.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(self, Mob.class, 5, true, false,
+                e -> CritterPrey.isCritterSnail(e) && !EcosystemTameGuard.isProtectedPet(e)));
     }
 }

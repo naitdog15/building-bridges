@@ -1,0 +1,45 @@
+{
+  "entity_type": "crittersandcompanions:roly_poly",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "crittersandcompanions:roly_poly"
+  ],
+  "fears": [
+    "naturalist:lizard",
+    "alexsmobs:blue_jay",
+    "naturalist:bluejay",
+    "naturalist:robin",
+    "naturalist:cardinal",
+    "naturalist:sparrow",
+    "naturalist:finch",
+    "naturalist:canary",
+    "alexsmobs:crow",
+    "alexsmobs:emu",
+    "alexsmobs:roadrunner"
+  ],
+  "herbivore_food_targets": {
+    "blocks": [
+      "minecraft:dead_bush",
+      "minecraft:brown_mushroom",
+      "minecraft:red_mushroom"
+    ],
+    "tags": [],
+    "animation": "none",
+    "consume_behavior": "forage",
+    "cooldown_ticks": 600,
+    "heal_amount": 1.0
+  },
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "forest, swamp, lush caves. TamableAnimal, chest carrier, tameable with dead_bush; baby-zombie jockey mount.",
+    "diet": "Decomposer of decaying plant detritus: dead bush and mushrooms (non-destructive forage); the rotten_flesh scavenge entry was removed.",
+    "fears_note": "Lizard, songbirds, crow, emu and roadrunner; snakes, fox and cat were removed (birds/lizards are saner predators than cats, foxes or large snakes). Predator-side small_prey kept for blue_jay, crow, lizard, roadrunner; snake, coral_snake, rattlesnake, maned_wolf and raccoon entries removed.",
+    "neutral_note": "own id only.",
+    "consumer_status": "DATA ONLY. EcosystemNonDestructiveForageGoal is not attached; the scavenge_items section was removed.",
+    "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
+    "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
+  }
+}

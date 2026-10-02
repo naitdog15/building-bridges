@@ -1,0 +1,27 @@
+{
+  "entity_type": "crittersandcompanions:dumbo_octopus",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "crittersandcompanions:dumbo_octopus"
+  ],
+  "fears": [
+    "alexsmobs:orca",
+    "alexsmobs:frilled_shark",
+    "alexsmobs:hammerhead_shark",
+    "minecraft:dolphin",
+    "minecraft:axolotl"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "ocean and warm ocean biomes. WaterAnimal (not Animal, not Tameable), Bucketable, 4 variants. Bubbles at players.",
+    "diet": "none modelled (plan: bubbles/rests). No hunt or forage.",
+    "prey_notes": "NONE. It hunts nothing.",
+    "fears_note": "large marine predators (orca, frilled shark, hammerhead, dolphin: reciprocated in their water_prey) plus minecraft:axolotl, which already hunts it through CAC's data override of minecraft:axolotl_hunt_targets (dumbo, koi, sea bunny). Other squid-hunter ids not added (unverified which AM mobs qualify).",
+    "neutral_note": "own id only; not a predator.",
+    "consumer_status": "DATA ONLY. A P2 fear-avoid goal (flee/withdraw) is the planned consumer; none is attached. Not a TamableAnimal, so no tame guard is needed on this mob itself.",
+    "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
+  }
+}

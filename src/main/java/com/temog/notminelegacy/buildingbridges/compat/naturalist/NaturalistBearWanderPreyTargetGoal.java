@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.compat.naturalist;
 
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import com.temog.notminelegacy.buildingbridges.config.BearConfig;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.NaturalistBearDevourHoneyGoal;
@@ -74,7 +75,7 @@ public class NaturalistBearWanderPreyTargetGoal extends TargetGoal {
         // ground-path melee goal float uselessly at the surface trying to reach it.
         List<LivingEntity> candidates = sl.getEntitiesOfClass(LivingEntity.class,
             bear.getBoundingBox().inflate(scanR, 4.0, scanR),
-            e -> e.isAlive() && !e.isInWater()
+            e -> e.isAlive() && !e.isInWater() && !EcosystemTameGuard.isProtectedPet(e)
                 && (smallOnly ? spec.isSmallPrey(e.getType()) : spec.isAnyPrey(e.getType())));
 
         LivingEntity nearest = null;

@@ -176,7 +176,10 @@ public class EcosystemLoader extends SimpleJsonResourceReloadListener {
                 idStr = el.getAsString();
             }
             ResourceLocation id = new ResourceLocation(idStr);
-            EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(id);
+            // Forge trap: ENTITY_TYPES.getValue(unknownId) returns the registry default (minecraft:pig),
+            // not null, so a null check alone is dead; containsKey gates ids from absent mods.
+            EntityType<?> type = ForgeRegistries.ENTITY_TYPES.containsKey(id)
+                    ? ForgeRegistries.ENTITY_TYPES.getValue(id) : null;
             if (type != null) {
                 result.add(type);
                 if (condition != null) conditionsOut.put(type, condition);
@@ -339,7 +342,10 @@ public class EcosystemLoader extends SimpleJsonResourceReloadListener {
         Set<EntityType<?>> result = new HashSet<>();
         for (JsonElement el : json.getAsJsonArray(key)) {
             ResourceLocation id = new ResourceLocation(el.getAsString());
-            EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(id);
+            // Forge trap: ENTITY_TYPES.getValue(unknownId) returns the registry default (minecraft:pig),
+            // not null, so a null check alone is dead; containsKey gates ids from absent mods.
+            EntityType<?> type = ForgeRegistries.ENTITY_TYPES.containsKey(id)
+                    ? ForgeRegistries.ENTITY_TYPES.getValue(id) : null;
             if (type != null) {
                 result.add(type);
             } else {

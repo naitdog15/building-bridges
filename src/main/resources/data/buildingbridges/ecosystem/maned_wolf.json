@@ -14,7 +14,8 @@
     "naturalist:snake",
     "naturalist:coral_snake",
     "naturalist:rattlesnake",
-    "alexsmobs:rattlesnake"
+    "alexsmobs:rattlesnake",
+    "crittersandcompanions:snail"
   ],
   "large_prey": [],
   "threats": [],
@@ -53,6 +54,7 @@
     "heal_amount": 2
   },
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "habitat": "South American grassland / cerrado; in-game rides AM's own spawn placement (AMConfig.manedWolfSpawnRolls).",
     "diet": "omnivore - native breedables rabbit/cooked_rabbit/chicken/cooked_chicken (MANED_WOLF_BREEDABLES) plus the apple 'stench food' (MANED_WOLF_STENCH_FOODS) whose scent-shake lures nearby Animals and pollinates leafcutter anthills; real-life diet is ~50% fruit (wolf-apple), mapped to sweet_berry_bush/melon.",
     "prey_notes": "Native targetSelector has NO attack goal - only CreatureAITargetItems dropped-item pickup (verified EntityManedWolf.registerGoals). ALL hunting comes from the pre-existing hardcoded AlexsMobsManedWolfPreyMixin (adds a MeleeAttackGoal + NearestAttackableTargetGoal on Rabbit, Naturalist Caterpillar, Naturalist Snail and reflected Jerboa). small_prey here documents the fuller rodent/small-bird/reptile forage set; the snake entries reciprocate snake.json / coral_snake.json / rattlesnake.json fears (maned wolves genuinely eat snakes) and twin-list naturalist:rattlesnake + alexsmobs:rattlesnake.",

@@ -1,0 +1,23 @@
+{
+  "canonical":               "crittersandcompanions:snail",
+  "suppressed":              "naturalist:snail",
+  "require_mods":            ["crittersandcompanions", "naturalist"],
+  "suppress_natural_spawns": true,
+  "replace_spawns":          false,
+  "inherit_loot_table":      "naturalist:entities/snail",
+
+  "mirror_advancements": [],
+
+  "sound_overrides": {},
+
+  "grafts": [
+    {
+      "feature": "tame_guarded_predator_retarget",
+      "from":    "naturalist:snail",
+      "to":      "crittersandcompanions:snail",
+      "impl":    "AlexsMobs{Bluejay,ManedWolf,Raccoon,Roadrunner}PreyMixin second goal + EcosystemTameGuard - shipped (CritterPrey.isCritterSnail retarget goals, each skipping EcosystemTameGuard.isProtectedPet)"
+    }
+  ],
+
+  "item_interactions": []
+}

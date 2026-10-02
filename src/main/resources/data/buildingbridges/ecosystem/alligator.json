@@ -1,7 +1,7 @@
 {
   "entity_type": "naturalist:alligator",
 
-  "small_prey": [ "naturalist:snake", "minecraft:frog", "alexsmobs:shoebill"],
+  "small_prey": [ "naturalist:snake", "minecraft:frog", "alexsmobs:shoebill", "crittersandcompanions:otter"],
   "large_prey": ["naturalist:deer"],
   "water_prey": [],
 
@@ -15,6 +15,7 @@
   "nest_raiders": ["alexsmobs:raccoon", "naturalist:boar"],
 
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "expansion_2026_07_10": "DATA-ONLY (young_threats unconsumed; NaturalistAlligatorNestTargetVetoMixin/nest goals read only neutral): young_threats += raccoon (most-documented gator-egg predator; reciprocates raccoon.json's fear of naturalist:alligator) + naturalist:boar (documented feral-hog gator-nest raider). Documentation only.",
     "canonical_source": "Native Naturalist targetSelector already covers hunting via the alligator_hostiles entity-type tag (deer/snake/frog mandatory, shoebill optional) at priority 3. small_prey above mirrors that tag as DATA only, no BB hunt goal needed.",
     "food": "alligator_food_items widened via a BB additive tag override (data/naturalist/tags/items/alligator_food_items.json, replace:false) to also accept minecraft:rotten_flesh alongside the 4 existing raw meats (beef/porkchop/chicken/rabbit) - rotten flesh becomes usable for breeding/hand-feed without removing the existing meats.",

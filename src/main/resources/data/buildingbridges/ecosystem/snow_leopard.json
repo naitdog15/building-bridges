@@ -16,7 +16,8 @@
     "naturalist:snake",
     "naturalist:coral_snake",
     "naturalist:rattlesnake",
-    "alexsmobs:rattlesnake"
+    "alexsmobs:rattlesnake",
+    "crittersandcompanions:red_panda"
   ],
   "large_prey": [
     "minecraft:cow",
@@ -60,6 +61,7 @@
   ],
   "fears": [],
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "habitat": "solitary mountain / high-alpine stalker. Native audit (EntitySnowLeopard.java, read this session): canSnowLeopardSpawn requires the block below to be in alexsmobs:snow_leopard_spawns AND raw brightness > 8; snow_leopard_spawns.json = [#minecraft:base_stone_overworld, minecraft:dirt, minecraft:grass_block] — i.e. exposed mountain rock/ground. maxUpStep 2 (climbs ledges), no fall damage (causeFallDamage false), SL_SNEAKING stalk + TACKLING pounce kit, all native and untouched.",
     "diet": "obligate carnivore. Native audit: targetSelector priority 2 = NearestAttackableTargetGoal over the alexsmobs:snow_leopard_targets tag; snow_leopard_targets.json = [cow, chicken, donkey, horse, llama, mule, parrot, pig, rabbit, sheep, goat, trader_llama, capuchin_monkey, crow, gelada_monkey, caiman]. isFood = snow_leopard_breedables (moose_ribs + cooked_moose_ribs, verified). ITargetsDroppedItems: picks up dropped meat to heal (canTargetItem/onGetItem).",
     "prey_notes": "small_prey = the snow leopard's real staple of small/mid mountain game — the defensive-tag members sheep/goat (bharal/argali analogs, its defining prey per the guild note), pig, rabbit, chicken, parrot, jerboa, crow, and the two monkeys — plus twilightforest:squirrel/tiny_bird (marmot/pika/pheasant analogs) and the four snake variants (reciprocates the snake trio + suppressed alexsmobs:rattlesnake listing alexsmobs:snow_leopard in fears). goat/sheep placed in small_prey (not large) because they are the always-hunted core diet, not a boldness-gated catch. large_prey = the substantial catches: the big tag ungulates (cow/horse/llama/mule/trader_llama), native-tag caiman, the forest ungulates the hardcoded AlexsMobsSnowLeopardPreyMixin injects (Nat Deer/Boar/Moose + AM Moose, verified by reading the mixin), twilightforest:bighorn_sheep (the archetypal wild mountain ram — a bold catch) and minecraft:camel (high-altitude ungulate).",

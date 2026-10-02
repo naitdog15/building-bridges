@@ -9,6 +9,7 @@ import com.temog.notminelegacy.buildingbridges.compat.naturalist.SnakeWarnThreat
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.SnakeYoungHuntGoal;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -240,6 +241,7 @@ public abstract class NaturalistSnakeCockroachPredationMixin extends Animal impl
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, true, false,
                 target -> {
                     if (!this.getMainHandItem().isEmpty()) return false; // digesting — no hunting
+                    if (EcosystemTameGuard.isProtectedPet(target)) return false;
                     EcosystemSpec spec = EcosystemLoader.get(ForgeRegistries.ENTITY_TYPES.getKey(this.getType()));
                     if (spec == null || spec.hasNoPrey()) return false;
                     if (spec.isNeutral(target.getType())) return false;
@@ -407,6 +409,7 @@ public abstract class NaturalistSnakeCockroachPredationMixin extends Animal impl
                 entity -> entity != this
                         && entity.isAlive()
                         && entity.onGround()
+                        && !EcosystemTameGuard.isProtectedPet(entity)
                         && entity.getBbHeight() >= BUILDINGBRIDGES_STEP_MIN_HEIGHT
                         && !(entity instanceof Player player && (player.isCreative() || player.isSpectator()))
                         && (spec == null || !spec.isNeutral(entity.getType())));

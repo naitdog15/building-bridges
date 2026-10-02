@@ -19,9 +19,11 @@
     "alexsmobs:seagull",
     "naturalist:alligator",
     "alexsmobs:alligator_snapping_turtle",
-    "alexsmobs:shoebill"
+    "alexsmobs:shoebill",
+    "crittersandcompanions:otter"
   ],
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "habitat": "Temperate/subtropical freshwater - rivers, lakes, swamps. naturalist:bass is a schooling fish (AbstractSchoolingFish, max school 5).",
     "diet": "Real largemouth bass is an apex freshwater ambush PREDATOR (smaller fish, tadpoles, frogs, crayfish, insects). In-game naturalist:bass has ZERO predation AI (see native_audit) and BuildingBridges has no bass-predator mixin/goal to consume a water_prey list - registerGoals is declared on vanilla AbstractFish (shared with Cod/Salmon/TropicalFish/Pufferfish), so a real hunt goal needs a broad instanceof-gated mixin, not a bass-only pass. water_prey is left empty (2026-07-12) rather than authored as unconsumed dead data - see prey_notes for the candidate list if a hunt goal is ever built.",
     "prey_notes": "2026-07-12: emptied - was populated with minecraft:tadpole/alexsmobs:triops but nothing in buildingbridges reads a bass water_prey list (dead data). If a hunt goal is built, those two remain the right freshwater-consistent picks: alexsmobs:devils_hole_pupfish was considered and rejected (native pupfish confined to isolated cave-spring chunks - habitat overlap with a river bass is effectively nil, convention 5), as were ocean fish (cod/tropical_fish/salmon, salinity/range mismatches for a temperate freshwater bass).",

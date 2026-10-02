@@ -6,6 +6,7 @@
     "minecraft:endermite",
     "minecraft:bat",
     "naturalist:snail",
+    "crittersandcompanions:snail",
     "alexsmobs:banana_slug",
     "alexsmobs:jerboa",
     "alexsmobs:fly"
@@ -31,7 +32,7 @@
     "multipart_note": "alexsmobs:centipede_head is the living mob — the head. Its body/tail segments (EntityCentipedeBody / centipede_tail, spawned in tick()) are non-living parts and are NEVER referenced in any relationship list, per the multipart rule.",
     "habitat": "subterranean cave ambusher — spawns dark and below AMConfig.caveCentipedeSpawnHeight (EntityCentipedeHead.canCentipedeSpawn: cannot see sky, y<=spawnHeight). A hostile Monster, MobType.ARTHROPOD, 35 HP, 6 armor, 8 attack + POISON on hit (doHurtTarget: 3/10/20s poison by difficulty). Source-verified.",
     "diet": "predatory arthropod ambusher of insects and small vertebrates. small_prey = weak/defenseless cave-associable targets: alexsmobs:cockroach is the NATIVE target (targetSelector NearestAttackableTargetGoal<EntityCockroach>, range 45 — source-verified), plus silverfish/endermite (cave arthropods), bat (real cave centipedes famously catch roosting bats), snail/banana_slug (slow soft-bodied), jerboa (small cave/burrow rodent), and fly. large_prey = bigger vertebrate catches a bold centipede takes (real giant centipedes eat lizards, frogs, small mammals): naturalist:lizard, frog, rain_frog, rabbit.",
-    "prey_notes": "cockroach is the only source-verified NATIVE prey entry (the 45-block NearestAttackableTargetGoal); everything else is data-modelled real ecology. Cave-realism honoured — surface-only or aquatic-only species were not added to a subterranean hunter.",
+    "prey_notes": "cockroach is the only source-verified NATIVE prey entry (the 45-block NearestAttackableTargetGoal); everything else is data-modelled real ecology. Cave-realism honoured — surface-only or aquatic-only species were not added to a subterranean hunter. crittersandcompanions:snail added alongside naturalist:snail (CAC is the canonical snail; naturalist:snail is collision-suppressed). Still inert for this species: no BB goal reads small_prey for it (any future consumer is covered by EcosystemTameGuard.isProtectedPet).",
     "threats_note": "the centipede is a genuinely aggressive Monster: its native targetSelector runs NearestAttackableTargetGoal on Player (excluded from data per universe rules), AbstractVillager (range 20, on sight), and cockroach — source-verified. minecraft:villager + minecraft:wandering_trader (an AbstractVillager) go in threats (aggro on sight, the hippo-vs-crocodile disposition), distinct from small_prey diet.",
     "fears_note": "empty by design. The centipede's only flee behaviour is native AnimalAIFleeLight (it retreats from bright light — a light-level reflex, not a mob, so unrepresentable here); it flees no living creature. As a 35-HP armored venomous cave ambusher it is an apex within its niche, so no mob fears are invented.",
     "neutral_note": "own id first; predatory/bitey Monster so minecraft:creeper + minecraft:enderman are added (refuses to pick those fights).",

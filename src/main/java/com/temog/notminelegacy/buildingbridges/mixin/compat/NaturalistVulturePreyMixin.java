@@ -3,6 +3,7 @@ package com.temog.notminelegacy.buildingbridges.mixin.compat;
 import com.starfish_studios.naturalist.common.entity.Vulture;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
+import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemTameGuard;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Animal;
@@ -51,6 +52,7 @@ public abstract class NaturalistVulturePreyMixin {
         self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(
             self, Animal.class, 5, true, false,
             target -> {
+                if (EcosystemTameGuard.isProtectedPet(target)) return false;
                 EcosystemSpec spec = EcosystemLoader.get(VULTURE_ID);
                 EcosystemSpec.WoundedPrey woundedPrey = spec != null ? spec.woundedPrey : null;
                 boolean belowThreshold = woundedPrey != null

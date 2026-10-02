@@ -1,0 +1,40 @@
+{
+  "entity_type": "crittersandcompanions:ladybug",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "crittersandcompanions:ladybug",
+    "capybara_uam:capybara"
+  ],
+  "fears": [
+    "alexsmobs:blue_jay",
+    "naturalist:bluejay",
+    "naturalist:robin",
+    "naturalist:cardinal",
+    "naturalist:sparrow",
+    "naturalist:finch",
+    "naturalist:canary",
+    "alexsmobs:crow",
+    "minecraft:frog",
+    "alexsmobs:rain_frog",
+    "naturalist:dragonfly",
+    "crittersandcompanions:dragonfly",
+    "naturalist:lizard",
+    "minecraft:spider",
+    "minecraft:cave_spider",
+    "crittersandcompanions:jumping_spider"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "forest, cherry grove, sunflower plains, meadow, lush caves. TamableAnimal + FlyingAnimal, tameable with mushrooms (ladybug_food), heal aura.",
+    "diet": "Taming item is mushrooms (ladybug_food); no ecosystem block-foraging is modelled because ladybirds mainly eat aphids, mites and insect eggs.",
+    "fears_note": "small-insect prey of songbirds, crow, frogs, dragonflies, lizards, spiders. Predator-side small_prey edits: blue_jay, crow, lizard.",
+    "neutral_note": "own id only; not a predator.",
+    "herbivore_food_notes": "Section removed: the mushroom taming item need not become block-foraging ecology. An absent herbivore_food_targets section is valid.",
+    "consumer_status": "DATA ONLY. No goal attached.",
+    "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
+    "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
+  }
+}

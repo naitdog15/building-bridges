@@ -20,7 +20,8 @@
     "naturalist:bass",
     "minecraft:pufferfish",
     "minecraft:axolotl",
-    "naturalist:duck"
+    "naturalist:duck",
+    "crittersandcompanions:koi_fish"
   ],
 
   "threats": [],
@@ -42,6 +43,7 @@
   ],
 
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "expansion_2026_07_10": "Added alexsmobs:anaconda to fears — native anaconda_targets tag names alexsmobs:catfish and its strangle-width gate covers even the largest catfish (same reasoning that keeps alexsmobs:caiman at every size). Consumed by AMCatfishBridgeMixin's AvoidEntityGoal.",
     "collision_tier": "1 (drop merge only, per docs/mob-collision-guide.md) — alexsmobs:catfish is the single canonical entity type; naturalist:catfish is suppressed/spawn-suppressed with its loot table inherited.",
     "synthetic_entity_type": "See catfish_small.json — same synthetic-entity_type convention, this is the large (getCatfishSize()==2) profile.",

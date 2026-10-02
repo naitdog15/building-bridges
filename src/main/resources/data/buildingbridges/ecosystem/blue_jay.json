@@ -5,7 +5,14 @@
     "alexsmobs:fly",
     "naturalist:dragonfly",
     "alexsmobs:cockroach",
-    "alexsmobs:leafcutter_ant"
+    "alexsmobs:leafcutter_ant",
+    "crittersandcompanions:dragonfly",
+    "crittersandcompanions:ladybug",
+    "crittersandcompanions:leaf_insect",
+    "crittersandcompanions:stick_bug",
+    "crittersandcompanions:weevil",
+    "crittersandcompanions:roly_poly",
+    "crittersandcompanions:snail"
   ],
   "large_prey": [],
 
@@ -26,6 +33,7 @@
   ],
 
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "expansion_2026_07_10": "no EcosystemLoader consumer reads blue_jay fears/neutral yet; the hardcoded AlexsMobsBluejayPreyMixin caterpillar/butterfly/snail hunt is untouched. small_prey = realistic jay insect diet (fly/dragonfly/cockroach/leafcutter_ant); fears = jay predators (cats + a large raptor); neutral += crow (fellow corvid) + creeper/enderman (predator no-bite convention, now that small_prey is non-empty).",
     "prey_note": "Caterpillar/Butterfly/Snail hunting is handled by the pre-existing AlexsMobsBluejayPreyMixin (predates FX-07e, hardcoded rather than EcosystemLoader-driven) — left untouched. small_prey (fly/dragonfly/cockroach/leafcutter_ant) is now also read live: AlexsMobsBluejayPreyMixin adds EcosystemSmallPreyTargetGoal (targetSelector 6) alongside those hardcoded goals, so this list is a real, EcosystemLoader-driven consumer rather than dead data.",
     "fx07e_note": "Tier 0 collision (spawn suppress only) plus a render + selective behavior graft layered on top via AMBlueJayBridgeMixin — see blue_jay.json's collision grafts array and docs/mob-collision-guide.md."

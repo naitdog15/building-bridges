@@ -29,6 +29,7 @@
     "compat.AlexsMobsCockroachGapMixin",
     "compat.AlexsMobsCockroachPlayerAvoidMixin",
     "compat.AlexsMobsCockroachMovementStateMixin",
+    "common.CritterSnailGaryMixin",
     "common.CockroachBedSleepEjectMixin",
     "common.CockroachBedRemovalMixin",
     "common.CatCockroachHuntMixin",
@@ -62,6 +63,7 @@
     "compat.NaturalistBearHurtMixin",
     "compat.NaturalistBearMergedOverridesMixin",
     "compat.NaturalistSleepGoalForceMixin",
+    "compat.NaturalistSnailBucketDataMixin",
     "compat.NaturalistLionPreyMixin",
     "compat.NaturalistLizardCockroachPredationMixin",
     "compat.NaturalistLizardCockroachTickMixin",
@@ -164,7 +166,10 @@
     "client.ParticleEffectsMultiEffectParticleMixin",
     "client.ArrowGeneratedSwirlMixin",
     "client.SplashPotionGeneratedSwirlMixin",
-    "client.lso.LsoRenderBlurOverlayMixin"
+    "client.lso.LsoRenderBlurOverlayMixin",
+    "client.CritterSnailTextureMixin",
+    "client.CritterDragonflyRendererMixin",
+    "client.CritterDragonflyHumMixin"
   ],
   "injectors": {
     "defaultRequire": 1

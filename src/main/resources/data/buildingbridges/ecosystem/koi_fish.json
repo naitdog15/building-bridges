@@ -1,0 +1,33 @@
+{
+  "entity_type": "crittersandcompanions:koi_fish",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "crittersandcompanions:koi_fish",
+    "capybara_uam:capybara"
+  ],
+  "fears": [
+    "crittersandcompanions:otter",
+    "naturalist:bear",
+    "alexsmobs:catfish",
+    "naturalist:catfish",
+    "naturalist:alligator",
+    "alexsmobs:crocodile",
+    "alexsmobs:caiman",
+    "alexsmobs:shoebill",
+    "alexsmobs:seagull",
+    "alexsmobs:bald_eagle",
+    "minecraft:axolotl"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "rivers, schooling 2-5 (CAC native school behaviour, do not re-add). AbstractSchoolingFish, not Animal/Tameable, in #minecraft:fishes.",
+    "diet": "none modelled.",
+    "fears_note": "explicit predator list so ecosystem predators agree with CAC's #fishes membership: otter, bear, catfish (both twins), alligator/crocodile/caiman, shoebill, seagull, bald eagle, and axolotl (CAC axolotl_hunt_targets). Reciprocal water_prey edits made on bear, catfish_medium/large, crocodile, caiman, shoebill, seagull, bald_eagle; alligator has no water_prey list, so only otter was added to its small_prey (koi not added there).",
+    "neutral_note": "own id only.",
+    "consumer_status": "DATA ONLY for this file (no flee goal attached). Predator-side lists are consumed by whatever native/bespoke goals each predator already has.",
+    "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
+  }
+}

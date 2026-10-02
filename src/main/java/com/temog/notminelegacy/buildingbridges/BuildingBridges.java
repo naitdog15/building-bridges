@@ -58,6 +58,8 @@ import com.temog.notminelegacy.buildingbridges.compat.lso.LsoIntegration;
 // from behind the plugin's gate.)
 import com.temog.notminelegacy.buildingbridges.compat.nekomasfixed.NekomasBackportAudit;
 import com.temog.notminelegacy.buildingbridges.compat.nekomasfixed.NekomasHollowLogContentsDrop;
+import com.temog.notminelegacy.buildingbridges.compat.nekomasfixed.NekomasNautilusShellPets;
+import com.temog.notminelegacy.buildingbridges.compat.overdueoverhauls.CapybaraScaleBridge;
 import com.temog.notminelegacy.buildingbridges.compat.nekomasfixed.NekomasTrialRewardLoot;
 import com.temog.notminelegacy.buildingbridges.compat.nekomasfixed.NekomasWildfireDropLoot;
 // NekomasHollowLogUnify is the exception to the note above: it references Quark and Zeta types
@@ -78,12 +80,15 @@ import com.temog.notminelegacy.buildingbridges.events.EntityEffectVisualSyncTrac
 import com.temog.notminelegacy.buildingbridges.network.BuildingBridgesNetwork;
 import com.temog.notminelegacy.buildingbridges.config.BearConfig;
 import com.temog.notminelegacy.buildingbridges.config.CockroachConfig;
+import com.temog.notminelegacy.buildingbridges.config.CrittersBridgeConfig;
 import com.temog.notminelegacy.buildingbridges.config.CrowConfig;
 import com.temog.notminelegacy.buildingbridges.config.FireflyConfig;
 import com.temog.notminelegacy.buildingbridges.config.FlyConfig;
 import com.temog.notminelegacy.buildingbridges.config.LsoBridgeConfig;
 import com.temog.notminelegacy.buildingbridges.config.NekomasBackportConfig;
 import com.temog.notminelegacy.buildingbridges.config.NekomasQuarkConfig;
+import com.temog.notminelegacy.buildingbridges.config.NekomasShellPetsConfig;
+import com.temog.notminelegacy.buildingbridges.config.OverdueScaleConfig;
 import com.temog.notminelegacy.buildingbridges.config.NekomasTrialsConfig;
 import com.temog.notminelegacy.buildingbridges.config.ReachMergeConfig;
 import com.temog.notminelegacy.buildingbridges.config.ShibaArmorConfig;
@@ -235,6 +240,10 @@ public class BuildingBridges {
                 NekomasTrialsConfig.SPEC, "buildingbridges/nekomas-fixed-&-new-trials-wildfire.toml");
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
                 NekomasBackportConfig.SPEC, "buildingbridges/nekomas-fixed-&-vanilla-backport-content-audit.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                NekomasShellPetsConfig.SPEC, "buildingbridges/nekomas-fixed-&-nautilus-shell-pets.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                OverdueScaleConfig.SPEC, "buildingbridges/capybara-uam-&-nekomas-fixed-&-overdue-overhauls-scale.toml");
         // Universal spawn framework — mod-agnostic, so it follows the single-name filename shape
         // used by legendarysurvivaloverhaul-advisories.toml rather than a "-&-" mod pairing. Its
         // companion file pairs the two mods the one shipped bridge connects (alphabetical slug
@@ -253,14 +262,14 @@ public class BuildingBridges {
         // precedent above).
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
                 ReachMergeConfig.SPEC, "buildingbridges/deep-aether-&-overdue-overhauls-reach.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                CrittersBridgeConfig.SPEC, "buildingbridges/critters-and-companions-&-naturalist-snails-dragonflies.toml");
         if (ModList.get().isLoaded("quark") && ModList.get().isLoaded("vanillabackport")) {
             ShibaWolfArmorHandler.register();
             if (ModList.get().isLoaded("overdueoverhauls")) {
-                // This compat class hard-imports OO and is therefore touched only after the
-                // ModList gate. Its static registration is safe even under Forge's future-based
-                // parallel construction; MendingDistributor self-initializes its plain provider
-                // map before invokestatic enters the registration method and reads no OO config
-                // or constructor state during class initialization.
+                // Sends OO's Mending pass this provider over InterModComms (JDK/vanilla payload
+                // only), so BB imports nothing from OO. OO reads it at InterModProcessEvent, after
+                // every mod has finished construction, so load order does not matter.
                 OverdueOverhaulsShibaMendingCompat.register();
                 LOGGER.debug("[BuildingBridges] Shiba wolf armor handler + OO Mending provider registered");
                 // Radius unification: OO present -> its own wolf_armor.mendingSearchRadius is the
@@ -345,6 +354,8 @@ public class BuildingBridges {
         SpawnConfigGates.register("skreecher.applyDeclarativeRemoval", SkreecherBridgeConfig.APPLY_DECLARATIVE_REMOVAL::get);
         SpawnConfigGates.register("skreecher.applyRuntimeLock", SkreecherBridgeConfig.APPLY_RUNTIME_LOCK::get);
         SpawnConfigGates.register("skreecher.addOvercastColumnsSpawn", SkreecherBridgeConfig.ADD_OVERCAST_COLUMNS_SPAWN::get);
+        SpawnConfigGates.register("critters.supersedeSnailSpawns", CrittersBridgeConfig.SUPERSEDE_SNAIL_SPAWNS::get);
+        SpawnConfigGates.register("critters.supersedeDragonflySpawns", CrittersBridgeConfig.SUPERSEDE_DRAGONFLY_SPAWNS::get);
         // Vanilla entity classes (net.minecraft.world.entity.*) are always on the classpath
         // regardless of which compat mods are installed, so this also registers unconditionally
         // — no ModList compat gate is needed, unlike the AM/Naturalist ecosystem behavior events.
@@ -363,6 +374,18 @@ public class BuildingBridges {
                 || ModList.get().isLoaded(ChestVariantBridge.TWILIGHT_FOREST_MODID)) {
             VariantChestEvents.register();
             LOGGER.debug("[BuildingBridges] Variant chest event handlers registered");
+        }
+
+        if (ModList.get().isLoaded("crittersandcompanions")) {
+            com.temog.notminelegacy.buildingbridges.events.CrittersEcosystemBehaviorEvents.register();
+            if (ModList.get().isLoaded("naturalist")) {
+                com.temog.notminelegacy.buildingbridges.events.LegacyCritterMigration.register();
+                com.temog.notminelegacy.buildingbridges.events.CritterSnailBucketBridge.register();
+                com.temog.notminelegacy.buildingbridges.events.CritterSnailColourEvents.register();
+                com.temog.notminelegacy.buildingbridges.events.CritterDragonflyVariantEvents.register();
+                com.temog.notminelegacy.buildingbridges.events.CritterDragonflyDrops.register();
+                com.temog.notminelegacy.buildingbridges.events.CritterSnailEggEvents.register();
+            }
         }
 
         if (ModList.get().isLoaded("naturalist")) {
@@ -425,6 +448,16 @@ public class BuildingBridges {
         if (ModList.get().isLoaded("nekomasfixed")) {
             NekomasHollowLogContentsDrop.register();
             LOGGER.info("[buildingbridges] {} bridge active", "hollow-log-fixes");
+            // Nautilus Shell pet pickup: a RightClickBlock listener, so nothing for the mixin plugin to gate.
+            NekomasNautilusShellPets.register();
+            LOGGER.info("[buildingbridges] {} bridge active", "nautilus-shell-pets");
+        }
+
+        // Overdue Overhauls entity scale (/scale) crossing into the capybara's mob carrying. The Nautilus
+        // Shell half needs no registration: its listener above reads the same scale data when OO is loaded.
+        if (ModList.get().isLoaded("overdueoverhauls") && ModList.get().isLoaded("capybara_uam")) {
+            CapybaraScaleBridge.register();
+            LOGGER.info("[buildingbridges] {} bridge active", "capybara-overdue-scale");
         }
 
         // Nekoma's Fixed x New Trials — fortress Wildfire arena rewards + breeze-rod drop. Both are

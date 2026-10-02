@@ -37,10 +37,12 @@
     "alexsmobs:seagull",
     "alexsmobs:shoebill",
     "alexsmobs:bald_eagle",
-    "naturalist:bear"
+    "naturalist:bear",
+    "crittersandcompanions:otter"
   ],
 
   "doc": {
+    "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "expansion_2026_07_10": "Added alexsmobs:anaconda to fears — AM's native anaconda_targets tag names alexsmobs:catfish un-size-gated (same basis as the existing alexsmobs:caiman entry), so the anaconda is already a live native threat; adding it lets the catfish react. Consumed by AMCatfishBridgeMixin's AvoidEntityGoal, same as the rest of this list.",
     "collision_tier": "1 (drop merge only, per docs/mob-collision-guide.md) — alexsmobs:catfish is the single canonical entity type; naturalist:catfish is suppressed/spawn-suppressed with its loot table inherited.",
     "synthetic_entity_type": "alexsmobs:catfish is ONE entity type with a synced size (EntityCatfish.getCatfishSize(): 0=small, 1=medium, 2=large) rather than three separate entity types, so it needs three ecosystem profiles for one real mob. entity_type here is a synthetic key (not a registered EntityType — EcosystemLoader never validates entity_type against the registry, only the resolved arrays) so all three profiles (catfish_small.json / catfish_medium.json / catfish_large.json) can coexist in the SPECS map. A future consuming goal would build this same ResourceLocation from the live catfish's own getCatfishSize() and call EcosystemLoader.get(...) — no such goal exists yet, this is data only.",

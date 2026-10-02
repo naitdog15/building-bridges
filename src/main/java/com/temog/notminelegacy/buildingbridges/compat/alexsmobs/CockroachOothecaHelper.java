@@ -395,7 +395,10 @@ public final class CockroachOothecaHelper {
     }
 
     public static void spawnBabyCockroaches(ServerLevel level, BlockPos origin, int count, BlockPos containerPos) {
-        EntityType<?> entityType = ForgeRegistries.ENTITY_TYPES.getValue(ALEX_COCKROACH);
+        // Forge trap: ENTITY_TYPES.getValue(unknownId) returns the registry default (minecraft:pig),
+        // not null, so a null check alone is dead; containsKey gates ids from absent mods.
+        EntityType<?> entityType = ForgeRegistries.ENTITY_TYPES.containsKey(ALEX_COCKROACH)
+                ? ForgeRegistries.ENTITY_TYPES.getValue(ALEX_COCKROACH) : null;
         if (entityType == null) {
             return;
         }

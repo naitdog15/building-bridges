@@ -2,51 +2,53 @@ package com.temog.notminelegacy.buildingbridges;
 
 import com.blackgear.vanillabackport.common.level.entities.wolf.ModCrackiness;
 import com.temog.notminelegacy.buildingbridges.config.ShibaArmorConfig;
-import com.temog.notminelegacy.overdueoverhauls.config.ArmorEnchantConfig;
-import com.temog.notminelegacy.overdueoverhauls.enchant.MendingDistributor;
-import com.temog.notminelegacy.overdueoverhauls.enchant.MendingTarget;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.fml.InterModComms;
 import org.violetmoon.quark.content.mobs.entity.Shiba;
 
+import java.util.Map;
 import java.util.UUID;
-import java.util.function.Consumer;
+import java.util.function.BiConsumer;
 
 /**
- * Classload-isolated Building Bridges provider for Overdue Overhauls' Mending pass.
+ * Building Bridges' provider for Overdue Overhauls' Mending pass, delivered over InterModComms so that
+ * neither mod imports the other.
  *
- * <p>{@link BuildingBridges} touches this class only behind ModList gates for OO, Quark, and
- * VanillaBackport. The registered provider is a static method reference and therefore captures no
- * player, level, server, entity, or cache; per-pickup Shiba references exist only in emitted target
- * callbacks and disappear when that distribution finishes.
+ * <p>The contract is OO's {@code MendingProviderHooks}: IMC method {@code mending_target_provider}
+ * with a {@code (String id, BiConsumer provider)} entry, JDK and vanilla types only. The method name
+ * and payload shape below are OO's own format, duplicated here as literals on purpose -- the same
+ * arrangement {@code ReachMergeBridge} uses for Reach. If OO is absent the message is simply never
+ * read, and {@link BuildingBridges} only sends it behind the OO, Quark and VanillaBackport gates
+ * anyway. The provider is a static method reference, so it captures no player, level, server or
+ * entity; per-pickup Shiba references exist only inside the callbacks it emits.
  *
- * <p>Radius: this provider scans using OO's own {@code wolf_armor.mendingSearchRadius}
- * ({@link ArmorEnchantConfig#WOLF_MENDING_SEARCH_RADIUS}), NOT Building Bridges'
- * {@code ShibaArmorConfig.SHIBA_MENDING_SEARCH_RADIUS}. That BB key is fallback-only -- it governs
- * Shibas only through {@link ShibaMendingFallbackHandler}, which never runs while this provider is
- * registered. One knob for all pet-armor Mending radius when OO is present, Shibas included.
+ * <p>Radius: OO hands the provider the radius in force ({@code wolf_armor.mendingSearchRadius}), so
+ * one knob governs every pet-armor Mending radius when OO is present, Shibas included. Building
+ * Bridges' own {@code ShibaArmorConfig.SHIBA_MENDING_SEARCH_RADIUS} is fallback-only -- it governs
+ * Shibas through {@link ShibaMendingFallbackHandler}, which never runs while this provider is sent.
  */
 public final class OverdueOverhaulsShibaMendingCompat {
 
+    private static final String OO_MODID = "overdueoverhauls";
+    private static final String IMC_PROVIDER = "mending_target_provider";
     private static final String PROVIDER_ID = "buildingbridges:shiba_armor";
 
     private OverdueOverhaulsShibaMendingCompat() {}
 
     public static void register() {
-        MendingDistributor.registerTargetProvider(
-                PROVIDER_ID, OverdueOverhaulsShibaMendingCompat::collectTargets);
+        BiConsumer<Map.Entry<Player, Double>, BiConsumer<ItemStack, BiConsumer<Integer, Integer>>> provider =
+                OverdueOverhaulsShibaMendingCompat::collectTargets;
+        InterModComms.sendTo(OO_MODID, IMC_PROVIDER, () -> Map.entry(PROVIDER_ID, provider));
     }
 
-    private static void collectTargets(Player player, Consumer<MendingTarget> targetSink) {
+    private static void collectTargets(Map.Entry<Player, Double> context,
+                                       BiConsumer<ItemStack, BiConsumer<Integer, Integer>> targetSink) {
         if (!ShibaArmorConfig.SHIBA_ARMOR_ENABLED.get()) return;
 
-        // Radius unification (boss decision): when OO is present, its wolf_armor.mendingSearchRadius
-        // is the single source of truth for ALL pet-armor Mending radius, Shibas included -- BB's
-        // own ShibaArmorConfig.SHIBA_MENDING_SEARCH_RADIUS is fallback-only (see that field's
-        // config comment) and is deliberately not read here. This class already hard-imports OO
-        // behind the ModList gate in BuildingBridges, so this adds no new coupling.
-        double radius = ArmorEnchantConfig.WOLF_MENDING_SEARCH_RADIUS.get();
+        Player player = context.getKey();
+        double radius = context.getValue();
         if (radius <= 0.0) return;
 
         UUID ownerId = player.getUUID();
@@ -59,9 +61,9 @@ public final class OverdueOverhaulsShibaMendingCompat {
             ItemStack armor = shiba.getItemBySlot(EquipmentSlot.CHEST);
             if (!ShibaWolfArmorHandler.isMendableArmor(armor)) continue;
 
-            targetSink.accept(new MendingTarget(armor, (oldDamage, newDamage) ->
+            targetSink.accept(armor, (oldDamage, newDamage) ->
                     ShibaWolfArmorHandler.syncCrackLevel(
-                            shiba, ModCrackiness.WOLF_ARMOR.byDamage(armor).ordinal())));
+                            shiba, ModCrackiness.WOLF_ARMOR.byDamage(armor).ordinal()));
         }
     }
 }
