@@ -66,7 +66,7 @@ public abstract class AMTerrapinWithdrawMixin extends Animal {
     // method = "m_8119_" (tick's real SRG name) — see AMGiantSquidGripMixin's javadoc note for
     // why EntityTerrapin's own compiled tick() override is unreachable under the literal name
     // "tick" (confirmed via javap against run/mods_raw/alexsmobs-*.jar).
-    @Inject(method = "tick", at = @At("TAIL"))
+    @Inject(method = {"tick", "m_8119_"}, remap = false, at = @At("TAIL"))
     private void buildingbridges$tickFearWithdraw(CallbackInfo ci) {
         if (this.level().isClientSide()) return;
         if (this.tickCount % 10 != 0) return;

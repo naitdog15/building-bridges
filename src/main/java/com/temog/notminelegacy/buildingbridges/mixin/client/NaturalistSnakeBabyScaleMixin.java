@@ -39,7 +39,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 @Mixin(value = GeoEntityRenderer.class, remap = false)
 public abstract class NaturalistSnakeBabyScaleMixin {
 
-    @Inject(method = "render", at = @At("HEAD"))
+    @Inject(method = {"render", "m_7392_"}, remap = false, at = @At("HEAD"))
     private void buildingbridges$scaleBabySnake(Entity entity, float entityYaw, float partialTick,
                                                 PoseStack poseStack, MultiBufferSource bufferSource,
                                                 int packedLight, CallbackInfo ci) {

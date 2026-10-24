@@ -7,6 +7,7 @@
   "compatibilityLevel": "JAVA_17",
   "priority": 500,
   "mixins": [
+    "compat.IchorloggedWallShapeMixin",
     "common.CorpseSmallEntityCollisionMixin",
     "common.CowSoundMixin",
     "common.PigSoundMixin",
@@ -23,7 +24,10 @@
     "common.ImmobilizedDismountLockMixin",
     "common.ImmobilizedEffectVisibilityMixin",
     "common.StructureTemplatePlaceMixin",
+    "common.DunesTempleSpaceGuardMixin",
     "common.FrogTongueAimDataMixin",
+    "compat.dnl.DnlGreatBottleItemMixin",
+    "compat.dnl.DnlGreatBottleEntityMixin",
     "compat.ElderGuardianGiantSquidMixin",
     "compat.AlexsMobsAnimalEggItemMixin",
     "compat.AlexsMobsCockroachGapMixin",
@@ -77,6 +81,7 @@
     "compat.NaturalistVultureBeakGuardMixin",
     "compat.NaturalistVultureDeathDropMixin",
     "compat.VanillaBackportFireflyBushMixin",
+    "compat.VanillaBackportBundleColoringMixin",
     "compat.AMRhinocerosBridgeMixin",
     "compat.AMCatfishBridgeMixin",
     "compat.AMElephantBridgeMixin",
@@ -136,6 +141,7 @@
     "compat.lso.LsoConfigValidatorMixin"
   ],
   "client": [
+    "client.VanillaBackportBundledTabsMixin",
     "client.CowRendererMixin",
     "client.PigRendererMixin",
     "client.ChickenRendererMixin",

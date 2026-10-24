@@ -70,7 +70,7 @@ public abstract class AMRaccoonBridgeMixin extends TamableAnimal implements IAMR
     // (confirmed via javap against run/mods_raw/alexsmobs-*.jar), so the literal readable names
     // fail to bind at runtime. onGetItem is AM-original (never a vanilla override) and keeps its
     // real, readable name. See NaturalistAlligatorNestTargetVetoMixin's javadoc.
-    @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
+    @Inject(method = {"mobInteract", "m_6071_"}, remap = false, at = @At("HEAD"), cancellable = true)
     private void buildingbridges$handleInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         ItemStack item = player.getItemInHand(hand);
         EntityRaccoon self = (EntityRaccoon) (Object) this;
@@ -111,7 +111,7 @@ public abstract class AMRaccoonBridgeMixin extends TamableAnimal implements IAMR
     //  Team tick — mutual defense trigger, natural-damage split notify, target leash
     // ================================================================
 
-    @Inject(method = "tick", at = @At("TAIL"))
+    @Inject(method = {"tick", "m_8119_"}, remap = false, at = @At("TAIL"))
     private void buildingbridges$teamTick(CallbackInfo ci) {
         if (this.level().isClientSide()) {
             return;

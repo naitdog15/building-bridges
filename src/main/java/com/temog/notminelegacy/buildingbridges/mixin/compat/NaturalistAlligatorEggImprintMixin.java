@@ -49,7 +49,7 @@ public abstract class NaturalistAlligatorEggImprintMixin {
     // NaturalistAlligatorNestTargetVetoMixin's javadoc for the general background on this bug
     // class — it is not Naturalist-entity-specific or Mob-specific, it applies equally here to
     // a Block subclass reached through a third-party mod's class.
-    @Inject(method = "randomTick", at = @At("TAIL"))
+    @Inject(method = {"randomTick", "m_213898_"}, remap = false, at = @At("TAIL"))
     private void bb$imprintOnHatch(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
         // Only the final crack (HATCH==2) can have hatched this call — anything below never
         // reaches removeBlock() in the vanilla-inherited randomTick body.

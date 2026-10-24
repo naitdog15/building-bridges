@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "thedunes:chests/monsoon_temple",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thedunes:oryx_horn",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thedunes:addax_horn",
+          "weight": 3
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "ntrials:chests/reward_rare"
+}

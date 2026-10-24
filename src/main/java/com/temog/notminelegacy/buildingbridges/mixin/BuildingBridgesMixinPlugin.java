@@ -50,6 +50,13 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
      *  are safely loadable, so nothing here may touch that class. */
     private static final String REMNANTSTARS_MODID   = "remnantstars";
     private static final String WHATREMAINS_MODID    = "whatremains";
+    private static final String DNL_MODID            = "dungeonnowloading";
+    private static final String DNL_SUPPORTED_VERSION = "2.2";
+    private static final String DNL_GREAT_BOTTLE_ITEM_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.dnl.DnlGreatBottleItemMixin";
+    private static final String DNL_GREAT_BOTTLE_ENTITY_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.dnl.DnlGreatBottleEntityMixin";
+    private static volatile Boolean dnlVersionSupported;
     /** Mirrors LsoBridge.LSO_MODID as a private literal — mixin plugins run before mod classes
      *  are safely loadable, so nothing here may touch that class. */
     private static final String LSO_MODID            = "legendarysurvivaloverhaul";
@@ -211,6 +218,10 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
             "com.temog.notminelegacy.buildingbridges.mixin.compat.AlexsMobsDropBearPreyMixin";
     private static final String VANILLABACKPORT_FIREFLY_BUSH_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.compat.VanillaBackportFireflyBushMixin";
+    private static final String VANILLABACKPORT_BUNDLE_COLORING_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.VanillaBackportBundleColoringMixin";
+    private static final String VANILLABACKPORT_BUNDLED_TABS_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.VanillaBackportBundledTabsMixin";
     private static final String AERBUNNY_MODEL_SWAP_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.client.AerbunnyModelSwapMixin";
     private static final String AERBUNNY_PHYSICS_MIXIN =
@@ -351,6 +362,11 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.equals("com.temog.notminelegacy.buildingbridges.mixin.compat.IchorloggedWallShapeMixin")) {
+            String owner = targetClassName.startsWith("dev.hexnowloading.") ? DNL_MODID : "supplementaries";
+            return EarlyModCheck.isModLoadedEarlySafe(owner)
+                    && EarlyModCheck.isModLoadedEarlySafe("the_sift");
+        }
         if (CRITTER_SNAIL_TEXTURE_MIXIN.equals(mixinClassName)
                 || CRITTER_DRAGONFLY_RENDERER_MIXIN.equals(mixinClassName)
                 || CRITTER_DRAGONFLY_HUM_MIXIN.equals(mixinClassName)
@@ -364,6 +380,12 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
                 || mixinClassName.startsWith("com.temog.notminelegacy.buildingbridges.mixin.common.Critter")
                 || mixinClassName.startsWith("com.temog.notminelegacy.buildingbridges.mixin.client.Critter")) {
             return EarlyModCheck.isModLoadedEarlySafe("crittersandcompanions");
+        }
+        if (DNL_GREAT_BOTTLE_ITEM_MIXIN.equals(mixinClassName)
+                || DNL_GREAT_BOTTLE_ENTITY_MIXIN.equals(mixinClassName)) {
+            return EarlyModCheck.isModLoadedEarlySafe(DNL_MODID)
+                    && EarlyModCheck.isModLoadedEarlySafe(WHATREMAINS_MODID)
+                    && buildingbridges$isSupportedDnlVersion();
         }
         if (CORPSE_SMALL_ENTITY_COLLISION_MIXIN.equals(mixinClassName)) {
             return EarlyModCheck.isModLoadedEarlySafe(WHATREMAINS_MODID);
@@ -482,6 +504,12 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
         }
         if (VANILLABACKPORT_FIREFLY_BUSH_MIXIN.equals(mixinClassName)) {
             return EarlyModCheck.isModLoadedEarlySafe(VANILLABACKPORT_MODID);
+        }
+        if (VANILLABACKPORT_BUNDLE_COLORING_MIXIN.equals(mixinClassName)
+                || VANILLABACKPORT_BUNDLED_TABS_MIXIN.equals(mixinClassName)) {
+            // Nekoma's four extra bundle colours joining Vanilla Backport's bundle recipe and tab.
+            return EarlyModCheck.isModLoadedEarlySafe(VANILLABACKPORT_MODID)
+                && EarlyModCheck.isModLoadedEarlySafe(NEKOMASFIXED_MODID);
         }
         if (QUARK_PICKARANG_CHARGE_MIXIN.equals(mixinClassName)) {
             return EarlyModCheck.isModLoadedEarlySafe(QUARK_MODID);
@@ -696,6 +724,30 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
     @Override
     public List<String> getMixins() {
         return null;
+    }
+
+    /** DNL Great Bottle mixins are exact-ABI patches; refuse only on positive version mismatch. */
+    private static boolean buildingbridges$isSupportedDnlVersion() {
+        Boolean cached = dnlVersionSupported;
+        if (cached != null) {
+            return cached;
+        }
+        String found = buildingbridges$readModVersionEarlySafe(DNL_MODID);
+        boolean supported;
+        if (found == null) {
+            LOGGER.warn("[BuildingBridges] Could not read the installed DungeonNowLoading version this early; "
+                    + "applying the DNL Great Bottle mixins on presence alone. They are ABI-matched to {}.",
+                    DNL_SUPPORTED_VERSION);
+            supported = true;
+        } else if (found.equals(DNL_SUPPORTED_VERSION) || found.endsWith("-" + DNL_SUPPORTED_VERSION)) {
+            supported = true;
+        } else {
+            LOGGER.error("[BuildingBridges] DungeonNowLoading {} is installed, but the DNL Great Bottle mixins are exact-ABI patches for {}. "
+                    + "Both DNL Great Bottle mixins are DISABLED.", found, DNL_SUPPORTED_VERSION);
+            supported = false;
+        }
+        dnlVersionSupported = supported;
+        return supported;
     }
 
     @Override

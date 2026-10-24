@@ -135,7 +135,7 @@ public abstract class AlexsMobsCockroachMovementStateMixin extends Animal implem
         buildingbridges$MOVE_STATE = SynchedEntityData.defineId(EntityCockroach.class, EntityDataSerializers.BYTE);
     }
 
-    @Inject(method = "defineSynchedData", at = @At("TAIL"))
+    @Inject(method = {"defineSynchedData", "m_8097_"}, remap = false, at = @At("TAIL"))
     private void buildingbridges$defineMoveState(CallbackInfo ci) {
         this.entityData.define(buildingbridges$MOVE_STATE, (byte) 0);
     }
@@ -256,7 +256,7 @@ public abstract class AlexsMobsCockroachMovementStateMixin extends Animal implem
      * {@link #buildingbridges$markAltDriven()} heartbeat for
      * {@value #BUILDINGBRIDGES_ALT_DRIVEN_ORPHAN_TICKS} ticks).
      */
-    @Inject(method = "tick", at = @At("RETURN"))
+    @Inject(method = {"tick", "m_8119_"}, remap = false, at = @At("RETURN"))
     private void buildingbridges$enforceMoveModeSafety(CallbackInfo ci) {
         if (this.level().isClientSide || !this.isAlive()) {
             return;
@@ -282,7 +282,7 @@ public abstract class AlexsMobsCockroachMovementStateMixin extends Animal implem
 
     /** Client-side: rederives the render-facing "since when" state purely from the synced byte —
      *  see {@link #buildingbridges$getModeAge}/{@link #buildingbridges$getRenderClimbFace}. */
-    @Inject(method = "tick", at = @At("RETURN"))
+    @Inject(method = {"tick", "m_8119_"}, remap = false, at = @At("RETURN"))
     private void buildingbridges$updateClientMoveState(CallbackInfo ci) {
         if (!this.level().isClientSide) {
             return;
@@ -298,7 +298,7 @@ public abstract class AlexsMobsCockroachMovementStateMixin extends Animal implem
         }
     }
 
-    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
+    @Inject(method = {"addAdditionalSaveData", "m_7380_"}, remap = false, at = @At("TAIL"))
     private void buildingbridges$saveMoveState(CompoundTag tag, CallbackInfo ci) {
         // The mode itself is never persisted (plan §3.3) — only whether gravity needs restoring on
         // load, mirroring how a stale container-camp/burrow NoGravity is already never trusted.
@@ -306,7 +306,7 @@ public abstract class AlexsMobsCockroachMovementStateMixin extends Animal implem
                 this.buildingbridges$altNoGravity || this.buildingbridges$getMoveMode() != CockroachMoveMode.WALK);
     }
 
-    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+    @Inject(method = {"readAdditionalSaveData", "m_7378_"}, remap = false, at = @At("TAIL"))
     private void buildingbridges$loadMoveState(CompoundTag tag, CallbackInfo ci) {
         if (tag.getBoolean("BuildingBridgesAltNoGravity")) {
             this.setNoGravity(false);

@@ -59,7 +59,7 @@ import com.temog.notminelegacy.buildingbridges.compat.lso.LsoIntegration;
 import com.temog.notminelegacy.buildingbridges.compat.nekomasfixed.NekomasBackportAudit;
 import com.temog.notminelegacy.buildingbridges.compat.nekomasfixed.NekomasHollowLogContentsDrop;
 import com.temog.notminelegacy.buildingbridges.compat.nekomasfixed.NekomasNautilusShellPets;
-import com.temog.notminelegacy.buildingbridges.compat.overdueoverhauls.CapybaraScaleBridge;
+import com.temog.notminelegacy.buildingbridges.compat.notminelegacy.CapybaraScaleBridge;
 import com.temog.notminelegacy.buildingbridges.compat.nekomasfixed.NekomasTrialRewardLoot;
 import com.temog.notminelegacy.buildingbridges.compat.nekomasfixed.NekomasWildfireDropLoot;
 // NekomasHollowLogUnify is the exception to the note above: it references Quark and Zeta types
@@ -88,7 +88,7 @@ import com.temog.notminelegacy.buildingbridges.config.LsoBridgeConfig;
 import com.temog.notminelegacy.buildingbridges.config.NekomasBackportConfig;
 import com.temog.notminelegacy.buildingbridges.config.NekomasQuarkConfig;
 import com.temog.notminelegacy.buildingbridges.config.NekomasShellPetsConfig;
-import com.temog.notminelegacy.buildingbridges.config.OverdueScaleConfig;
+import com.temog.notminelegacy.buildingbridges.config.NmlScaleConfig;
 import com.temog.notminelegacy.buildingbridges.config.NekomasTrialsConfig;
 import com.temog.notminelegacy.buildingbridges.config.ReachMergeConfig;
 import com.temog.notminelegacy.buildingbridges.config.ShibaArmorConfig;
@@ -243,7 +243,7 @@ public class BuildingBridges {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
                 NekomasShellPetsConfig.SPEC, "buildingbridges/nekomas-fixed-&-nautilus-shell-pets.toml");
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
-                OverdueScaleConfig.SPEC, "buildingbridges/capybara-uam-&-nekomas-fixed-&-overdue-overhauls-scale.toml");
+                NmlScaleConfig.SPEC, "buildingbridges/capybara-uam-&-nekomas-fixed-&-not-mine-legacy-scale.toml");
         // Universal spawn framework — mod-agnostic, so it follows the single-name filename shape
         // used by legendarysurvivaloverhaul-advisories.toml rather than a "-&-" mod pairing. Its
         // companion file pairs the two mods the one shipped bridge connects (alphabetical slug
@@ -453,11 +453,11 @@ public class BuildingBridges {
             LOGGER.info("[buildingbridges] {} bridge active", "nautilus-shell-pets");
         }
 
-        // Overdue Overhauls entity scale (/scale) crossing into the capybara's mob carrying. The Nautilus
-        // Shell half needs no registration: its listener above reads the same scale data when OO is loaded.
-        if (ModList.get().isLoaded("overdueoverhauls") && ModList.get().isLoaded("capybara_uam")) {
+        // Not Mine Legacy entity scale (/scale) crossing into the capybara's mob carrying. The Nautilus
+        // Shell half needs no registration: its listener above reads the same scale data when NML is loaded.
+        if (ModList.get().isLoaded("notminelegacy") && ModList.get().isLoaded("capybara_uam")) {
             CapybaraScaleBridge.register();
-            LOGGER.info("[buildingbridges] {} bridge active", "capybara-overdue-scale");
+            LOGGER.info("[buildingbridges] {} bridge active", "capybara-nml-scale");
         }
 
         // Nekoma's Fixed x New Trials — fortress Wildfire arena rewards + breeze-rod drop. Both are
@@ -483,6 +483,13 @@ public class BuildingBridges {
                 && ModList.get().isLoaded(ReachMergeGate.DEEP_AETHER_MODID)) {
             LOGGER.debug("[BuildingBridges] Reach merge bridge skipped — required mods missing: {}",
                     ReachMergeGate.missing());
+        }
+
+        // DungeonNowLoading Great Bottle bridge — active only after this constructor has run, and
+        // only with DNL plus What Remains (XpVessel/GreatBottleConfig owner) both loaded.
+        if (ModList.get().isLoaded("dungeonnowloading") && ModList.get().isLoaded("whatremains")) {
+            com.temog.notminelegacy.buildingbridges.compat.dnl.DnlGreatBottleBridge.markBuildingBridgesInitialised();
+            LOGGER.info("[buildingbridges] {} bridge active", "dnl-great-bottle");
         }
 
         LOGGER.info("[BuildingBridges] Initialized — cross-mod bridge features active");

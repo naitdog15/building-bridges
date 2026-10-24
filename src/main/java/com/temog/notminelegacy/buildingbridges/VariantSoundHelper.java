@@ -24,8 +24,8 @@ public final class VariantSoundHelper {
     private static final Logger LOGGER = LogManager.getLogger("NotMineLegacy/VariantSound");
 
     // VB reflection handles — same chain as VariantCombinerHelper
-    private static Method vbGetHolder;   // VariantHolder.vb$getVariantHolder(LivingEntity)
-    private static Method vbGetVariant;  // holder.vb$getVariant()
+    private static Method vbGetHolder;   // VariantDataHolder.getHolder(Entity) -> Optional
+    private static Method vbGetVariant;  // holder.getVariantData() -> Optional
     private static Method vbAsset;       // ModelAndTexture.asset()
     private static Method vbPath;        // ClientAsset.path()
     private static boolean vbReady;
@@ -42,14 +42,14 @@ public final class VariantSoundHelper {
         initialized = true;
         try {
             Class<?> vh = Class.forName(
-                    "com.blackgear.vanillabackport.common.api.variant.VariantHolder");
-            vbGetHolder  = vh.getMethod("vb$getVariantHolder", LivingEntity.class);
-            vbGetVariant = vh.getMethod("vb$getVariant");
+                    "com.blackgear.vanillabackport.common.api.modules.mob_variant.VariantDataHolder");
+            vbGetHolder  = vh.getMethod("getHolder", net.minecraft.world.entity.Entity.class);
+            vbGetVariant = vh.getMethod("getVariantData");
 
             Class<?> mat = Class.forName(
-                    "com.blackgear.vanillabackport.common.api.variant.ModelAndTexture");
+                    "com.blackgear.vanillabackport.common.api.modules.mob_variant.ModelAndTexture");
             Class<?> ca  = Class.forName(
-                    "com.blackgear.vanillabackport.common.api.variant.ClientAsset");
+                    "com.blackgear.vanillabackport.common.api.modules.mob_variant.ClientAsset");
             vbAsset = mat.getMethod("asset");
             vbPath  = ca.getMethod("path");
 
@@ -71,10 +71,10 @@ public final class VariantSoundHelper {
         if (!vbReady) return null;
 
         try {
-            Object holder = vbGetHolder.invoke(null, entity);
+            Object holder = unwrapOptional(vbGetHolder.invoke(null, entity));
             if (holder == null) return null;
 
-            Object variant = vbGetVariant.invoke(holder);
+            Object variant = unwrapOptional(vbGetVariant.invoke(holder));
             if (variant == null) return null;
 
             // variant.modelAndTexture().asset().path() → ResourceLocation
@@ -101,5 +101,10 @@ public final class VariantSoundHelper {
         } catch (Throwable t) {
             return null;
         }
+    }
+
+    /** VB 1.2.x variant accessors return Optional; unwrap reflectively (null when empty). */
+    private static Object unwrapOptional(Object value) {
+        return value instanceof java.util.Optional<?> opt ? opt.orElse(null) : value;
     }
 }

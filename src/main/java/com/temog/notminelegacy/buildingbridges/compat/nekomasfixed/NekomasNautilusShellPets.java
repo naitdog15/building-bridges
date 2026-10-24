@@ -1,9 +1,9 @@
 package com.temog.notminelegacy.buildingbridges.compat.nekomasfixed;
 
 import com.mojang.logging.LogUtils;
-import com.temog.notminelegacy.buildingbridges.compat.overdueoverhauls.OverdueScaleView;
+import com.temog.notminelegacy.buildingbridges.compat.notminelegacy.NmlScaleView;
 import com.temog.notminelegacy.buildingbridges.config.NekomasShellPetsConfig;
-import com.temog.notminelegacy.buildingbridges.config.OverdueScaleConfig;
+import com.temog.notminelegacy.buildingbridges.config.NmlScaleConfig;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -140,9 +140,9 @@ public final class NekomasNautilusShellPets {
             return;
         }
 
-        // With Overdue Overhauls loaded, "size" means how big the mob LOOKS (its hitbox times the
+        // With Not Mine Legacy loaded, "size" means how big the mob LOOKS (its hitbox times the
         // render/hitbox ratio), not its raw hitbox, which is all Nekoma's Fixed can see.
-        boolean visualSize = OverdueScaleConfig.SHELL_USE_SCALE.get() && OverdueScaleView.overdueLoaded();
+        boolean visualSize = NmlScaleConfig.SHELL_USE_SCALE.get() && NmlScaleView.scaleProviderLoaded();
 
         Mob nautilusPick = nautilusPick(level, player, Vec3.atCenterOf(pos));
         boolean nautilusRefused = nautilusPick != null && visualSize && !visuallyFits(nautilusPick);
@@ -219,15 +219,15 @@ public final class NekomasNautilusShellPets {
 
     /** NF's size limits applied to how big the mob looks rather than to its raw hitbox. */
     private static boolean visuallyFits(Mob mob) {
-        return OverdueScaleView.visualWidth(mob) < 1.0D && OverdueScaleView.visualHeight(mob) < 1.5D;
+        return NmlScaleView.visualWidth(mob) < 1.0D && NmlScaleView.visualHeight(mob) < 1.5D;
     }
 
     private static boolean isShellPet(Mob mob, boolean visualSize) {
         if (!mob.getType().is(SHELL_PETS_TAG)) {
             return false;
         }
-        double width = visualSize ? OverdueScaleView.visualWidth(mob) : mob.getBbWidth();
-        double height = visualSize ? OverdueScaleView.visualHeight(mob) : mob.getBbHeight();
+        double width = visualSize ? NmlScaleView.visualWidth(mob) : mob.getBbWidth();
+        double height = visualSize ? NmlScaleView.visualHeight(mob) : mob.getBbHeight();
         return width <= NekomasShellPetsConfig.MAX_WIDTH.get() && height <= NekomasShellPetsConfig.MAX_HEIGHT.get();
     }
 

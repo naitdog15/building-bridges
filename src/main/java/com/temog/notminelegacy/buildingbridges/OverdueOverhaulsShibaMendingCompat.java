@@ -1,6 +1,6 @@
 package com.temog.notminelegacy.buildingbridges;
 
-import com.blackgear.vanillabackport.common.level.entities.wolf.ModCrackiness;
+import com.blackgear.vanillabackport.common.level.entities.mob.animal.wolf.ModCrackiness;
 import com.temog.notminelegacy.buildingbridges.config.ShibaArmorConfig;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;

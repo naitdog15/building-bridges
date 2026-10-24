@@ -62,7 +62,7 @@ public abstract class AMCatfishBridgeMixin extends WaterAnimal implements ICatfi
     // EntityCatfish override ships under these SRG names even in the "deobfuscated" dev jar
     // (confirmed via javap against run/mods_raw/alexsmobs-*.jar), so the literal readable names
     // fail to bind at runtime. See NaturalistAlligatorNestTargetVetoMixin's javadoc.
-    @Inject(method = "registerGoals", at = @At("TAIL"))
+    @Inject(method = {"registerGoals", "m_8099_"}, remap = false, at = @At("TAIL"))
     private void bb$addHuntAndFearGoals(CallbackInfo ci) {
         EntityCatfish self = (EntityCatfish) (Object) this;
 
@@ -84,7 +84,7 @@ public abstract class AMCatfishBridgeMixin extends WaterAnimal implements ICatfi
             }));
     }
 
-    @Inject(method = "tick", at = @At("TAIL"))
+    @Inject(method = {"tick", "m_8119_"}, remap = false, at = @At("TAIL"))
     private void bb$tickHuntCooldown(CallbackInfo ci) {
         if (this.level().isClientSide()) return;
         if (bb$huntCooldown > 0) {

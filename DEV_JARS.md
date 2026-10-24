@@ -3,6 +3,14 @@
 These jars are gitignored local dependencies. Copy them into `run/mods_raw/` before building.
 See `../../_tools/workspace-build.ps1` (to be added) and `MIGRATION_MAP.md` section 4.
 
+Packaged-runtime selector note (2026-10-16): for third-party vanilla overrides whose
+selectors are absent from the generated refmap, use both readable and SRG method
+names with `remap = false`. The readable name supports ForgeGradle runs; the SRG
+name supports packaged Forge clients. Keep `remap = true` on nested vanilla
+`@At` invocation targets when those still need refmap translation. A successful
+compile alone does not validate these selectors; run the packaged `_dev-env`
+smoke test after changes.
+
 | filename | scope | source location | sha256 |
 |---|---|---|---|
 | notminelegacy-1.0.0.jar | compile, runtime (mandatory) | `../../_tools/built-jars/` | 55b112e5f56132e82847bff0804365901d9dff10bc7c89e3688beb871426a6ea |
@@ -12,7 +20,8 @@ See `../../_tools/workspace-build.ps1` (to be added) and `MIGRATION_MAP.md` sect
 | remnantstars-1.0.0.jar | compileOnly (optional coupling — compile-time cycle with this module, Sol F1) | `../../_tools/built-jars/` | a5c1c947b2595b04b96f8405533fa3f4ac04e868475fed4646e5ac69927c21c0 |
 | aether-1.20.1-1.5.2-neoforge.jar | compile | original workspace `run/mods_raw/` (`C:/Users/Nathan/Documents/Minecraft/Temog3Workspace/temog-port/modern_1.20.1/run/mods_raw/`) or `run_cached/mods_raw` | 5cb64ab1f27e78e8338fe67f9c766578904aad9bc1f8bcc90f306ea52aea3fc5 |
 | curios-forge-5.14.1+1.20.1.jar | compile (Aether gloves API, for the Deep Aether x Overdue Overhauls Reach merge) | `../../_dev-env/mods/` | 1e817919a35b37cf30524aaec73f0ca5130452f23f168f844854df282eb8e51f |
-| vanillabackport-forge-1.20.1-1.1.5.1.jar | compile | original workspace `run/mods_raw/` or `run_cached/mods_raw` | 31256dff6ca13abfcaf8ac44c46e5df13015e812aa92879f2f71c44447e637e0 |
+| VanillaBackport-forge-1.20.1-1.2.1.jar | compile | `../../_dev-env/mods/` (staged 2026-10-24) | 4a21209a034466f83eb1fcde3e0dff9c6aa17a6ad15889bb57561bfcd3e90b4b |
+| Platform-forge-1.20.1-1.4.1.jar | compile (mandatory dep of VanillaBackport 1.2.1, platform [1.4,)) | `../../_dev-env/mods/` (staged 2026-10-24) | a6822a35a4fddc7aa13f00066fb97b9766add1627f557eb9895788bfea81ce5f |
 | alexsmobs-1.22.9.jar | compile | original workspace `run/mods_raw/` or `run_cached/mods_raw` | 16bc5bcc19db9029c24f951346ec71098e6f5b0afef96e61894a2e9407aad37c |
 | citadel-2.6.3-1.20.1.jar | compile (Alex's Mobs pairs with Citadel) | original workspace `run/mods_raw/` or `run_cached/mods_raw` | 56c7ab87348a5292583aac787b6cf11b5193e77f02af1d17ea75a96f8640b3ce |
 | naturalist-5.0pre4+forge-1.20.1.jar | compile | modrinth.com/mod/naturalist (updated 2026-09-11, was 5.0pre5) | 867c552a388691d8571d88609a93f757b14075838cfbf1d8484a60f392130903 |

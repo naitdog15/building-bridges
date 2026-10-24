@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:jigsaw",
+  "start_pool": "ntrials:trials/lobby",
+  "size": 7,
+  "max_distance_from_center": 128,
+  "biomes": [
+    "thedunes:great_dune_sea",
+    "thedunes:sulfur_wastes",
+    "thedunes:wind_carved_highlands"
+  ],
+  "start_height": {
+    "type": "minecraft:uniform",
+    "min_inclusive": {
+      "absolute": -30
+    },
+    "max_inclusive": {
+      "absolute": -10
+    }
+  },
+  "step": "underground_structures",
+  "terrain_adaptation": "encapsulate",
+  "use_expansion_hack": false,
+  "spawn_overrides": {}
+}

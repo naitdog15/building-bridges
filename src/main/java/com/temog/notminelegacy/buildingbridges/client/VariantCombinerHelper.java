@@ -36,8 +36,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * VB and Quark animal variants. Remnant Stars' ritual system calls into
  * {@link #forceRitualVariant} via the SyncRitualVariant packet.
  *
- * Wolf has no VB/Quark texture list to combine (neither mod offers wolf variants) but still
- * receives ritual-forced textures through this same {@link #forceRitualVariant} path — see
+ * Wolf is not combined here: Quark offers no wolf variants, and VanillaBackport 1.2.1+ renders its
+ * own wolf variants, so this helper leaves wolves to VB/vanilla unless a ritual- or Masquerade-forced
+ * texture applies. Those forced textures arrive through this same {@link #forceRitualVariant} path — see
  * {@link #getCombinedWolfTexture} for why it is resolved separately from the cow/pig/chicken
  * {@link #getCombined} pipeline.
  */
@@ -81,8 +82,8 @@ public final class VariantCombinerHelper {
     private static final int HERD_REGION_SIZE = 48;
 
     // ---- VB reflection ----
-    private static Method vbGetHolder;   // VariantHolder.vb$getVariantHolder(LivingEntity)
-    private static Method vbGetVariant;  // VariantHolder.vb$getVariant()
+    private static Method vbGetHolder;   // VariantDataHolder.getHolder(Entity) -> Optional
+    private static Method vbGetVariant;  // VariantDataHolder.getVariantData() -> Optional
     private static Method vbAsset;       // ModelAndTexture.asset()
     private static Method vbPath;        // ClientAsset.path()
     private static boolean vbReady;
@@ -232,12 +233,12 @@ public final class VariantCombinerHelper {
 
         // ---- Vanilla Backport ----
         try {
-            Class<?> vh = Class.forName("com.blackgear.vanillabackport.common.api.variant.VariantHolder");
-            vbGetHolder  = vh.getMethod("vb$getVariantHolder", LivingEntity.class);
-            vbGetVariant = vh.getMethod("vb$getVariant");
+            Class<?> vh = Class.forName("com.blackgear.vanillabackport.common.api.modules.mob_variant.VariantDataHolder");
+            vbGetHolder  = vh.getMethod("getHolder", net.minecraft.world.entity.Entity.class);
+            vbGetVariant = vh.getMethod("getVariantData");
 
-            Class<?> mat = Class.forName("com.blackgear.vanillabackport.common.api.variant.ModelAndTexture");
-            Class<?> ca  = Class.forName("com.blackgear.vanillabackport.common.api.variant.ClientAsset");
+            Class<?> mat = Class.forName("com.blackgear.vanillabackport.common.api.modules.mob_variant.ModelAndTexture");
+            Class<?> ca  = Class.forName("com.blackgear.vanillabackport.common.api.modules.mob_variant.ClientAsset");
             vbAsset = mat.getMethod("asset");
             vbPath  = ca.getMethod("path");
 
@@ -315,11 +316,12 @@ public final class VariantCombinerHelper {
      * Returns the ritual-forced (or Masquerade-forced) texture for a Wolf, or null to let vanilla's
      * own {@code WolfRenderer#getTextureLocation} run.
      *
-     * <p>Unlike cow/pig/chicken, wolf does NOT go through {@link #getCombined}: neither Quark's
-     * {@code VariantAnimalTexturesModule} nor Vanilla Backport's variant API offer a wolf texture
-     * list (verified against both mods' own sources — Quark's module only registers COW/PIG/CHICKEN
-     * texture pools, and VB has no wolf variant support at all), so there is no herd/biome list to
-     * combine here — only the two frame-scoped overrides apply. Just as importantly, vanilla's own
+     * <p>Unlike cow/pig/chicken, wolf does NOT go through {@link #getCombined}. Quark's
+     * {@code VariantAnimalTexturesModule} only registers COW/PIG/CHICKEN texture pools. VanillaBackport
+     * 1.2.1+ does have wolf variants (WolfVariantRenderer), but it renders them itself, so this helper
+     * deliberately does not combine them. Only the two frame-scoped overrides (ritual, Masquerade)
+     * apply, and when neither does, returning null lets VB/vanilla render the wolf's own variant.
+     * Just as importantly, vanilla's own
      * {@code getTextureLocation(Wolf)} isn't a single fixed texture like cow/pig/chicken's — it
      * branches on {@code isTame()}/{@code isAngry()} to pick between {@code WOLF_TAME_LOCATION},
      * {@code WOLF_ANGRY_LOCATION} and {@code WOLF_LOCATION} — so returning null here (rather than a
@@ -646,10 +648,10 @@ public final class VariantCombinerHelper {
      */
     private static ResourceLocation getVBTexture(Entity entity) {
         try {
-            Object holder = vbGetHolder.invoke(null, entity);
+            Object holder = unwrapOptional(vbGetHolder.invoke(null, entity));
             if (holder == null) return null;
 
-            Object variant = vbGetVariant.invoke(holder);
+            Object variant = unwrapOptional(vbGetVariant.invoke(holder));
             if (variant == null) return null;
 
             // variant.modelAndTexture().asset().path()
@@ -668,5 +670,10 @@ public final class VariantCombinerHelper {
         } catch (Throwable t) {
             return null;
         }
+    }
+
+    /** VB 1.2.x variant accessors return Optional; unwrap reflectively (null when empty). */
+    private static Object unwrapOptional(Object value) {
+        return value instanceof java.util.Optional<?> opt ? opt.orElse(null) : value;
     }
 }

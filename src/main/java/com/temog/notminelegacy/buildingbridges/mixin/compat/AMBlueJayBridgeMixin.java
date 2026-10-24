@@ -147,23 +147,25 @@ public abstract class AMBlueJayBridgeMixin extends Animal implements GeoEntity, 
         buildingbridges$OWNER = SynchedEntityData.defineId(jay, EntityDataSerializers.OPTIONAL_UUID);
     }
 
-    // NOTE (refmap/SRG fix): every @Inject below that targets a genuine vanilla-Mob-declared
-    // override (defineSynchedData, readAdditionalSaveData, addAdditionalSaveData, registerGoals,
-    // mobInteract, tick) uses that method's real SRG name instead of its readable name — AM's own
-    // compiled EntityBlueJay override ships under the SRG name even in the "deobfuscated" dev jar
-    // (confirmed via javap against run/mods_raw/alexsmobs-*.jar), so the literal readable name does
-    // not exist in the compiled class and fails to bind at runtime with remap=false. onGetItem is
-    // AM-original (never a vanilla override) and keeps its real, readable name. See
-    // NaturalistAlligatorNestTargetVetoMixin's javadoc for the general background on this bug class.
+    // AM overrides use official names in ForgeGradle runs and SRG names in installed Forge.
+    // The annotation processor does not map these string-targeted third-party overrides.
+    // Match either namespace explicitly with remapping off. onGetItem is AM-original
+    // and keeps its readable name in both environments.
 
-    @Inject(method = "defineSynchedData", at = @At("TAIL"))
+    @Inject(method = {"defineSynchedData()V", "m_8097_()V"}, remap = false, at = @At("TAIL"))
     private void buildingbridges$defineData(CallbackInfo ci) {
         this.entityData.define(buildingbridges$TAMED, false);
         this.entityData.define(buildingbridges$ORDERED_SIT, false);
         this.entityData.define(buildingbridges$OWNER, Optional.empty());
     }
 
-    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
+    @Inject(
+        method = {
+            "addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V",
+            "m_7380_(Lnet/minecraft/nbt/CompoundTag;)V"
+        },
+        remap = false, at = @At("TAIL")
+    )
     private void buildingbridges$readNbt(CompoundTag tag, CallbackInfo ci) {
         if (tag.hasUUID("BB_BlueJayOwner")) {
             this.entityData.set(buildingbridges$OWNER, Optional.of(tag.getUUID("BB_BlueJayOwner")));
@@ -172,7 +174,13 @@ public abstract class AMBlueJayBridgeMixin extends Animal implements GeoEntity, 
         this.entityData.set(buildingbridges$ORDERED_SIT, tag.getBoolean("BB_BlueJaySit"));
     }
 
-    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+    @Inject(
+        method = {
+            "readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V",
+            "m_7378_(Lnet/minecraft/nbt/CompoundTag;)V"
+        },
+        remap = false, at = @At("TAIL")
+    )
     private void buildingbridges$writeNbt(CompoundTag tag, CallbackInfo ci) {
         this.entityData.get(buildingbridges$OWNER).ifPresent(o -> tag.putUUID("BB_BlueJayOwner", o));
         tag.putBoolean("BB_BlueJaySit", this.entityData.get(buildingbridges$ORDERED_SIT));
@@ -209,7 +217,7 @@ public abstract class AMBlueJayBridgeMixin extends Animal implements GeoEntity, 
     //  3. Goals
     // ================================================================
 
-    @Inject(method = "registerGoals", at = @At("TAIL"))
+    @Inject(method = {"registerGoals()V", "m_8099_()V"}, remap = false, at = @At("TAIL"))
     private void buildingbridges$addGoals(CallbackInfo ci) {
         PathfinderMob self = (PathfinderMob) (Object) this;
         this.goalSelector.addGoal(2, new AMBlueJaySitGoal(self));
@@ -228,7 +236,13 @@ public abstract class AMBlueJayBridgeMixin extends Animal implements GeoEntity, 
     //  4. Interaction — tame roll (piggybacked on seed-feed) + owner gestures
     // ================================================================
 
-    @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
+    @Inject(
+        method = {
+            "mobInteract(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;",
+            "m_6071_(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;"
+        },
+        remap = false, at = @At("HEAD"), cancellable = true
+    )
     private void buildingbridges$handleInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         ItemStack item = player.getItemInHand(hand);
         EntityBlueJay self = (EntityBlueJay) (Object) this;
@@ -304,7 +318,7 @@ public abstract class AMBlueJayBridgeMixin extends Animal implements GeoEntity, 
         }
     }
 
-    @Inject(method = "tick", at = @At("TAIL"))
+    @Inject(method = {"tick()V", "m_8119_()V"}, remap = false, at = @At("TAIL"))
     private void buildingbridges$teamTick(CallbackInfo ci) {
         if (this.level().isClientSide()) {
             return;

@@ -1,7 +1,7 @@
-package com.temog.notminelegacy.buildingbridges.compat.overdueoverhauls;
+package com.temog.notminelegacy.buildingbridges.compat.notminelegacy;
 
 import com.mojang.logging.LogUtils;
-import com.temog.notminelegacy.buildingbridges.config.OverdueScaleConfig;
+import com.temog.notminelegacy.buildingbridges.config.NmlScaleConfig;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
@@ -15,7 +15,7 @@ import org.slf4j.Logger;
 import java.lang.reflect.Field;
 
 /**
- * Capybara carrying meets Overdue Overhauls' entity scale: a capybara will not take a mob onto its back
+ * Capybara carrying meets Not Mine Legacy's entity scale: a capybara will not take a mob onto its back
  * if that mob LOOKS too big for it.
  *
  * <p>The capybara's own {@code canCarry} gate compares raw hitboxes, scaled by its
@@ -57,20 +57,20 @@ public final class CapybaraScaleBridge {
         if (!event.isMounting() || event.getLevel().isClientSide()
                 || !(event.getEntityMounting() instanceof Mob rider)
                 || !CAPYBARA_CLASS.equals(event.getEntityBeingMounted().getClass().getName())
-                || !OverdueScaleConfig.CAPYBARA_USE_SCALE.get()) {
+                || !NmlScaleConfig.CAPYBARA_USE_SCALE.get()) {
             return;
         }
 
         Entity capybara = event.getEntityBeingMounted();
-        double riderRatio = OverdueScaleView.visualRatio(rider);
-        double capybaraRatio = OverdueScaleView.visualRatio(capybara);
+        double riderRatio = NmlScaleView.visualRatio(rider);
+        double capybaraRatio = NmlScaleView.visualRatio(capybara);
         if (riderRatio == 1.0D && capybaraRatio == 1.0D) {
             return; // nothing render-scaled in play: the capybara's own gate already decided
         }
 
         double ratio = mobRidingSizeRatio();
-        boolean fits = OverdueScaleView.visualWidth(rider) <= OverdueScaleView.visualWidth(capybara) * ratio
-                && OverdueScaleView.visualHeight(rider) <= OverdueScaleView.visualHeight(capybara) * ratio;
+        boolean fits = NmlScaleView.visualWidth(rider) <= NmlScaleView.visualWidth(capybara) * ratio
+                && NmlScaleView.visualHeight(rider) <= NmlScaleView.visualHeight(capybara) * ratio;
         if (!fits) {
             event.setCanceled(true);
         }

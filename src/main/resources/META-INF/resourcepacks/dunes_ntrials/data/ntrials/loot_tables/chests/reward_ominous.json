@@ -1,0 +1,68 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "ntrials:chests/reward_ominous_rare",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "ntrials:chests/reward_ominous_common",
+          "weight": 2
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "ntrials:chests/reward_ominous_common"
+        }
+      ],
+      "rolls": {
+        "type": "minecraft:uniform",
+        "max": 3.0,
+        "min": 1.0
+      }
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.25,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ntrials:flow_armor_trim_smithing_template",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ntrials:heavy_core",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "thedunes:chests/monsoon_temple",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thedunes:music_disc_bounce",
+          "weight": 1
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "ntrials:chests/reward_ominous"
+}

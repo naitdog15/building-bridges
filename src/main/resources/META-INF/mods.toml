@@ -9,6 +9,9 @@ displayName="Not Mine Legacy: Building Bridges"
 authors="${mod_authors}"
 description='''Not Mine Legacy: Building Bridges — Cross-mod bridge features such as Vanilla Backport x Quark animal variants and related glue logic.'''
 
+[modproperties.buildingbridges]
+nmlBuiltAgainst="1.1.0"
+
 [[dependencies.buildingbridges]]
 modId="forge"
 mandatory=true
@@ -26,7 +29,7 @@ side="BOTH"
 [[dependencies.buildingbridges]]
 modId="notminelegacy"
 mandatory=true
-versionRange="[${mod_version},)"
+versionRange="[1.0.0,)"
 ordering="AFTER"
 side="BOTH"
 
@@ -36,10 +39,28 @@ side="BOTH"
 # remnantstars/whatremains checks, BuildingBridgesMixinPlugin's mixedblessings/noaddedsugar mixin
 # gates, MixedBlessingsEffectBridge's registry lookup), so it runs fully without any of them.
 # ordering=NONE (was AFTER): breaks the FML mod-sorting cycle with NAS/MB/RS — see MIGRATION_REPORT deviations
+# Sibling versions are independent of Building Bridges' version. Keep explicit compatibility
+# minimums here so a Building Bridges patch release does not reject unchanged sibling jars.
 [[dependencies.buildingbridges]]
 modId="remnantstars"
 mandatory=false
-versionRange="[${mod_version},)"
+versionRange="[1.0.0a,)"
+ordering="NONE"
+side="BOTH"
+
+# DungeonNowLoading Great Bottle bridge (reflection + exact-ABI mixins, active only after BuildingBridges init).
+[[dependencies.buildingbridges]]
+modId="dungeonnowloading"
+mandatory=false
+versionRange="[0,)"
+ordering="NONE"
+side="BOTH"
+
+# The Sift adds ichorlogging to DNL's Mending Aura Wall and Supplementaries' Wicker Fence.
+[[dependencies.buildingbridges]]
+modId="the_sift"
+mandatory=false
+versionRange="[0,)"
 ordering="NONE"
 side="BOTH"
 
@@ -47,7 +68,7 @@ side="BOTH"
 [[dependencies.buildingbridges]]
 modId="whatremains"
 mandatory=false
-versionRange="[${mod_version},)"
+versionRange="[1.0.0a,)"
 ordering="AFTER"
 side="BOTH"
 
@@ -55,7 +76,7 @@ side="BOTH"
 [[dependencies.buildingbridges]]
 modId="mixedblessings"
 mandatory=false
-versionRange="[${mod_version},)"
+versionRange="[1.0.0,)"
 ordering="NONE"
 side="BOTH"
 
@@ -63,7 +84,7 @@ side="BOTH"
 [[dependencies.buildingbridges]]
 modId="noaddedsugar"
 mandatory=false
-versionRange="[${mod_version},)"
+versionRange="[1.0.0,)"
 ordering="NONE"
 side="BOTH"
 
@@ -73,7 +94,7 @@ side="BOTH"
 [[dependencies.buildingbridges]]
 modId="overdueoverhauls"
 mandatory=false
-versionRange="[${mod_version},)"
+versionRange="[1.0.0,)"
 ordering="AFTER"
 side="BOTH"
 
@@ -90,7 +111,7 @@ side="BOTH"
 [[dependencies.buildingbridges]]
 modId="vanillabackport"
 mandatory=false
-versionRange="[0,)"
+versionRange="[1.2.1,)"
 ordering="AFTER"
 side="BOTH"
 

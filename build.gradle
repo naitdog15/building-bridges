@@ -189,12 +189,12 @@ dependencies {
     // Aether's gloves are Curios items: GlovesItem / EquipmentUtil#getGloves expose Curios types
     // (SlotContext, SlotResult), so javac needs the API to compile the Reach merge bridge.
     compileOnly fg.deobf(files('run/mods_raw/curios-forge-5.14.1+1.20.1.jar'))
-    compileOnly fg.deobf(files('run/mods_raw/vanillabackport-forge-1.20.1-1.1.5.1.jar'))
-    // vanillabackport declares a mandatory dependency on 'platform' (>=1.2.11) in its own
+    compileOnly fg.deobf(files('run/mods_raw/VanillaBackport-forge-1.20.1-1.2.1.jar'))
+    // vanillabackport 1.2.1 declares a mandatory dependency on 'platform' ([1.4,)) in its own
     // mods.toml. Without it staged too, FML's ModSorter reports a missing-mandatory-dependency
     // error at boot ("Mod ID: 'platform', Requested by: 'vanillabackport'") — same failure already
     // fixed in remnant-stars' runClient smoke test 2026-09-11. Staged as a runtime/compat dependency only.
-    compileOnly fg.deobf(files('run/mods_raw/Platform-forge-1.20.1-1.2.11.3.jar'))
+    compileOnly fg.deobf(files('run/mods_raw/Platform-forge-1.20.1-1.4.1.jar'))
     compileOnly fg.deobf(files('run/mods_raw/alexsmobs-1.22.9.jar'))
     compileOnly fg.deobf(files('run/mods_raw/citadel-2.6.3-1.20.1.jar'))
     compileOnly fg.deobf(files('run/mods_raw/naturalist-5.0pre4+forge-1.20.1.jar'))

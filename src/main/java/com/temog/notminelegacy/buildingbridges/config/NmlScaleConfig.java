@@ -3,15 +3,15 @@ package com.temog.notminelegacy.buildingbridges.config;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
- * Forge COMMON config for the Overdue Overhauls entity-scale crossovers. Stored in
- * {@code config/buildingbridges/capybara-uam-&-nekomas-fixed-&-overdue-overhauls-scale.toml}.
+ * Forge COMMON config for the Not Mine Legacy entity-scale crossovers. Stored in
+ * {@code config/buildingbridges/capybara-uam-&-nekomas-fixed-&-not-mine-legacy-scale.toml}.
  *
- * <p>Each section needs Overdue Overhauls PLUS the mod it crosses into; with either absent the key is
+ * <p>Each section needs Not Mine Legacy PLUS the mod it crosses into; with either absent the key is
  * inert and that feature behaves exactly as it ships. Read fresh at each decision, never cached.
  */
-public final class OverdueScaleConfig {
+public final class NmlScaleConfig {
 
-    private OverdueScaleConfig() {}
+    private NmlScaleConfig() {}
 
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
@@ -19,19 +19,19 @@ public final class OverdueScaleConfig {
     /**
      * Nautilus Shell judges a mob by how big it LOOKS (hitbox times render/hitbox ratio) instead of by
      * its raw hitbox: a render-shrunk animal fits, a render-enlarged one is refused. Needs Nekoma's
-     * Fixed and Overdue Overhauls.
+     * Fixed and Not Mine Legacy.
      */
     public static final ForgeConfigSpec.BooleanValue SHELL_USE_SCALE;
 
     /**
      * Capybara refuses to carry a mob that LOOKS too big for it, judged the way its own size gate is
-     * but on visual size. Needs capybara_uam and Overdue Overhauls.
+     * but on visual size. Needs capybara_uam and Not Mine Legacy.
      */
     public static final ForgeConfigSpec.BooleanValue CAPYBARA_USE_SCALE;
 
     static {
-        BUILDER.comment("Overdue Overhauls entity-scale crossovers (the /scale command).",
-                        "Each key needs Overdue Overhauls AND the mod it names; inert otherwise.",
+        BUILDER.comment("Not Mine Legacy entity-scale crossovers (the /scale command).",
+                        "Each key needs Not Mine Legacy AND the mod it names; inert otherwise.",
                         "A hitbox-scaled mob needs no help (its real hitbox moved); these only add",
                         "awareness of a RENDER-ONLY scale.")
                 .push("scale_crossover");

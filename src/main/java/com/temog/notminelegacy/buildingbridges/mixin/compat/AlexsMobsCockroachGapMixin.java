@@ -406,7 +406,7 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         return BUILDINGBRIDGES_EGG_TIMER_BASE;
     }
 
-    @Inject(method = "tick", at = @At("HEAD"))
+    @Inject(method = {"tick", "m_8119_"}, remap = false, at = @At("HEAD"))
     private void buildingbridges$seekSafeOothecaSite(CallbackInfo ci) {
         if (this.level().isClientSide || this.buildingbridges$burrowBlock != null || this.buildingbridges$isHeldBySpider()
                 || !this.isAlive() || this.isBaby()
@@ -550,7 +550,7 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
     // writer just below (tag.put...) was hooked to readAdditionalSaveData (the LOAD method) and
     // the reader below it (tag.get...) to addAdditionalSaveData (the SAVE method), so neither ever
     // actually ran where it needed to. Swapped; method bodies unchanged.
-    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
+    @Inject(method = {"addAdditionalSaveData", "m_7380_"}, remap = false, at = @At("TAIL"))
     private void buildingbridges$saveContainerCamp(CompoundTag tag, CallbackInfo ci) {
         tag.putBoolean("BuildingBridgesQueuedChestOotheca", this.buildingbridges$queuedChestOotheca);
         tag.putInt("BuildingBridgesChestOothecaExitDelay", this.buildingbridges$chestOothecaExitDelay);
@@ -581,7 +581,7 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         tag.putBoolean("BuildingBridgesContainerEmergencyShelter", this.buildingbridges$containerCampEmergencyShelter);
     }
 
-    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+    @Inject(method = {"readAdditionalSaveData", "m_7378_"}, remap = false, at = @At("TAIL"))
     private void buildingbridges$loadContainerCamp(CompoundTag tag, CallbackInfo ci) {
         this.buildingbridges$queuedChestOotheca = tag.getBoolean("BuildingBridgesQueuedChestOotheca");
         this.buildingbridges$chestOothecaExitDelay = tag.getInt("BuildingBridgesChestOothecaExitDelay");
@@ -623,7 +623,7 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         this.setPersistenceRequired();
     }
 
-    @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
+    @Inject(method = {"tick", "m_8119_"}, remap = false, at = @At("HEAD"), cancellable = true)
     private void buildingbridges$tickContainerCampOnly(CallbackInfo ci) {
         if (this.buildingbridges$containerCampBlock == null) {
             return;
@@ -641,8 +641,8 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
      * call to the server side (its {@code tick()} checks {@code !level().isClientSide} before
      * ever reaching this call), so no client-side branch is needed here.
      */
-    @WrapOperation(method = "tick", at = @At(value = "INVOKE",
-            target = "Lcom/github/alexthe666/alexsmobs/entity/EntityCockroach;spawnAtLocation(Lnet/minecraft/world/level/ItemLike;)Lnet/minecraft/world/entity/item/ItemEntity;"))
+    @WrapOperation(method = {"tick", "m_8119_"}, remap = false, at = @At(value = "INVOKE",
+            target = "Lcom/github/alexthe666/alexsmobs/entity/EntityCockroach;spawnAtLocation(Lnet/minecraft/world/level/ItemLike;)Lnet/minecraft/world/entity/item/ItemEntity;", remap = true))
     private ItemEntity buildingbridges$gateOothecaDrop(EntityCockroach roach, ItemLike item, Operation<ItemEntity> original) {
         if (this.level() instanceof ServerLevel serverLevel
                 && CockroachOothecaHelper.tryLayOothecaAt(serverLevel, this.blockPosition())) {
@@ -664,7 +664,7 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
      * store — Mixin applies same-point injectors in declaration order, so this is declared above
      * it in the file for exactly that reason.
      */
-    @Inject(method = "tick", at = @At("RETURN"))
+    @Inject(method = {"tick", "m_8119_"}, remap = false, at = @At("RETURN"))
     private void buildingbridges$rearmDeferredEggTimer(CallbackInfo ci) {
         if (this.buildingbridges$eggDeferred) {
             this.buildingbridges$eggDeferred = false;
@@ -672,7 +672,7 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         }
     }
 
-    @Inject(method = "tick", at = @At("RETURN"))
+    @Inject(method = {"tick", "m_8119_"}, remap = false, at = @At("RETURN"))
     private void buildingbridges$assistHorizontalGapPassage(CallbackInfo ci) {
         if (this.level().isClientSide || this.buildingbridges$isHeldBySpider() || !this.isAlive()) {
             return;
@@ -1125,7 +1125,7 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         return buildingbridges$isScaredByLight(this.level(), this.blockPosition());
     }
 
-    @Inject(method = "travel", at = @At("HEAD"))
+    @Inject(method = {"travel", "m_7023_"}, remap = false, at = @At("HEAD"))
     private void buildingbridges$enableBurrowCollision(Vec3 travelVector, CallbackInfo ci) {
         this.buildingbridges$wasNoPhysics = this.noPhysics;
         if (this.buildingbridges$burrowBlock != null || this.buildingbridges$containerCampBlock != null) {
@@ -1133,7 +1133,7 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
         }
     }
 
-    @Inject(method = "travel", at = @At("RETURN"))
+    @Inject(method = {"travel", "m_7023_"}, remap = false, at = @At("RETURN"))
     private void buildingbridges$restoreBurrowCollision(Vec3 travelVector, CallbackInfo ci) {
         this.noPhysics = this.buildingbridges$burrowBlock != null || this.buildingbridges$containerCampBlock != null
                 || this.buildingbridges$wasNoPhysics;

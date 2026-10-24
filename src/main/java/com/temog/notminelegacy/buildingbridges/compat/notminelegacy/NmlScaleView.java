@@ -1,4 +1,4 @@
-package com.temog.notminelegacy.buildingbridges.compat.overdueoverhauls;
+package com.temog.notminelegacy.buildingbridges.compat.notminelegacy;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -6,12 +6,12 @@ import net.minecraft.world.entity.Entity;
 import net.minecraftforge.fml.ModList;
 
 /**
- * Read-only view of Overdue Overhauls' universal entity scale, for BB features that care how big a
+ * Read-only view of Not Mine Legacy's universal entity scale, for BB features that care how big a
  * mob LOOKS rather than how big its hitbox is.
  *
- * <p>Overdue Overhauls and Building Bridges must never import each other, so nothing here touches an
- * OO class. OO keeps each entity's two scale multipliers in the entity's own persistent data, and
- * this reads that. The key and field names below are OO's own format (OO's {@code OOScale}),
+ * <p>Not Mine Legacy and Building Bridges must never import each other, so nothing here touches an
+ * NML class. NML keeps each entity's two scale multipliers in the entity's own persistent data, and
+ * this reads that. The key and field names below are NML's own format (NML's {@code NMLScale}),
  * duplicated here on purpose -- the same call the Quark donkey-chest key already got. Persistent
  * data is server-side state, so this is only meaningful for server-side decisions, which is where
  * every caller (the Nautilus Shell, the capybara) makes them.
@@ -21,21 +21,21 @@ import net.minecraftforge.fml.ModList;
  * {@link #visualRatio} captures: render scale divided by hitbox scale. The visual size of an entity
  * is its current hitbox times that ratio.
  */
-public final class OverdueScaleView {
+public final class NmlScaleView {
 
-    public static final String OVERDUEOVERHAULS_MODID = "overdueoverhauls";
+    public static final String NOTMINELEGACY_MODID = "notminelegacy";
 
-    private static final String NBT_KEY = "overdueoverhauls_scale";
+    private static final String NBT_KEY = "notminelegacy_scale";
     private static final String NBT_RENDER = "Render";
     private static final String NBT_HITBOX = "Hitbox";
 
-    private OverdueScaleView() {}
+    private NmlScaleView() {}
 
-    public static boolean overdueLoaded() {
-        return ModList.get().isLoaded(OVERDUEOVERHAULS_MODID);
+    public static boolean scaleProviderLoaded() {
+        return ModList.get().isLoaded(NOTMINELEGACY_MODID);
     }
 
-    /** Render scale over hitbox scale; 1.0 when OO has stored nothing for this entity. */
+    /** Render scale over hitbox scale; 1.0 when NML has stored nothing for this entity. */
     public static double visualRatio(Entity entity) {
         CompoundTag data = entity.getPersistentData();
         if (!data.contains(NBT_KEY, Tag.TAG_COMPOUND)) {

@@ -1,6 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.mixin.common;
 
-import com.blackgear.vanillabackport.common.level.entities.wolf.ModCrackiness;
+import com.blackgear.vanillabackport.common.level.entities.mob.animal.wolf.ModCrackiness;
 import com.blackgear.vanillabackport.common.level.items.WolfArmorItem;
 import com.temog.notminelegacy.buildingbridges.ShibaWolfArmorData;
 import com.temog.notminelegacy.buildingbridges.config.ShibaArmorConfig;
@@ -54,13 +54,13 @@ public abstract class ShibaArmorMixin implements ShibaWolfArmorData {
     // javap against run/mods_raw/Quark-*.jar), so the literal readable name fails to bind at
     // runtime. See NaturalistAlligatorNestTargetVetoMixin's javadoc for the general background.
 
-    @Inject(method = "defineSynchedData", at = @At("TAIL"))
+    @Inject(method = {"defineSynchedData", "m_8097_"}, remap = false, at = @At("TAIL"))
     private void buildingbridges$defineCrackData(CallbackInfo ci) {
         buildingbridges$getData().define(buildingbridges$WOLF_ARMOR_CRACK, 0);
     }
 
     /** Restore the synced crack level after the entity loads its saved data. */
-    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
+    @Inject(method = {"addAdditionalSaveData", "m_7380_"}, remap = false, at = @At("TAIL"))
     private void buildingbridges$syncCrackOnLoad(CompoundTag tag, CallbackInfo ci) {
         Shiba self = (Shiba) (Object) this;
         if (self.level().isClientSide()) return;
@@ -84,7 +84,7 @@ public abstract class ShibaArmorMixin implements ShibaWolfArmorData {
 
     // ── Client-side hand-swing (mobInteract HEAD) ────────────────────────
 
-    @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
+    @Inject(method = {"mobInteract", "m_6071_"}, remap = false, at = @At("HEAD"), cancellable = true)
     private void temog$armorInteract(Player player, InteractionHand hand,
                                      CallbackInfoReturnable<InteractionResult> cir) {
         if (!ShibaArmorConfig.SHIBA_ARMOR_ENABLED.get()) return;

@@ -77,8 +77,8 @@ public abstract class AMGiantSquidGripMixin extends WaterAnimal {
     // setDeltaMovement call it targets is part of AM's own grab logic, not anything Mob.tick()
     // contains, so redirecting onto Mob would simply never find a matching call site.
     @Redirect(
-        method = "tick",
-        at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V")
+        method = {"tick", "m_8119_"}, remap = false,
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V", remap = true)
     )
     private void bb$smoothGrabPull(Entity victim, Vec3 rawPull) {
         Vec3 eased = rawPull.scale(GRAB_PULL_FRACTION);
@@ -88,7 +88,7 @@ public abstract class AMGiantSquidGripMixin extends WaterAnimal {
         victim.setDeltaMovement(eased);
     }
 
-    @Inject(method = "tick", at = @At("TAIL"))
+    @Inject(method = {"tick", "m_8119_"}, remap = false, at = @At("TAIL"))
     private void bb$gripImmobilizeTopUp(CallbackInfo ci) {
         EntityGiantSquid self = (EntityGiantSquid) (Object) this;
         if (self.level().isClientSide() || !self.isGrabbing()) return;

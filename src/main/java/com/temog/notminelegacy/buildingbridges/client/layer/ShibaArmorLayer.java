@@ -1,6 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.client.layer;
 
-import com.blackgear.vanillabackport.common.level.entities.wolf.ModCrackiness;
+import com.blackgear.vanillabackport.common.level.entities.mob.animal.wolf.ModCrackiness;
 import com.blackgear.vanillabackport.common.level.items.WolfArmorItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.temog.notminelegacy.buildingbridges.ShibaWolfArmorData;
