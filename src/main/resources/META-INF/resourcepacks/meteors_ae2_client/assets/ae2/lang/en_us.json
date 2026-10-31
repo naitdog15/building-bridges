@@ -1,0 +1,6 @@
+{
+  "ae2.rei_jei_integration.budding_quartz_creation_and_worldgen": "Budding quartz can be found in Oh My Meteors impact craters, or be regenerated using charged quartz in water.",
+  "ae2.rei_jei_integration.flawless_budding_quartz_description": "Flawless budding quartz never decays when growing buds. It may only be found in Oh My Meteors impact craters.",
+  "gui.ae2.CertusQuartzObtain": "Certus Quartz is grown by the various Budding Certus Quartz blocks, which can be found in Oh My Meteors impact craters, or crafted from regular Certus Quartz blocks.",
+  "gui.ae2.inWorldCraftingPresses": "Crafting Presses are obtained by breaking a Mysterious Cube. Mysterious Cubes sit at the center of some Oh My Meteors impact craters found around the world."
+}

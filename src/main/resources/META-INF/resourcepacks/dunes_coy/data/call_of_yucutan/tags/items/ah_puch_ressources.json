@@ -1,0 +1,16 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:glistering_melon_slice",
+    "minecraft:potion",
+    "thedunes:cactus_spine",
+    "thedunes:pharaoh_jar",
+    "thedunes:antelope_hide",
+    "minecraft:redstone",
+    "thedunes:date",
+    "thedunes:reeds",
+    "minecraft:ghast_tear",
+    "minecraft:glowstone_dust",
+    "minecraft:blaze_powder"
+  ]
+}

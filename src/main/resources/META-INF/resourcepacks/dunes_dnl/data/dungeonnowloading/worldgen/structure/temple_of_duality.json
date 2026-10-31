@@ -12,7 +12,7 @@
   "start_pool": "dungeonnowloading:temple_of_duality/starts",
   "size": 30,
   "start_height": {
-    "absolute": -53
+    "absolute": -55
   },
   "start_jigsaw_name": "dungeonnowloading:start",
   "max_distance_from_center": 117,

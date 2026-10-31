@@ -1,0 +1,10 @@
+{
+  "type": "thedunes:sulfur_surface",
+  "config": {
+    "blocks": {
+      "sulfur": "minecraft:sulfur",
+      "cinnabar": "minecraft:cinnabar",
+      "sulfur_yellow": "minecraft:sulfur"
+    }
+  }
+}

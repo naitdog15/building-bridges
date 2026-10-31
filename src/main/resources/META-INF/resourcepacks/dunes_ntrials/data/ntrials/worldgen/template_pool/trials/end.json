@@ -1,0 +1,24 @@
+{
+	"name": "ntrials:trials/end",
+	"fallback": "minecraft:empty",
+	"elements": [
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "ntrials:end0",
+				"projection": "rigid",
+				"processors": "buildingbridges:dunes/ntrials/chambers"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "ntrials:end1",
+				"projection": "rigid",
+				"processors": "buildingbridges:dunes/ntrials/chambers"
+			}
+		}
+	]
+}

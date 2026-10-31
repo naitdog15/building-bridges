@@ -1,0 +1,78 @@
+{
+  "name": "dungeonnowloading:temple_of_duality/chamber/end_fallback",
+  "fallback": "dungeonnowloading:temple_of_duality/chamber/end_fallback",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "dungeonnowloading:temple_of_duality/chamber/end/wall",
+        "processors": "buildingbridges:dunes/dnl/generic_degradation"
+      }
+    },
+    {
+      "weight": 30,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "dungeonnowloading:temple_of_duality/chamber/end/torch",
+        "processors": "buildingbridges:dunes/dnl/generic_degradation"
+      }
+    },
+    {
+      "weight": 10,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "dungeonnowloading:temple_of_duality/chamber/end/statue",
+        "processors": "buildingbridges:dunes/dnl/end_statue"
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "dungeonnowloading:temple_of_duality/chamber/end/diamond",
+        "processors": "buildingbridges:dunes/dnl/generic_degradation"
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "dungeonnowloading:temple_of_duality/chamber/end/durite",
+        "processors": "buildingbridges:dunes/dnl/generic_degradation"
+      }
+    },
+    {
+      "weight": 7,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "dungeonnowloading:temple_of_duality/chamber/end/diamond_triple",
+        "processors": "buildingbridges:dunes/dnl/generic_degradation"
+      }
+    },
+    {
+      "weight": 7,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "dungeonnowloading:temple_of_duality/chamber/end/diamond_ore",
+        "processors": "buildingbridges:dunes/dnl/generic_degradation"
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "dungeonnowloading:temple_of_duality/chamber/end/diamond_block",
+        "processors": "buildingbridges:dunes/dnl/generic_degradation"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "thedunes:crater_dressing",
+  "config": {
+    "blocks": {
+      "sulfur": "minecraft:sulfur",
+      "cinnabar": "minecraft:cinnabar",
+      "sulfur_wall": "minecraft:sulfur_wall"
+    }
+  }
+}

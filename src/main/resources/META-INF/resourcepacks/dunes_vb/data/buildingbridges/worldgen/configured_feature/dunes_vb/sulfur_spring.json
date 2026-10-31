@@ -1,0 +1,16 @@
+{
+  "type": "thedunes:sulfur_spring",
+  "config": {
+    "blocks": {
+      "sulfur": "minecraft:sulfur",
+      "cinnabar": "minecraft:cinnabar",
+      "potent_sulfur_wet": {
+        "Name": "minecraft:potent_sulfur",
+        "Properties": {
+          "potent_sulfur_state": "wet"
+        }
+      },
+      "sulfur_spike": "minecraft:sulfur_spike"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+	"name": "ntrials:trials/room_top_chest",
+	"fallback": "ntrials:trials/room_top_error",
+	"elements": [
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "ntrials:room_top_chest",
+				"projection": "rigid",
+				"processors": "buildingbridges:dunes/ntrials/chambers"
+			}
+		}
+	]
+}

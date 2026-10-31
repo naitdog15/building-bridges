@@ -1,0 +1,10 @@
+{
+  "structures": [
+    { "structure": "call_of_yucutan:overgrown_temple", "weight": 1 }
+  ],
+  "placement": {
+    "type": "thedunes:monsoon_slot",
+    "slot_index": 1,
+    "salt": 1060915622
+  }
+}

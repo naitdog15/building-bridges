@@ -1,10 +1,22 @@
 {
   "replace": true,
   "values": [
-    "naturalist:bear",
-    "naturalist:alligator",
-    "naturalist:lion",
-    "naturalist:vulture",
+    {
+      "id": "naturalist:bear",
+      "required": false
+    },
+    {
+      "id": "naturalist:alligator",
+      "required": false
+    },
+    {
+      "id": "naturalist:lion",
+      "required": false
+    },
+    {
+      "id": "naturalist:vulture",
+      "required": false
+    },
     "minecraft:wolf",
     {
       "id": "alexsmobs:grizzly_bear",

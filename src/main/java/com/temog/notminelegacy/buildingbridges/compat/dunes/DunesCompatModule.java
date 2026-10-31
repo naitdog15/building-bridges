@@ -19,7 +19,9 @@ public record DunesCompatModule(String id, String modid, String pinnedVersion, S
             new DunesCompatModule("coy", "call_of_yucutan", "1.0.13", "dunes_coy",
                     Component.literal("Not Mine Legacy: Dunes x Call of Yucatan"), DunesCompatHooks.NONE),
             new DunesCompatModule("ntrials", "ntrials", "1.8.0", "dunes_ntrials",
-                    Component.literal("Not Mine Legacy: Dunes x New Trails"), DunesCompatHooks.NONE));
+                    Component.literal("Not Mine Legacy: Dunes x New Trails"), DunesCompatHooks.NONE),
+            new DunesCompatModule("vb", "vanillabackport", "1.2.1", "dunes_vb",
+                    Component.literal("Not Mine Legacy: Dunes x Vanilla Backport"), DunesCompatHooks.NONE));
 
     /** Exact match, or pinned followed by '.', '-' or '+' ("2.2" accepts "2.2.1", not "2.20"). */
     public boolean versionMatches(String actual) {

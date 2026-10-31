@@ -7,10 +7,14 @@ import com.temog.notminelegacy.buildingbridges.block.FireflyHiderBlock;
 import com.temog.notminelegacy.buildingbridges.block.entity.QuarkHollowLogStorageBlockEntity;
 import com.temog.notminelegacy.buildingbridges.compat.quark.QuarkHollowLogStorage;
 
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -82,6 +86,38 @@ public final class BuildingBridgesBlocks {
     public static final RegistryObject<Item> FIREFLY_DEAD_BUSH_ITEM =
             ITEMS.register("firefly_dead_bush", () ->
                     new BlockItem(FIREFLY_DEAD_BUSH.get(), new Item.Properties()));
+
+    /**
+     * Certus quartz ores for Aether holystone (module aether_certus). AE2 15.4.11 ships no certus ore,
+     * so these are new blocks, not re-skins. Properties follow AE2's QUARTZ_PROPERTIES (strength 3/5,
+     * stone sounds, any pickaxe) with holystone's map colour. Registered unconditionally like everything
+     * here; worldgen, loot and the creative-tab entry are gated on AE2 + Aether being loaded.
+     */
+    public static final RegistryObject<Block> HOLYSTONE_CERTUS_QUARTZ_ORE =
+            BLOCKS.register("holystone_certus_quartz_ore", () ->
+                    new DropExperienceBlock(BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.WOOL)
+                            .instrument(NoteBlockInstrument.BASEDRUM)
+                            .strength(3.0F, 5.0F)
+                            .sound(SoundType.STONE)
+                            .requiresCorrectToolForDrops(), UniformInt.of(1, 3)));
+
+    public static final RegistryObject<Block> HOLYSTONE_CHARGED_CERTUS_QUARTZ_ORE =
+            BLOCKS.register("holystone_charged_certus_quartz_ore", () ->
+                    new DropExperienceBlock(BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.WOOL)
+                            .instrument(NoteBlockInstrument.BASEDRUM)
+                            .strength(3.0F, 5.0F)
+                            .sound(SoundType.STONE)
+                            .requiresCorrectToolForDrops(), UniformInt.of(1, 3)));
+
+    public static final RegistryObject<Item> HOLYSTONE_CERTUS_QUARTZ_ORE_ITEM =
+            ITEMS.register("holystone_certus_quartz_ore", () ->
+                    new BlockItem(HOLYSTONE_CERTUS_QUARTZ_ORE.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> HOLYSTONE_CHARGED_CERTUS_QUARTZ_ORE_ITEM =
+            ITEMS.register("holystone_charged_certus_quartz_ore", () ->
+                    new BlockItem(HOLYSTONE_CHARGED_CERTUS_QUARTZ_ORE.get(), new Item.Properties()));
 
     public static void register(IEventBus bus) {
         BLOCKS.register(bus);

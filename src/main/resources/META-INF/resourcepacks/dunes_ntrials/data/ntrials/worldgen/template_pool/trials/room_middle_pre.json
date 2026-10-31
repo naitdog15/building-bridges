@@ -1,0 +1,24 @@
+{
+	"name": "ntrials:trials/room_middle_pre",
+	"fallback": "ntrials:trials/room_middle_pre_error",
+	"elements": [
+		{
+			"weight": 4,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "ntrials:room_middle_pre",
+				"projection": "rigid",
+				"processors": "buildingbridges:dunes/ntrials/chambers"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "ntrials:room_middle_pre_wall",
+				"projection": "rigid",
+				"processors": "buildingbridges:dunes/ntrials/chambers"
+			}
+		}
+	]
+}

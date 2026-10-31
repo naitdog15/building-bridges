@@ -387,6 +387,15 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
                     && EarlyModCheck.isModLoadedEarlySafe(WHATREMAINS_MODID)
                     && buildingbridges$isSupportedDnlVersion();
         }
+        if (mixinClassName.endsWith(".compat.VBSulfurCavesOverworldMixin")) {
+            return EarlyModCheck.isModLoadedEarlySafe("vanillabackport")
+                    && EarlyModCheck.isModLoadedEarlySafe("thedunes");
+        }
+        if (mixinClassName.endsWith(".compat.VBSulfurCavesTerraBlenderMixin")) {
+            return EarlyModCheck.isModLoadedEarlySafe("vanillabackport")
+                    && EarlyModCheck.isModLoadedEarlySafe("thedunes")
+                    && EarlyModCheck.isModLoadedEarlySafe("terrablender");
+        }
         if (CORPSE_SMALL_ENTITY_COLLISION_MIXIN.equals(mixinClassName)) {
             return EarlyModCheck.isModLoadedEarlySafe(WHATREMAINS_MODID);
         }

@@ -1,0 +1,150 @@
+{
+  "processors": [
+    {
+      "processor_type": "minecraft:block_ignore",
+      "blocks": [
+        {
+          "Name": "minecraft:structure_void"
+        },
+        {
+          "Name": "minecraft:structure_block"
+        }
+      ]
+    },
+    {
+      "processor_type": "buildingbridges:dunes_state_rule",
+      "rules": [
+        {
+          "input": "call_of_yucutan:red_limestone_tiles",
+          "output": "thedunes:limestone_paving"
+        },
+        {
+          "input": "call_of_yucutan:polished_red_limestone",
+          "output": "thedunes:pale_limestone"
+        },
+        {
+          "input": "minecraft:jungle_leaves",
+          "output": "minecraft:air"
+        },
+        {
+          "input": "minecraft:granite",
+          "output": "thedunes:rosy_granite"
+        },
+        {
+          "input": "minecraft:stone",
+          "output": "thedunes:dune_stone"
+        },
+        {
+          "input": "minecraft:deepslate",
+          "output": "thedunes:deep_dune_stone"
+        },
+        {
+          "input": "minecraft:magma_block",
+          "output": "thedunes:heated_shale"
+        },
+        {
+          "input": "minecraft:coal_block",
+          "output": "thedunes:scorched_rock"
+        }
+      ]
+    },
+    {
+      "processor_type": "buildingbridges:dunes_state_rule",
+      "requires_mod": "vanillabackport",
+      "rules": [
+        {
+          "input": "minecraft:pointed_dripstone",
+          "output": "minecraft:sulfur_spike"
+        },
+        {
+          "input": "minecraft:dripstone_block",
+          "output": "minecraft:sulfur"
+        }
+      ]
+    },
+    {
+      "processor_type": "buildingbridges:dunes_spawner_remap",
+      "remap": [
+        {
+          "from": "call_of_yucutan:mitnal_monkey",
+          "to": "minecraft:husk"
+        },
+        {
+          "from": "minecraft:stray",
+          "to": "$parched"
+        },
+        {
+          "from": "minecraft:drowned",
+          "to": "minecraft:husk",
+          "mummy_hook": true
+        },
+        {
+          "from": "minecraft:spider",
+          "to": "thedunes:camel_spider"
+        },
+        {
+          "from": "minecraft:cave_spider",
+          "to": "thedunes:scorpion"
+        },
+        {
+          "from": "minecraft:creeper",
+          "to": "thedunes:dune_creeper"
+        }
+      ]
+    },
+    {
+      "processor_type": "buildingbridges:dunes_state_rule",
+      "requires_mod": "thedunes",
+      "rules": [
+        {
+          "input": "minecraft:chest",
+          "output": "thedunes:palm_chest",
+          "biomes": [
+            "thedunes:great_dune_sea",
+            "thedunes:monsoon_basin"
+          ],
+          "keep_nbt": true,
+          "properties": {
+            "type": "single"
+          }
+        },
+        {
+          "input": "minecraft:chest",
+          "output": "thedunes:joshua_chest",
+          "biomes": [
+            "thedunes:wind_carved_highlands",
+            "thedunes:sulfur_wastes"
+          ],
+          "keep_nbt": true,
+          "properties": {
+            "type": "single"
+          }
+        },
+        {
+          "input": "minecraft:trapped_chest",
+          "output": "thedunes:trapped_palm_chest",
+          "biomes": [
+            "thedunes:great_dune_sea",
+            "thedunes:monsoon_basin"
+          ],
+          "keep_nbt": true,
+          "properties": {
+            "type": "single"
+          }
+        },
+        {
+          "input": "minecraft:trapped_chest",
+          "output": "thedunes:trapped_joshua_chest",
+          "biomes": [
+            "thedunes:wind_carved_highlands",
+            "thedunes:sulfur_wastes"
+          ],
+          "keep_nbt": true,
+          "properties": {
+            "type": "single"
+          }
+        }
+      ]
+    }
+  ]
+}

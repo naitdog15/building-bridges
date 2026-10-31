@@ -1,4 +1,19 @@
 {
+  "conditions": [
+    {
+      "type": "forge:and",
+      "values": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "alexsmobs"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "naturalist"
+        }
+      ]
+    }
+  ],
   "display": {
     "icon": {
       "item": "alexsmobs:tab_icon",

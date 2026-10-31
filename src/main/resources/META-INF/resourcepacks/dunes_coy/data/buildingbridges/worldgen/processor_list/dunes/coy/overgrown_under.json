@@ -1,0 +1,222 @@
+{
+  "processors": [
+    {
+      "processor_type": "minecraft:block_ignore",
+      "blocks": [
+        {
+          "Name": "minecraft:structure_void"
+        },
+        {
+          "Name": "minecraft:structure_block"
+        }
+      ]
+    },
+    {
+      "processor_type": "buildingbridges:dunes_state_rule",
+      "requires_mod": "thedunes",
+      "rules": [
+        {
+          "input": "call_of_yucutan:red_limestone_tiles",
+          "output": "thedunes:limestone_paving"
+        },
+        {
+          "input": "call_of_yucutan:polished_red_limestone",
+          "output": "thedunes:pale_limestone"
+        },
+        {
+          "input": "call_of_yucutan:red_limestone",
+          "output": "thedunes:limestone_bricks"
+        },
+        {
+          "input": "call_of_yucutan:chiseled_red_limestone",
+          "output": "thedunes:chiseled_limestone"
+        },
+        {
+          "input": "call_of_yucutan:mossy_limestone_tiles",
+          "output": "thedunes:weathered_limestone"
+        },
+        {
+          "input": "call_of_yucutan:mossy_red_limestone",
+          "output": "thedunes:mossy_limestone"
+        },
+        {
+          "input": "call_of_yucutan:red_limestone_tile_stairs",
+          "output": "thedunes:limestone_brick_stairs"
+        },
+        {
+          "input": "call_of_yucutan:red_limestone_stairs",
+          "output": "thedunes:limestone_brick_stairs"
+        },
+        {
+          "input": "call_of_yucutan:polished_red_limestone_stairs",
+          "output": "thedunes:limestone_brick_stairs"
+        },
+        {
+          "input": "call_of_yucutan:ancient_gold_stairs",
+          "output": "thedunes:limestone_brick_stairs"
+        },
+        {
+          "input": "call_of_yucutan:red_limestone_tile_slab",
+          "output": "thedunes:limestone_brick_slab"
+        },
+        {
+          "input": "call_of_yucutan:red_limestone_slab",
+          "output": "thedunes:limestone_brick_slab"
+        },
+        {
+          "input": "call_of_yucutan:polished_red_limestone_slab",
+          "output": "thedunes:limestone_brick_slab"
+        },
+        {
+          "input": "call_of_yucutan:ancient_gold_slab",
+          "output": "thedunes:limestone_brick_slab"
+        },
+        {
+          "input": "call_of_yucutan:red_limestone_wall",
+          "output": "thedunes:dune_sandstone_wall"
+        },
+        {
+          "input": "call_of_yucutan:ancient_gold_wall",
+          "output": "thedunes:dune_sandstone_wall"
+        },
+        {
+          "input": "call_of_yucutan:ancient_gold",
+          "output": "thedunes:gilded_limestone"
+        },
+        {
+          "input": "call_of_yucutan:ancient_gold_pillar",
+          "output": "thedunes:limestone_column"
+        },
+        {
+          "input": "minecraft:grass_block",
+          "output": "thedunes:monsoon_turf"
+        },
+        {
+          "input": "minecraft:dirt",
+          "output": "thedunes:rich_silt"
+        },
+        {
+          "input": "minecraft:coarse_dirt",
+          "output": "thedunes:rooted_silt"
+        },
+        {
+          "input": "minecraft:clay",
+          "output": "thedunes:rich_silt"
+        },
+        {
+          "input": "minecraft:jungle_leaves",
+          "output": "thedunes:monsoon_leaves",
+          "properties": {
+            "persistent": "true"
+          }
+        },
+        {
+          "input": "minecraft:vine",
+          "output": "thedunes:basin_vine"
+        },
+        {
+          "input": "minecraft:fern",
+          "output": "thedunes:monsoon_fern"
+        },
+        {
+          "input": "minecraft:tall_grass",
+          "output": "minecraft:air"
+        },
+        {
+          "input": "minecraft:glow_lichen",
+          "output": "minecraft:air"
+        },
+        {
+          "input": "minecraft:terracotta",
+          "output": "thedunes:red_loam"
+        },
+        {
+          "input": "minecraft:red_terracotta",
+          "output": "minecraft:red_nether_bricks"
+        },
+        {
+          "input": "minecraft:purple_terracotta",
+          "output": "thedunes:faience_tile"
+        },
+        {
+          "input": "minecraft:magenta_terracotta",
+          "output": "thedunes:faience_tile"
+        },
+        {
+          "input": "minecraft:gray_terracotta",
+          "output": "thedunes:desert_shale"
+        },
+        {
+          "input": "minecraft:black_terracotta",
+          "output": "thedunes:desert_shale"
+        },
+        {
+          "input": "minecraft:coal_block",
+          "output": "thedunes:scorched_rock"
+        },
+        {
+          "input": "minecraft:magma_block",
+          "output": "thedunes:heated_shale"
+        },
+        {
+          "input": "minecraft:flower_pot",
+          "output": "thedunes:small_desert_jar"
+        }
+      ]
+    },
+    {
+      "processor_type": "buildingbridges:dunes_state_rule",
+      "requires_mod": "thedunes",
+      "rules": [
+        {
+          "input": "minecraft:chest",
+          "output": "thedunes:palm_chest",
+          "biomes": [
+            "thedunes:great_dune_sea",
+            "thedunes:monsoon_basin"
+          ],
+          "keep_nbt": true,
+          "properties": {
+            "type": "single"
+          }
+        },
+        {
+          "input": "minecraft:chest",
+          "output": "thedunes:joshua_chest",
+          "biomes": [
+            "thedunes:wind_carved_highlands",
+            "thedunes:sulfur_wastes"
+          ],
+          "keep_nbt": true,
+          "properties": {
+            "type": "single"
+          }
+        },
+        {
+          "input": "minecraft:trapped_chest",
+          "output": "thedunes:trapped_palm_chest",
+          "biomes": [
+            "thedunes:great_dune_sea",
+            "thedunes:monsoon_basin"
+          ],
+          "keep_nbt": true,
+          "properties": {
+            "type": "single"
+          }
+        },
+        {
+          "input": "minecraft:trapped_chest",
+          "output": "thedunes:trapped_joshua_chest",
+          "biomes": [
+            "thedunes:wind_carved_highlands",
+            "thedunes:sulfur_wastes"
+          ],
+          "keep_nbt": true,
+          "properties": {
+            "type": "single"
+          }
+        }
+      ]
+    }
+  ]
+}

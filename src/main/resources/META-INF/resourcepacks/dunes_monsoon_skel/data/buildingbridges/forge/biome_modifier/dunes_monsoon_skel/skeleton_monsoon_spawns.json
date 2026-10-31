@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "thedunes:monsoon_basin",
+  "spawners": {
+    "type": "minecraft:skeleton",
+    "weight": 30,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

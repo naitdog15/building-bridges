@@ -21,5 +21,7 @@
   "config.jade.plugin_buildingbridges.bear_temper": "Bear Temper",
   "jade.buildingbridges.hatching_time": "Hatching in: %s",
   "jade.buildingbridges.bear_temper": "Temper",
-  "jade.buildingbridges.bear_owner": "Owner: %s"
+  "jade.buildingbridges.bear_owner": "Owner: %s",
+  "block.buildingbridges.holystone_certus_quartz_ore": "Holystone Certus Quartz Ore",
+  "block.buildingbridges.holystone_charged_certus_quartz_ore": "Holystone Charged Certus Quartz Ore"
 }

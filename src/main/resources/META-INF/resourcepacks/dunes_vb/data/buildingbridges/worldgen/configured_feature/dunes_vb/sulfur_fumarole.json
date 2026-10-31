@@ -1,0 +1,15 @@
+{
+  "type": "thedunes:sulfur_fumarole",
+  "config": {
+    "blocks": {
+      "sulfur": "minecraft:sulfur",
+      "cinnabar": "minecraft:cinnabar",
+      "potent_sulfur": {
+        "Name": "minecraft:potent_sulfur",
+        "Properties": {
+          "potent_sulfur_state": "dry"
+        }
+      }
+    }
+  }
+}

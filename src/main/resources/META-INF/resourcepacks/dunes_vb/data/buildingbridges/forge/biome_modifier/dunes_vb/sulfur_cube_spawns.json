@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "thedunes:sulfur_wastes",
+  "spawners": {
+    "type": "minecraft:sulfur_cube",
+    "weight": 100,
+    "minCount": 2,
+    "maxCount": 4
+  }
+}

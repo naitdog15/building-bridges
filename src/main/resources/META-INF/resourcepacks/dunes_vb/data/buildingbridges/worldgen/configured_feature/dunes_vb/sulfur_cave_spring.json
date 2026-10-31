@@ -1,0 +1,9 @@
+{
+  "type": "thedunes:sulfur_cave_spring",
+  "config": {
+    "blocks": {
+      "sulfur": "minecraft:sulfur",
+      "sulfur_spike": "minecraft:sulfur_spike"
+    }
+  }
+}

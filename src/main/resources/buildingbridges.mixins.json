@@ -138,7 +138,9 @@
     "compat.lso.LsoGameruleMixin",
     "compat.lso.LsoConfigPatchMixin",
     "compat.lso.LsoWorldUtilMixin",
-    "compat.lso.LsoConfigValidatorMixin"
+    "compat.lso.LsoConfigValidatorMixin",
+    "compat.VBSulfurCavesOverworldMixin",
+    "compat.VBSulfurCavesTerraBlenderMixin"
   ],
   "client": [
     "client.VanillaBackportBundledTabsMixin",

@@ -115,6 +115,22 @@ versionRange="[1.2.1,)"
 ordering="AFTER"
 side="BOTH"
 
+# Applied Energistics 2 x Oh My Meteors: data-only gating (meteors_ae2 packs), AFTER so both init before BB.
+
+[[dependencies.buildingbridges]]
+modId="ae2"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="ohmymeteors"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
 # Nekoma's Fixed and New Trials — the four Nekoma's Fixed companion bridges (hollow-log crawl,
 # fortress Wildfire arena rewards, Wildfire breeze-rod drop, Vanilla Backport content audit).
 # ordering=NONE, deliberately, and NOT the AFTER used by the rest of this third-party block: every

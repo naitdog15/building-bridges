@@ -1,0 +1,18 @@
+{
+  "type": "thedunes:sulfur_shaft",
+  "config": {
+    "blocks": {
+      "polished_sulfur": "minecraft:polished_sulfur",
+      "sulfur_bricks": "minecraft:sulfur_bricks",
+      "chiseled_sulfur": "minecraft:chiseled_sulfur",
+      "potent_sulfur": {
+        "Name": "minecraft:potent_sulfur",
+        "Properties": {
+          "potent_sulfur_state": "dry"
+        }
+      },
+      "sulfur_wall": "minecraft:sulfur_wall",
+      "sulfur_spike": "minecraft:sulfur_spike"
+    }
+  }
+}

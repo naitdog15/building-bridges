@@ -1,0 +1,24 @@
+{
+	"name": "ntrials:trials/back",
+	"fallback": "minecraft:empty",
+	"elements": [
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "ntrials:back0",
+				"projection": "rigid",
+				"processors": "buildingbridges:dunes/ntrials/chambers"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "ntrials:back1",
+				"projection": "rigid",
+				"processors": "buildingbridges:dunes/ntrials/chambers"
+			}
+		}
+	]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": "thedunes:sulfur_wastes",
+  "features": [
+    "buildingbridges:dunes_vb/crater_dressing",
+    "buildingbridges:dunes_vb/extraction_ruin",
+    "buildingbridges:dunes_vb/sulfur_fumarole",
+    "buildingbridges:dunes_vb/sulfur_shaft"
+  ],
+  "step": "surface_structures"
+}

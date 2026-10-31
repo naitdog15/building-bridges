@@ -66,9 +66,15 @@
           "weight": 2
         },
         {
-          "type": "minecraft:item",
-          "name": "thedunes:music_disc_bounce",
-          "weight": 1
+          "type": "minecraft:loot_table",
+          "name": "buildingbridges:dunes/vb_bounce_disc",
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "buildingbridges:mod_loaded",
+              "modid": "vanillabackport"
+            }
+          ]
         }
       ],
       "rolls": 1.0

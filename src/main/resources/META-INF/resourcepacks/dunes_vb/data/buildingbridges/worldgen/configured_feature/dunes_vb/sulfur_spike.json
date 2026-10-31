@@ -1,0 +1,10 @@
+{
+  "type": "thedunes:sulfur_spike",
+  "config": {
+    "base_block": "minecraft:sulfur",
+    "pointed_block": "minecraft:sulfur_spike",
+    "replaceable_blocks": "#buildingbridges:dunes_vb/sulfur_spike_replaceable",
+    "floor_to_ceiling_search_range": 12,
+    "chance_of_taller": 0.2
+  }
+}

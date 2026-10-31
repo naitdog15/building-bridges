@@ -1,0 +1,13 @@
+{
+  "type": "thedunes:extraction_ruin",
+  "config": {
+    "blocks": {
+      "sulfur_bricks": "minecraft:sulfur_bricks",
+      "chiseled_sulfur": "minecraft:chiseled_sulfur",
+      "polished_sulfur": "minecraft:polished_sulfur",
+      "sulfur_brick_wall": "minecraft:sulfur_brick_wall",
+      "sulfur_brick_slab": "minecraft:sulfur_brick_slab",
+      "cinnabar_bricks": "minecraft:cinnabar_bricks"
+    }
+  }
+}

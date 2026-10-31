@@ -1,6 +1,12 @@
 {
   "values": [
-    "alexsmobs:bear_fur",
-    "naturalist:fur"
+    {
+      "id": "alexsmobs:bear_fur",
+      "required": false
+    },
+    {
+      "id": "naturalist:fur",
+      "required": false
+    }
   ]
 }

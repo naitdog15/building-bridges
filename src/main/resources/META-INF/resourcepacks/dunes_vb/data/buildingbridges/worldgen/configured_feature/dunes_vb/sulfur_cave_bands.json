@@ -1,0 +1,17 @@
+{
+  "type": "thedunes:sulfur_cave_bands",
+  "config": {
+    "blocks": {
+      "sulfur": "minecraft:sulfur",
+      "cinnabar": "minecraft:cinnabar",
+      "polished_sulfur": "minecraft:polished_sulfur",
+      "potent_sulfur": {
+        "Name": "minecraft:potent_sulfur",
+        "Properties": {
+          "potent_sulfur_state": "dry"
+        }
+      },
+      "sulfur_spike": "minecraft:sulfur_spike"
+    }
+  }
+}

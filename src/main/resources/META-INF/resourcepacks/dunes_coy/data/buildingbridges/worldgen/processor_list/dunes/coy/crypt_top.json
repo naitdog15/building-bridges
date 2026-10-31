@@ -1,0 +1,322 @@
+{
+  "processors": [
+    {
+      "processor_type": "minecraft:block_ignore",
+      "blocks": [
+        {
+          "Name": "minecraft:structure_block"
+        },
+        {
+          "Name": "minecraft:structure_void"
+        }
+      ]
+    },
+    {
+      "processor_type": "buildingbridges:dunes_state_rule",
+      "requires_mod": "vanillabackport",
+      "rules": [
+        {
+          "input": "call_of_yucutan:chiseled_jade",
+          "output": "minecraft:chiseled_cinnabar"
+        },
+        {
+          "input": "call_of_yucutan:jade_block",
+          "output": "minecraft:polished_cinnabar"
+        },
+        {
+          "input": "call_of_yucutan:jade_stairs",
+          "output": "minecraft:polished_cinnabar_stairs"
+        },
+        {
+          "input": "call_of_yucutan:jade_tile_stairs",
+          "output": "minecraft:polished_cinnabar_stairs"
+        },
+        {
+          "input": "call_of_yucutan:jade_slab",
+          "output": "minecraft:polished_cinnabar_slab"
+        },
+        {
+          "input": "call_of_yucutan:jade_tile_slab",
+          "output": "minecraft:polished_cinnabar_slab"
+        },
+        {
+          "input": "call_of_yucutan:jade_wall",
+          "output": "minecraft:polished_cinnabar_wall"
+        }
+      ]
+    },
+    {
+      "processor_type": "buildingbridges:dunes_state_rule",
+      "rules": [
+        {
+          "input": "call_of_yucutan:mossy_ritual_rocks",
+          "output": "thedunes:windworn_sandstone",
+          "biomes": [
+            "thedunes:wind_carved_highlands"
+          ]
+        },
+        {
+          "input": "call_of_yucutan:mossy_ritual_rock_tiles",
+          "output": "thedunes:windworn_sandstone",
+          "biomes": [
+            "thedunes:wind_carved_highlands"
+          ]
+        },
+        {
+          "input": "minecraft:grass_block",
+          "output": "thedunes:deep_dune_stone",
+          "chance": 0.5,
+          "biomes": [
+            "thedunes:wind_carved_highlands"
+          ]
+        },
+        {
+          "input": "minecraft:dirt",
+          "output": "thedunes:deep_dune_stone",
+          "chance": 0.5,
+          "biomes": [
+            "thedunes:wind_carved_highlands"
+          ]
+        },
+        {
+          "input": "minecraft:grass_block",
+          "output": "thedunes:packed_sand",
+          "biomes": [
+            "thedunes:wind_carved_highlands"
+          ]
+        },
+        {
+          "input": "minecraft:dirt",
+          "output": "thedunes:packed_sand",
+          "biomes": [
+            "thedunes:wind_carved_highlands"
+          ]
+        },
+        {
+          "input": "call_of_yucutan:ritual_rocks",
+          "output": "thedunes:cut_dune_sandstone"
+        },
+        {
+          "input": "call_of_yucutan:polished_ritual_rock",
+          "output": "thedunes:smooth_dune_sandstone"
+        },
+        {
+          "input": "call_of_yucutan:ritual_rock_tiles",
+          "output": "thedunes:limestone_bricks"
+        },
+        {
+          "input": "call_of_yucutan:ritual_rock_pillar",
+          "output": "thedunes:dune_sandstone_pillar"
+        },
+        {
+          "input": "call_of_yucutan:mossy_ritual_rocks",
+          "output": "thedunes:cracked_dune_sandstone"
+        },
+        {
+          "input": "call_of_yucutan:mossy_ritual_rock_tiles",
+          "output": "thedunes:cracked_dune_sandstone"
+        },
+        {
+          "input": "call_of_yucutan:ritual_rock_stairs",
+          "output": "thedunes:dune_sandstone_stairs"
+        },
+        {
+          "input": "call_of_yucutan:polished_ritual_rock_stairs",
+          "output": "thedunes:smooth_dune_sandstone_stairs"
+        },
+        {
+          "input": "call_of_yucutan:ritual_rock_slab",
+          "output": "thedunes:dune_sandstone_slab"
+        },
+        {
+          "input": "call_of_yucutan:polished_ritual_rock_slab",
+          "output": "thedunes:smooth_dune_sandstone_slab"
+        },
+        {
+          "input": "call_of_yucutan:ritual_rock_wall",
+          "output": "thedunes:dune_sandstone_wall"
+        },
+        {
+          "input": "call_of_yucutan:polished_ritual_rock_wall",
+          "output": "thedunes:dune_sandstone_wall"
+        },
+        {
+          "input": "call_of_yucutan:polished_jade_block",
+          "output": "thedunes:faience_tile",
+          "chance": 0.25
+        },
+        {
+          "input": "call_of_yucutan:polished_jade_block",
+          "output": "thedunes:pale_limestone"
+        },
+        {
+          "input": "call_of_yucutan:jade_tiles",
+          "output": "thedunes:faience_tile",
+          "chance": 0.25
+        },
+        {
+          "input": "call_of_yucutan:jade_tiles",
+          "output": "thedunes:pale_limestone"
+        },
+        {
+          "input": "minecraft:grass_block",
+          "output": "thedunes:packed_sand"
+        },
+        {
+          "input": "minecraft:dirt",
+          "output": "thedunes:packed_sand"
+        },
+        {
+          "input": "call_of_yucutan:red_limestone_tiles",
+          "output": "thedunes:limestone_paving"
+        },
+        {
+          "input": "call_of_yucutan:polished_red_limestone",
+          "output": "thedunes:pale_limestone"
+        },
+        {
+          "input": "minecraft:jungle_leaves",
+          "output": "minecraft:air"
+        },
+        {
+          "input": "minecraft:granite",
+          "output": "thedunes:rosy_granite"
+        },
+        {
+          "input": "minecraft:stone",
+          "output": "thedunes:dune_stone"
+        },
+        {
+          "input": "minecraft:deepslate",
+          "output": "thedunes:deep_dune_stone"
+        },
+        {
+          "input": "minecraft:magma_block",
+          "output": "thedunes:heated_shale"
+        },
+        {
+          "input": "minecraft:coal_block",
+          "output": "thedunes:scorched_rock"
+        }
+      ]
+    },
+    {
+      "processor_type": "buildingbridges:dunes_state_rule",
+      "unless_mod": "vanillabackport",
+      "rules": [
+        {
+          "input": "call_of_yucutan:chiseled_jade",
+          "output": "minecraft:chiseled_red_sandstone"
+        },
+        {
+          "input": "call_of_yucutan:jade_block",
+          "output": "minecraft:cut_red_sandstone"
+        },
+        {
+          "input": "call_of_yucutan:jade_stairs",
+          "output": "minecraft:smooth_red_sandstone_stairs"
+        },
+        {
+          "input": "call_of_yucutan:jade_tile_stairs",
+          "output": "minecraft:smooth_red_sandstone_stairs"
+        },
+        {
+          "input": "call_of_yucutan:jade_slab",
+          "output": "minecraft:cut_red_sandstone_slab"
+        },
+        {
+          "input": "call_of_yucutan:jade_tile_slab",
+          "output": "minecraft:cut_red_sandstone_slab"
+        },
+        {
+          "input": "call_of_yucutan:jade_wall",
+          "output": "minecraft:red_sandstone_wall"
+        }
+      ]
+    },
+    {
+      "processor_type": "buildingbridges:dunes_spawner_remap",
+      "remap": [
+        {
+          "from": "call_of_yucutan:mitnal_monkey",
+          "to": "minecraft:husk"
+        },
+        {
+          "from": "minecraft:stray",
+          "to": "$parched"
+        },
+        {
+          "from": "minecraft:drowned",
+          "to": "minecraft:husk",
+          "mummy_hook": true
+        },
+        {
+          "from": "minecraft:spider",
+          "to": "thedunes:camel_spider"
+        },
+        {
+          "from": "minecraft:cave_spider",
+          "to": "thedunes:scorpion"
+        },
+        {
+          "from": "minecraft:creeper",
+          "to": "thedunes:dune_creeper"
+        }
+      ]
+    },
+    {
+      "processor_type": "buildingbridges:dunes_state_rule",
+      "requires_mod": "thedunes",
+      "rules": [
+        {
+          "input": "minecraft:chest",
+          "output": "thedunes:palm_chest",
+          "biomes": [
+            "thedunes:great_dune_sea",
+            "thedunes:monsoon_basin"
+          ],
+          "keep_nbt": true,
+          "properties": {
+            "type": "single"
+          }
+        },
+        {
+          "input": "minecraft:chest",
+          "output": "thedunes:joshua_chest",
+          "biomes": [
+            "thedunes:wind_carved_highlands",
+            "thedunes:sulfur_wastes"
+          ],
+          "keep_nbt": true,
+          "properties": {
+            "type": "single"
+          }
+        },
+        {
+          "input": "minecraft:trapped_chest",
+          "output": "thedunes:trapped_palm_chest",
+          "biomes": [
+            "thedunes:great_dune_sea",
+            "thedunes:monsoon_basin"
+          ],
+          "keep_nbt": true,
+          "properties": {
+            "type": "single"
+          }
+        },
+        {
+          "input": "minecraft:trapped_chest",
+          "output": "thedunes:trapped_joshua_chest",
+          "biomes": [
+            "thedunes:wind_carved_highlands",
+            "thedunes:sulfur_wastes"
+          ],
+          "keep_nbt": true,
+          "properties": {
+            "type": "single"
+          }
+        }
+      ]
+    }
+  ]
+}

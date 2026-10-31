@@ -31,6 +31,9 @@ public final class DunesMonsoonReserveGuard {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final String QUERY_CLASS = "com.temog.thedunes.worldgen.DunesTerrainQuery";
     private static final String DUNES_NAMESPACE = "thedunes";
+    /** The reserves (monsoon slots) exist for this structure: exempt it from the keep-out (bb-contract README). */
+    private static final net.minecraft.resources.ResourceLocation SLOT_HOSTED =
+            new net.minecraft.resources.ResourceLocation("call_of_yucutan", "overgrown_temple");
     /** Margin around the reserve square (contract: at least 32 now, 40 after Dunes Wave 2b). */
     public static final int MARGIN = 40;
     /** Wider margin applied only where the bowl floor is lush (pools, channels, benches). */
@@ -53,7 +56,8 @@ public final class DunesMonsoonReserveGuard {
     public static boolean shouldBlock(ChunkGenerator generator, long seed, StructureSet.StructureSelectionEntry entry,
                                       ChunkPos pos) {
         if (!armed || broken) return false;
-        if (entry.structure().unwrapKey().map(k -> DUNES_NAMESPACE.equals(k.location().getNamespace())).orElse(true)) {
+        if (entry.structure().unwrapKey().map(k -> DUNES_NAMESPACE.equals(k.location().getNamespace())
+                || SLOT_HOSTED.equals(k.location())).orElse(true)) {
             return false;
         }
         try {

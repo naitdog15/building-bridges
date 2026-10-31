@@ -1,0 +1,291 @@
+{
+  "processors": [
+    {
+      "processor_type": "minecraft:block_ignore",
+      "blocks": [
+        {
+          "Name": "minecraft:structure_block"
+        },
+        {
+          "Name": "minecraft:structure_void"
+        }
+      ]
+    },
+    {
+      "processor_type": "buildingbridges:dunes_state_rule",
+      "requires_mod": "vanillabackport",
+      "rules": [
+        {
+          "input": "minecraft:red_glazed_terracotta",
+          "output": "minecraft:chiseled_cinnabar"
+        },
+        {
+          "input": "minecraft:red_concrete",
+          "output": "minecraft:cinnabar_bricks"
+        }
+      ]
+    },
+    {
+      "processor_type": "buildingbridges:dunes_state_rule",
+      "rules": [
+        {
+          "input": "ntrials:tuff_bricks",
+          "output": "thedunes:cracked_limestone_bricks",
+          "chance": 0.15
+        },
+        {
+          "input": "ntrials:tuff_bricks",
+          "output": "thedunes:limestone_bricks"
+        },
+        {
+          "input": "ntrials:polished_tuff",
+          "output": "thedunes:limestone_paving"
+        },
+        {
+          "input": "ntrials:chiseled_tuff_bricks",
+          "output": "thedunes:hieroglyph_limestone",
+          "chance": 0.1
+        },
+        {
+          "input": "ntrials:chiseled_tuff_bricks",
+          "output": "thedunes:carved_limestone"
+        },
+        {
+          "input": "ntrials:chiseled_tuff",
+          "output": "thedunes:chiseled_limestone"
+        },
+        {
+          "input": "ntrials:polished_tuff_slab",
+          "output": "thedunes:limestone_brick_slab"
+        },
+        {
+          "input": "ntrials:tuff_brick_slab",
+          "output": "thedunes:limestone_brick_slab"
+        },
+        {
+          "input": "ntrials:polished_tuff_stairs",
+          "output": "thedunes:limestone_brick_stairs"
+        },
+        {
+          "input": "ntrials:tuff_brick_stairs",
+          "output": "thedunes:limestone_brick_stairs"
+        },
+        {
+          "input": "minecraft:tuff",
+          "output": "thedunes:dune_stone"
+        },
+        {
+          "input": "minecraft:stone",
+          "output": "thedunes:dune_stone"
+        },
+        {
+          "input": "minecraft:cobbled_deepslate",
+          "output": "thedunes:deep_dune_stone"
+        },
+        {
+          "input": "minecraft:stone_bricks",
+          "output": "thedunes:limestone_bricks"
+        },
+        {
+          "input": "minecraft:mossy_cobblestone",
+          "output": "thedunes:weathered_limestone"
+        },
+        {
+          "input": "minecraft:chiseled_sandstone",
+          "output": "thedunes:chiseled_dune_sandstone"
+        },
+        {
+          "input": "minecraft:powder_snow",
+          "output": "thedunes:quicksand"
+        },
+        {
+          "input": "minecraft:packed_ice",
+          "output": "thedunes:packed_sand"
+        },
+        {
+          "input": "minecraft:magma_block",
+          "output": "thedunes:heated_shale"
+        },
+        {
+          "input": "minecraft:podzol",
+          "output": "thedunes:red_loam"
+        },
+        {
+          "input": "minecraft:dirt",
+          "output": "thedunes:packed_sand"
+        },
+        {
+          "input": "minecraft:moss_block",
+          "output": "thedunes:packed_sand"
+        },
+        {
+          "input": "minecraft:red_mushroom",
+          "output": "minecraft:air"
+        },
+        {
+          "input": "minecraft:oak_leaves",
+          "output": "minecraft:air"
+        },
+        {
+          "input": "minecraft:oak_log",
+          "output": "thedunes:stripped_palm_log"
+        },
+        {
+          "input": "minecraft:oak_slab",
+          "output": "thedunes:palm_slab"
+        },
+        {
+          "input": "minecraft:oak_fence",
+          "output": "thedunes:palm_fence"
+        },
+        {
+          "input": "minecraft:oak_button",
+          "output": "thedunes:palm_button"
+        },
+        {
+          "input": "minecraft:oak_pressure_plate",
+          "output": "thedunes:palm_pressure_plate"
+        },
+        {
+          "input": "minecraft:flower_pot",
+          "output": "thedunes:small_desert_jar"
+        },
+        {
+          "input": "minecraft:potted_dead_bush",
+          "output": "thedunes:small_desert_jar"
+        },
+        {
+          "input": "minecraft:candle",
+          "output": "thedunes:small_desert_jar"
+        },
+        {
+          "input": "minecraft:red_candle",
+          "output": "thedunes:small_desert_jar"
+        },
+        {
+          "input": "minecraft:light_blue_candle",
+          "output": "thedunes:small_desert_jar"
+        },
+        {
+          "input": "minecraft:light_blue_glazed_terracotta",
+          "output": "thedunes:faience_tile"
+        },
+        {
+          "input": "minecraft:light_blue_wool",
+          "output": "thedunes:faience_tile"
+        }
+      ]
+    },
+    {
+      "processor_type": "buildingbridges:dunes_state_rule",
+      "unless_mod": "vanillabackport",
+      "rules": [
+        {
+          "input": "minecraft:red_glazed_terracotta",
+          "output": "minecraft:chiseled_red_sandstone"
+        },
+        {
+          "input": "minecraft:red_concrete",
+          "output": "minecraft:red_nether_bricks"
+        }
+      ]
+    },
+    {
+      "processor_type": "buildingbridges:dunes_spawner_remap",
+      "remap": [
+        {
+          "from": "minecraft:zombie",
+          "to": "minecraft:husk",
+          "mummy_hook": true
+        },
+        {
+          "from": "minecraft:skeleton",
+          "to": "$parched"
+        },
+        {
+          "from": "ntrials:bogged",
+          "to": "$parched"
+        },
+        {
+          "from": "minecraft:slime",
+          "to": "$sulfur_cube"
+        },
+        {
+          "from": "minecraft:stray",
+          "to": "$parched"
+        },
+        {
+          "from": "minecraft:drowned",
+          "to": "minecraft:husk",
+          "mummy_hook": true
+        },
+        {
+          "from": "minecraft:spider",
+          "to": "thedunes:camel_spider"
+        },
+        {
+          "from": "minecraft:cave_spider",
+          "to": "thedunes:scorpion"
+        },
+        {
+          "from": "minecraft:creeper",
+          "to": "thedunes:dune_creeper"
+        }
+      ]
+    },
+    {
+      "processor_type": "buildingbridges:dunes_state_rule",
+      "requires_mod": "thedunes",
+      "rules": [
+        {
+          "input": "minecraft:chest",
+          "output": "thedunes:palm_chest",
+          "biomes": [
+            "thedunes:great_dune_sea",
+            "thedunes:monsoon_basin"
+          ],
+          "keep_nbt": true,
+          "properties": {
+            "type": "single"
+          }
+        },
+        {
+          "input": "minecraft:chest",
+          "output": "thedunes:joshua_chest",
+          "biomes": [
+            "thedunes:wind_carved_highlands",
+            "thedunes:sulfur_wastes"
+          ],
+          "keep_nbt": true,
+          "properties": {
+            "type": "single"
+          }
+        },
+        {
+          "input": "minecraft:trapped_chest",
+          "output": "thedunes:trapped_palm_chest",
+          "biomes": [
+            "thedunes:great_dune_sea",
+            "thedunes:monsoon_basin"
+          ],
+          "keep_nbt": true,
+          "properties": {
+            "type": "single"
+          }
+        },
+        {
+          "input": "minecraft:trapped_chest",
+          "output": "thedunes:trapped_joshua_chest",
+          "biomes": [
+            "thedunes:wind_carved_highlands",
+            "thedunes:sulfur_wastes"
+          ],
+          "keep_nbt": true,
+          "properties": {
+            "type": "single"
+          }
+        }
+      ]
+    }
+  ]
+}

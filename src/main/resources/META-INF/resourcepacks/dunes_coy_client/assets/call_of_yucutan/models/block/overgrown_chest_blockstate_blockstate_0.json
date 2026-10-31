@@ -1,0 +1,9 @@
+{
+  "parent": "call_of_yucutan:custom/overgrown_chest",
+  "textures": {
+    "chest": "buildingbridges:block/dunes/overgrown_palm_chest",
+    "leaves": "thedunes:block/monsoon_leaves",
+    "particle": "thedunes:block/palm_planks"
+  },
+  "render_type": "cutout_mipped"
+}

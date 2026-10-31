@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "thedunes:sulfur_wastes",
+  "features": [
+    "buildingbridges:dunes_vb/sulfur_spike_cluster",
+    "buildingbridges:dunes_vb/sulfur_spike"
+  ],
+  "step": "underground_decoration"
+}

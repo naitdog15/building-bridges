@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#aether:is_aether",
+  "features": [
+    "buildingbridges:aether_certus/holystone_certus_ore",
+    "buildingbridges:aether_certus/holystone_charged_certus_ore"
+  ],
+  "step": "underground_ores"
+}

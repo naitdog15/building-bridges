@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "thedunes:cut_dune_sandstone",
+    "thedunes:smooth_dune_sandstone",
+    "thedunes:dune_sandstone_bricks",
+    "thedunes:dune_sandstone_pillar"
+  ]
+}
