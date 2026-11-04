@@ -31,7 +31,9 @@
     "alexsmobs:emu",
     "alexsmobs:kangaroo",
     "alexsmobs:gazelle",
-    "alexsmobs:bison"
+    "alexsmobs:bison",
+    "thedunes:addax",
+    "thedunes:oryx"
   ],
   "fears": [
     "minecraft:wolf",

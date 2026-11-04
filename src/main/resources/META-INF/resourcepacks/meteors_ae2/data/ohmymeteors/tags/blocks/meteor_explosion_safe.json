@@ -72,6 +72,82 @@
     {
       "id": "ae2:256k_crafting_storage",
       "required": false
+    },
+    {
+      "id": "ae2:cable_bus",
+      "required": false
+    },
+    {
+      "id": "ae2:interface",
+      "required": false
+    },
+    {
+      "id": "ae2:pattern_provider",
+      "required": false
+    },
+    {
+      "id": "ae2:molecular_assembler",
+      "required": false
+    },
+    {
+      "id": "ae2:inscriber",
+      "required": false
+    },
+    {
+      "id": "ae2:charger",
+      "required": false
+    },
+    {
+      "id": "ae2:condenser",
+      "required": false
+    },
+    {
+      "id": "ae2:growth_accelerator",
+      "required": false
+    },
+    {
+      "id": "ae2:vibration_chamber",
+      "required": false
+    },
+    {
+      "id": "ae2:energy_acceptor",
+      "required": false
+    },
+    {
+      "id": "ae2:crystal_resonance_generator",
+      "required": false
+    },
+    {
+      "id": "ae2:wireless_access_point",
+      "required": false
+    },
+    {
+      "id": "ae2:quantum_ring",
+      "required": false
+    },
+    {
+      "id": "ae2:quantum_link",
+      "required": false
+    },
+    {
+      "id": "ae2:spatial_pylon",
+      "required": false
+    },
+    {
+      "id": "ae2:spatial_anchor",
+      "required": false
+    },
+    {
+      "id": "ae2:cell_workbench",
+      "required": false
+    },
+    {
+      "id": "ae2:not_so_mysterious_cube",
+      "required": false
+    },
+    {
+      "id": "#forge:budding",
+      "required": false
     }
   ]
 }

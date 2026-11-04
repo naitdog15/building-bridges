@@ -22,7 +22,9 @@
     "alexsmobs:kangaroo",
     "minecraft:cow",
     "minecraft:sheep",
-    "minecraft:horse"
+    "minecraft:horse",
+    "thedunes:addax",
+    "thedunes:oryx"
   ],
   "fears": [
     "naturalist:lion",

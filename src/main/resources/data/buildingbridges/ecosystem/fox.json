@@ -20,7 +20,9 @@
     "naturalist:finch",
     "naturalist:lizard",
     "naturalist:robin",
-    "naturalist:sparrow"
+    "naturalist:sparrow",
+    "twilightforest:dwarf_rabbit",
+    "twilightforest:squirrel"
   ],
   "water_prey": [
     "alexsmobs:terrapin",

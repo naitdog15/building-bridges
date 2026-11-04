@@ -1,0 +1,51 @@
+{
+  "entity_type": "thedunes:camel_spider",
+  "small_prey": [
+    "alexsmobs:cockroach"
+  ],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "thedunes:camel_spider",
+    "thedunes:scorpion",
+    "minecraft:creeper",
+    "minecraft:enderman",
+    "thedunes:dune_creeper",
+    "thedunes:mummy"
+  ],
+  "fears": [],
+  "doc": {
+    "status": "DRAFT for Building Bridges (not installed in the repo). Target path if accepted: data/buildingbridges/ecosystem/camel_spider.json (name per BB convention of dropping the namespace; check for collisions first). Lane: Dunes mobs, group arthropods.",
+    "tameable": false,
+    "habitat": "Dimension thedunes:the_dunes only. Natural spawn = biome monster spawner list (worldgen/biome/*.json 'spawners.monster'): thedunes:camel_spider weight 60, group 1-2 in great_dune_sea, monsoon_basin, sulfur_caves, sulfur_wastes, wind_carved_highlands. NOT in buried_necropolis (husk only, weight 40, group 1-2). Same five biomes also carry minecraft:husk (80, 2-4) and thedunes:dune_creeper (40, 1-1). Placement ON_GROUND + MOTION_BLOCKING_NO_LEAVES + Monster::checkMonsterSpawnRules, Operation.REPLACE (ModCamelSpiderEntities:54-56). MobCategory.MONSTER, hitbox 2.1 x 1.35, attributes = vanilla Spider.createAttributes (ModCamelSpiderEntities:51). Also placed by BB structure-spawner remap: the processor lists of packs dunes_coy (crypt_top.json, crypt_under.json), dunes_dnl (spawner_room.json, entrance_degradation.json, generic_degradation.json, end_statue.json) and dunes_ntrials (chambers.json, chambers_pink.json) remap minecraft:spider -> thedunes:camel_spider inside spawner block entities of those foreign structures (DunesSpawnerRemapProcessor).",
+    "diet": "Ambush predator of the player and iron golems (native, night-gated vanilla spider targeting). Eats nothing else natively. Its ONLY non-player prey link is alexsmobs:cockroach, and that comes from a BB mixin on vanilla Spider, not from this data (see consumer_status). No plant or item diet. No herbivore_food_targets / scavenge_items / defense_response / wounded_prey by design.",
+    "small_prey_note": "alexsmobs:cockroach is listed because the live hardcoded mixin gives the camel spider exactly that hunt. Verified in source: SpiderCockroachPredationMixin.java is @Mixin(Spider.class) (line 25) and its @Inject(method=\"registerGoals\", at=@At(\"TAIL\")) (line 34) adds targetSelector priority 4 NearestAttackableTargetGoal on EntityCockroach (lines 38-46, interval 5, mustSee true, mustReach false, filtered by CockroachSpiderPredation.isCockroach and not already held). CamelSpider.registerGoals calls super.registerGoals() first (CamelSpider.java:114-118), so the TAIL inject runs for it. The same mixin's tick TAIL (lines 50-78) grabs, holds and poisons a cockroach (Poison 60 ticks, 1.0 damage every 20 ticks) and is also inherited because CamelSpider.tick() calls super.tick() (CamelSpider.java:267-268).",
+    "threats_note": "empty by design. The vanilla Spider target goals (night-gated Player and IronGolem, plus HurtByTarget) are native and untouched; Player is excluded from data per universe rules. Burrow wake range is 3.2 blocks for players and the current target (CamelSpiderBurrowGoal:15 WAKE_RANGE), which is native behaviour, not data.",
+    "fears_note": "empty by design. It is a hostile Monster; registerGoals adds only CamelSpiderBurrowGoal (priority 1) and CamelSpiderSeekBurrowGoal (priority 5) on top of vanilla Spider goals, neither contains any AvoidEntityGoal. No native flee-from-mob AI found, so none is invented. The cockroach's flight FROM spiders is native AM (AvoidEntityGoal on Spider.class) and is a property of the cockroach, not of this file.",
+    "neutral_note": "own id first; thedunes:scorpion listed as the sibling arthropod (they never hunt each other, both are hostile monsters of the same mod); minecraft:creeper + minecraft:enderman follow the cave_centipede.json / tarantula_hawk.json / jumping_spider.json bitey-predator convention. thedunes:dune_creeper and thedunes:mummy are listed too (lead review 2026-11-03: reciprocal with dunes_dune_creeper.json and dunes_mummy.json, which already name the camel spider; all four Dunes monster profiles now list each other). Not added: minecraft:husk (no BB profile for it exists, so there is nothing to reciprocate). They are mutually non-hostile natively, so this is data hygiene only.",
+    "native_audit": "Read CamelSpider.java (extends vanilla Spider, line 53). registerGoals lines 114-118: super.registerGoals() then goalSelector priority 1 CamelSpiderBurrowGoal (flags MOVE/LOOK/JUMP; idle with no target, canBurrowNow and 1% roll per tick starts a burrow; wakes and pounces when a player or the current target is within 3.2 blocks, on damage (hurt() line 329-334), or after maxBurrowTicks) and priority 5 CamelSpiderSeekBurrowGoal (idle, no target: every 20-40 ticks, 1 in 4, samples 48 positions within 16 blocks for a flat burrow spot and walks there, 200 tick timeout). Burrowable ground = block tag thedunes:camel_spider_burrowable = #minecraft:sand + #minecraft:dirt. pounce() lines 202-210: leap 0.5 horizontal / 0.42 up, pounceTicks 30. doHurtTarget lines 338-: first-strike damage modifier. tick() lines 266-: super.tick() then burrow progress animation. Vanilla Spider goal/target layout (Float, LeapAtTarget 0.4, SpiderAttackGoal, WaterAvoidingRandomStroll 0.8, LookAtPlayer, RandomLookAround; HurtByTarget, SpiderTargetGoal Player, SpiderTargetGoal IronGolem) is from vanilla knowledge, NOT read from source in this pass.",
+    "overlap_evidence": [
+      "Own spawn: five biome JSONs listed above under habitat (read: C:/Users/Kuromi/Documents/minecraft/temog-port-/_repos/the-dunes/src/main/resources/data/thedunes/worldgen/biome/{great_dune_sea,monsoon_basin,sulfur_caves,sulfur_wastes,wind_carved_highlands,buried_necropolis}.json, spawners parsed with python -I).",
+      "Structure spawn_overrides in all ten worldgen/structure/*.json are empty ({}); no camel_spider there.",
+      "Cockroach link: the Dunes repo has no minecraft/forge biome tag files (data/minecraft holds only tags/blocks, data/thedunes/tags has blocks, items, entity_types, damage_type and worldgen/biome/has_addax and friends). AM EntityCockroach.canCockroachSpawn (EntityCockroach.java:94-96) = reason SPAWNER or (!canSeeSky(pos) && y<=64 && canMonsterSpawnInLight). AM DefaultBiomes.COCKROACH (DefaultBiomes.java:328-) is tag-led (minecraft:is_overworld) plus Terralith cave biomes; thedunes biomes are not in a vanilla tag. Therefore NO natural cockroach spawn in the Dunes is established; do not claim one. Cockroaches reach the Dunes only via eggs, spawners (SPAWNER bypasses the cave/light rule), dimension travel, or a modpack tag/config adding them (unverified).",
+      "AM cockroach flees Spider.class by class (AlexsMobsCockroachGapMixin.java:365 AvoidEntityGoal(this, Spider.class, 10, 1.35, 1.55)), so it also flees CamelSpider (subclass). Data-side cockroach.json already lists minecraft:spider and minecraft:cave_spider in fears but not thedunes ids.",
+      "Co-spawners in the same biomes: minecraft:husk, thedunes:dune_creeper (all five), minecraft:parched or skeleton (BB packs dunes_vb_spawns/parched_spawns.json, dunes_spawns_fallback/skeleton_spawns.json, dunes_monsoon_skel/skeleton_monsoon_spawns.json), sulfur_cube (dunes_vb/sulfur_cube_spawns.json), bogged in monsoon (dunes_ntrials_spawns/bogged_monsoon_spawns.json). Pack file names verified by directory listing; their biome lists were not opened in this pass.",
+      "Desert AM/Naturalist species (tarantula_hawk, roadrunner, jerboa, rattlesnake, lizard) spawn from forge:is_dry/is_hot/is_sandy tags (AlexsMobs-1.20 DefaultBiomes DESERT) that the Dunes biomes are not in, so they do not naturally share the habitat."
+    ],
+    "latent_links": [
+      "alexsmobs:tarantula_hawk: tarantula_hawk.json small_prey lists minecraft:spider and minecraft:cave_spider by EntityType, and camel_spider is a different EntityType id, so the hawk would NOT hunt it today. LATENT: hawk spawns from desert tags the Dunes are not in. Reciprocal patch proposal in patches/arthropods.patch.md.",
+      "alexsmobs:roadrunner and naturalist:lizard are insectivores and could plausibly eat arthropods; their current profiles do not name camel_spider and the real-ecology case is weak (a camel spider is 2.1 blocks wide). LATENT: no shared biome. Not proposed.",
+      "crittersandcompanions:jumping_spider is a CAC tameable spider that fears roadrunner and lizard; it is not a prey or predator of the camel spider and never shares the Dunes habitat. Mentioned only to record that it was considered and deliberately left out.",
+      "minecraft:cat / ocelot / dune creepers: unrelated, no link."
+    ],
+    "unverified": [
+      "Vanilla Spider goal layout and the SpiderTargetGoal darkness gating are quoted from vanilla knowledge, not from a source file in this pass.",
+      "Whether any of the five biomes' monster spawner lists are re-ordered by BB or other biome modifiers: the BB biome_modifier packs listed above were not opened (file names only).",
+      "Whether a cockroach can ever exist in the Dunes (needs a modpack tag, config, spawner or egg). Would need AM's runtime spawn-config result, i.e. the AM jar's default config as loaded, if bytecode ever had to be checked: alexsmobs jar (not opened, forbidden).",
+      "Whether the structure NBT of the foreign dungeons really contains minecraft:spider spawners: only the BB remap entries were read, not the templates (binary NBT in mod jars, not opened).",
+      "EcosystemTameGuard: not relevant (camel_spider is not tameable)."
+    ],
+    "consumer_status": "LIVE via hardcoded SpiderCockroachPredationMixin, not via ecosystem data. small_prey [alexsmobs:cockroach] is a DOCUMENTATION entry: no EcosystemLoader goal reads small_prey for camel_spider (no BB ecosystem goals are attached to Dunes mobs), and nothing here would change if the entry were removed. Every other list is empty or neutral and DATA ONLY. If BB ever attaches an EcosystemHuntGoal generically to Monster, review this file first. Because the real consumer is a mixin on Spider.class, the data entry is a mirror for reciprocity/readability only."
+  }
+}

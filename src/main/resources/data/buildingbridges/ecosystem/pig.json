@@ -10,7 +10,8 @@
     "naturalist:bear"
   ],
   "neutral": [
-    "minecraft:pig"
+    "minecraft:pig",
+    "twilightforest:boar"
   ],
   "defense_response": "flee",
   "doc": {

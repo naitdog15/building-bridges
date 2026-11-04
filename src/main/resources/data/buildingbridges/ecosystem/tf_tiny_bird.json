@@ -1,0 +1,52 @@
+{
+  "entity_type": "twilightforest:tiny_bird",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "twilightforest:tiny_bird"
+  ],
+  "fears": [
+    "minecraft:cat",
+    "minecraft:ocelot",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:toucan"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "Natural spawns (creature category) in the same 11 TF biomes (clearing, dense_forest, dense_mushroom_forest, enchanted_forest, firefly_forest, forest, highlands, lake, mushroom_forest, oak_savannah, stream) - weight 15 (highest of the four), group 4-8 (scripted scan). Placement ON_GROUND / Animal::checkAnimalSpawnRules (TFEntities.java:164). FlyingBird walk-target prefers leaf floors (200), logs 15, dirt 9 (FlyingBird.java:58-72); lands only on leaves or UP-sturdy faces (FlyingBird.java:140-144). Variants via TinyBirdVariant (blue default).",
+    "diet": "Tempt-only: seeds (Bird.java SEEDS; FlyingBird.java:46 TemptGoal). isFood() false and getBreedOffspring null (Bird.java:62-70): never breeds, no young; FlyingBird.isBaby() always false. No forage/peck goal in source, so NO herbivore_food_targets (robin.json's peck section belongs to Naturalist's own bird class; a data-only peck here would invent behaviour).",
+    "native_audit": "Class TinyBird extends FlyingBird extends Bird extends Animal (Bird and FlyingBird are ABSTRACT, not registered; no profile written for them). MAX_HEALTH 1.0, MOVEMENT_SPEED 0.2 (TinyBird.java:44-48). Goals: FlyingBird.registerGoals (FlyingBird.java:42-50): Float 0, Panic 1.5 @0, Tempt(seeds) @3, WaterAvoidingRandomStroll @5, LookAtPlayer @6, RandomLookAround @7; plus TinyBird.registerGoals (TinyBird.java:33-34): AvoidEntityGoal Cat r8.0 @4 and Ocelot r8.0 @4 ONLY (no wolf, no fox, no player avoid goal; instead isSpooked() = hurt, or a player within 4 blocks not holding seeds, TinyBird.java:90-97, makes a landed bird take off). NO targetSelector entries.",
+    "native_hunters_in_TF": "MiscEvents.java addPrey: cat (line 46, NonTame prio 1) and ocelot (50, prio 1) target TinyBird. Fox (branch lines 51-53) and wolf (54-57) do NOT - only DwarfRabbit/Squirrel (+Bighorn for wolf). Hence no fox/wolf in tier-1 fears.",
+    "fears_note": "Tier-1: minecraft:cat, minecraft:ocelot source-verified (TinyBird.java:33-34 and MiscEvents.java:46/50). alexsmobs:snow_leopard (small_prey) and alexsmobs:toucan (small_prey) are EXISTING hard reciprocity found by python -I scan (toucan.json casts tiny_bird as nestling-raiding stand-in; snow_leopard.json as a pheasant/pika analog). Deliberately NOT feared: fox and wolf (TF source does not make them hunt it). Spawn lists read from src/generated/resources/data/twilightforest/worldgen/biome/*.json (scripted scan, not hand-typed). Natural co-spawners in those biomes from the SAME scan: only minecraft:wolf (creature w5) and minecraft:chicken (creature w10) are non-TF animals; so wolf is the only natural predator overlap. Cat/ocelot/fox have NO spawner entry in any TF biome JSON and reach TF only as player-brought/tamed/egg-spawned animals (forge biome modifiers from other mods into TF biomes: UNVERIFIED, lead states AM config has no twilight entries). The small-bird fear radius in BB data has no radius field; the native 8-block cat/ocelot radius is not representable.",
+    "neutral_note": "own id only. Other songbird species (naturalist robin/finch/..., alexsmobs:blue_jay) are not asserted as kin: no mapping exists; TF tiny_bird <-> minecraft:parrot (tiny_bird_to_parrot.json) is a powder gimmick, not kin. Pure prey: no creeper/enderman.",
+    "young_note": "young_threats empty: no young exist.",
+    "tier2_analog_optional": {
+      "list": "fears",
+      "ids": [
+        "alexsmobs:caiman",
+        "alexsmobs:tiger",
+        "minecraft:fox",
+        "naturalist:coral_snake",
+        "naturalist:rattlesnake",
+        "naturalist:snake"
+      ],
+      "basis": "NOT LIVE - pending ruling R1. Script-computed union of existing BB profiles that list any of naturalist:robin/canary/cardinal/finch/sparrow, alexsmobs:blue_jay or minecraft:parrot in a prey list, minus tier-1 (cat, ocelot, snow_leopard, toucan). Analogy basis: TF transformation powder tiny_bird <-> minecraft:parrot plus songbird role. Caveats: none of these spawn in TF biomes; minecraft:fox appears because BB's fox hunts the Naturalist songbirds, but TF source deliberately omits TinyBird from the fox branch of MiscEvents, so adding fox would contradict TF's own design; snakes (naturalist:snake/coral_snake/rattlesnake) and caiman/tiger are non-TF-habitat analogs only. naturalist:bluejay has no profile of its own (only appears inside lists) and is not included."
+    },
+    "source_drift_note": "Source read is the twilightforest-1.20.1 upstream tree (TF 4.3 dev source under _reference/upstream), not the deployed runtime jar (twilightforest-1.20.1-4.3.2508). Goal lists, spawn lists (generated biome JSONs), tags and the MiscEvents prey hook were read from source only and NOT verified against the jar (SOURCE ONLY rule: no jar opened). Re-check via javap-free means (e.g. in-game /locate + spawn egg test) before relying on any detail.",
+    "tame_note": "Extends Animal, not TamableAnimal: not tameable, not ownable, no trust; EcosystemTameGuard (CAC namespace + capybara only) is irrelevant for the mob itself.",
+    "id_sources": {
+      "twilightforest:tiny_bird": "TFEntities.java:103 + TFEntityNames.java:12",
+      "minecraft:cat|ocelot": "vanilla; existing entity_types in cat.json, ocelot.json",
+      "alexsmobs:snow_leopard": "existing entity_type in ecosystem/snow_leopard.json",
+      "alexsmobs:toucan": "existing entity_type in ecosystem/toucan.json"
+    },
+    "consumer_status": "DATA ONLY for the tiny_bird itself (pending ruling R2): no BB attach site (no twilightforest branch in the ecosystem behaviour events); the flight AI is FlyingBird's own and BB's EcosystemFlyingFearAvoidGoal is never attached to this class. Native AvoidEntityGoals already flee cat/ocelot. Predator-side reading (toucan, snow_leopard) is independent of this file.",
+    "unverified": [
+      "Deployed jar 4.3.2508 behaviour vs source read.",
+      "Whether toucan/snow_leopard prey lists have a live consumer (not audited).",
+      "Other mods adding spawns into TF biomes."
+    ]
+  }
+}

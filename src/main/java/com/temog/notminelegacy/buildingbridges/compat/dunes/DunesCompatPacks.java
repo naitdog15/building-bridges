@@ -87,6 +87,11 @@ public final class DunesCompatPacks {
                     if (!ForgeRegistries.ENTITY_TYPES.containsKey(new ResourceLocation("minecraft", "sulfur_cube"))) {
                         missing.add("sulfur_cube(entity)");
                     }
+                    // W4: the pack's rooted spring uses the Dunes placement modifier thedunes:sulfur_anchor_lattice; an older Dunes jar
+                    // without it would fail the placed-feature decode, so skip the whole pack instead (UNVERIFIED: registry is filled here).
+                    if (!BuiltInRegistries.PLACEMENT_MODIFIER_TYPE.containsKey(new ResourceLocation("thedunes", "sulfur_anchor_lattice"))) {
+                        missing.add("thedunes:sulfur_anchor_lattice(placement_modifier)");
+                    }
                     if (!missing.isEmpty()) {
                         LOGGER.warn("[BuildingBridges] Dunes compat 'vb' skipped: missing registry ids {}", missing);
                         continue;

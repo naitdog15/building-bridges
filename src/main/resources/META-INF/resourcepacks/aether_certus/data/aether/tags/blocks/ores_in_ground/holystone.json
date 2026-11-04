@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "buildingbridges:holystone_certus_quartz_ore",
+      "required": false
+    },
+    {
+      "id": "buildingbridges:holystone_charged_certus_quartz_ore",
+      "required": false
+    }
+  ]
+}

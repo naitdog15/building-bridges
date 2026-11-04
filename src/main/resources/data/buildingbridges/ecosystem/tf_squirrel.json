@@ -1,0 +1,47 @@
+{
+  "entity_type": "twilightforest:squirrel",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "twilightforest:squirrel"
+  ],
+  "fears": [
+    "minecraft:wolf",
+    "minecraft:fox",
+    "minecraft:cat",
+    "minecraft:ocelot",
+    "alexsmobs:capuchin_monkey",
+    "alexsmobs:snow_leopard"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "Natural spawns (creature category) in the same 11 TF biomes as dwarf_rabbit (clearing, dense_forest, dense_mushroom_forest, enchanted_forest, firefly_forest, forest, highlands, lake, mushroom_forest, oak_savannah, stream) - weight 10, group 2-4 (scripted scan). Placement ON_GROUND / Animal::checkAnimalSpawnRules (TFEntities.java:165). Walk-target preference: logs 15, leaves 12, dirt 10, else light (Squirrel.java:62-77) - arboreal flavour.",
+    "diet": "Tempt-only: seeds (wheat/melon/pumpkin/beetroot seeds, Squirrel.java:24,34). isFood() is false and getBreedOffspring returns null (Squirrel.java:79-88): it does not breed and has no babies. No forage goal exists, so no herbivore_food_targets section was written.",
+    "native_audit": "Class twilightforest.entity.passive.Squirrel extends Animal. MAX_HEALTH 1.0, MOVEMENT_SPEED 0.3 (Squirrel.java:46-50). Goals (Squirrel.java:31-44): Float 0, Panic 1.38 @1, Tempt(seeds) @2, AvoidEntityGoal Player r2.0 @3 (35), Wolf r8.0 (36), Cat r8.0 (37), Ocelot r8.0 (38), Fox r8.0 (39) all @3, WaterAvoidingRandomStroll @5/@6, LookAtPlayer @7, RandomLookAround @8. NO targetSelector entries: never hunts.",
+    "native_hunters_in_TF": "MiscEvents.java addPrey: cat (line 45, NonTame prio 1), ocelot (49, prio 1), fox (53, prio 6), wolf (56, NonTame prio 7) target Squirrel - the same four classes as the AvoidEntityGoals.",
+    "fears_note": "Tier-1: wolf/fox/cat/ocelot source-verified (Squirrel.java:36-39 and MiscEvents.java:45/49/53/56). alexsmobs:snow_leopard (snow_leopard.json small_prey) and alexsmobs:capuchin_monkey (capuchin_monkey.json LARGE_prey) are EXISTING hard reciprocity found by python -I scan. ODDITY (not changed here): capuchin_monkey.json lists a 1 HP squirrel under large_prey, the boldness-gated tier meant for dangerous/big targets; a small_prey placement would be the natural fit - flagged for the capuchin owner, no edit made. Spawn lists read from src/generated/resources/data/twilightforest/worldgen/biome/*.json (scripted scan, not hand-typed). Natural co-spawners in those biomes from the SAME scan: only minecraft:wolf (creature w5) and minecraft:chicken (creature w10) are non-TF animals; so wolf is the only natural predator overlap. Cat/ocelot/fox have NO spawner entry in any TF biome JSON and reach TF only as player-brought/tamed/egg-spawned animals (forge biome modifiers from other mods into TF biomes: UNVERIFIED, lead states AM config has no twilight entries). Native flee from Player at 2 blocks (AvoidEntityGoal) is NOT expressible in the spec (fears holds entity types for mob predators; listing minecraft:player would be an invention of semantics) so it is left to the native goal.",
+    "neutral_note": "own id only: no kin species exists in the data (no vanilla squirrel). Pure prey: no creeper/enderman.",
+    "young_note": "young_threats empty: squirrels do not breed in TF source (see diet).",
+    "tier2_analog_optional": {
+      "list": "fears",
+      "ids": [],
+      "basis": "Empty on purpose. No transformation-powder mapping and no species in the data is a squirrel analog. The nearest small-mammal siblings in BB (alexsmobs:sugar_glider, alexsmobs:jerboa) are NOT used: their predator sets are tuned to desert/glider habitat and would be an invented link to a Twilight Forest tree-squirrel. Ruling R1 may reopen this."
+    },
+    "source_drift_note": "Source read is the twilightforest-1.20.1 upstream tree (TF 4.3 dev source under _reference/upstream), not the deployed runtime jar (twilightforest-1.20.1-4.3.2508). Goal lists, spawn lists (generated biome JSONs), tags and the MiscEvents prey hook were read from source only and NOT verified against the jar (SOURCE ONLY rule: no jar opened). Re-check via javap-free means (e.g. in-game /locate + spawn egg test) before relying on any detail.",
+    "tame_note": "Extends Animal, not TamableAnimal: not tameable, not ownable, no trust; EcosystemTameGuard (CAC namespace + capybara only) is irrelevant for the mob itself.",
+    "id_sources": {
+      "twilightforest:squirrel": "TFEntities.java:98 + TFEntityNames.java:13",
+      "minecraft:wolf|fox|cat|ocelot": "vanilla; existing entity_types in wolf/fox/cat/ocelot.json",
+      "alexsmobs:capuchin_monkey": "existing entity_type in ecosystem/capuchin_monkey.json",
+      "alexsmobs:snow_leopard": "existing entity_type in ecosystem/snow_leopard.json"
+    },
+    "consumer_status": "DATA ONLY for the squirrel itself (pending ruling R2): no BB attach site, no twilightforest branch in any ecosystem behaviour event class; native AvoidEntityGoals already do the fleeing from wolf/fox/cat/ocelot. Predator-side readers: alexsmobs:capuchin_monkey and alexsmobs:snow_leopard only if their own consumers (AM mixins/goals) read these lists - consumer wiring for them not audited here.",
+    "unverified": [
+      "Deployed jar 4.3.2508 behaviour vs source read.",
+      "Whether capuchin_monkey/snow_leopard prey lists have a live consumer (not audited; lead lists them as existing reciprocity).",
+      "Other mods adding spawns into TF biomes."
+    ]
+  }
+}

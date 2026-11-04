@@ -18,7 +18,9 @@
     "naturalist:rhino",
     "alexsmobs:emu",
     "alexsmobs:gazelle",
-    "alexsmobs:bison"
+    "alexsmobs:bison",
+    "thedunes:addax",
+    "thedunes:oryx"
   ],
   "fears": [
     "naturalist:lion",

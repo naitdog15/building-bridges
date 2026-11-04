@@ -3,6 +3,7 @@ package com.temog.notminelegacy.buildingbridges.compat.aethercertus;
 import com.mojang.logging.LogUtils;
 import com.temog.notminelegacy.buildingbridges.BuildingBridges;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.Pack;
@@ -12,9 +13,12 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.forgespi.locating.IModFile;
+import net.minecraftforge.registries.ForgeRegistries;
 import org.slf4j.Logger;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Mounts the aether_certus data pack (SERVER_DATA only: ore loot, worldgen, biome modifier). Mounts
@@ -25,6 +29,12 @@ import java.nio.file.Path;
 public final class AetherCertusPacks {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final String FOLDER = "aether_certus";
+    /** A vanilla item that is always present once the item registry is filled. */
+    private static final ResourceLocation SENTINEL = new ResourceLocation("minecraft", "stone");
+    /** The ae2 items the pack's two ore loot tables drop. */
+    private static final List<ResourceLocation> REQUIRED_ITEMS = List.of(
+            new ResourceLocation("ae2", "certus_quartz_crystal"),
+            new ResourceLocation("ae2", "charged_certus_quartz_crystal"));
 
     private AetherCertusPacks() {}
 
@@ -36,6 +46,11 @@ public final class AetherCertusPacks {
         try {
             if (!AetherCertusConfig.isEnabled()) {
                 LOGGER.debug("[BuildingBridges] aether_certus skipped: ae2/aether not loaded or disabled by config");
+                return;
+            }
+            List<String> missing = missingRegistryIds();
+            if (!missing.isEmpty()) {
+                LOGGER.warn("[BuildingBridges] aether_certus pack skipped: missing registry ids {} (the ore loot tables name them)", missing);
                 return;
             }
             IModFile modFile = ModList.get().getModFileById(BuildingBridges.MODID).getFile();
@@ -58,5 +73,29 @@ public final class AetherCertusPacks {
         } catch (Exception e) {
             LOGGER.error("[BuildingBridges] Failed to register aether_certus pack", e);
         }
+    }
+
+    /**
+     * Item ids the pack's loot tables drop that are not in the item registry. Returns an empty list when the
+     * registry does not look filled yet (the vanilla sentinel is absent), so an early event can never cause a
+     * false skip.
+     */
+    private static List<String> missingRegistryIds() {
+        List<String> missing = new ArrayList<>();
+        try {
+            if (!ForgeRegistries.ITEMS.containsKey(SENTINEL)) {
+                LOGGER.debug("[BuildingBridges] Registries not filled yet; skipping aether_certus id check");
+                return missing;
+            }
+            for (ResourceLocation id : REQUIRED_ITEMS) {
+                if (!ForgeRegistries.ITEMS.containsKey(id)) {
+                    missing.add(id.toString());
+                }
+            }
+        } catch (RuntimeException e) {
+            LOGGER.warn("[BuildingBridges] aether_certus registry id check failed; mounting anyway", e);
+            missing.clear();
+        }
+        return missing;
     }
 }

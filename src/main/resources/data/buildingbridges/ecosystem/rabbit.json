@@ -20,7 +20,8 @@
     "crittersandcompanions:ferret"
   ],
   "neutral": [
-    "minecraft:rabbit"
+    "minecraft:rabbit",
+    "twilightforest:dwarf_rabbit"
   ],
   "defense_response": "flee",
   "doc": {

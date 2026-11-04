@@ -1,0 +1,56 @@
+{
+  "entity_type": "twilightforest:penguin",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "twilightforest:penguin"
+  ],
+  "fears": [],
+  "defense_response": "flee",
+  "doc": {
+    "status": "DRAFT 2026-11-03 (wave-2026-11-03, group tf-penguin-and-patches). Not installed in the BB repo; to install, copy to _repos/building-bridges/src/main/resources/data/buildingbridges/ecosystem/tf_penguin.json (lead review: keep the tf_ prefix, same as the other TF drafts, since boar.json is already taken by naturalist:boar; the file name is free, the key is entity_type). Nothing else in BB data lists twilightforest:penguin (grep of data/buildingbridges ecosystem, spawn and collision: no hits), so installing this file creates no new link.",
+    "habitat": "Glacier only. Spawn list: twilightforest:glacier creature weight 10, group 2-4 (glacier.json:57-63, creature_spawn_probability 0.2 at glacier.json:5); no other TF biome carries a penguin spawner (scan of all 21 files under worldgen/biome). Custom placement: SpawnPlacements.Type.NO_RESTRICTIONS + Penguin::canSpawn (TFEntities.java:161) which only requires the block below to be in twilightforest:penguins_spawnable_on = ice, packed_ice, blue_ice (penguins_spawnable_on.json:3-5, BlockTagGenerator.java:571); Penguin.checkSpawnRules is hard-wired true (Penguin.java:58-60). The glacier surface is generated as gravel base + packed_ice + ice top (ChunkGeneratorTwilight.java:370-372). The mob is in minecraft:freeze_immune_entity_types (freeze_immune_entity_types.json:3), powder_snow_walkable_mobs (powder_snow_walkable_mobs.json:3) and fall_damage_immune (fall_damage_immune.json:12). 10 HP, speed 0.2, MobCategory.CREATURE, 0.5 x 0.9 (Penguin.java:51-54, TFEntities.java:81).",
+    "diet": "None modelled. Not a predator and no forager goal: its only item interaction is breeding/tempt with raw cod (Penguin.java:33 TemptGoal(0.75, COD), :47-49 isFood = COD). herbivore_food_targets and scavenge_items are therefore deliberately absent (no consumer could name them).",
+    "native_audit": "Read Penguin.java in full. Class line 23: Penguin extends Bird; Bird.java:13 is 'public abstract class Bird extends Animal' (and FlyingBird.java:21 is abstract too), so neither Bird nor FlyingBird is a registered entity and neither has a profile. Penguin is NOT a Chicken, Rabbit, Sheep or Wolf subclass: no BB class-based attach site (the instanceof chain in VanillaEcosystemBehaviorEvents.java has no branch for it). registerGoals Penguin.java:29-39: FloatGoal 0, PanicGoal(1.75) 1, BreedGoal 2, TemptGoal(0.75, COD) 3, FollowParentGoal 4, RandomStrollGoal 5, LookAtPlayerGoal(Player) 6, LookAtPlayerGoal(Penguin) 7, RandomLookAroundGoal 8. No targetSelector goal and no AvoidEntityGoal anywhere in the class (AvoidEntityGoal appears only in Deer, DwarfRabbit, Squirrel and TinyBird under entity/passive). PanicGoal triggers only on getLastHurtByMob() != null, isFreezing() or isOnFire() (forge-1.20.1-mapped-src PanicGoal.java:47), so the penguin does not flee a predator it merely sees. Registered at TFEntities.java:81 (make(TFEntityNames.PENGUIN ...)), attributes :226; TFEntityNames.java:11 prefix(\"penguin\").",
+    "predators_in_tf_source": "None. Every TF mob target goal found by grep over main/java targets Player (or HurtByTarget); the only non-Player target goals in TF are MiscEvents.addPrey (cat/ocelot/fox/wolf vs dwarf_rabbit/squirrel/tiny_bird/bighorn, MiscEvents.java:43-57, no penguin) and LoyalZombie vs Monster (LoyalZombie.java:51). The glacier biome has an EMPTY monster list (glacier.json:66); yeti and winter_wolf spawn in twilightforest:snowy_forest (snowy_forest.json), not on the glacier; the Aurora Palace (valid_aurora_palace_biomes = glacier only) lists snow_guardian, stable_ice_core and unstable_ice_core (aurora_palace.json:31,37,43) which target Player only (SnowGuardian.java:42-43, StableIceCore.java:34-35, UnstableIceCore.java:41-42). Vanilla hunters of chicken do not apply: Fox targets 'instanceof Chicken || Rabbit' (Fox.java:149-151) and Ocelot targets Chicken.class (Ocelot.java:101); the penguin is neither.",
+    "fears_note": "EMPTY by design. A fears entry needs a predator that can meet the penguin on the glacier AND a reciprocal prey entry or real hunt code; none exists. No existing BB profile lists twilightforest:penguin in any list (so no hard reciprocity). No BB-profiled predator spawns in twilightforest:glacier (OVERLAP-MATRIX.md: wolf spawns only in 11 ordinary forest-type biomes and hunts dwarf_rabbit/squirrel/bighorn, not penguins). Ecological candidates are NOT promoted, on purpose: polar_bear (vanilla PolarBear.java:86-90 targets Player and Fox only; BB polar_bear.json large_prey is alexsmobs:seal), alexsmobs:seal and orca are not penguin predators in game; arctic fox is only a VARIANT choice (twilightforest:glacier and snowy_forest are in #minecraft:spawns_snow_foxes, BiomeTagGenerator.java:130) and no fox spawner exists in any TF biome. defense_response stays 'flee' (the default) so a future fear entry would work, but with an empty fears list EcosystemFearAvoidGoal is a no-op for this mob (and cannot even attach: no instanceof branch).",
+    "neutral_note": "Own id only. minecraft:chicken is NOT listed as kin: the transformation-powder pairing (penguin_to_chicken.json, reversible) is a gameplay recipe, not ecology, and neutral means 'never hunted or aggroed by this mob', which is moot for a mob that hunts nothing. minecraft:creeper/enderman are NOT added: that convention is for bitey predators and the penguin is pure prey.",
+    "co_spawners_on_glacier": "Only twilightforest:penguin has a natural spawner there. One cross-mod overlap exists in the TAG, not in practice: crittersandcompanions:shima_enaga spawns in '#minecraft:spawns_snow_foxes' (live crittersandcompanions-common.json5, shima_enaga entry, weight 3, group 2-3) and TF puts glacier + snowy_forest in that tag (BiomeTagGenerator.java:130); but its placement is Animal::checkAnimalSpawnRules (CACEntities.java:114), which needs minecraft:grass_block below (BlockTags.ANIMALS_SPAWNABLE_ON = GRASS_BLOCK, VanillaBlockTagsProvider.java:155), so it cannot spawn on the glacier's ice surface. Shima_enaga is a prey bird with no relation to the penguin; no list entry is warranted.",
+    "tier2_analog_optional": {
+      "status": "PARKED pending ruling R1. Not source-verified TF behaviour; the basis is only the TF transformation powder pairing penguin <-> minecraft:chicken (penguin_to_chicken.json). Nothing here is applied.",
+      "analog": "minecraft:chicken",
+      "predators_holding_chicken_in_existing_bb_data": [
+        "alexsmobs:anaconda",
+        "alexsmobs:caiman",
+        "alexsmobs:capuchin_monkey",
+        "alexsmobs:komodo_dragon",
+        "alexsmobs:maned_wolf",
+        "alexsmobs:raccoon",
+        "alexsmobs:snow_leopard",
+        "alexsmobs:tasmanian_devil",
+        "alexsmobs:tiger",
+        "crittersandcompanions:ferret",
+        "naturalist:bear",
+        "naturalist:coral_snake",
+        "naturalist:lion",
+        "naturalist:rattlesnake",
+        "naturalist:snake"
+      ],
+      "lists": "small_prey for all but alexsmobs:capuchin_monkey (large_prey)",
+      "reachability": "NONE of these can reach the glacier: no entity above has a natural spawn in any TF biome (OVERLAP-MATRIX.md). Vanilla fox/ocelot natively hunt Chicken (not listed for chicken in BB fox/ocelot small_prey; native goals) and cannot target a non-Chicken penguin anyway.",
+      "asymmetry_recorded_not_fixed": "chicken.json fears lists 16 species, predator-side data holds chicken for 15: alexsmobs:bald_eagle is in chicken.json fears but no list in bald_eagle.json contains minecraft:chicken.",
+      "machine_readable": "patches/tier2_analog_optional.json (every penguin entry labelled unreachable)"
+    },
+    "source_drift_note": "Source read: Twilight Forest mod_version=4.3 (gradle.properties:5), Minecraft 1.20.1. The runtime jar is twilightforest-1.20.1-4.3.2508-universal.jar in _dev-env/mods (SOURCE_INDEX.md calls it 'the same 4.3 line - good match'). UNVERIFIED against the jar (no jar was opened, by rule): the penguins_spawnable_on block tag contents, the glacier spawner list (weight/group/penguin-only), the freeze_immune/powder_snow tags, and whether the jar adds minecraft:/forge: biome tags (is_cold, is_snowy, ...) that the source has commented out (BiomeTagGenerator.java:95-121). Opening only data/twilightforest/worldgen/biome/*.json and data/twilightforest/tags/** (plus data/minecraft/tags/worldgen/biome/** and data/forge/tags/worldgen/biome/**, which would need extra approval) would close this.",
+    "tame_guard_note": "Penguin is an Animal, not a TamableAnimal: it cannot be tamed, so EcosystemTameGuard.isProtectedPet is false for it and it is a legitimate ecosystem target. It can be bred (cod) and leashed by a player, but nothing in this file makes any goal target it.",
+    "unverified": [
+      "Jar 4.3.2508 contents (see source_drift_note); not opened.",
+      "Whether other installed mods' biome modifiers add spawns to twilightforest:glacier (jars not opened; the kubejs scripts are the 126-byte examples, InControl spawn.json/spawner.json are empty arrays, both world datapacks folders are empty).",
+      "Any mod-added predator AI that targets TF animals by tag or by class (no installed-mod jar was decompiled).",
+      "snowy_forest surface blocks (relevant only to the shima_enaga overlap note)."
+    ],
+    "consumer_status": "DATA ONLY. No BB attach site exists for twilightforest:penguin (it is not a Chicken; the instanceof chain in VanillaEcosystemBehaviorEvents.java has no branch for it) and the file has no prey, threat or fear entries for a consumer to read. Installing it changes no behaviour; it exists as an explicit statement that the penguin is a deliberate pure-prey leaf with no predators."
+  }
+}

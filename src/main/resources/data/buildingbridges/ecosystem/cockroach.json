@@ -15,7 +15,9 @@
     "naturalist:snake",
     "naturalist:coral_snake",
     "naturalist:rattlesnake",
-    "alexsmobs:rattlesnake"
+    "alexsmobs:rattlesnake",
+    "thedunes:camel_spider",
+    "thedunes:scorpion"
   ],
   "doc": {
     "habitat": "dark, low areas (EntityCockroach.canCockroachSpawn: cannot see sky, y<=64, low light via isValidLightLevel) — a ground Animal, MobType.ARTHROPOD, 6 HP. Source-verified.",

@@ -1,0 +1,59 @@
+{
+  "entity_type": "twilightforest:boar",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "twilightforest:boar",
+    "naturalist:boar",
+    "minecraft:pig"
+  ],
+  "fears": [
+    "naturalist:bear",
+    "alexsmobs:anaconda",
+    "alexsmobs:komodo_dragon",
+    "naturalist:lion",
+    "alexsmobs:snow_leopard",
+    "alexsmobs:tiger"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "Twilight Forest ordinary-biome omnivore. Spawns CREATURE, weight 10, group 4-4, in the same 11 biomes as bighorn_sheep: clearing, dense_forest, dense_mushroom_forest, enchanted_forest, firefly_forest, forest, highlands, lake, mushroom_forest, oak_savannah, stream (generated/resources/data/twilightforest/worldgen/biome/<biome>.json, spawners.creature; identical in all 11). Co-spawns with vanilla wolf (weight 5), bighorn_sheep (12), deer (15, swapped to naturalist:deer by BB collision/deer.json), chicken, tiny_bird, squirrel, dwarf_rabbit, raven. Placement ON_GROUND, Animal::checkAnimalSpawnRules (TFEntities.java:152).",
+    "diet": "Breeding/tempt food carrot, potato, beetroot (Boar.java:26 FOOD_ITEMS, isFood :75). Also tempts to carrot_on_a_stick (:37). No forage/eat-block goal exists, so NO herbivore_food_targets here (not invented).",
+    "native_audit": {
+      "class": "twilightforest.entity.passive.Boar extends net.minecraft.world.entity.animal.Animal (Boar.java:24). NOT a Pig subclass, NOT Naturalist's NeutralMob boar.",
+      "hp_speed": "10 HP, speed 0.25 (Boar.registerAttributes, Boar.java:45-47; registered TFEntities.java:214).",
+      "goals": "Boar.java:33-43: Float(0), Panic 1.25(1), Breed 1.0(3), Tempt carrot_on_a_stick 1.2(4), Tempt FOOD_ITEMS 1.2(4), FollowParent 1.1(5), WaterAvoidingRandomStroll 1.0(6), LookAtPlayer Player 6(7), RandomLookAround(8). NO targetSelector entries, NO attack goal, NO attack-damage attribute: pure panic-only prey. Therefore the Naturalist boar's retaliation / young_threats are deliberately NOT copied.",
+      "targets_on_it": "None in TF source. MiscEvents.addPrey (MiscEvents.java:40-60) covers DwarfRabbit/Squirrel/TinyBird/Bighorn only, never Boar. TF hostiles (HedgeSpider, SwarmSpider, HostileWolf, Kobold) target Player only (lead-verified).",
+      "spawns_at": "TFEntities.java:36 (registration, CREATURE, 0.9 x 0.9), :152 spawn placement, :214 attributes"
+    },
+    "fears_note": "Prey-side mirror of data that ALREADY exists, computed by script over every existing ecosystem/*.json: twilightforest:boar appears in alexsmobs:anaconda.large_prey, alexsmobs:komodo_dragon.large_prey, naturalist:lion.large_prey, alexsmobs:snow_leopard.large_prey, alexsmobs:tiger.large_prey and naturalist:bear.small_prey. No new predator links were invented. HONEST NOTES: (a) none of these six spawns in TF biomes naturally (lead-verified), so the overlap is only realism/data mirroring or an egg/command/portal case; (b) the hunter side is mostly DATA ONLY too: AlexsMobsTigerPreyMixin hardcodes Naturalist's Boar.class (not TF's), the snow_leopard/lion/anaconda/komodo mixins likewise hardcode their own classes; the one data-driven consumer found is NaturalistBearPreyMixin (reads bear.json via EcosystemLoader), so bear -> twilightforest:boar is the only link with a confirmed live hunter. (c) Native TF boar only panics when hurt; this fear list does nothing for the boar until an attach site exists.",
+    "neutral_note": "Own id first (twilightforest:boar), then kin naturalist:boar and minecraft:pig - mirrors boar.json, which already lists twilightforest:boar in its neutral, and TF transformation powder maps boar<->pig (reversible: generated/resources/data/twilightforest/recipes/transformation_powder/boar_to_pig.json). Pure prey with no attack AI, so the creeper/enderman 'bitey species' pair is intentionally omitted. Elephant/gazelle/giraffe/moose/rhinoceros already list twilightforest:boar in THEIR neutral; those are reciprocal mirrors on their side and are not repeated here (kin only).",
+    "tier2_analog_optional": [
+      {
+        "list": "fears",
+        "ids": [
+          "alexsmobs:tasmanian_devil"
+        ],
+        "basis": "Analog of minecraft:pig: alexsmobs:tasmanian_devil lists minecraft:pig in large_prey in existing BB data (script-computed) and pig.json fears it; it does not list twilightforest:boar. Cannot spawn in TF biomes naturally."
+      },
+      {
+        "list": "fears",
+        "ids": [
+          "minecraft:wolf",
+          "alexsmobs:maned_wolf",
+          "alexsmobs:grizzly_bear"
+        ],
+        "basis": "Analog of naturalist:boar profile-level fears (boar.json fears lists all three; boar.json itself flags them as realism extension, not hunt data). minecraft:wolf is the only one that DOES spawn in the same TF biomes, but TF makes wolves hunt Bighorn/DwarfRabbit/Squirrel only, never Boar (MiscEvents.java:54-58), so wolf is deliberately kept out of tier-1."
+      }
+    ],
+    "source_drift_note": "Source is TF 4.3; runtime jar is 4.3.2508; spawn lists and biome tags NOT verified against the jar.",
+    "consumer_status": "DATA ONLY. Boar extends Animal, not Pig, so the VanillaEcosystemBehaviorEvents `instanceof Pig` attach site (VanillaEcosystemBehaviorEvents.java line 124) never fires for it, and no TwilightForest attach site exists (pending user ruling R2). Nothing reads this spec at runtime; EcosystemLoader keys by the entity_type string only. Not tameable; EcosystemTameGuard not relevant.",
+    "unverified": [
+      "Whether any hunter listed in fears actually targets twilightforest:boar in game: only bear.json small_prey has a confirmed data-driven consumer (NaturalistBearPreyMixin); the others look like dead data for TF boar.",
+      "Runtime jar TF 4.3.2508 spawn lists and biome tags not checked (jar is not opened by rule).",
+      "Vanilla Pig class details are not needed: BB keys the attach site on instanceof Pig and TF Boar extends Animal (Boar.java:24, verified), so the boar can never match it."
+    ]
+  }
+}

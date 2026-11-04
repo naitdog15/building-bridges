@@ -140,7 +140,8 @@
     "compat.lso.LsoWorldUtilMixin",
     "compat.lso.LsoConfigValidatorMixin",
     "compat.VBSulfurCavesOverworldMixin",
-    "compat.VBSulfurCavesTerraBlenderMixin"
+    "compat.VBSulfurCavesTerraBlenderMixin",
+    "compat.AnnihilationPlaneSkyDustMixin"
   ],
   "client": [
     "client.VanillaBackportBundledTabsMixin",

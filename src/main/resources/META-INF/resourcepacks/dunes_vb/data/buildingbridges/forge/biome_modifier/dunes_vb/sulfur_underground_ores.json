@@ -1,6 +1,6 @@
 {
   "type": "forge:add_features",
-  "biomes": "thedunes:sulfur_wastes",
+  "biomes": "#thedunes:sulfur_province",
   "features": [
     "buildingbridges:dunes_vb/sulfur_cave_bands"
   ],

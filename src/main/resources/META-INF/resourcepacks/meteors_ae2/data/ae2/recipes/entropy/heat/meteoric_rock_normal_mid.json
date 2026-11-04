@@ -1,0 +1,22 @@
+{
+  "type": "ae2:entropy",
+  "input": {
+    "block": {
+      "id": "ohmymeteors:meteoric_rock",
+      "properties": {
+        "rock_temperature": "normal",
+        "preserved": "false"
+      }
+    }
+  },
+  "mode": "heat",
+  "output": {
+    "block": {
+      "id": "ohmymeteors:meteoric_rock",
+      "keep": true,
+      "properties": {
+        "rock_temperature": "mid"
+      }
+    }
+  }
+}

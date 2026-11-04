@@ -109,6 +109,8 @@ public final class BuildingBridgesBlocks {
                             .instrument(NoteBlockInstrument.BASEDRUM)
                             .strength(3.0F, 5.0F)
                             .sound(SoundType.STONE)
+                            // The charged ore texture glows, so the block gives a little light (plain ore stays dark).
+                            .lightLevel(state -> 4)
                             .requiresCorrectToolForDrops(), UniformInt.of(1, 3)));
 
     public static final RegistryObject<Item> HOLYSTONE_CERTUS_QUARTZ_ORE_ITEM =

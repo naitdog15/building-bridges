@@ -1,0 +1,51 @@
+{
+  "entity_type": "thedunes:scorpion",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "thedunes:scorpion",
+    "thedunes:camel_spider",
+    "minecraft:creeper",
+    "minecraft:enderman",
+    "thedunes:dune_creeper",
+    "thedunes:mummy"
+  ],
+  "fears": [],
+  "doc": {
+    "status": "DRAFT for Building Bridges (not installed in the repo). Target path if accepted: data/buildingbridges/ecosystem/scorpion.json (check for a naturalist/other 'scorpion' name collision first). Lane: Dunes mobs, group arthropods.",
+    "LOUD_NOTE_NO_NATURAL_SPAWNS": "thedunes:scorpion has NO natural spawns found anywhere in the Dunes data: no biome spawner entry (grep of all six worldgen/biome/*.json: only husk, camel_spider, dune_creeper), no forge biome_modifier in the Dunes repo, all ten structure spawn_overrides are {}, no Java call (references are registry, entity class, AI goal and client renderer/model only). It exists as a spawn egg + command + (see next) BB structure-spawner remap. This profile exists for completeness only (ruling 6, convention that every mob of a mod gets a file). It must not be read as evidence of a shared habitat with any other mob.",
+    "spawn_remap_correction": "ONE route DOES exist and the plan context did not list it: BB processor lists remap minecraft:cave_spider -> thedunes:scorpion inside spawner block entities (DunesSpawnerRemapProcessor, processor type buildingbridges:dunes_spawner_remap, default blocks minecraft:spawner, dungeonnowloading:fairkeeper_spawner, ntrials:trial_spawner) in the packs dunes_coy (crypt_top.json, crypt_under.json), dunes_dnl (spawner_room.json, entrance_degradation.json, generic_degradation.json, end_statue.json) and dunes_ntrials (chambers.json, chambers_pink.json). So scorpions can appear from cave-spider spawners of foreign-mod dungeons mounted into the Dunes by BB, if those structures contain cave_spider spawners (templates not scanned, unverified). This is spawner spawning, not biome spawning; there is still no natural world spawn.",
+    "tameable": false,
+    "habitat": "Dimension thedunes:the_dunes in practice (BB remap packs are Dunes-scoped; behaviour outside the Dunes unverified). MobCategory.MONSTER, hitbox 0.7 x 0.5, attributes = CaveSpider.createCaveSpider (ModScorpionEntities:48-50). Registered spawn placement ON_GROUND + MOTION_BLOCKING_NO_LEAVES + Monster.checkMonsterSpawnRules, Operation.REPLACE (ModScorpionEntities:52-55); this only affects egg/spawner/command spawning, no spawner list references it. No biome weights exist.",
+    "diet": "None modelled. Real scorpions eat insects and small lizards, but the Dunes scorpion has no prey goal: its only targets are the player and iron golem (night-gated) plus HurtByTarget retaliation. small_prey stays empty because the cockroach hunt of BB's SpiderCockroachPredationMixin does not reach it (see native_audit).",
+    "threats_note": "empty by design. Scorpion.registerGoals lines 53-65 add targetSelector HurtByTarget (priority 1), NightTargetGoal<Player> (2) and NightTargetGoal<IronGolem> (3), both gated on getLightLevelDependentMagicValue() < 0.5, i.e. native and not data.",
+    "fears_note": "empty by design. Hostile Monster, no AvoidEntityGoal anywhere in registerGoals; no flee AI found.",
+    "neutral_note": "own id first; thedunes:camel_spider as sibling arthropod; thedunes:dune_creeper and thedunes:mummy added in lead review 2026-11-03 so the four Dunes monster profiles list each other (dunes_dune_creeper.json and dunes_mummy.json already name the scorpion); minecraft:creeper + minecraft:enderman by the cave_centipede.json bitey-predator convention.",
+    "native_audit": "Read Scorpion.java (extends CaveSpider, line 38). registerGoals lines 53-65 does NOT call super.registerGoals(): goalSelector Float(1), LeapAtTarget 0.4 (3), ScorpionStingGoal (4; a MeleeAttackGoal 1.0 speed, pincer 2 dmg by default, tail sting 2 dmg + Poison 7 s on Normal / 15 s on Hard, none on Easy, every 60-80 ticks after a 20-40 tick opening delay), WaterAvoidingRandomStroll 0.8 (5), LookAtPlayer 8 (6), RandomLookAround (6); targetSelector HurtByTarget (1), NightTargetGoal Player (2), NightTargetGoal IronGolem (3). doHurtTarget is overridden to the pincer (line ~96). Scorpion declares no tick() override (only aiStep, line 111), so it inherits Spider.tick.",
+    "mixin_consequences": [
+      "BB SpiderCockroachPredationMixin registerGoals TAIL (the cockroach HUNT target goal, SpiderCockroachPredationMixin.java:34-47): does NOT apply, because it is injected into Spider.registerGoals' tail and Scorpion.registerGoals never calls super. Verified by reading both.",
+      "BB SpiderCockroachPredationMixin tick TAIL (lines 50-78): DOES apply by inheritance, since neither Scorpion nor CaveSpider overrides tick (Scorpion overrides only aiStep; CaveSpider not read from vanilla source, from knowledge). It grabs any alive cockroach that is inside the scorpion's bounding box inflated by 0.35/0.2/0.35 (lines 67-77) even when not targeted, holds it and poisons it. Practical effect needs a cockroach in the Dunes (see camel_spider doc), so it is a theoretical inheritance, flagged for the owner, not wired into small_prey.",
+      "AM cockroach AvoidEntityGoal(Spider.class) (AlexsMobsCockroachGapMixin.java:365) is class-based, so the cockroach flees a Scorpion too. Data-side reciprocity proposal in patches/arthropods.patch.md."
+    ],
+    "overlap_evidence": [
+      "No spawn means no shared natural habitat. Files checked: C:/Users/Kuromi/Documents/minecraft/temog-port-/_repos/the-dunes/src/main/resources/data/thedunes/worldgen/biome/*.json (6), worldgen/structure/*.json (10, all spawn_overrides {}), the grep of data/thedunes for 'scorpion' (no hits), the-dunes Java registry/entity/ai/client files, and BB resourcepacks (processor_list remaps only; BB biome_modifier packs dunes_vb, dunes_vb_spawns, dunes_spawns_fallback, dunes_monsoon_skel, dunes_ntrials_spawns by file name: parched, skeleton, sulfur cube, bogged only).",
+      "roadrunner.json mentions scorpions in prose (its doc.diet says real roadrunners eat scorpions) but does not list thedunes:scorpion or any scorpion id in a relation list (grep of the roadrunner file hit only the doc lines)."
+    ],
+    "latent_links": [
+      "alexsmobs:roadrunner: its doc.diet says real roadrunners eat scorpions, but roadrunner.json has no scorpion entry; adding thedunes:scorpion to roadrunner small_prey is the realistic prey link. LATENT: roadrunner spawns from desert tags the Dunes are not in, and scorpions do not spawn naturally. Not applied; see patch file.",
+      "naturalist:lizard: insectivore, no shared habitat, no proposal.",
+      "alexsmobs:tarantula_hawk: small_prey is minecraft:spider and minecraft:cave_spider by EntityType. thedunes:scorpion is a different EntityType (even though it is a CaveSpider subclass), so it is not covered. LATENT (no shared biome). Patch proposal only.",
+      "crittersandcompanions:jumping_spider: tameable CAC spider, no relation.",
+      "alexsmobs:cockroach: see mixin_consequences (flees by class; tick-grab inherited; no hunt goal)."
+    ],
+    "unverified": [
+      "CaveSpider has no tick() override in vanilla 1.20.1 (from knowledge, not read from source). If it did, the inherited tick-grab note would change.",
+      "Structure template NBT of the BB-mounted foreign dungeons (call_of_yucutan, dungeonnowloading, ntrials) was not scanned; whether they contain minecraft:cave_spider spawners that become scorpions is unconfirmed (jars not opened).",
+      "Whether the remap runs outside the Dunes dimension.",
+      "BB biome_modifier pack contents were not opened (file names only), so a scorpion entry hidden in one of them is excluded only by the earlier grep for 'scorpion' over BB resources, which hit only processor_list files and roadrunner.json."
+    ],
+    "consumer_status": "DATA ONLY. No EcosystemLoader goal consumes anything meaningful here (all relation lists are empty apart from neutral). The native goals are untouched; the BB cockroach-hunt mixin does NOT reach the scorpion (no super call). Profile exists for completeness (ruling 6)."
+  }
+}

@@ -1,6 +1,6 @@
 {
   "type": "forge:add_features",
-  "biomes": "thedunes:sulfur_wastes",
+  "biomes": "#thedunes:sulfur_province",
   "features": [
     "buildingbridges:dunes_vb/crater_dressing",
     "buildingbridges:dunes_vb/extraction_ruin",

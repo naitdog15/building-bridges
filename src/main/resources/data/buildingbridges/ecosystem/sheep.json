@@ -9,7 +9,8 @@
     "naturalist:lion"
   ],
   "neutral": [
-    "minecraft:sheep"
+    "minecraft:sheep",
+    "twilightforest:bighorn_sheep"
   ],
   "defense_response": "flee",
   "doc": {

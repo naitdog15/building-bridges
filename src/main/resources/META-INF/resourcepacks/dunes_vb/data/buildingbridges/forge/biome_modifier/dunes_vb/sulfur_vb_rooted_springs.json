@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#thedunes:sulfur_province",
+  "features": [
+    "buildingbridges:dunes_vb/rooted_sulfur_spring"
+  ],
+  "step": "fluid_springs"
+}

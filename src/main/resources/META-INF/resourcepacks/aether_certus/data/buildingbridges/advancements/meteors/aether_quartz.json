@@ -1,0 +1,62 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ohmymeteors"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "parent": "ae2:main/compass",
+  "display": {
+    "icon": {
+      "item": "ae2:certus_quartz_crystal"
+    },
+    "title": {
+      "text": "Quartz Above the Clouds"
+    },
+    "description": {
+      "text": "Pick up a certus quartz crystal while in the Aether"
+    },
+    "frame": "task",
+    "announce_to_chat": true,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "aether_quartz": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "dimension": "aether:the_aether"
+              }
+            }
+          }
+        ],
+        "items": [
+          {
+            "items": [
+              "ae2:certus_quartz_crystal"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "aether_quartz"
+    ]
+  ]
+}

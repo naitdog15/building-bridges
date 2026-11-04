@@ -1,0 +1,11 @@
+{
+  "feature": "minecraft:rooted_sulfur_spring",
+  "placement": [
+    {
+      "type": "thedunes:sulfur_anchor_lattice"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

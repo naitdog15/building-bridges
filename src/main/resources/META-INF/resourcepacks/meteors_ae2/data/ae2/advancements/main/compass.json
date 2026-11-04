@@ -1,0 +1,51 @@
+{
+  "parent": "ae2:main/charger",
+  "criteria": {
+    "sky_stone": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ae2:sky_stone_block"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cube": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ae2:mysterious_cube"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "achievement.ae2.Compass.desc"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "ae2:mysterious_cube"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "achievement.ae2.Compass"
+    }
+  },
+  "requirements": [
+    [
+      "sky_stone",
+      "cube"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

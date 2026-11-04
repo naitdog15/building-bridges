@@ -1,0 +1,63 @@
+{
+  "entity_type": "twilightforest:dwarf_rabbit",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "twilightforest:dwarf_rabbit",
+    "minecraft:rabbit"
+  ],
+  "fears": [
+    "minecraft:wolf",
+    "minecraft:fox",
+    "minecraft:cat",
+    "minecraft:ocelot",
+    "naturalist:bear"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "Natural spawns (creature category) in 11 TF biomes, identical weight/group in each (scripted scan of generated biome JSONs): clearing, dense_forest, dense_mushroom_forest, enchanted_forest, firefly_forest, forest, highlands, lake, mushroom_forest, oak_savannah, stream - weight 10, group 4-5. Spawn placement ON_GROUND / MOTION_BLOCKING_NO_LEAVES / Animal::checkAnimalSpawnRules (TFEntities.java:166). Persistent: removeWhenFarAway=false (DwarfRabbit.java:118). Walk-target preference (path scoring, NOT a spawn check) AVOIDS leaf and log floors (-1) and prefers dirt-tagged floor (+10), else brighter light (DwarfRabbit.java:122-134).",
+    "diet": "Herbivore in flavour only. Tempt/breed food: carrot, golden_carrot, dandelion (DwarfRabbit.java:46,136-138). No forage/eat/peck goal in the class, so no herbivore_food_targets section was written (it would invent a diet the mob does not act on).",
+    "native_audit": "Class twilightforest.entity.passive.DwarfRabbit extends Animal (NOT vanilla Rabbit; BB's rabbit attach branch does not apply). Attributes MAX_HEALTH 3.0, MOVEMENT_SPEED 0.3 (DwarfRabbit.java:58-62). Goals (DwarfRabbit.java:41-56): Float 0, Panic 2.0 @1, Breed 0.8 @2, Tempt(carrot/golden_carrot/dandelion) @2, AvoidEntityGoal Player r2.0 @3 (line 47), Ocelot r8.0 @4 (48), Cat r8.0 @4 (49), Wolf r8.0 @4 (50), Fox r8.0 @4 (51), WaterAvoidingRandomStroll @5/@6, LookAtPlayer @7, RandomLookAround @8. NO targetSelector entries: it never hunts. Breeds (getBreedOffspring, lines 71-84) so babies exist; BB's EcosystemPreyHuntGoal skips babies.",
+    "native_hunters_in_TF": "twilightforest/events/MiscEvents.java addPrey (EntityJoinLevelEvent) is the only animal-hunting code in TF: cat (lines 44, NonTameRandomTargetGoal prio 1), ocelot (48, NearestAttackableTargetGoal prio 1), fox (52, prio 6), wolf (55, NonTameRandomTargetGoal prio 7) all target DwarfRabbit. These four are exactly the four AvoidEntityGoal classes above. TF hostiles target Player only (lead-stated, not re-audited here).",
+    "fears_note": "Tier-1 fears (live the moment the file ships, but see consumer_status): minecraft:wolf, minecraft:fox, minecraft:cat, minecraft:ocelot = source-verified twice (AvoidEntityGoal DwarfRabbit.java:48-51 AND MiscEvents.java:44/48/52/55). naturalist:bear = EXISTING hard reciprocity (bear.json small_prey lists twilightforest:dwarf_rabbit; found by a python -I scan of ecosystem/*.json, the only profile that names this id). Spawn lists read from src/generated/resources/data/twilightforest/worldgen/biome/*.json (scripted scan, not hand-typed). Natural co-spawners in those biomes from the SAME scan: only minecraft:wolf (creature w5) and minecraft:chicken (creature w10) are non-TF animals; so wolf is the only natural predator overlap. Cat/ocelot/fox have NO spawner entry in any TF biome JSON and reach TF only as player-brought/tamed/egg-spawned animals (forge biome modifiers from other mods into TF biomes: UNVERIFIED, lead states AM config has no twilight entries). Native flee from Player at 2 blocks (AvoidEntityGoal) is NOT expressible in the spec (fears holds entity types for mob predators; listing minecraft:player would be an invention of semantics) so it is left to the native goal. A tamed cat/wolf in TF still triggers the native avoid goal (AvoidEntityGoal has no tame check); that is TF's behaviour, mirrored here.",
+    "neutral_note": "own id first; minecraft:rabbit added as the kin species (TF transformation powder recipe dwarf_rabbit_to_rabbit.json maps dwarf_rabbit <-> minecraft:rabbit). Pure prey: minecraft:creeper / minecraft:enderman deliberately NOT listed (that convention is for bitey/predator species).",
+    "young_note": "young_threats is empty: although baby dwarf rabbits exist, the mob has no parent-defence or target goal at all.",
+    "tier2_analog_optional": {
+      "list": "fears",
+      "ids": [
+        "alexsmobs:anaconda",
+        "alexsmobs:bald_eagle",
+        "alexsmobs:caiman",
+        "alexsmobs:capuchin_monkey",
+        "alexsmobs:centipede_head",
+        "alexsmobs:komodo_dragon",
+        "alexsmobs:maned_wolf",
+        "alexsmobs:seagull",
+        "alexsmobs:snow_leopard",
+        "alexsmobs:tasmanian_devil",
+        "alexsmobs:tiger",
+        "crittersandcompanions:ferret",
+        "naturalist:coral_snake",
+        "naturalist:lion",
+        "naturalist:rattlesnake",
+        "naturalist:snake"
+      ],
+      "basis": "NOT LIVE - pending ruling R1. Equals (script-asserted) the set of existing BB profiles that list minecraft:rabbit in a prey list, which is also minecraft:rabbit's fears list in rabbit.json minus naturalist:bear (already tier-1). Basis for the analogy is only the TF transformation-powder mapping dwarf_rabbit <-> minecraft:rabbit. Caveats: none of these spawn in TF biomes (TF scan above); many are tropical/desert/arctic/aquatic (anaconda, komodo_dragon, tiger, caiman, seagull, coral_snake, rattlesnake) so realism in a temperate TF forest is weak; ferret is a CAC mob (rabbit.json fears it; CAC ids written only because rabbit.json already lists them); alexsmobs:capuchin_monkey lists rabbit under LARGE_prey; alexsmobs:centipede_head is cave_centipede.json's entity_type. If R1 is approved the matching reciprocal edit would be to each predator's small_prey/large_prey, which would make live predator mixins (bear-style) act on TF animals: do not apply without ruling."
+    },
+    "source_drift_note": "Source read is the twilightforest-1.20.1 upstream tree (TF 4.3 dev source under _reference/upstream), not the deployed runtime jar (twilightforest-1.20.1-4.3.2508). Goal lists, spawn lists (generated biome JSONs), tags and the MiscEvents prey hook were read from source only and NOT verified against the jar (SOURCE ONLY rule: no jar opened). Re-check via javap-free means (e.g. in-game /locate + spawn egg test) before relying on any detail.",
+    "tame_note": "Extends Animal, not TamableAnimal: not tameable, not ownable, no trust; EcosystemTameGuard (CAC namespace + capybara only) is irrelevant for the mob itself.",
+    "id_sources": {
+      "twilightforest:dwarf_rabbit": "TFEntities.java:49 (make(TFEntityNames.DWARF_RABBIT,...)) + TFEntityNames.java:14 prefix(\"dwarf_rabbit\")",
+      "minecraft:wolf|fox|cat|ocelot|rabbit": "vanilla; also existing entity_types in ecosystem/wolf.json, fox.json, cat.json, ocelot.json, rabbit.json",
+      "naturalist:bear": "existing entity_type in ecosystem/bear.json"
+    },
+    "consumer_status": "DATA ONLY for the dwarf_rabbit itself (pending ruling R2): no BB attach site (VanillaEcosystemBehaviorEvents / AMEcosystemBehaviorEvents / NaturalistEcosystemBehaviorEvents / CrittersEcosystemBehaviorEvents contain no twilightforest branch; grep of BB java finds no twilightforest entity code) so no EcosystemFearAvoidGoal runs on this mob, and its native AvoidEntityGoals already cover wolf/fox/cat/ocelot. The only live reading of this id is predator-side: naturalist:bear small_prey (NaturalistBearPreyMixin per bear.json doc). Note for later: EcosystemPreyHuntGoal is attached to fox (slot 7), cat (2), ocelot (2) from THEIR specs' small_prey; if those specs later list this id, BB duplicates TF's own hunt goals (harmless).",
+    "unverified": [
+      "Deployed jar 4.3.2508 behaviour (goals, spawners, tags) vs the source read.",
+      "Whether any other installed mod adds fox/cat/ocelot/AM/Naturalist spawns to TF biomes via forge biome modifiers (lead: AM config has none; Naturalist not checked).",
+      "TF hostile mobs not targeting animals (lead-stated; only passive entities + MiscEvents were audited here)."
+    ]
+  }
+}

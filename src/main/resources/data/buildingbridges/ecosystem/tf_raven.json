@@ -1,0 +1,47 @@
+{
+  "entity_type": "twilightforest:raven",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "twilightforest:raven",
+    "alexsmobs:crow"
+  ],
+  "fears": [],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "Natural spawns (creature category) in the same 11 TF biomes as the other three - weight 10, group 1-2 - PLUS twilightforest:final_plateau - weight 10, group 4-4 (12 biomes total; scripted scan). Placement ON_GROUND / Animal::checkAnimalSpawnRules (TFEntities.java:167). FlyingBird walk-target prefers leaf floors (200), logs 15, dirt 9 (FlyingBird.java:58-72).",
+    "diet": "Tempt-only: seeds (FlyingBird.java:46). isFood false, getBreedOffspring null (Bird.java:62-70): no breeding, no young. It does NOT hunt (no targetSelector) and does not forage, so no small_prey/air_prey and no herbivore_food_targets were invented; crow.json's insect/frog diet belongs to alexsmobs:crow, not to the raven.",
+    "native_audit": "Class Raven extends FlyingBird (Raven.java:12; the comment at FlyingBird.java:20 saying ravens extend TinyBird is stale). MAX_HEALTH 10.0, MOVEMENT_SPEED 0.2 (Raven.java:19-22). NO registerGoals override: goals come only from FlyingBird.java:42-50 = Float 0, Panic 1.5 @0, Tempt(seeds) @3, WaterAvoidingRandomStroll @5, LookAtPlayer @6, RandomLookAround @7. No AvoidEntityGoal of any kind, no targetSelector. isSpooked() = recently hurt only (Raven.java:44-47).",
+    "native_hunters_in_TF": "None: MiscEvents.addPrey does not name Raven.",
+    "fears_note": "fears is EMPTY on purpose: no native avoid goal, no TF predator hook and no existing BB profile lists twilightforest:raven in a prey list (script scan: its only appearance is alexsmobs:crow.neutral). Realistic corvid predators (bald eagle, fox, cat) are tier-2 analog data only.",
+    "neutral_note": "own id first, then alexsmobs:crow: reciprocal of crow.json (which already lists twilightforest:raven in its neutral as the fellow corvid ally). No creeper/enderman: the raven is not a hunter. TF transformation powder maps raven <-> minecraft:bat (raven_to_bat.json); that is NOT an ecological analog and was ignored.",
+    "collision_note": "Collision of twilightforest:raven (suppressed) with alexsmobs:crow (canonical) is claimed in _repos/building-bridges/TODO.md line 19 ('TODO[FX-07i](alexmobs:crow)'), where the box is TICKED [x] but with no 'Done' note and no implementation: there is no data/buildingbridges/collision/raven.json in the repo (collision dir holds blue_jay, catfish, deer, dragonfly, elephant, rattlesnake, rhinoceros, snail), the shipped build/libs/buildingbridges-1.0.1.jar listing (unzip -l, names only) has the same 8 collision files and no raven entry, and BB java has zero 'raven' references. Only crow.json carries twilightforest:raven (neutral). So ravens still spawn and this file is an INTERIM kin-only profile pending ruling R3. If R3 picks a crow-clone, mirror crow.json mobbing_targets as DATA ONLY (no attach site for raven).",
+    "tier2_analog_optional": {
+      "list": "fears",
+      "ids": [
+        "alexsmobs:caiman",
+        "alexsmobs:komodo_dragon",
+        "alexsmobs:snow_leopard",
+        "alexsmobs:tiger",
+        "minecraft:cat",
+        "minecraft:fox",
+        "minecraft:ocelot"
+      ],
+      "basis": "NOT LIVE - pending ruling R1. Script-computed: existing BB profiles that list alexsmobs:crow in a prey list (crow is the raven's kin/collision partner, NOT the bat mapped by transformation powder). alexsmobs:bald_eagle is deliberately left out of ids: bald_eagle.json relates to crow only through young_threats (nest defence), but crow.json itself fears it as an 'active bird hunter' - add it if R1 follows crow.json's own fears. Caveats: none of these spawn in TF biomes; cat/fox/ocelot would only occur as player-brought animals; TF source gives the raven no predators and the raven has 10 HP unlike the 1 HP birds."
+    },
+    "source_drift_note": "Source read is the twilightforest-1.20.1 upstream tree (TF 4.3 dev source under _reference/upstream), not the deployed runtime jar (twilightforest-1.20.1-4.3.2508). Goal lists, spawn lists (generated biome JSONs), tags and the MiscEvents prey hook were read from source only and NOT verified against the jar (SOURCE ONLY rule: no jar opened). Re-check via javap-free means (e.g. in-game /locate + spawn egg test) before relying on any detail.",
+    "tame_note": "Extends Animal, not TamableAnimal: not tameable, not ownable, no trust; EcosystemTameGuard (CAC namespace + capybara only) is irrelevant for the mob itself.",
+    "id_sources": {
+      "twilightforest:raven": "TFEntities.java:86 + TFEntityNames.java:15",
+      "alexsmobs:crow": "existing entity_type in ecosystem/crow.json (which already lists twilightforest:raven in neutral)"
+    },
+    "consumer_status": "DATA ONLY (pending rulings R2 and R3): no BB attach site, no raven collision, nothing reads this file for the raven. The reverse link (crow.json neutral -> twilightforest:raven) is already shipped and is also data only.",
+    "unverified": [
+      "Deployed jar 4.3.2508 behaviour vs source read.",
+      "Whether the shipped jar has any raven handling outside the listed entry names (jar bytecode not opened by rule; only entry-name listing was used).",
+      "Other mods adding spawns into TF biomes."
+    ]
+  }
+}

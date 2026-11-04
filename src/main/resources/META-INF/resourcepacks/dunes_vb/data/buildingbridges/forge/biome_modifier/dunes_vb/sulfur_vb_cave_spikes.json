@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "thedunes:sulfur_caves",
+  "features": [
+    "minecraft:sulfur_spike_cluster",
+    "minecraft:sulfur_spike"
+  ],
+  "step": "underground_decoration"
+}

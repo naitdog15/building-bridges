@@ -24,7 +24,9 @@
     "minecraft:cow",
     "minecraft:sheep",
     "naturalist:deer",
-    "naturalist:boar"
+    "naturalist:boar",
+    "thedunes:addax",
+    "thedunes:oryx"
   ],
   "fears": [
     "naturalist:lion",

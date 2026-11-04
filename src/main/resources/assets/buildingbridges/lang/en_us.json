@@ -23,5 +23,7 @@
   "jade.buildingbridges.bear_temper": "Temper",
   "jade.buildingbridges.bear_owner": "Owner: %s",
   "block.buildingbridges.holystone_certus_quartz_ore": "Holystone Certus Quartz Ore",
-  "block.buildingbridges.holystone_charged_certus_quartz_ore": "Holystone Charged Certus Quartz Ore"
+  "block.buildingbridges.holystone_charged_certus_quartz_ore": "Holystone Charged Certus Quartz Ore",
+  "buildingbridges.jei.info.holystone_certus_quartz_ore": "Found in Aether holystone, height 0 to 64. Any pickaxe mines it. Drops certus quartz crystals.",
+  "buildingbridges.jei.info.holystone_charged_certus_quartz_ore": "Found in Aether holystone, height 0 to 64. Any pickaxe mines it. Drops charged certus quartz crystals."
 }

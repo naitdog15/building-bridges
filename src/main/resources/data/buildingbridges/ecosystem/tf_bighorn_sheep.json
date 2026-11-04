@@ -1,0 +1,50 @@
+{
+  "entity_type": "twilightforest:bighorn_sheep",
+  "small_prey": [],
+  "large_prey": [],
+  "threats": [],
+  "young_threats": [],
+  "neutral": [
+    "twilightforest:bighorn_sheep",
+    "minecraft:sheep"
+  ],
+  "fears": [
+    "minecraft:wolf",
+    "alexsmobs:snow_leopard"
+  ],
+  "defense_response": "flee",
+  "doc": {
+    "habitat": "Twilight Forest ordinary-biome grazer. Spawns CREATURE, weight 12, group 4-4, in 11 biomes: clearing, dense_forest, dense_mushroom_forest, enchanted_forest, firefly_forest, forest, highlands, lake, mushroom_forest, oak_savannah, stream (generated/resources/data/twilightforest/worldgen/biome/<biome>.json, spawners.creature; identical weight/group in all 11). The same 11 biomes carry vanilla minecraft:wolf (weight 5, group 4-4), twilightforest:boar (10, 4-4), twilightforest:deer (15, 4-5; replaced by naturalist:deer through BB collision/deer.json), minecraft:chicken (10, 4-4), tiny_bird, squirrel, dwarf_rabbit, raven. Placement ON_GROUND, Animal::checkAnimalSpawnRules (TFEntities.java:153).",
+    "diet": "Vanilla Sheep diet: EatBlockGoal grass, wheat as breeding food (inherited from vanilla Sheep; verified in _reference/upstream/forge-1.20.1-mapped-src Sheep.java:110-114 (EatBlockGoal, TemptGoal wheat) in the lead review 2026-11-03). No TF-specific food code.",
+    "native_audit": {
+      "class": "twilightforest.entity.passive.Bighorn extends net.minecraft.world.entity.animal.Sheep (Bighorn.java:27). Overrides only loot table (random fleece colour incl. brown, Bighorn.java:64-76), breed offspring, sounds. NO registerGoals override.",
+      "hp_speed": "event.put(BIGHORN_SHEEP, Sheep.createAttributes()) (TFEntities.java:215) = vanilla Sheep attributes (8 HP, 0.23 speed; verified Sheep.java:135-136 in forge-1.20.1-mapped-src, lead review 2026-11-03).",
+      "goals": "Inherited vanilla Sheep goal set (Float, Panic 1.25, Breed, Tempt wheat, FollowParent, EatBlock, WaterAvoidingRandomStroll, LookAtPlayer, RandomLookAround); no avoid/flee-from-predator goal natively. VERIFIED against forge-1.20.1-mapped-src Sheep.java:111-119 in the lead review 2026-11-03 (Float 0, Panic 1.25 @1, Breed @2, Tempt wheat @3, FollowParent @4, EatBlock @5, stroll @6, LookAtPlayer @7, RandomLook @8).",
+      "targets_on_it": "twilightforest/events/MiscEvents.java:40-60 addPrey (EntityJoinLevelEvent): for minecraft:wolf adds NonTameRandomTargetGoal<>(wolf, Bighorn.class, true, null) at targetSelector priority 7 (line 57). NonTame variant = only untamed wolves. This is the ONLY TF code making anything hunt a bighorn. Cat/ocelot/fox targets in the same method (lines 43-53) cover DwarfRabbit/Squirrel/TinyBird only, NOT Bighorn.",
+      "spawns_at": "TFEntities.java:34 (registration, CREATURE, 0.9 x 1.3), :153 (spawn placement), :215 (attributes)"
+    },
+    "fears_note": "Tier-1 = LIVE (see consumer_status). (1) minecraft:wolf: source-verified native hunter, MiscEvents.java:54-58 (wolf prio 7 Bighorn.class); wolf also genuinely overlaps in all 11 biomes (weight 5). (2) alexsmobs:snow_leopard: existing hard reciprocity, snow_leopard.json large_prey already lists twilightforest:bighorn_sheep (script-computed: it is the only existing profile that lists bighorn in any hunt list). HONEST NOTE: snow_leopard cannot spawn in TF biomes naturally, and the existing hunter side is a DATA mirror - AM's EntitySnowLeopard hunts via tag alexsmobs:snow_leopard_targets which lists minecraft:sheep exactly (EntityType match, so Bighorn is not hit natively) and BB's AlexsMobsSnowLeopardPreyMixin hardcodes Deer/Moose/Boar classes only. The entry is kept because the brief asks for existing-reciprocity mirroring and it is harmless (predator absent from the dimension). CAVEAT on wolf: EcosystemFearAvoidGoal's candidate filter checks type only, not ownership, so a bighorn will also flee a player's TAMED wolf (sheep.json deliberately omitted wolf for this reason - 'wolf behaviour left untouched'). TF's own hunt excludes tamed wolves via NonTameRandomTargetGoal. If that is unwanted, drop minecraft:wolf and rely on the native TF hunt (ruling for user).",
+    "neutral_note": "Own id first, then kin minecraft:sheep (Bighorn extends Sheep; TF transformation powder maps bighorn<->sheep, reversible: generated/resources/data/twilightforest/recipes/transformation_powder/bighorn_sheep_to_sheep.json). twilightforest:quest_ram deliberately NOT listed: it is a structure NPC, not kin. No creeper/enderman (pure prey, not a bitey species).",
+    "tier2_analog_optional": [
+      {
+        "list": "fears",
+        "ids": [
+          "naturalist:bear",
+          "alexsmobs:komodo_dragon",
+          "naturalist:lion",
+          "alexsmobs:tasmanian_devil",
+          "alexsmobs:tiger"
+        ],
+        "basis": "Analog of minecraft:sheep: each of these already lists minecraft:sheep in small_prey (bear) or large_prey (komodo_dragon, lion, tasmanian_devil, tiger) in existing BB data (script-computed), and sheep.json fears all of them (plus snow_leopard, already tier-1 here). None can spawn in TF biomes naturally (TF biomes carry only vanilla wolf as a predator; AM needs is_overworld, Naturalist needs #minecraft:is_forest/taiga - lead-verified, not re-derived). TF transformation powder treats bighorn as the sheep analog, which is the anchor. Promote mechanically with R1."
+      }
+    ],
+    "source_drift_note": "Source is TF 4.3; runtime jar is 4.3.2508; spawn lists and biome tags NOT verified against the jar.",
+    "consumer_status": "LIVE for fears: VanillaEcosystemBehaviorEvents.java line 127 branch `entity instanceof Sheep sheep` calls attachFearGoal(sheep, 7), which attaches EcosystemFearAvoidGoal at goal slot 7; the goal looks up the spec by the mob's OWN registry id (ForgeRegistries.ENTITY_TYPES.getKey(mob.getType())), so the Bighorn (a Sheep subclass) reads THIS file. defense_response must be 'flee' for the goal to act. All other lists in this file are DATA ONLY (no hunt goal attached to a bighorn). EcosystemTameGuard does not apply (bighorn is not tameable and not CAC/capybara).",
+    "unverified": [
+      "No hunter consumer found that actually makes alexsmobs:snow_leopard target twilightforest:bighorn_sheep; the existing snow_leopard.json large_prey entry looks like dead data (Lion/Tiger/etc likewise hardcode Nat classes).",
+      "Runtime jar TF 4.3.2508 spawn lists and biome tags not checked (jar is not opened by rule).",
+      "RESOLVED in lead review: vanilla Wolf.PREY_SELECTOR (forge-1.20.1-mapped-src Wolf.java:76-79) matches entitytype == SHEEP / RABBIT / FOX exactly, so the vanilla wolf does NOT hunt Bighorn natively; TF adds its own goal (MiscEvents.java:57). Sheep/Wolf goal lists and attributes were also read there (Sheep.java:111-119,136; Wolf.java:100-123).",
+      "Mojang-mapped vanilla source now exists at _reference/upstream/forge-1.20.1-mapped-src/net/minecraft/ (earlier drafts claimed none)."
+    ]
+  }
+}

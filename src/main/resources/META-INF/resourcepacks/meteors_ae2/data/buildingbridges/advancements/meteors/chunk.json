@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "ae2" },
+    { "type": "forge:mod_loaded", "modid": "ohmymeteors" }
+  ],
+  "parent": "ae2:main/compass",
+  "display": {
+    "icon": { "item": "ohmymeteors:meteoric_chunk" },
+    "title": { "text": "Fallen Star Fragment" },
+    "description": { "text": "Pick up a meteoric chunk from an impact site" },
+    "frame": "task",
+    "announce_to_chat": true,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "chunk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": [ "ohmymeteors:meteoric_chunk" ] }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [ "chunk" ]
+  ]
+}

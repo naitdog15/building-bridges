@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "ae2" },
+    { "type": "forge:mod_loaded", "modid": "ohmymeteors" }
+  ],
+  "parent": "buildingbridges:meteors/chunk",
+  "display": {
+    "icon": { "item": "ohmymeteors:meteoric_alloy" },
+    "title": { "text": "Star Metal" },
+    "description": { "text": "Obtain a meteoric alloy" },
+    "frame": "task",
+    "announce_to_chat": true,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "alloy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": [ "ohmymeteors:meteoric_alloy" ] }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [ "alloy" ]
+  ]
+}

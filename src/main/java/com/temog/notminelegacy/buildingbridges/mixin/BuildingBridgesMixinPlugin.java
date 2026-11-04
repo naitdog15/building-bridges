@@ -78,6 +78,10 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
      *  dependency resolution is observable. */
     private static final String LSO_SUPPORTED_VERSION = "2.4.6";
 
+    /** AE2 x Oh My Meteors bridge: stops the Annihilation Plane making sky stone dust. Needs BOTH mods. */
+    private static final String ANNIHILATION_PLANE_SKY_DUST_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AnnihilationPlaneSkyDustMixin";
+
     private static final String CORPSE_SMALL_ENTITY_COLLISION_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.common.CorpseSmallEntityCollisionMixin";
     private static final String SHIBA_ARMOR_MIXIN =
@@ -609,6 +613,13 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
                 && EarlyModCheck.isModLoadedEarlySafe(AETHER_MODID)
                 && EarlyModCheck.isModLoadedEarlySafe(AEROBLENDER_MODID)
                 && EarlyModCheck.isModLoadedEarlySafe(CURIOS_MODID);
+        }
+        if (ANNIHILATION_PLANE_SKY_DUST_MIXIN.equals(mixinClassName)) {
+            // Targets AE2's AnnihilationPlanePart by name; only meaningful together with Oh My Meteors
+            // (sky dust must then come from impact craters only). The blockPlaneSkyDust config flag is
+            // read at run time inside the handler, not here, because config is not loaded this early.
+            return EarlyModCheck.isModLoadedEarlySafe("ae2")
+                && EarlyModCheck.isModLoadedEarlySafe("ohmymeteors");
         }
         // LSO_CONFIG_PATCH_MIXIN, LSO_WORLD_UTIL_MIXIN and LSO_CONFIG_VALIDATOR_MIXIN join
         // LSO_BLOCK_MODIFIER_MIXIN, LSO_SPREAD_POINT_MIXIN, LSO_TEMPERATURE_BLOCK_LISTENER_MIXIN,

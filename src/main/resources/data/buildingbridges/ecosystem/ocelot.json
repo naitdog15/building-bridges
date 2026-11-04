@@ -18,7 +18,10 @@
     "naturalist:finch",
     "naturalist:lizard",
     "naturalist:robin",
-    "naturalist:sparrow"
+    "naturalist:sparrow",
+    "twilightforest:dwarf_rabbit",
+    "twilightforest:squirrel",
+    "twilightforest:tiny_bird"
   ],
   "doc": {
     "habitat": "Ocelot hunts small terrestrial prey (birds, critters); tigers dominate at apex.",
