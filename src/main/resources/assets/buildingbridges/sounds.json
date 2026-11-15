@@ -230,5 +230,3954 @@
       { "name": "minecraft:mob/turtle/egg/drop_egg1", "volume": 0.7, "pitch": 1.2 },
       { "name": "minecraft:mob/turtle/egg/drop_egg2", "volume": 0.7, "pitch": 1.2 }
     ]
+  },
+  "cac.ferret.sleep.settle": {
+    "subtitle": "subtitles.buildingbridges.cac.ferret.sleep.settle",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/ferret/settle_1", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/ferret/settle_2", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/ferret/settle_3", "weight": 2, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.ferret.sleep.breath": {
+    "subtitle": "subtitles.buildingbridges.cac.ferret.sleep.breath",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/ferret/breath_1", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/ferret/breath_2", "weight": 3, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/ferret/breath_3", "weight": 3, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/ferret/breath_4", "weight": 1, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/ferret/breath_5", "weight": 1, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.ferret.sleep.rare": {
+    "subtitle": "subtitles.buildingbridges.cac.ferret.sleep.rare",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/ferret/rare_1", "weight": 2, "volume": 0.9, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/ferret/rare_2", "weight": 3, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/ferret/rare_3", "weight": 2, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.ferret.sleep.wake": {
+    "subtitle": "subtitles.buildingbridges.cac.ferret.sleep.wake",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/ferret/wake_1", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/ferret/wake_2", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/ferret/wake_3", "weight": 2, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.red_panda.sleep.settle": {
+    "subtitle": "subtitles.buildingbridges.cac.red_panda.sleep.settle",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/red_panda/settle_1", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/red_panda/settle_2", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/red_panda/settle_3", "weight": 2, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.red_panda.sleep.breath": {
+    "subtitle": "subtitles.buildingbridges.cac.red_panda.sleep.breath",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/red_panda/breath_1", "weight": 3, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/red_panda/breath_2", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/red_panda/breath_3", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/red_panda/breath_4", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/red_panda/breath_5", "weight": 1, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.red_panda.sleep.rare": {
+    "subtitle": "subtitles.buildingbridges.cac.red_panda.sleep.rare",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/red_panda/rare_1", "weight": 3, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/red_panda/rare_2", "weight": 2, "volume": 0.9, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/red_panda/rare_3", "weight": 2, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.red_panda.sleep.wake": {
+    "subtitle": "subtitles.buildingbridges.cac.red_panda.sleep.wake",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/red_panda/wake_1", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/red_panda/wake_2", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/red_panda/wake_3", "weight": 2, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.otter.sleep.settle": {
+    "subtitle": "subtitles.buildingbridges.cac.otter.sleep.settle",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/otter/settle_1", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/otter/settle_2", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/otter/settle_3", "weight": 2, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.otter.sleep.breath": {
+    "subtitle": "subtitles.buildingbridges.cac.otter.sleep.breath",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/otter/breath_1", "weight": 3, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/otter/breath_2", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/otter/breath_3", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/otter/breath_4", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/otter/breath_5", "weight": 1, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.otter.sleep.rare": {
+    "subtitle": "subtitles.buildingbridges.cac.otter.sleep.rare",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/otter/rare_1", "weight": 3, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/otter/rare_2", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/otter/rare_3", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/otter/rare_4", "weight": 1, "volume": 0.9, "pitch": 1.0 }
+    ]
+  },
+  "cac.otter.sleep.wake": {
+    "subtitle": "subtitles.buildingbridges.cac.otter.sleep.wake",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/otter/wake_1", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/otter/wake_2", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/otter/wake_3", "weight": 2, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.otter.sleep.water_lap": {
+    "subtitle": "subtitles.buildingbridges.cac.otter.sleep.water_lap",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/otter/water_lap_1", "weight": 3, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/otter/water_lap_2", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/otter/water_lap_3", "weight": 2, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.shima_enaga.sleep.settle": {
+    "subtitle": "subtitles.buildingbridges.cac.shima_enaga.sleep.settle",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/shima_enaga/settle_1", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/shima_enaga/settle_2", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/shima_enaga/settle_3", "weight": 2, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.shima_enaga.sleep.breath": {
+    "subtitle": "subtitles.buildingbridges.cac.shima_enaga.sleep.breath",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/shima_enaga/breath_1", "weight": 3, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/shima_enaga/breath_2", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/shima_enaga/breath_3", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/shima_enaga/breath_4", "weight": 1, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.shima_enaga.sleep.rare": {
+    "subtitle": "subtitles.buildingbridges.cac.shima_enaga.sleep.rare",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/shima_enaga/rare_1", "weight": 3, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/shima_enaga/rare_2", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/shima_enaga/rare_3", "weight": 1, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.shima_enaga.sleep.wake": {
+    "subtitle": "subtitles.buildingbridges.cac.shima_enaga.sleep.wake",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/shima_enaga/wake_1", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/shima_enaga/wake_2", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/shima_enaga/wake_3", "weight": 2, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.snail.sleep.settle": {
+    "subtitle": "subtitles.buildingbridges.cac.snail.sleep.settle",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/snail/settle_1", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/snail/settle_2", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/snail/settle_3", "weight": 2, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.snail.sleep.breath": {
+    "subtitle": "subtitles.buildingbridges.cac.snail.sleep.breath",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/snail/breath_1", "weight": 3, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/snail/breath_2", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/snail/breath_3", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/snail/breath_4", "weight": 1, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.snail.sleep.rare": {
+    "subtitle": "subtitles.buildingbridges.cac.snail.sleep.rare",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/snail/rare_1", "weight": 3, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/snail/rare_2", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/snail/rare_3", "weight": 1, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "cac.snail.sleep.wake": {
+    "subtitle": "subtitles.buildingbridges.cac.snail.sleep.wake",
+    "sounds": [
+      { "name": "buildingbridges:cac/sleep/snail/wake_1", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/snail/wake_2", "weight": 2, "volume": 1.0, "pitch": 1.0 },
+      { "name": "buildingbridges:cac/sleep/snail/wake_3", "weight": 2, "volume": 1.0, "pitch": 1.0 }
+    ]
+  },
+  "nat.lion.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/lion/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lion/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lion/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.lion.sleep.settle"
+  },
+  "nat.lion.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/lion/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lion/breath_2",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lion/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lion/breath_4",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lion/breath_5",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.lion.sleep.breath"
+  },
+  "nat.lion.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/lion/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lion/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lion/rare_3",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.lion.sleep.rare"
+  },
+  "nat.lion.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/lion/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lion/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lion/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.lion.sleep.wake"
+  },
+  "nat.snake.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/snake/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/snake/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/snake/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.snake.sleep.settle"
+  },
+  "nat.snake.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/snake/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/snake/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/snake/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/snake/breath_4",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.snake.sleep.breath"
+  },
+  "nat.snake.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/snake/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/snake/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/snake/rare_3",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.snake.sleep.rare"
+  },
+  "nat.snake.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/snake/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/snake/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/snake/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.snake.sleep.wake"
+  },
+  "am.tiger.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/tiger/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tiger/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tiger/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.tiger.sleep.settle"
+  },
+  "am.tiger.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/tiger/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tiger/breath_2",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tiger/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tiger/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tiger/breath_5",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.tiger.sleep.breath"
+  },
+  "am.tiger.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/tiger/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tiger/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tiger/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.tiger.sleep.rare"
+  },
+  "am.tiger.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/tiger/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tiger/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tiger/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.tiger.sleep.wake"
+  },
+  "am.snow_leopard.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/snow_leopard/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/snow_leopard/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/snow_leopard/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.snow_leopard.sleep.settle"
+  },
+  "am.snow_leopard.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/snow_leopard/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/snow_leopard/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/snow_leopard/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/snow_leopard/breath_4",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.snow_leopard.sleep.breath"
+  },
+  "am.snow_leopard.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/snow_leopard/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/snow_leopard/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/snow_leopard/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.snow_leopard.sleep.rare"
+  },
+  "am.snow_leopard.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/snow_leopard/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/snow_leopard/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/snow_leopard/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.snow_leopard.sleep.wake"
+  },
+  "am.jerboa.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/jerboa/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/jerboa/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/jerboa/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.jerboa.sleep.settle"
+  },
+  "am.jerboa.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/jerboa/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/jerboa/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/jerboa/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/jerboa/breath_4",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.jerboa.sleep.breath"
+  },
+  "am.jerboa.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/jerboa/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/jerboa/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/jerboa/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.jerboa.sleep.rare"
+  },
+  "am.jerboa.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/jerboa/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/jerboa/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/jerboa/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.jerboa.sleep.wake"
+  },
+  "am.bunfungus.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/bunfungus/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bunfungus/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bunfungus/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.bunfungus.sleep.settle"
+  },
+  "am.bunfungus.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/bunfungus/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bunfungus/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bunfungus/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bunfungus/breath_4",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.bunfungus.sleep.breath"
+  },
+  "am.bunfungus.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/bunfungus/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bunfungus/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bunfungus/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.bunfungus.sleep.rare"
+  },
+  "am.bunfungus.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/bunfungus/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bunfungus/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bunfungus/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.bunfungus.sleep.wake"
+  },
+  "am.potoo.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/potoo/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/potoo/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/potoo/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.potoo.sleep.settle"
+  },
+  "am.potoo.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/potoo/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/potoo/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/potoo/breath_3",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/potoo/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.potoo.sleep.breath"
+  },
+  "am.potoo.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/potoo/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/potoo/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/potoo/rare_3",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.potoo.sleep.rare"
+  },
+  "am.potoo.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/potoo/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/potoo/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/potoo/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.potoo.sleep.wake"
+  },
+  "am.cachalot_whale.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/cachalot_whale/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/cachalot_whale/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/cachalot_whale/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.cachalot_whale.sleep.settle"
+  },
+  "am.cachalot_whale.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/cachalot_whale/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/cachalot_whale/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/cachalot_whale/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/cachalot_whale/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/cachalot_whale/breath_5",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.cachalot_whale.sleep.breath"
+  },
+  "am.cachalot_whale.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/cachalot_whale/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/cachalot_whale/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/cachalot_whale/rare_3",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.cachalot_whale.sleep.rare"
+  },
+  "am.cachalot_whale.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/cachalot_whale/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/cachalot_whale/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/cachalot_whale/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.cachalot_whale.sleep.wake"
+  },
+  "nat.deer.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/deer/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/deer/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/deer/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.deer.sleep.settle"
+  },
+  "nat.deer.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/deer/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/deer/breath_2",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/deer/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/deer/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/deer/breath_5",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.deer.sleep.breath"
+  },
+  "nat.deer.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/deer/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/deer/rare_2",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/deer/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.deer.sleep.rare"
+  },
+  "nat.deer.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/deer/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/deer/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/deer/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.deer.sleep.wake"
+  },
+  "nat.lizard.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/lizard/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lizard/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lizard/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.lizard.sleep.settle"
+  },
+  "nat.lizard.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/lizard/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lizard/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lizard/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lizard/breath_4",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.lizard.sleep.breath"
+  },
+  "nat.lizard.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/lizard/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lizard/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lizard/rare_3",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.lizard.sleep.rare"
+  },
+  "nat.lizard.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/lizard/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lizard/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/lizard/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.lizard.sleep.wake"
+  },
+  "am.raccoon.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/raccoon/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/raccoon/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/raccoon/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.raccoon.sleep.settle"
+  },
+  "am.raccoon.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/raccoon/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/raccoon/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/raccoon/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/raccoon/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/raccoon/breath_5",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.raccoon.sleep.breath"
+  },
+  "am.raccoon.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/raccoon/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/raccoon/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/raccoon/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.raccoon.sleep.rare"
+  },
+  "am.raccoon.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/raccoon/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/raccoon/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/raccoon/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.raccoon.sleep.wake"
+  },
+  "am.tasmanian_devil.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/tasmanian_devil/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tasmanian_devil/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tasmanian_devil/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.tasmanian_devil.sleep.settle"
+  },
+  "am.tasmanian_devil.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/tasmanian_devil/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tasmanian_devil/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tasmanian_devil/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tasmanian_devil/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tasmanian_devil/breath_5",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.tasmanian_devil.sleep.breath"
+  },
+  "am.tasmanian_devil.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/tasmanian_devil/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tasmanian_devil/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tasmanian_devil/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.tasmanian_devil.sleep.rare"
+  },
+  "am.tasmanian_devil.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/tasmanian_devil/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tasmanian_devil/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tasmanian_devil/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.tasmanian_devil.sleep.wake"
+  },
+  "am.gorilla.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/gorilla/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gorilla/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gorilla/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.gorilla.sleep.settle"
+  },
+  "am.gorilla.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/gorilla/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gorilla/breath_2",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gorilla/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gorilla/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gorilla/breath_5",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.gorilla.sleep.breath"
+  },
+  "am.gorilla.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/gorilla/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gorilla/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gorilla/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.gorilla.sleep.rare"
+  },
+  "am.gorilla.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/gorilla/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gorilla/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gorilla/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.gorilla.sleep.wake"
+  },
+  "am.capuchin_monkey.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/capuchin_monkey/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/capuchin_monkey/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/capuchin_monkey/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.capuchin_monkey.sleep.settle"
+  },
+  "am.capuchin_monkey.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/capuchin_monkey/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/capuchin_monkey/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/capuchin_monkey/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/capuchin_monkey/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.capuchin_monkey.sleep.breath"
+  },
+  "am.capuchin_monkey.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/capuchin_monkey/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/capuchin_monkey/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/capuchin_monkey/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.capuchin_monkey.sleep.rare"
+  },
+  "am.capuchin_monkey.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/capuchin_monkey/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/capuchin_monkey/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/capuchin_monkey/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.capuchin_monkey.sleep.wake"
+  },
+  "am.kangaroo.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/kangaroo/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/kangaroo/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/kangaroo/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.kangaroo.sleep.settle"
+  },
+  "am.kangaroo.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/kangaroo/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/kangaroo/breath_2",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/kangaroo/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/kangaroo/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.kangaroo.sleep.breath"
+  },
+  "am.kangaroo.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/kangaroo/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/kangaroo/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/kangaroo/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.kangaroo.sleep.rare"
+  },
+  "am.kangaroo.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/kangaroo/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/kangaroo/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/kangaroo/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.kangaroo.sleep.wake"
+  },
+  "am.sugar_glider.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/sugar_glider/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/sugar_glider/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/sugar_glider/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.sugar_glider.sleep.settle"
+  },
+  "am.sugar_glider.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/sugar_glider/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/sugar_glider/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/sugar_glider/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/sugar_glider/breath_4",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.sugar_glider.sleep.breath"
+  },
+  "am.sugar_glider.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/sugar_glider/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/sugar_glider/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/sugar_glider/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.sugar_glider.sleep.rare"
+  },
+  "am.sugar_glider.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/sugar_glider/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/sugar_glider/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/sugar_glider/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.sugar_glider.sleep.wake"
+  },
+  "am.skunk.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/skunk/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/skunk/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/skunk/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.skunk.sleep.settle"
+  },
+  "am.skunk.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/skunk/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/skunk/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/skunk/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/skunk/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.skunk.sleep.breath"
+  },
+  "am.skunk.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/skunk/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/skunk/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/skunk/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.skunk.sleep.rare"
+  },
+  "am.skunk.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/skunk/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/skunk/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/skunk/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.skunk.sleep.wake"
+  },
+  "am.maned_wolf.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/maned_wolf/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/maned_wolf/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/maned_wolf/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.maned_wolf.sleep.settle"
+  },
+  "am.maned_wolf.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/maned_wolf/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/maned_wolf/breath_2",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/maned_wolf/breath_3",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/maned_wolf/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.maned_wolf.sleep.breath"
+  },
+  "am.maned_wolf.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/maned_wolf/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/maned_wolf/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/maned_wolf/rare_3",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.maned_wolf.sleep.rare"
+  },
+  "am.maned_wolf.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/maned_wolf/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/maned_wolf/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/maned_wolf/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.maned_wolf.sleep.wake"
+  },
+  "am.seal.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/seal/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/seal/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/seal/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.seal.sleep.settle"
+  },
+  "am.seal.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/seal/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/seal/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/seal/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/seal/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.seal.sleep.breath"
+  },
+  "am.seal.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/seal/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/seal/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/seal/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.seal.sleep.rare"
+  },
+  "am.seal.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/seal/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/seal/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/seal/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.seal.sleep.wake"
+  },
+  "am.warped_toad.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/warped_toad/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/warped_toad/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/warped_toad/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.warped_toad.sleep.settle"
+  },
+  "am.warped_toad.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/warped_toad/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/warped_toad/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/warped_toad/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/warped_toad/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.warped_toad.sleep.breath"
+  },
+  "am.warped_toad.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/warped_toad/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/warped_toad/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/warped_toad/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.warped_toad.sleep.rare"
+  },
+  "am.warped_toad.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/warped_toad/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/warped_toad/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/warped_toad/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.warped_toad.sleep.wake"
+  },
+  "nat.boar.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/boar/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/boar/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/boar/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.boar.sleep.settle"
+  },
+  "nat.boar.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/boar/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/boar/breath_2",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/boar/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/boar/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.boar.sleep.breath"
+  },
+  "nat.boar.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/boar/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/boar/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/boar/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.boar.sleep.rare"
+  },
+  "nat.boar.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/boar/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/boar/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/boar/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.boar.sleep.wake"
+  },
+  "nat.hippo.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/hippo/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/hippo/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/hippo/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.hippo.sleep.settle"
+  },
+  "nat.hippo.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/hippo/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/hippo/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/hippo/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/hippo/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.hippo.sleep.breath"
+  },
+  "nat.hippo.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/hippo/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/hippo/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/hippo/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.hippo.sleep.rare"
+  },
+  "nat.hippo.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/hippo/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/hippo/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/hippo/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.hippo.sleep.wake"
+  },
+  "nat.duck.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/duck/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/duck/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/duck/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.duck.sleep.settle"
+  },
+  "nat.duck.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/duck/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/duck/breath_2",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/duck/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/duck/breath_4",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.duck.sleep.breath"
+  },
+  "nat.duck.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/duck/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/duck/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/duck/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.duck.sleep.rare"
+  },
+  "nat.duck.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/duck/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/duck/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/duck/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.duck.sleep.wake"
+  },
+  "am.bison.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/bison/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bison/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bison/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.bison.sleep.settle"
+  },
+  "am.bison.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/bison/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bison/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bison/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bison/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bison/breath_5",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.bison.sleep.breath"
+  },
+  "am.bison.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/bison/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bison/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bison/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.bison.sleep.rare"
+  },
+  "am.bison.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/bison/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bison/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/bison/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.bison.sleep.wake"
+  },
+  "am.gazelle.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/gazelle/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gazelle/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gazelle/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.gazelle.sleep.settle"
+  },
+  "am.gazelle.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/gazelle/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gazelle/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gazelle/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gazelle/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.gazelle.sleep.breath"
+  },
+  "am.gazelle.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/gazelle/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gazelle/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gazelle/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.gazelle.sleep.rare"
+  },
+  "am.gazelle.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/gazelle/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gazelle/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gazelle/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.gazelle.sleep.wake"
+  },
+  "am.tusklin.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/tusklin/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tusklin/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tusklin/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.tusklin.sleep.settle"
+  },
+  "am.tusklin.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/tusklin/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tusklin/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tusklin/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tusklin/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.tusklin.sleep.breath"
+  },
+  "am.tusklin.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/tusklin/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tusklin/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tusklin/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.tusklin.sleep.rare"
+  },
+  "am.tusklin.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/tusklin/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tusklin/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/tusklin/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.tusklin.sleep.wake"
+  },
+  "am.anteater.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/anteater/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/anteater/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/anteater/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.anteater.sleep.settle"
+  },
+  "am.anteater.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/anteater/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/anteater/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/anteater/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/anteater/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.anteater.sleep.breath"
+  },
+  "am.anteater.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/anteater/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/anteater/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/anteater/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.anteater.sleep.rare"
+  },
+  "am.anteater.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/anteater/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/anteater/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/anteater/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.anteater.sleep.wake"
+  },
+  "am.gelada_monkey.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/gelada_monkey/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gelada_monkey/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gelada_monkey/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.gelada_monkey.sleep.settle"
+  },
+  "am.gelada_monkey.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/gelada_monkey/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gelada_monkey/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gelada_monkey/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gelada_monkey/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.gelada_monkey.sleep.breath"
+  },
+  "am.gelada_monkey.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/gelada_monkey/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gelada_monkey/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gelada_monkey/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.gelada_monkey.sleep.rare"
+  },
+  "am.gelada_monkey.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/gelada_monkey/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gelada_monkey/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/gelada_monkey/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.gelada_monkey.sleep.wake"
+  },
+  "am.platypus.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/platypus/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/platypus/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/platypus/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.platypus.sleep.settle"
+  },
+  "am.platypus.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/platypus/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/platypus/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/platypus/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/platypus/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.platypus.sleep.breath"
+  },
+  "am.platypus.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/platypus/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/platypus/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/platypus/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.platypus.sleep.rare"
+  },
+  "am.platypus.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/platypus/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/platypus/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/platypus/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.platypus.sleep.wake"
+  },
+  "am.komodo_dragon.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/komodo_dragon/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/komodo_dragon/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/komodo_dragon/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.komodo_dragon.sleep.settle"
+  },
+  "am.komodo_dragon.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/komodo_dragon/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/komodo_dragon/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/komodo_dragon/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/komodo_dragon/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.komodo_dragon.sleep.breath"
+  },
+  "am.komodo_dragon.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/komodo_dragon/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/komodo_dragon/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/komodo_dragon/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.komodo_dragon.sleep.rare"
+  },
+  "am.komodo_dragon.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/komodo_dragon/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/komodo_dragon/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/komodo_dragon/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.komodo_dragon.sleep.wake"
+  },
+  "am.emu.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/emu/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/emu/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/emu/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.emu.sleep.settle"
+  },
+  "am.emu.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/emu/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/emu/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/emu/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/emu/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.emu.sleep.breath"
+  },
+  "am.emu.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/emu/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/emu/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/emu/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.emu.sleep.rare"
+  },
+  "am.emu.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/emu/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/emu/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/emu/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.emu.sleep.wake"
+  },
+  "am.shoebill.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/shoebill/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/shoebill/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/shoebill/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.shoebill.sleep.settle"
+  },
+  "am.shoebill.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/shoebill/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/shoebill/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/shoebill/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/shoebill/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.shoebill.sleep.breath"
+  },
+  "am.shoebill.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/shoebill/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/shoebill/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/shoebill/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.shoebill.sleep.rare"
+  },
+  "am.shoebill.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/shoebill/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/shoebill/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/shoebill/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.shoebill.sleep.wake"
+  },
+  "am.anaconda.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/anaconda/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/anaconda/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/anaconda/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.anaconda.sleep.settle"
+  },
+  "am.anaconda.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/anaconda/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/anaconda/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/anaconda/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/anaconda/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.anaconda.sleep.breath"
+  },
+  "am.anaconda.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/anaconda/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/anaconda/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/anaconda/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.anaconda.sleep.rare"
+  },
+  "am.anaconda.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/anaconda/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/anaconda/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/anaconda/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.anaconda.sleep.wake"
+  },
+  "am.crocodile.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/crocodile/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/crocodile/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/crocodile/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.crocodile.sleep.settle"
+  },
+  "am.crocodile.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/crocodile/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/crocodile/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/crocodile/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/crocodile/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.crocodile.sleep.breath"
+  },
+  "am.crocodile.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/crocodile/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/crocodile/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/crocodile/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.crocodile.sleep.rare"
+  },
+  "am.crocodile.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/crocodile/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/crocodile/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/crocodile/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.crocodile.sleep.wake"
+  },
+  "am.caiman.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/caiman/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/caiman/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/caiman/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.caiman.sleep.settle"
+  },
+  "am.caiman.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/caiman/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/caiman/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/caiman/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/caiman/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.caiman.sleep.breath"
+  },
+  "am.caiman.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/caiman/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/caiman/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/caiman/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.caiman.sleep.rare"
+  },
+  "am.caiman.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/caiman/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/caiman/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/caiman/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.caiman.sleep.wake"
+  },
+  "am.orca.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/orca/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/orca/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/orca/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.orca.sleep.settle"
+  },
+  "am.orca.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/orca/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/orca/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/orca/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/orca/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.orca.sleep.breath"
+  },
+  "am.orca.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/orca/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/orca/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/orca/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.orca.sleep.rare"
+  },
+  "am.orca.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:am/sleep/orca/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/orca/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:am/sleep/orca/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.am.orca.sleep.wake"
+  },
+  "nat.alligator.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/alligator/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/alligator/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/alligator/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.alligator.sleep.settle"
+  },
+  "nat.alligator.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/alligator/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/alligator/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/alligator/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/alligator/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.alligator.sleep.breath"
+  },
+  "nat.alligator.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/alligator/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/alligator/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/alligator/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.alligator.sleep.rare"
+  },
+  "nat.alligator.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/alligator/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/alligator/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/alligator/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.alligator.sleep.wake"
+  },
+  "nat.giraffe.sleep.settle": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/giraffe/settle_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/giraffe/settle_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/giraffe/settle_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.giraffe.sleep.settle"
+  },
+  "nat.giraffe.sleep.breath": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/giraffe/breath_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/giraffe/breath_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/giraffe/breath_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/giraffe/breath_4",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.giraffe.sleep.breath"
+  },
+  "nat.giraffe.sleep.rare": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/giraffe/rare_1",
+        "weight": 3,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/giraffe/rare_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/giraffe/rare_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.giraffe.sleep.rare"
+  },
+  "nat.giraffe.sleep.wake": {
+    "sounds": [
+      {
+        "name": "buildingbridges:nat/sleep/giraffe/wake_1",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/giraffe/wake_2",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "buildingbridges:nat/sleep/giraffe/wake_3",
+        "weight": 2,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.nat.giraffe.sleep.wake"
   }
 }

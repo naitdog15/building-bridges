@@ -15,13 +15,57 @@
     "minecraft:axolotl"
   ],
   "defense_response": "flee",
+  "sleep_cycle": {
+    "activity_pattern": "crepuscular",
+    "rest_windows": [
+      {
+        "start": 3000,
+        "end": 9000
+      },
+      {
+        "start": 15000,
+        "end": 21000
+      }
+    ],
+    "min_rest_ticks": 2400,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 600,
+    "wake_lock_ticks": 400,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 4,
+      "timeout_ticks": 200,
+      "blocks": [
+        "minecraft:kelp",
+        "minecraft:kelp_plant",
+        "minecraft:seagrass",
+        "minecraft:tall_seagrass"
+      ],
+      "require_ground": false,
+      "require_water": true,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "water_loss"
+    ],
+    "player_wake_radius": 2.0,
+    "fear_wake_radius": 8.0
+  },
   "doc": {
     "habitat": "ocean and warm ocean biomes. WaterAnimal (not Animal, not Tameable), Bucketable, 4 variants. Bubbles at players.",
     "diet": "none modelled (plan: bubbles/rests). No hunt or forage.",
     "prey_notes": "NONE. It hunts nothing.",
     "fears_note": "large marine predators (orca, frilled shark, hammerhead, dolphin: reciprocated in their water_prey) plus minecraft:axolotl, which already hunts it through CAC's data override of minecraft:axolotl_hunt_targets (dumbo, koi, sea bunny). Other squid-hunter ids not added (unverified which AM mobs qualify).",
     "neutral_note": "own id only; not a predator.",
-    "consumer_status": "DATA ONLY. A P2 fear-avoid goal (flee/withdraw) is the planned consumer; none is attached. Not a TamableAnimal, so no tame guard is needed on this mob itself.",
+    "consumer_status": "DATA ONLY. A P2 fear-avoid goal (flee/withdraw) is the planned consumer; none is attached. Not a TamableAnimal, so no tame guard is needed on this mob itself. sleep_cycle: consumed by EcosystemSleepGoal (FX-33), attached by CrittersEcosystemBehaviorEvents.",
+    "sleep_note": "FX-33 sleep_cycle (2026-11-05): crepuscular, rests 3000-9000 and 15000-21000, aquatic, visual via the native resting adapter (CritterDumboSleepStateMixin, dormant while disabled). Disabled by default in config; remove from [sleep] disabledMobs to enable.",
     "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
   }
 }

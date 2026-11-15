@@ -46,6 +46,85 @@
     "cooldown_ticks": 200,
     "heal_amount": 2
   },
+  "sleep_cycle": {
+    "activity_pattern": "crepuscular",
+    "rest_windows": [
+      {
+        "start": 14000,
+        "end": 22000
+      }
+    ],
+    "min_rest_ticks": 3000,
+    "max_rest_ticks": 7000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 600,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 12,
+      "vertical_radius": 3,
+      "timeout_ticks": 240,
+      "blocks": [],
+      "tags": [
+        "minecraft:leaves",
+        "minecraft:logs"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 10.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 6.0,
+    "visual": "auto",
+    "use_game_time_when_fixed": true,
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          100,
+          220
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.08
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "collision_note": "FX-07i (2026-07-16): naturalist:deer is canonical over twilightforest:deer (collision/deer.json, require_mods-gated on TF+Naturalist). Deer natural spawns are TF-dimension-EXCLUSIVE now — replace_spawns hands Nat deer TF's 11-biome distribution and canonical_spawn_dimensions cancels Naturalist's own overworld spawns, so the habitat line below only applies when TF is absent. Drops are fully replaced by twilightforest:entities/deer. twilightforest:deer stays in neutral as inert kin (suppressed entity, only encounterable via egg/command).",
     "habitat": "temperate forests / plains / meadows (Naturalist has_deer biomes)",
@@ -55,6 +134,8 @@
     "young_threats_note": "Empty — deer never defend young. A doe flees and fawns hide; the entity has only BigPanicGoal + AvoidEntityGoal and zero target goals. Every predator relationship therefore lives in fears, not here.",
     "neutral_note": "own id first; twilightforest:deer as kin; alexsmobs:bison + elephant/rhino (both variants) reciprocate their neutral listings and represent the peaceful megafauna deer grazes alongside. No creeper/enderman — deer is pure prey, never bitey.",
     "herbivore_food_notes": "Browser-grazer: leaves (minecraft:leaves tag) + short ground plants (grass/tall_grass/fern/large_fern) + sweet_berry_bush browse. consume_behavior 'eat' (destroy, +2.0 HP for an 8-HP deer), animation 'eat' (deer HAS an EAT RawAnimation + isEating(), verified line 52/230), 200t cooldown. minecraft:grass_block is intentionally LEFT to Naturalist's own native EatBlockGoal (graze→dirt) rather than duplicated here.",
-    "consumer_status": "DATA ONLY — no BuildingBridges goal reads deer's spec; deer's real avoidance stays Naturalist's native AvoidEntityGoal stack (untouched). The live consumers of the deer-as-prey relationship are the hardcoded predator mixins named in fears_note — they target Deer.class directly, NOT via EcosystemLoader, and are left untouched. No naturalist:deer predator mixin exists (deer hunts nothing)."
+    "consumer_status": "DATA ONLY — no BuildingBridges goal reads deer's spec; deer's real avoidance stays Naturalist's native AvoidEntityGoal stack (untouched). The live consumers of the deer-as-prey relationship are the hardcoded predator mixins named in fears_note — they target Deer.class directly, NOT via EcosystemLoader, and are left untouched. No naturalist:deer predator mixin exists (deer hunts nothing).",
+    "sleep_note": "Wave B1 (2026-11-07): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 6 by NaturalistSleepBehaviorEvents (adults only; fawns never BB-sleep). Crepuscular: active at dawn/dusk, beds down 14000-22000, beside a tree trunk or bush (minecraft:logs / minecraft:leaves next to the feet cell) if one is within 12 blocks, else in the open where it stands. Pose = Naturalist's unused animation.sf_nba.deer.rest clip (client), closed eyes = buildingbridges:textures/entity/nat/sleep/deer_eyes_closed.png, sounds = nat.deer.sleep.* (timing in NativeSleepCatalog, knobs in alex-mobs-&-naturalist-sleep.toml). player_wake_radius is 10, not 5: Naturalist's own AvoidEntityGoal<Player> flees a non-sneaking player at 8 blocks and would otherwise always end the nap first; a pre-emption still counts as a wake (sound + wake lock). A sneaking player is ignored by both until 1.5 blocks. 'sounds' block = wave-b1/sounds/sleep-sound-defaults.json verbatim (placeholder, unheard); the NativeSleepCatalog row holds the same numbers as the fallback. Twilight Forest note: with TF loaded Nat deer spawn only in the TF dimension, which has fixed_time 13000; use_game_time_when_fixed = true makes the goal match the rest window against level.getGameTime() % 24000 there (in the overworld it still uses the day time).",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave B1). The rest of this file stays DATA ONLY as described in consumer_status."
   }
 }

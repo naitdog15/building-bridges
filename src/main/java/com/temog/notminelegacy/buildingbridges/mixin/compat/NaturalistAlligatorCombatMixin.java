@@ -88,16 +88,23 @@ public abstract class NaturalistAlligatorCombatMixin extends LivingEntity implem
 
     @Shadow public GoalSelector goalSelector;
 
-    // Plain static initializer, not an @Inject on Alligator's own <clinit> — this mixin's other
-    // members dispatch onto vanilla Mob, and a class can only have one Mixin target. See
-    // NaturalistAlligatorBridgeMixin's own static block for the same pattern/rationale.
-    static {
+    // NOT a static initializer: this mixin targets Mob, so a static block here is merged into Mob.<clinit>, which
+    // runs BEFORE Animal/Alligator are initialised. defineId(Alligator.class) at that moment hands out ids right
+    // after Mob's own, colliding later with AgeableMob/Alligator fields ("Duplicate id value for N!"; see the same
+    // fix in NaturalistBearTamingMixin). The accessor is allocated lazily on the first Alligator construction.
+    @Unique private static volatile boolean bb$stunAccessorReady;
+
+    @Unique
+    private static synchronized void bb$ensureStunAccessor() {
+        if (bb$stunAccessorReady) return;
         BB_STUN_TICKS = SynchedEntityData.defineId(Alligator.class, EntityDataSerializers.INT);
+        bb$stunAccessorReady = true;
     }
 
     @Inject(method = "defineSynchedData", at = @At("TAIL"))
     private void bb$initStunData(CallbackInfo ci) {
         if (!(((Object) this) instanceof Alligator)) return;
+        bb$ensureStunAccessor();
         this.entityData.define(BB_STUN_TICKS, 0);
     }
 

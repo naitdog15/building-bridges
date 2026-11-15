@@ -64,6 +64,82 @@
     "cooldown_ticks": 300,
     "heal_amount": 2
   },
+  "sleep_cycle": {
+    "activity_pattern": "diurnal",
+    "rest_windows": [
+      {
+        "start": 13000,
+        "end": 23000
+      }
+    ],
+    "min_rest_ticks": 3000,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 600,
+    "shelter": {
+      "strategy": "in_place",
+      "radius": 8,
+      "vertical_radius": 3,
+      "timeout_ticks": 200,
+      "blocks": [],
+      "tags": [],
+      "require_ground": true,
+      "require_water": false,
+      "water_mode": "land",
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 10.0,
+    "fear_wake_radius": 14.0,
+    "noise_wake_radius": 5.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          100,
+          220
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.1
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "habitat": "SAVANNA_AND_MESA (source-verified: BiomeConfig.emu = DefaultBiomes.SAVANNA_AND_MESA; AMWorldRegistry adds it as a CREATURE spawner group 2-5, spawn block #alexsmobs:emu_spawns -> #alexsmobs:am_spawns with brightness > 8). Same savanna range as kangaroo/gazelle/bison.",
     "diet": "large flightless OMNIVORE. Real-life: grasses, seeds, fruit, flowers, plus insects, small lizards and other invertebrates. Native AM only models the plant/breeding side: #alexsmobs:emu_breedables = minecraft:wheat (source-verified tag; isFood() == emu_breedables). ANIMATION_PECK_GROUND exists but is decorative-idle only (EntityEmu.tick ~171-177 plays it on a random idle roll; it consumes no block and heals nothing) - so the herbivore_food_targets block-eating below is a BuildingBridges data extension, not a native mechanic.",
@@ -74,6 +150,8 @@
     "fears_note": "adult emus have FEW true predators (they are large - 20 HP - and flee via AnimalAIHerdPanic when hurt, source-verified EntityEmu.registerGoals + hurt()). This list is documentary (AM emu has no AvoidEntityGoal): the in-game predators plausibly able to bring down an adult - dingo analogues (wolf, maned_wolf), savanna big cats (lion, tiger, snow_leopard), waterside crocodilians (crocodile, alligator), the Australian marsupial predators (dropbear, tasmanian_devil), and bears (naturalist:bear + alexsmobs:grizzly_bear, both twin ids). No hardcoded prey mixin actually targets emu in this repo, so nothing consumes this yet.",
     "herbivore_food_notes": "the plant half of the emu's omnivory: grasses/fern (browse), wheat + #minecraft:crops (mature crops only - the loader never matches immature CropBlocks), and sweet_berry_bush (real emus are major fruit/berry dispersers). 'eat' consume_behavior (destroy, no drop) + heal 2.0 / cooldown 300t scaled to a 20 HP bird. Sugar cane/bamboo deliberately excluded (column-break litter, per elephant.json precedent).",
     "consumer_status": "DATA ONLY - no BuildingBridges EcosystemLoader-driven goal consumes emu.json yet (rhinoceros.json herbivore precedent). Emu has NO hardcoded prey mixin in this repo. Its one live native disposition (threats: skeleton/pillager) is driven by AM's own emuTargetSkeletons config, NOT by this file.",
-    "native_audit": "Read EntityEmu.java in full (registerGoals, tick, hurt, isFood, HurtByTargetGoal inner class, canAttack), the item tag emu_breedables, the block tag emu_spawns, BiomeConfig/AMWorldRegistry for spawn biome + group size, and AMConfig.java/CommonConfig.java for the emuTargetSkeletons default (true)."
+    "native_audit": "Read EntityEmu.java in full (registerGoals, tick, hurt, isFood, HurtByTargetGoal inner class, canAttack), the item tag emu_breedables, the block tag emu_spawns, BiomeConfig/AMWorldRegistry for spawn biome + group size, and AMConfig.java/CommonConfig.java for the emuTargetSkeletons default (true).",
+    "sleep_note": "BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 4 (ties Tempt and FollowParent, ahead of the wander 5) by AlexsMobsSleepBehaviorEvents (adults only). Diurnal open-country bird: sits down where it stands at night, 13000-23000 (in_place, like the bison). AM's herd panic (2) pre-empts = a wake, so the flock bolts together. The adapter (AMEmuSleepStateMixin) drops AM's random head tilt and ground peck. Radii: player 10 (wary; AM's look range is 15), fear 14 (no BB flee goal on the emu; wolves, big cats, crocodilians in 'fears'), noise 5. AM's idle call muted while asleep. Pose = BB hand-made Citadel pose (client.sleep.AmSleepPoses, FK-checked by wave-3bc/java-am/tools/am_sleep_fk_w3bc.py, unseen in game), closed eyes = buildingbridges:textures/entity/am/sleep/<base>_eyes_closed.png, sounds = am.emu.sleep.* ('sounds' block = wave-3bc/sounds/sleep-sound-defaults.json verbatim; placeholder, unheard). While asleep it picks no new target from any NearestAttackableTargetGoal (AM's EntityAINearestTarget3D included) and ignores dropped items (AMSleepPreyTargetGateMixin, AMSleepItemTargetGateMixin).",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 3b/3c)."
   }
 }

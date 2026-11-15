@@ -39,6 +39,84 @@
     "alexsmobs:grizzly_bear",
     "naturalist:bear"
   ],
+  "sleep_cycle": {
+    "activity_pattern": "nocturnal",
+    "rest_windows": [
+      {
+        "start": 1000,
+        "end": 11500
+      }
+    ],
+    "min_rest_ticks": 3000,
+    "max_rest_ticks": 7000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 600,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 3,
+      "timeout_ticks": 220,
+      "blocks": [],
+      "tags": [
+        "minecraft:logs",
+        "minecraft:base_stone_overworld"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 11.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 4.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          70,
+          160
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.1
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "habitat": "North American woodland / grassland / urban fringe; in-game rides AM's own spawn placement (AMConfig.skunkSpawnRolls).",
     "diet": "insectivorous omnivore - native breedable sweet_berries (SKUNK_BREEDABLES); real diet is mostly insects, grubs and worms plus small rodents, eggs and fruit.",
@@ -50,6 +128,8 @@
     "herbivore_food_notes": "DATA ONLY - no skunk forage goal consumes this. sweet_berry_bush matches the native SKUNK_BREEDABLES fruit diet; consume_behavior 'eat' (destroy + heal 1.0, animation 'none' - no eat animation exists) with heal/cooldown scaled down to its 8-HP body (AM MAX_HEALTH 8).",
     "native_audit": "Read EntitySkunk.java (registerGoals, tick harass/spray loop, inner SprayGoal, spawnLingeringCloud), skunk_breedables.json (sweet_berries), and the skunk_fears.json entity_types tag (player, alexsmobs:grizzly_bear, minecraft:polar_bear). Confirmed no repo mixin targets EntitySkunk.",
     "consumer_status": "DATA ONLY - no EcosystemLoader goal AND no hardcoded prey mixin exist for skunk; this file is pure future-facing data. Its native spray defense is untouched.",
-    "tag_approval_2026_07_10": "Added repels (wolf/fox + both bear twins) as the spray-deterrent set per the user-greenlit 2026-07-10 tag proposals. The bears sit in BOTH repels and fears deliberately: repels documents who the spray is aimed at, while fears reflects the native SKUNK_FEARS reality that bears push through the spray and predate skunks anyway."
+    "tag_approval_2026_07_10": "Added repels (wolf/fox + both bear twins) as the spray-deterrent set per the user-greenlit 2026-07-10 tag proposals. The bears sit in BOTH repels and fears deliberately: repels documents who the spray is aimed at, while fears reflects the native SKUNK_FEARS reality that bears push through the spray and predate skunks anyway.",
+    "sleep_note": "Wave 2 (2026-11-07): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 3 by AlexsMobsSleepBehaviorEvents (adults only; babies excluded; a spraying skunk finishes first). Nocturnal: sleeps by day, 1000-11500, in a den-like spot (beside a log or overworld stone: under-log / rock-pile den) within 10 blocks, else where it stands. Pose = BB hand-made Citadel pose (belly down, tail laid forward over the back and head), closed eyes = .../am/sleep/skunk_eyes_closed.png, sounds = am.skunk.sleep.*. Radii: player 11 (ABOVE AM's own AvoidEntityGoal, which flees skunk_fears incl. survival players within 10; the sleep ties that goal at priority 3, so a sneaking player is ignored until 1.5 blocks), fear 12, noise 4. A wolf / fox / bear within 8 still wakes it through BB's EcosystemRepelGoal (priority 2: it wakes to spray). AM's idle call muted while asleep. While asleep it picks no new prey and ignores dropped items (AMSleepPreyTargetGateMixin, AMSleepItemTargetGateMixin). 'sounds' block = wave-2/sounds/sleep-sound-defaults.json am.<mob> verbatim (placeholder, unheard).",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 2). The rest of this file stays as described in consumer_status."
   }
 }

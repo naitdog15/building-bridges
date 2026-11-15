@@ -18,6 +18,88 @@
 
   "nest_raiders": ["naturalist:lizard", "alexsmobs:raccoon"],
 
+  "sleep_cycle": {
+    "activity_pattern": "diurnal",
+    "rest_windows": [
+      {
+        "start": 14000,
+        "end": 22000
+      }
+    ],
+    "min_rest_ticks": 3000,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 600,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 8,
+      "vertical_radius": 3,
+      "timeout_ticks": 200,
+      "blocks": [
+        "minecraft:mud",
+        "minecraft:clay",
+        "minecraft:muddy_mangrove_roots"
+      ],
+      "tags": [
+        "minecraft:sand"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "water_mode": "land",
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 8.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 4.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          140,
+          300
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.08
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "capybara_water_prey_note": "water_prey += capybara_uam:capybara (documented caiman prey). This list currently has no BB consumer; any future consumer must call EcosystemTameGuard.isProtectedPet.",
@@ -27,6 +109,8 @@
     "taming": "Same native imprint-on-hatch as Crocodile (shared BlockReptileEgg class, EntityCaiman extends TamableAnimal) - untouched. The existing right-click 0/1/2 follow/sit COMMAND cycle (IFollower) is a separate, already-composing post-tame utility that presupposes imprinting already happened; it is not touched by this bridge.",
     "nest_defense": "Caiman gets this too since its AI supports it safely: CaimanAIMelee is fully target-agnostic (any setTarget() gets standard 2-tick combat unless tameAttackFlag is set by the owner-defense goals, which nest-defense never touches), and targetSelector priority 4 is a confirmed-unused slot. BB adds AMCaimanNestDefenseGoal there, wild-only (!isTame()), 10-block range, same creeper/enderman exclusion as crocodile. Bounded by AMCaimanReturnToNestGoal (goalSelector, tied at priority 9 alongside the native SemiAquaticAIRandomSwimming goal - ties at one priority number are already an established pattern in EntityCaiman's own registerGoals()).",
     "drops": "No native drops at all (mob itself has no loot table reference or dropCustomDeathLoot). A blended buildingbridges:reptile_hide death drop was added and then removed on 2026-07-07 (CrocodilianDropEvents deleted) - no BB-added death drop for caiman currently. Deliberately NO new hatch-time scute drop for caiman in this pass - caiman shares AM's BlockReptileEgg class with crocodile, and mixing hatch-drop logic into that shared block risks the crocodile identity-preservation the user explicitly asked to protect; left as a documented follow-up rather than risking the shared class.",
-    "tag_approval_2026_07_10": "Added nest_raiders (lizard/raccoon — documented egg predators for the nest-defense goals to prioritize) per the user-greenlit 2026-07-10 tag proposals; distinct from young_threats, which is entity-young-gated rather than egg-focused."
+    "tag_approval_2026_07_10": "Added nest_raiders (lizard/raccoon — documented egg predators for the nest-defense goals to prioritize) per the user-greenlit 2026-07-10 tag proposals; distinct from young_threats, which is entity-young-gated rather than egg-focused.",
+    "sleep_note": "BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 6 (ties Tempt, whose 10-block reach exceeds the 8-block player wake; strictly ahead of FindWater/LeaveWater 7, the bellow 8, the swim 9, BB's nest return 9 and the stroll 10) by AlexsMobsSleepBehaviorEvents (wild adults only; never with an egg, holding a mob or bellowing). Same reptile window as the crocodile: rests in the cool of the night, 14000-22000, on the bank (mud, clay, mangrove roots or sand within 8) or in shallow water with its eyes above the surface (water_mode either). Radii: player 8, fear 12 (above BB's 10-block FearAvoid from anacondas and tigers), noise 4. AM's idle grunt muted while asleep. Pose = BB hand-made Citadel pose (client.sleep.AmSleepPoses, FK-checked by wave-3bc/java-am/tools/am_sleep_fk_w3bc.py, unseen in game), closed eyes = buildingbridges:textures/entity/am/sleep/<base>_eyes_closed.png, sounds = am.caiman.sleep.* ('sounds' block = wave-3bc/sounds/sleep-sound-defaults.json verbatim; placeholder, unheard). While asleep it picks no new target from any NearestAttackableTargetGoal (AM's EntityAINearestTarget3D included) and ignores dropped items (AMSleepPreyTargetGateMixin, AMSleepItemTargetGateMixin).",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 3b/3c)."
   }
 }

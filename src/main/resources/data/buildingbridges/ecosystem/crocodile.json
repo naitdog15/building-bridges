@@ -14,6 +14,88 @@
 
   "nest_raiders": ["alexsmobs:raccoon", "naturalist:lizard", "alexsmobs:komodo_dragon", "alexsmobs:shoebill", "naturalist:vulture", "naturalist:boar"],
 
+  "sleep_cycle": {
+    "activity_pattern": "diurnal",
+    "rest_windows": [
+      {
+        "start": 14000,
+        "end": 22000
+      }
+    ],
+    "min_rest_ticks": 3000,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 600,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 8,
+      "vertical_radius": 3,
+      "timeout_ticks": 200,
+      "blocks": [
+        "minecraft:mud",
+        "minecraft:clay",
+        "minecraft:gravel"
+      ],
+      "tags": [
+        "minecraft:sand"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "water_mode": "land",
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 10.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 4.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          170,
+          360
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.08
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "expansion_2026_07_10": "DATA-ONLY additions (no consumer reads crocodile young_threats/fears — AMCrocodileNestDefenseGoal reads only neutral): fears += naturalist:hippo (the crocodile-side reciprocal of the schema's canonical hippo-vs-crocodile territorial example); young_threats += shoebill/vulture/komodo_dragon (documented hatchling/egg predators). Reciprocity documentation only.",
@@ -22,6 +104,8 @@
     "food": "minecraft:rotten_flesh only (crocodile_breedables tag) - already the primary/only breeding food, no BB change needed.",
     "nest_defense": "Native mechanic is reactive-only (BlockReptileEgg.tryTrample: egg destroyed -> 25-block aggro burst on all non-owned same-species crocodiles). BB adds a NEW proactive proximity goal (AMCrocodileNestDefenseGoal, targetSelector priority 0, wild-only, 10-block range) that aggros anything lingering near a crocodile/caiman/alligator egg block, not just after the egg is broken. Creeper/Enderman excluded (hardcoded instanceof + neutral list above). Bounded by a leash back to the nest (AMCrocodileReturnToNestGoal, goalSelector priority 3) so a wild crocodile returns home instead of chasing forever.",
     "drops": "crocodile_scute stays exactly as AM ships it (age-up heal + death loot roll) - deliberately NOT adding a hatch-time scute drop for crocodile here, since it already has two native sources and a third would be the 'excessive scute generation' the user explicitly warned against. A blended buildingbridges:reptile_hide death drop was added and then removed on 2026-07-07 (CrocodilianDropEvents deleted) - no BB-added death drop for crocodile currently.",
-    "tag_approval_2026_07_10": "Added nest_raiders (raccoon/lizard/komodo_dragon/shoebill/vulture/boar — documented egg predators for the nest-defense goals to prioritize) per the user-greenlit 2026-07-10 tag proposals; distinct from young_threats, which is entity-young-gated rather than egg-focused."
+    "tag_approval_2026_07_10": "Added nest_raiders (raccoon/lizard/komodo_dragon/shoebill/vulture/boar — documented egg predators for the nest-defense goals to prioritize) per the user-greenlit 2026-07-10 tag proposals; distinct from young_threats, which is entity-young-gated rather than egg-focused.",
+    "sleep_note": "BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 2 (ties FindWater and LeaveWater, so neither cuts a nap; ahead of BB's hippo flee and nest return at 3) by AlexsMobsSleepBehaviorEvents (wild adults only; never with an egg, digging, stunned or gripping prey). Reptile window (lead brief: cold night or midday): rests in the cool of the night, 14000-22000, leaving the day to AM's random basking and the pending crocodilian basking pass. Rests on the bank (mud, clay, gravel or sand within 8) or, if it is already there, in shallow water with its eyes above the surface (water_mode either; AM's crocodile sinks in deep water, so it never starts a nap submerged). The adapter (AMCrocodileSleepStateMixin) keeps AM's random land basking off while asleep. Radii: player 10 (AM's player ambush lunges at 3.5), fear 12 (above the 10-block hippo flee of AMCrocodileGripStateMixin), noise 4. AM's idle growl muted while asleep. BB nest defense still wakes it (not gated). Pose = BB hand-made Citadel pose (client.sleep.AmSleepPoses, FK-checked by wave-3bc/java-am/tools/am_sleep_fk_w3bc.py, unseen in game), closed eyes = buildingbridges:textures/entity/am/sleep/<base>_eyes_closed.png, sounds = am.crocodile.sleep.* ('sounds' block = wave-3bc/sounds/sleep-sound-defaults.json verbatim; placeholder, unheard). While asleep it picks no new target from any NearestAttackableTargetGoal (AM's EntityAINearestTarget3D included) and ignores dropped items (AMSleepPreyTargetGateMixin, AMSleepItemTargetGateMixin).",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 3b/3c)."
   }
 }

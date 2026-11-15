@@ -56,6 +56,88 @@
     "when_hurt": true,
     "escalation_radius": 12
   },
+  "sleep_cycle": {
+    "activity_pattern": "diurnal",
+    "rest_windows": [
+      {
+        "start": 13000,
+        "end": 23000
+      }
+    ],
+    "min_rest_ticks": 3000,
+    "max_rest_ticks": 8000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 600,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 3,
+      "timeout_ticks": 240,
+      "blocks": [
+        "minecraft:podzol",
+        "minecraft:coarse_dirt",
+        "minecraft:rooted_dirt"
+      ],
+      "tags": [
+        "minecraft:leaves",
+        "minecraft:logs"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 12.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 6.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          90,
+          200
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.12
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "habitat": "temperate forests (Naturalist has_boar biomes)",
     "diet": "omnivorous rooter — native breeding food carrot/potato/beetroot; forages tubers/crops + wild mushrooms",
@@ -66,6 +148,8 @@
     "fears_note": "Real predators an adult boar would flee — the hunters actually wired in-repo against Boar.class (grep-verified NearestAttackableTargetGoal<Boar.class> in AlexsMobsAnacondaPreyMixin, AlexsMobsKomodoDragonPreyMixin, AlexsMobsTigerPreyMixin, AlexsMobsSnowLeopardPreyMixin, NaturalistLionPreyMixin) plus bear/grizzly (bear.json.small_prey lists naturalist:boar) and wolves. HONESTY NOTE: natively a boar only flees the PLAYER (BoarAvoidPlayerGoal) and never these predators — this list is a realism extension, DATA ONLY, no consumer.",
     "herbivore_food_notes": "Omnivorous rooter: mature crops (minecraft:crops tag = wheat/carrot/potato/beetroot; immature CropBlocks are never matched by EcosystemLoader) + wild mushrooms (brown/red). CORRECTED 2026-07-12: consume_behavior was 'eat' (destructive — requires a bespoke per-mob destroy-and-eat goal like AMElephantEcosystemForageGoal, which boar has never had), now 'forage' (non-destructive, +2.0 HP, block persists) so this data is directly servable by the existing species-agnostic EcosystemNonDestructiveForageGoal with zero further data changes. animation 'none' stands (boar has NO eat animation — controllers verified idle/walk/run/attack only; the non-destructive goal doesn't consult this field anyway, only the elephant-style destructive goal does). 300t cooldown unchanged. Native breeding food (carrot/potato/beetroot) already overlaps the crops tag; this is the block-foraging extension, not a native mechanic (boar has no EatBlockGoal).",
     "consumer_status": "DATA ONLY — no BuildingBridges goal reads boar's own spec (boar owns zero BB mixins of its own; the Boar branch that would attach one is deferred to a separate events-file pass). Boar is actively hunted in-repo by hardcoded prey mixins that target Boar.class directly (grep-verified): AlexsMobsAnacondaPreyMixin, AlexsMobsKomodoDragonPreyMixin, AlexsMobsTigerPreyMixin, AlexsMobsSnowLeopardPreyMixin, NaturalistLionPreyMixin; plus bear.json.small_prey (naturalist:boar, consumed by NaturalistBearPreyMixin, EcosystemLoader-driven). All left untouched. No naturalist:boar predator mixin exists. 2026-07-12 audit: small_prey (dead, mirrored an orphan native tag with no consumer anywhere) was cleared rather than left populated with no consumer; herbivore_food_targets is kept — its consume_behavior was corrected from 'eat' to 'forage' so it now matches the contract of the already-existing EcosystemNonDestructiveForageGoal and needs no new goal class, only the (separately-owned) attach site.",
-    "tag_approval_2026_07_10": "Added retaliation (when_hurt true, escalation_radius 12 — NeutralMob-style provoked defense: peaceful until hit, then the sounder within the radius fights back) per the user-greenlit 2026-07-10 tag proposals."
+    "tag_approval_2026_07_10": "Added retaliation (when_hurt true, escalation_radius 12 — NeutralMob-style provoked defense: peaceful until hit, then the sounder within the radius fights back) per the user-greenlit 2026-07-10 tag proposals.",
+    "sleep_note": "Wave 2 (2026-11-07): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 6 by NaturalistSleepBehaviorEvents (adults only; piglets never BB-sleep). Diurnal per the wave-2 brief: rests at night 13000-23000 in leaf litter beside a trunk or bush (minecraft:logs / minecraft:leaves next to the feet cell, or podzol / coarse dirt / rooted dirt underfoot) within 10 blocks, else where it stands. Pose = BB clips bb_sleep_lie_enter -> loop (exit on waking) from buildingbridges:animations/entity/nat/boar_sleep.animation.json (client, NatSleepAnimations), closed eyes = buildingbridges:textures/entity/nat/sleep/boar_eyes_closed.png, sounds = nat.boar.sleep.* (knobs in alex-mobs-&-naturalist-sleep.toml), native grunt muted while asleep. Radii: player 12 (lead ruling 2026-11-07; above BB's fear distance 10). Naturalist's BoarAvoidPlayerGoal flees a player at 16 blocks with line of sight, but ONLY while the boar is not aggro, i.e. at or below half health; a healthy boar never flees, and for a wounded one the 16-block flee pre-empts the nap, fear 12 (BB EcosystemFearAvoidGoal flees boar.json fears at 10), noise 6. A pre-emption by the avoid / fear goal still counts as a wake (sound + wake lock); a sneaking player is ignored until 1.5 blocks. 'sounds' block = wave-2/sounds/sleep-sound-defaults.json verbatim (placeholder takes, unheard); the NativeSleepCatalog row holds the same numbers as the fallback.",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 2). The rest of this file keeps the status described in consumer_status."
   }
 }

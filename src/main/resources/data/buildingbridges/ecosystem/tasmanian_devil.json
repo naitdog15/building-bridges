@@ -46,6 +46,85 @@
     "minecraft:cave_spider",
     "minecraft:creeper"
   ],
+  "sleep_cycle": {
+    "activity_pattern": "nocturnal",
+    "rest_windows": [
+      {
+        "start": 1000,
+        "end": 12000
+      }
+    ],
+    "min_rest_ticks": 3000,
+    "max_rest_ticks": 7000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 500,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 3,
+      "timeout_ticks": 220,
+      "blocks": [],
+      "tags": [
+        "minecraft:base_stone_overworld",
+        "minecraft:dirt",
+        "minecraft:logs"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 4.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 4.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          80,
+          180
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.1
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "habitat": "Australian scrub / dry forest; in-game rides AM's own spawn placement.",
     "diet": "carnivore / scavenger and famous carrion feeder - native isFood = raw meat (FoodProperties.isMeat), howling food = rotten_flesh (TASMANIAN_DEVIL_HOWLING_FOODS, i.e. carrion), canTargetItem = meat OR bone; onGetItem(bone) -> dropBonemeal; killed() has a 50% chance to drop a BONE when it kills an Animal or an UNDEAD (scavenger bone-cache).",
@@ -56,6 +135,8 @@
     "neutral_note": "Own id first; creeper + enderman per the bitey-predator convention.",
     "native_audit": "Read EntityTasmanianDevil.java (registerGoals, killed, isFood, canTargetItem, onGetItem/dropBonemeal, tick scareMobs/howl, doHurtTarget), tasmanian_devil_howling_foods.json (rotten_flesh), and this repo's AlexsMobsTasmanianDevilPreyMixin.java.",
     "consumer_status": "DATA ONLY - no EcosystemLoader goal consumes tasmanian_devil.json. Hunting is handled by the pre-existing hardcoded AlexsMobsTasmanianDevilPreyMixin (NOT EcosystemLoader-driven), left untouched.",
-    "tag_approval_2026_07_10": "Added repels (zombie/husk/drowned/zombie_villager/skeleton/stray/spider/cave_spider/creeper) as the data mirror of the native Monster-wide howl scareMobsTime, per the user-greenlit 2026-07-10 tag proposals."
+    "tag_approval_2026_07_10": "Added repels (zombie/husk/drowned/zombie_villager/skeleton/stray/spider/cave_spider/creeper) as the data mirror of the native Monster-wide howl scareMobsTime, per the user-greenlit 2026-07-10 tag proposals.",
+    "sleep_note": "Wave B2 (2026-11-07): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 2 by AlexsMobsSleepBehaviorEvents (adults only, not mid-howl/bite). Nocturnal: rests by day, 1000-12000, in a den-like spot (feet cell next to stone, dirt or a log: burrow / rock pile / hollow-log stand-ins) within 10 blocks, else where it stands. Pose = BB hand-made Citadel pose (client.sleep.AmSleepPoses: belly-down loaf from the bask body drop, legs folded under, head turned and dipped to the forepaw, tail laid along the flank); AM's random sit/bask is held off while asleep (AMTasmanianDevilSleepStateMixin). Closed eyes = buildingbridges:textures/entity/am/sleep/tasmanian_devil_eyes_closed.png, sounds = am.tasmanian_devil.sleep.*, AM's idle call muted while asleep. Radii: player 4 (no AM avoid-player goal), fear 12 (above BB's EcosystemFearAvoidGoal flee distance 10, priority 0), noise 4 (a moving hostile wakes it, then BB's howl trigger can fire; the howl goal ties the sleep at priority 2 so it never howls in its sleep). While asleep it picks no new prey (its native chicken/rabbit targeting senses through walls) and ignores dropped meat/bones. 'sounds' block = wave-b1/sounds/sleep-sound-defaults.json am.tasmanian_devil verbatim (placeholder, unheard).",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave B2). The rest of this file stays DATA ONLY as described in consumer_status."
   }
 }

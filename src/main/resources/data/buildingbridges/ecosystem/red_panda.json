@@ -23,12 +23,88 @@
     "heal_amount": 1.0
   },
   "defense_response": "flee",
+  "sleep_cycle": {
+    "activity_pattern": "crepuscular",
+    "rest_windows": [
+      {
+        "start": 2000,
+        "end": 9000
+      }
+    ],
+    "min_rest_ticks": 2400,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 600,
+    "wake_lock_ticks": 400,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 4,
+      "timeout_ticks": 200,
+      "tags": [
+        "minecraft:leaves",
+        "minecraft:logs"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": true
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "rain_exposure"
+    ],
+    "player_wake_radius": 4.0,
+    "fear_wake_radius": 10.0,
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          80,
+          200
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.12
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "habitat": "jungle (weight 8). TamableAnimal, tameable with bamboo, sits; AlertGoal scares Bee/Enderman/IronGolem/Llama/PolarBear/Spider/Vex/Wolf/ZombifiedPiglin natively when tame+alert (keep).",
     "diet": "bamboo and sweet berries, non-destructive 'browse' (plan: never destroy the plant).",
     "fears_note": "Snow leopard (documented predator) and wolf; tiger was removed as speculative (tiger small_prey red_panda removed; snow_leopard small_prey kept). CAC's NeutralMobsMixin makes wolves flee tame alert red pandas, so the wolf fear matters only for untamed pandas.",
     "neutral_note": "own id only.",
-    "consumer_status": "DATA ONLY. EcosystemNonDestructiveForageGoal is not attached yet (P2); that goal already skips sitting TamableAnimals.",
+    "consumer_status": "DATA ONLY. EcosystemNonDestructiveForageGoal is not attached yet (P2); that goal already skips sitting TamableAnimals. sleep_cycle: consumed by EcosystemSleepGoal (FX-33), attached by CrittersEcosystemBehaviorEvents.",
+    "sleep_note": "FX-33 sleep_cycle (2026-11-05): crepuscular, rests 2000-9000 for wild pandas only, visual via the native setSleeping adapter (sleep clip, _sleeping texture, null ambient); native AlertGoal cannot fire while the sleeping flag is set, so wake comes from BB's player_proximity radius. 'sounds' block = candidate values from sleep-sound-defaults.json (placeholder, unheard).",
     "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
   }

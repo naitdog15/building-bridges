@@ -32,12 +32,89 @@
     "heal_amount": 1.0
   },
   "defense_response": "flee",
+  "sleep_cycle": {
+    "activity_pattern": "diurnal",
+    "rest_windows": [
+      {
+        "start": 13000,
+        "end": 23000
+      }
+    ],
+    "min_rest_ticks": 2400,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 600,
+    "wake_lock_ticks": 400,
+    "shelter": {
+      "strategy": "required",
+      "radius": 10,
+      "vertical_radius": 4,
+      "timeout_ticks": 200,
+      "tags": [
+        "minecraft:leaves",
+        "minecraft:logs"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": true
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "rain_exposure",
+      "thunder"
+    ],
+    "player_wake_radius": 3.0,
+    "fear_wake_radius": 10.0,
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          100,
+          240
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.1
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "habitat": "snow biomes. TamableAnimal + FlyingAnimal, tameable with seeds (shima_enaga_food), loot feather.",
     "diet": "Long-tailed-tit analogue: gleans caterpillars and flies (small_prey, data only) and pecks grass non-destructively; the crops tag was removed.",
     "fears_note": "Snake, crow, blue jays, cat, ocelot, fox and raccoon (corvids/jays raid nests); the American snakes and bald eagle were removed for lack of range/niche overlap. Predator-side: bald_eagle, coral_snake and rattlesnake small_prey entries removed.",
     "neutral_note": "own id only (songbird convention).",
-    "consumer_status": "DATA ONLY. The Nat songbird peck/fear attach is Naturalist-handler specific; nothing is attached to the CAC bird yet (P2).",
+    "consumer_status": "DATA ONLY. The Nat songbird peck/fear attach is Naturalist-handler specific; nothing is attached to the CAC bird yet (P2). sleep_cycle: consumed by EcosystemSleepGoal (FX-33), attached by CrittersEcosystemBehaviorEvents.",
+    "sleep_note": "FX-33 sleep_cycle (2026-11-05): diurnal, rests 13000-23000, shelter REQUIRED (exposed flyer), visual = vanilla sit flag set once landed. 'sounds' block = candidate values from sleep-sound-defaults.json (placeholder, unheard).",
     "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
   }

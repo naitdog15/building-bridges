@@ -1,6 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.ecosystem;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.logging.LogUtils;
@@ -22,6 +23,8 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -58,6 +61,12 @@ import java.util.Set;
  *               ({@code blocks}, {@code tags}, {@code animation}, {@code consume_behavior},
  *               {@code cooldown_ticks}, {@code heal_amount}, {@code pollinate},
  *               {@code forage_drops}) — see {@link EcosystemSpec.HerbivoreFoodTargets}
+ * sleep_cycle — optional object: rest windows, shelter rules, wake triggers and optional
+ *               per-kind sleep {@code sounds} (see {@link EcosystemSpec.SleepCycle}). Parsed by
+ *               {@code resolveSleepCycle} with its OWN try/catch: a malformed section logs one
+ *               WARN naming the file and is dropped (null), the rest of the profile still loads.
+ *               Numeric values are clamped, not rejected; unknown wake-trigger names, unknown
+ *               sound kinds and unknown block ids are dropped.
  *
  * All sets hold pre-resolved EntityType references — O(1) contains checks at runtime,
  * no string parsing or registry indirection per goal tick.
@@ -136,6 +145,8 @@ public class EcosystemLoader extends SimpleJsonResourceReloadListener {
                 b.retaliation            = resolveRetaliation(json);
                 b.scavengeItems          = resolveScavengeItems(json, fileId);
                 b.herbivoreFoodTargets   = resolveHerbivoreFood(json, fileId);
+                // Never throws: a bad sleep_cycle must not drop the rest of this profile.
+                b.sleepCycle             = resolveSleepCycle(json, fileId);
 
                 loaded.put(entityTypeId, b.build());
                 LOGGER.debug("[BuildingBridges/Ecosystem] {}: {} small-prey, {} large-prey, {} water-prey, {} threats, {} young-threats, {} neutral, {} fears, herbivore-food={}",
@@ -335,6 +346,282 @@ public class EcosystemLoader extends SimpleJsonResourceReloadListener {
         return new EcosystemSpec.HerbivoreFoodTargets(blocks, tags, animation, consumeBehavior,
                 cooldownTicks, healAmount, pollinate, forageDrops);
     }
+
+    // ------------------------------------------------------------------ //
+    //  sleep_cycle                                                         //
+    // ------------------------------------------------------------------ //
+
+    /**
+     * Parses the optional {@code sleep_cycle} object. UNLIKE every other section parser this one
+     * catches its own exceptions: every other parser throws on a wrong JSON type and the single
+     * per-file try/catch in {@link #apply} then drops the WHOLE profile (fears included). A bad
+     * sleep_cycle must never do that, so it logs one WARN naming the file and returns null; the
+     * rest of the profile loads normally.
+     *
+     * <p>Rejected (section dropped): wrong JSON types, unknown {@code strategy}, unknown
+     * {@code activity_pattern}, no valid rest window (a window with {@code start == end} is
+     * skipped). Clamped (never rejected): all numeric ranges. Dropped with a WARN: unknown
+     * wake-trigger names, unknown sound kinds. Dropped quietly: unknown block ids.
+     */
+    @Nullable
+    private static EcosystemSpec.SleepCycle resolveSleepCycle(JsonObject json, ResourceLocation fileId) {
+        if (!json.has("sleep_cycle")) return null;
+        try {
+            return parseSleepCycle(GsonHelper.getAsJsonObject(json, "sleep_cycle"), fileId);
+        } catch (Exception e) {
+            LOGGER.warn("[BuildingBridges/Ecosystem] {} — sleep_cycle rejected ({}: {}); the rest of the profile is kept",
+                    fileId, e.getClass().getSimpleName(), e.getMessage());
+            return null;
+        }
+    }
+
+    /** Throws on a rejectable section; the caller ({@link #resolveSleepCycle}) turns that into one WARN. */
+    private static EcosystemSpec.SleepCycle parseSleepCycle(JsonObject section, ResourceLocation fileId) {
+        String pattern = GsonHelper.getAsString(section, "activity_pattern", EcosystemSpec.SleepCycle.PATTERN_DIURNAL);
+        if (!EcosystemSpec.SleepCycle.PATTERN_DIURNAL.equals(pattern)
+                && !EcosystemSpec.SleepCycle.PATTERN_NOCTURNAL.equals(pattern)
+                && !EcosystemSpec.SleepCycle.PATTERN_CREPUSCULAR.equals(pattern)) {
+            throw new IllegalArgumentException("unknown activity_pattern '" + pattern + "'");
+        }
+
+        List<EcosystemSpec.RestWindow> windows = new ArrayList<>();
+        if (section.has("rest_windows")) {
+            for (JsonElement el : GsonHelper.getAsJsonArray(section, "rest_windows")) {
+                if (!el.isJsonObject()) continue;
+                JsonObject w = el.getAsJsonObject();
+                if (!w.has("start") || !w.has("end")) continue;
+                int start = clampInt(GsonHelper.getAsInt(w, "start"), 0, 23999);
+                int end   = clampInt(GsonHelper.getAsInt(w, "end"),   0, 23999);
+                if (start == end) continue; // empty / ambiguous window
+                windows.add(new EcosystemSpec.RestWindow(start, end));
+            }
+        }
+        if (windows.isEmpty()) {
+            throw new IllegalArgumentException("no valid rest_windows entry");
+        }
+
+        int minRest = clampInt(GsonHelper.getAsInt(section, "min_rest_ticks", 2400), 200, 24000);
+        int maxRest = clampInt(GsonHelper.getAsInt(section, "max_rest_ticks", 6000), 200, 24000);
+        if (maxRest < minRest) maxRest = minRest;
+        int jitter   = clampInt(GsonHelper.getAsInt(section, "entry_jitter_ticks", 600), 0, 6000);
+        int wakeLock = clampInt(GsonHelper.getAsInt(section, "wake_lock_ticks", 400), 0, 6000);
+
+        EcosystemSpec.Shelter shelter = parseSleepShelter(
+                section.has("shelter") ? GsonHelper.getAsJsonObject(section, "shelter") : null, fileId);
+
+        Set<String> triggers = parseWakeTriggers(section, fileId);
+
+        float playerRadius = clampFloat(GsonHelper.getAsFloat(section, "player_wake_radius", 3.0F), 0.0F, 32.0F);
+        float fearRadius   = clampFloat(GsonHelper.getAsFloat(section, "fear_wake_radius", 10.0F), 0.0F, 32.0F);
+        float noiseRadius  = clampFloat(GsonHelper.getAsFloat(section, "noise_wake_radius", 3.0F), 0.0F, 32.0F);
+        float noiseMotion  = clampFloat(GsonHelper.getAsFloat(section, "noise_motion_threshold", 0.1F), 0.0F, 1.0F);
+
+        String visual = GsonHelper.getAsString(section, "visual", EcosystemSpec.SleepCycle.VISUAL_AUTO);
+        if (!EcosystemSpec.SleepCycle.VISUAL_AUTO.equals(visual) && !EcosystemSpec.SleepCycle.VISUAL_NONE.equals(visual)) {
+            LOGGER.warn("[BuildingBridges/Ecosystem] {} — sleep_cycle.visual '{}' unknown, using 'auto'", fileId, visual);
+            visual = EcosystemSpec.SleepCycle.VISUAL_AUTO;
+        }
+
+        Map<String, EcosystemSpec.SoundKind> sounds = parseSleepSounds(section, fileId);
+
+        // Optional, clamp-don't-reject: a non-boolean value WARNs once and falls back to false.
+        boolean useGameTimeWhenFixed = false;
+        if (section.has("use_game_time_when_fixed")) {
+            JsonElement el = section.get("use_game_time_when_fixed");
+            if (el.isJsonPrimitive() && el.getAsJsonPrimitive().isBoolean()) {
+                useGameTimeWhenFixed = el.getAsBoolean();
+            } else {
+                LOGGER.warn("[BuildingBridges/Ecosystem] {} — sleep_cycle.use_game_time_when_fixed is not a boolean, using false",
+                        fileId);
+            }
+        }
+
+        LOGGER.debug("[BuildingBridges/Ecosystem] {}: sleep_cycle {} window(s), strategy={}, {} trigger(s), {} sound kind(s)",
+                fileId, windows.size(), shelter.strategy, triggers.size(), sounds.size());
+
+        return new EcosystemSpec.SleepCycle(pattern, windows, minRest, maxRest, jitter, wakeLock, shelter,
+                triggers, playerRadius, fearRadius, noiseRadius, noiseMotion, visual, sounds, useGameTimeWhenFixed);
+    }
+
+    /**
+     * Parses {@code sleep_cycle.shelter}. Absent object = {@code in_place} (never search);
+     * present object without a strategy = {@code seek_then_fallback}. Unknown strategy throws.
+     */
+    @SuppressWarnings("removal")
+    private static EcosystemSpec.Shelter parseSleepShelter(@Nullable JsonObject sh, ResourceLocation fileId) {
+        if (sh == null) {
+            return new EcosystemSpec.Shelter(EcosystemSpec.Shelter.STRATEGY_IN_PLACE, 10, 4, 200,
+                    Set.of(), List.of(), true, EcosystemSpec.Shelter.WATER_LAND, false, 15);
+        }
+
+        String strategy = GsonHelper.getAsString(sh, "strategy", EcosystemSpec.Shelter.STRATEGY_SEEK_THEN_FALLBACK);
+        if (!EcosystemSpec.Shelter.STRATEGY_REQUIRED.equals(strategy)
+                && !EcosystemSpec.Shelter.STRATEGY_SEEK_THEN_FALLBACK.equals(strategy)
+                && !EcosystemSpec.Shelter.STRATEGY_IN_PLACE.equals(strategy)) {
+            throw new IllegalArgumentException("unknown shelter strategy '" + strategy + "'");
+        }
+
+        Set<Block> blocks = new HashSet<>();
+        if (sh.has("blocks")) {
+            for (JsonElement el : GsonHelper.getAsJsonArray(sh, "blocks")) {
+                ResourceLocation id = ResourceLocation.tryParse(el.getAsString());
+                // Forge trap: BLOCKS.getValue(unknownId) returns AIR, so gate on containsKey first.
+                if (id != null && ForgeRegistries.BLOCKS.containsKey(id)) {
+                    Block block = ForgeRegistries.BLOCKS.getValue(id);
+                    if (block != null) blocks.add(block);
+                } else {
+                    LOGGER.debug("[BuildingBridges/Ecosystem] sleep_cycle shelter block '{}' skipped (unknown or mod not loaded)",
+                            el.getAsString());
+                }
+            }
+        }
+
+        List<TagKey<Block>> tags = new ArrayList<>();
+        if (sh.has("tags")) {
+            for (JsonElement el : GsonHelper.getAsJsonArray(sh, "tags")) {
+                String raw = el.getAsString();
+                if (raw.startsWith("#")) raw = raw.substring(1);
+                ResourceLocation id = ResourceLocation.tryParse(raw);
+                if (id != null) {
+                    tags.add(TagKey.create(Registries.BLOCK, id));
+                } else {
+                    LOGGER.debug("[BuildingBridges/Ecosystem] sleep_cycle shelter tag '{}' skipped (malformed id)", raw);
+                }
+            }
+        }
+
+        return new EcosystemSpec.Shelter(strategy,
+                clampInt(GsonHelper.getAsInt(sh, "radius", 10), 1, 24),
+                clampInt(GsonHelper.getAsInt(sh, "vertical_radius", 4), 0, 8),
+                clampInt(GsonHelper.getAsInt(sh, "timeout_ticks", 200), 20, 1200),
+                blocks, tags,
+                GsonHelper.getAsBoolean(sh, "require_ground", true),
+                parseWaterMode(sh, GsonHelper.getAsBoolean(sh, "require_water", false), fileId),
+                GsonHelper.getAsBoolean(sh, "require_cover", false),
+                clampInt(GsonHelper.getAsInt(sh, "max_sky_light", 15), 0, 15));
+    }
+
+    /**
+     * Optional {@code shelter.water_mode} ({@code land | water | either}). Absent = derived from the
+     * legacy {@code require_water} boolean (true = water, false = land). Present and valid = wins over the
+     * boolean. Wrong type or unknown value = derived value plus one WARN; the profile is never rejected.
+     */
+    private static String parseWaterMode(JsonObject sh, boolean requireWater, ResourceLocation fileId) {
+        String derived = requireWater ? EcosystemSpec.Shelter.WATER_WATER : EcosystemSpec.Shelter.WATER_LAND;
+        if (!sh.has("water_mode")) {
+            return derived;
+        }
+        String raw = null;
+        try {
+            raw = GsonHelper.getAsString(sh, "water_mode");
+        } catch (Exception ignored) {
+            // wrong JSON type: handled below
+        }
+        if (raw != null) {
+            if (EcosystemSpec.Shelter.WATER_LAND.equalsIgnoreCase(raw)) return EcosystemSpec.Shelter.WATER_LAND;
+            if (EcosystemSpec.Shelter.WATER_WATER.equalsIgnoreCase(raw)) return EcosystemSpec.Shelter.WATER_WATER;
+            if (EcosystemSpec.Shelter.WATER_EITHER.equalsIgnoreCase(raw)) return EcosystemSpec.Shelter.WATER_EITHER;
+        }
+        LOGGER.warn("[BuildingBridges/Ecosystem] {} — sleep_cycle.shelter.water_mode '{}' unknown (land|water|either), using '{}'",
+                fileId, raw, derived);
+        return derived;
+    }
+
+    /**
+     * Wake triggers: omitted = the default list; unknown names are dropped (one WARN per file,
+     * the rest of the list is kept); {@code schedule_end} and {@code damage} are always active.
+     */
+    private static Set<String> parseWakeTriggers(JsonObject section, ResourceLocation fileId) {
+        Set<String> triggers = new LinkedHashSet<>();
+        if (section.has("wake_triggers")) {
+            List<String> unknown = new ArrayList<>();
+            for (JsonElement el : GsonHelper.getAsJsonArray(section, "wake_triggers")) {
+                String name = el.getAsString();
+                if (EcosystemSpec.SleepCycle.ALLOWED_TRIGGERS.contains(name)) {
+                    triggers.add(name);
+                } else {
+                    unknown.add(name);
+                }
+            }
+            if (!unknown.isEmpty()) {
+                LOGGER.warn("[BuildingBridges/Ecosystem] {} — sleep_cycle.wake_triggers: unknown name(s) {} dropped",
+                        fileId, unknown);
+            }
+        } else {
+            triggers.addAll(EcosystemSpec.SleepCycle.DEFAULT_TRIGGERS);
+        }
+        triggers.add(EcosystemSpec.SleepCycle.TRIGGER_SCHEDULE_END);
+        triggers.add(EcosystemSpec.SleepCycle.TRIGGER_DAMAGE);
+        return triggers;
+    }
+
+    /**
+     * Parses the optional {@code sleep_cycle.sounds} block. Never rejects the profile: a
+     * wrong-typed block, unknown kind or malformed kind entry is skipped (one WARN per file for
+     * everything skipped) and the remaining kinds are kept.
+     */
+    private static Map<String, EcosystemSpec.SoundKind> parseSleepSounds(JsonObject section, ResourceLocation fileId) {
+        if (!section.has("sounds")) return Map.of();
+        Map<String, EcosystemSpec.SoundKind> out = new LinkedHashMap<>();
+        List<String> skipped = new ArrayList<>();
+        try {
+            JsonObject sounds = GsonHelper.getAsJsonObject(section, "sounds");
+            for (Map.Entry<String, JsonElement> e : sounds.entrySet()) {
+                String kind = e.getKey();
+                if (!EcosystemSpec.SleepCycle.ALLOWED_SOUND_KINDS.contains(kind)) {
+                    skipped.add("unknown kind '" + kind + "'");
+                    continue;
+                }
+                try {
+                    out.put(kind, parseSoundKind(kind, GsonHelper.convertToJsonObject(e.getValue(), kind)));
+                } catch (Exception ex) {
+                    skipped.add("'" + kind + "' (" + ex.getMessage() + ")");
+                }
+            }
+        } catch (Exception ex) {
+            skipped.add("block unreadable (" + ex.getMessage() + ")");
+        }
+        if (!skipped.isEmpty()) {
+            LOGGER.warn("[BuildingBridges/Ecosystem] {} — sleep_cycle.sounds: skipped {}", fileId, skipped);
+        }
+        return out;
+    }
+
+    /**
+     * One sound kind. Interval: timer-driven kinds (breath, water_lap) default to 80..200 /
+     * 50..120 and are always clamped to 20..1200 with max >= min; the other kinds keep {@code [0, 0]}
+     * ("not timer-driven", the form sleep-sound-defaults.json uses) and clamp any non-zero value.
+     */
+    private static EcosystemSpec.SoundKind parseSoundKind(String kind, JsonObject obj) {
+        boolean timerDriven = EcosystemSpec.SleepCycle.SOUND_BREATH.equals(kind)
+                || EcosystemSpec.SleepCycle.SOUND_WATER_LAP.equals(kind);
+        int min = EcosystemSpec.SleepCycle.SOUND_BREATH.equals(kind) ? 80
+                : EcosystemSpec.SleepCycle.SOUND_WATER_LAP.equals(kind) ? 50 : 0;
+        int max = EcosystemSpec.SleepCycle.SOUND_BREATH.equals(kind) ? 200
+                : EcosystemSpec.SleepCycle.SOUND_WATER_LAP.equals(kind) ? 120 : 0;
+        if (obj.has("interval")) {
+            JsonArray arr =GsonHelper.getAsJsonArray(obj, "interval");
+            if (arr.size() != 2) throw new IllegalArgumentException("interval needs exactly [min,max]");
+            min = arr.get(0).getAsInt();
+            max = arr.get(1).getAsInt();
+        }
+        if (!timerDriven && min <= 0 && max <= 0) {
+            min = 0;
+            max = 0;
+        } else {
+            min = clampInt(min, 20, 1200);
+            max = clampInt(max, 20, 1200);
+            if (max < min) max = min;
+        }
+        return new EcosystemSpec.SoundKind(min, max,
+                clampFloat(GsonHelper.getAsFloat(obj, "volume", 1.0F), 0.0F, 2.0F),
+                clampFloat(GsonHelper.getAsFloat(obj, "pitch", 1.0F), 0.5F, 1.5F),
+                clampFloat(GsonHelper.getAsFloat(obj, "chance", 1.0F), 0.0F, 1.0F));
+    }
+
+    private static int clampInt(int v, int lo, int hi) { return Math.max(lo, Math.min(hi, v)); }
+
+    private static float clampFloat(float v, float lo, float hi) { return Math.max(lo, Math.min(hi, v)); }
 
     @SuppressWarnings("removal")
     private static Set<EntityType<?>> resolveTypes(JsonObject json, String key, ResourceLocation fileId) {

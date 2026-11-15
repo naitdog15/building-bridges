@@ -38,6 +38,87 @@
     "heal_amount": 1.0,
     "forage_drops": false
   },
+  "sleep_cycle": {
+    "activity_pattern": "diurnal",
+    "rest_windows": [
+      {
+        "start": 13000,
+        "end": 23000
+      }
+    ],
+    "min_rest_ticks": 2400,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 600,
+    "wake_lock_ticks": 400,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 8,
+      "vertical_radius": 2,
+      "timeout_ticks": 200,
+      "blocks": [
+        "minecraft:water",
+        "minecraft:sugar_cane",
+        "minecraft:tall_grass",
+        "minecraft:large_fern",
+        "minecraft:fern"
+      ],
+      "tags": [],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 6.0,
+    "fear_wake_radius": 10.0,
+    "noise_wake_radius": 4.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          120,
+          300
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.75
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.05
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "native_audit": "Read Naturalist Duck.java (common/entity/Duck.java, source-verified). registerGoals() = FloatGoal(0), PanicGoal(1), BreedGoal(2), TemptGoal(3, FOOD_ITEMS), FollowParentGoal(4), RandomSwimmingGoal(5), RandomStrollGoal(6), LookAtPlayerGoal(7), RandomLookAroundGoal(8). There is NO targetSelector and NO attack/hunt goal of any kind — the duck hunts nothing in code. FOOD_ITEMS/isFood = Ingredient.of(NaturalistTags.ItemTags.DUCK_FOOD_ITEMS); read duck_food_items.json = #c:raw_fish + #forge:raw_fishes (item-based tempt/breed only, not a block forage — the duck never interacts with any food block). Has a real young form (getBreedOffspring returns a Duck, lays DUCK_EGG in aiStep every 6000-12000t). getWaterSlowDown()=0.9 + RandomSwimmingGoal confirm it is semi-aquatic (dabbles in water). Animation controllers (registerControllers) are only idle/walk/swim/flap — there is no native peck/eat animation; the declared herbivore_food_targets nonetheless uses animation \"eat\" per the approved 2026-07-10 spec, so any future consumer must supply or approximate that pose itself.",
     "habitat": "freshwater ponds / wetlands. checkDuckSpawnRules spawns on #naturalist:ducks_spawnable_on or over water fluid. All fears/neutral relations are freshwater-shore-plausible; no open-ocean apex predators are listed (a pond duck never meets an orca/shark).",
@@ -49,6 +130,8 @@
     "neutral_note": "Own id first (no collision twin — naturalist:duck is the only duck entity; alexsmobs has no duck). Then a few peaceful freshwater co-inhabitants it neither hunts nor flees (frog, turtle, salmon — salmon spawns in rivers, i.e. freshwater). minecraft:cod is deliberately NOT listed: cod is an ocean-only fish and never shares the pond/wetland habitat of a duck, so pairing them would be a habitat-impossible relation. No creeper/enderman entries: the creeper/enderman convention is reserved for bitey predators, and the duck is a pure prey species with no target goals.",
     "fears_note": "DATA ONLY — the duck's only live flee is the native PanicGoal (a generic hurt reaction, not species-targeted); no AvoidEntityGoal reads this list. Roster is the realistic waterfowl-predator set mapped onto the allowed universe, and reciprocates every existing file that already lists the duck as prey: alexsmobs:bald_eagle (bald_eagle.json small_prey — the grab-and-carry class; source-verified raptor), alexsmobs:seagull (seagull.json small_prey + AlexsMobsSeagullPreyMixin's Duck target — gulls take ducklings), alexsmobs:maned_wolf (maned_wolf.json small_prey) and alexsmobs:tasmanian_devil (tasmanian_devil.json small_prey). Added realistic shore/water predators: minecraft:fox and alexsmobs:raccoon (classic nest/duckling raiders), minecraft:wolf, the crocodilian trio alexsmobs:crocodile / naturalist:alligator / alexsmobs:caiman (waterfowl are staple crocodilian prey), alexsmobs:anaconda (aquatic constrictor), and the catfish collision pair alexsmobs:catfish + naturalist:catfish — AM's EntityCatfish has a real whole-mob swallowEntity mechanic (source-verified: swallowEntity()/hasSwallowedEntity(), the large size==2 swallows mobs whole) so a big catfish genuinely takes a swimming duckling; both twin ids listed per the suppressed-twin defensive-listing rule. Snake trio deliberately excluded (the Naturalist snake files do not list the duck as prey and a terrestrial rattlesnake is not a characteristic duckling predator here).",
     "consumer_status": "DATA ONLY — no EcosystemLoader-driven BuildingBridges goal consumes duck.json (rhinoceros.json / canary.json precedent). There is NO hardcoded per-species prey mixin for the duck in mixin/compat/ (verified this pass). Live predation on ducks runs entirely from the PREDATOR side: AlexsMobsSeagullPreyMixin and AlexsMobsBaldEaglePreyMixin already target naturalist:duck directly (hardcoded, not EcosystemLoader-driven, left untouched). This file documents the duck's full ecological profile for future tooling; it changes no runtime behaviour.",
-    "tag_approval_2026_07_10": "Added herbivore_food_targets using the newly approved non-destructive 'forage' consume_behavior (seagrass + lily_pad, forage_drops false, 400t cooldown, heal 1.0) for aquatic-plant dabbling without stripping vegetation — user greenlit the 2026-07-10 tag proposals. DATA ONLY."
+    "tag_approval_2026_07_10": "Added herbivore_food_targets using the newly approved non-destructive 'forage' consume_behavior (seagrass + lily_pad, forage_drops false, 400t cooldown, heal 1.0) for aquatic-plant dabbling without stripping vegetation — user greenlit the 2026-07-10 tag proposals. DATA ONLY.",
+    "sleep_note": "Wave 2 (2026-11-07): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 4 by NaturalistSleepBehaviorEvents (adults only; ducklings never BB-sleep). Diurnal, rests at night 13000-23000 ON LAND ONLY (water_mode land): Duck's own FloatGoal (priority 0) shares the sleep goal's JUMP flag and would pre-empt a floating nap every tick, and Naturalist's duck.sit clip drops the root 5 px against the swim clip's 3 px, so it would sink a floating duck. A duck that is in water when the window opens stays awake until it walks ashore. Shelter: a dry cell at the water's edge (water next to the feet cell) or in reeds / tall grass / ferns within 8 blocks, else where it stands. Pose = Naturalist's own unused animation.sf_nba.duck.sit clip (client), closed eyes = buildingbridges:textures/entity/nat/sleep/duck_<skin>_eyes_closed.png (duck, donald, queso), sounds = nat.duck.sleep.*, native quack muted while asleep. Radii: player 6, fear 10, noise 4 (Naturalist gives the duck no avoid goal, only a hurt panic). 'sounds' block = wave-2/sounds/sleep-sound-defaults.json verbatim (placeholder takes, unheard); the NativeSleepCatalog row holds the same numbers as the fallback.",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 2). The rest of this file keeps the status described in consumer_status."
   }
 }

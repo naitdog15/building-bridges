@@ -25,12 +25,105 @@
     "alexsmobs:triops"
   ],
   "defense_response": "flee",
+  "sleep_cycle": {
+    "activity_pattern": "crepuscular",
+    "rest_windows": [
+      {
+        "start": 3000,
+        "end": 9000
+      },
+      {
+        "start": 16000,
+        "end": 22000
+      }
+    ],
+    "min_rest_ticks": 2400,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 600,
+    "wake_lock_ticks": 400,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 4,
+      "timeout_ticks": 200,
+      "blocks": [
+        "minecraft:sugar_cane"
+      ],
+      "tags": [
+        "minecraft:logs"
+      ],
+      "require_ground": false,
+      "require_water": false,
+      "water_mode": "either",
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "rain_exposure"
+    ],
+    "player_wake_radius": 4.0,
+    "fear_wake_radius": 10.0,
+    "visual": "none",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          70,
+          170
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.18
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "water_lap": {
+        "interval": [
+          50,
+          120
+        ],
+        "volume": 0.9,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "habitat": "rivers (weight 1), same habitat as alexsmobs:platypus, alligator, croc/caiman, bass, catfish. TamableAnimal-based, OtterNavigation (amphibious).",
     "diet": "piscivore: CAC natively hunts schooling fish and accepts #minecraft:fishes + clam (otter_food). water_prey here is the ecosystem version. alexsmobs:catfish is the real entity id (catfish_small is a synthetic profile key); only SMALL catfish are plausible prey, a size filter is a P2 task.",
     "fears_note": "Alligator, crocodile, caiman and wolf (standing in for coyote); fox and bear were removed (not credible adult-otter predators; bear predation too exceptional). Reciprocals: crocodile/caiman/alligator predator lists and bass/tadpole/triops/catfish_small fears; bear's otter small_prey was removed; wolf predator-side NOT edited.",
     "neutral_note": "own id first; alexsmobs:platypus neutral (shared habitat; platypus.json neutral edited reciprocally). creeper/enderman per predator convention.",
-    "consumer_status": "DATA ONLY. EcosystemPreyHuntGoal excludes water_prey by design; a water-hunt goal is a new P2 hard task. CAC's native otter hunt goal ignores this.",
+    "consumer_status": "DATA ONLY. EcosystemPreyHuntGoal excludes water_prey by design; a water-hunt goal is a new P2 hard task. CAC's native otter hunt goal ignores this. sleep_cycle: consumed by EcosystemSleepGoal (FX-33), attached by CrittersEcosystemBehaviorEvents.",
+    "sleep_note": "FX-33 sleep_cycle (2026-11-05): crepuscular, rests 3000-9000 and 16000-22000 on land or floating at the water surface (shelter.water_mode 'either': water neither blocks entry nor wakes it; only running out of air while submerged does), no server pose (visual none; the client plays curl/float/belly_up from the sleep sync). 'sounds' block = candidate values from sleep-sound-defaults.json (placeholder, unheard); water_lap only plays while floating.",
     "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
   }

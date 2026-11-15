@@ -1,6 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.client;
 
 import com.starfish_studios.naturalist.common.entity.Alligator;
+import com.temog.notminelegacy.buildingbridges.client.sleep.NatSleepAnimations;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.IAlligatorSwimAnim;
 import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Mixin;
@@ -100,6 +101,11 @@ public class NaturalistAlligatorModelAnimationMixin {
         // Scale differences on baby geometry (see native head scale handling above in this same
         // method) could make an adult-tuned pose look wrong on a cub-sized model; skip for babies.
         if (entity.isBaby()) return;
+
+        // Wave 3b/3c sleep: while a BB sleep clip (lie down / sleep / get up) plays, the clip owns the limbs, head and
+        // jaw. Both procedural overrides below are absolute writes and would undo it (the swim tuck fires in shallow
+        // water, where the alligator may sleep).
+        if (NatSleepAnimations.bbClipActive(NatSleepAnimations.ALLIGATOR_BB, entity, instanceId)) return;
 
         float swim = anim.buildingbridges$getSwimProgress();
         boolean basking = anim.buildingbridges$isBasking();

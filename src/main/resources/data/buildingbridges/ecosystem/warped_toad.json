@@ -1,0 +1,89 @@
+{
+  "entity_type": "alexsmobs:warped_toad",
+  "sleep_cycle": {
+    "activity_pattern": "nocturnal",
+    "rest_windows": [
+      {
+        "start": 1000,
+        "end": 10000
+      }
+    ],
+    "min_rest_ticks": 2500,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 500,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 8,
+      "vertical_radius": 3,
+      "timeout_ticks": 200,
+      "blocks": [
+        "minecraft:warped_wart_block",
+        "minecraft:shroomlight"
+      ],
+      "tags": [
+        "minecraft:warped_stems"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 5.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 4.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          100,
+          220
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.08
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    },
+    "use_game_time_when_fixed": true
+  },
+  "doc": {
+    "note": "Wave 2 (2026-11-07): created for the BB sleep cycle only. alexsmobs:warped_toad had no ecosystem profile; every other section is deliberately absent, so no other BB consumer (fear, prey, defense, scavenge) starts acting on the toad because this file exists (they all need their own section).",
+    "sleep_note": "BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 3 by AlexsMobsSleepBehaviorEvents (wild adults only; tamed toads never BB-sleep and obey their owner's sit/follow command; babies excluded). The warped toad lives in the Nether, which has a fixed clock (fixed_time), so use_game_time_when_fixed = true: the window runs on game time (1000-10000 of every 24000 ticks), i.e. one long rest per 20-minute cycle wherever it is. Overworld toads (spawn eggs) use the normal day clock and rest by day. It seeks a cell beside a warped stem, a wart block or shroomlight within 8 blocks, else rests where it stands. Priority 3 ties AM's FindWater, which wants water after 200 ticks ashore and would otherwise cut every nap short. Pose = BB hand-made Citadel pose (squatting flat, chin on the throat sac, eyes sunk; the throat pulse stays), closed eyes = AM's own _blink textures (base, pepe and glow switch together, AMWarpedToadBlinkSleepMixin), sounds = am.warped_toad.sleep.*. Radii: player 5, fear 12 (no fears listed, kept for symmetry), noise 4. AM's idle call muted while asleep. While asleep it picks no new prey and ignores dropped items (AMSleepPreyTargetGateMixin, AMSleepItemTargetGateMixin). 'sounds' block = wave-2/sounds/sleep-sound-defaults.json am.<mob> verbatim (placeholder, unheard).",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 2). No other section."
+  }
+}

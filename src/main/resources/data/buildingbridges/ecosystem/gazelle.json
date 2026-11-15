@@ -55,6 +55,81 @@
     "cooldown_ticks": 200,
     "heal_amount": 1
   },
+  "sleep_cycle": {
+    "activity_pattern": "diurnal",
+    "rest_windows": [
+      {
+        "start": 13500,
+        "end": 22500
+      }
+    ],
+    "min_rest_ticks": 1500,
+    "max_rest_ticks": 3000,
+    "entry_jitter_ticks": 600,
+    "wake_lock_ticks": 400,
+    "shelter": {
+      "strategy": "in_place",
+      "radius": 8,
+      "vertical_radius": 3,
+      "timeout_ticks": 200,
+      "blocks": [],
+      "tags": [],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 12.0,
+    "fear_wake_radius": 14.0,
+    "noise_wake_radius": 6.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          60,
+          140
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.08
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "habitat": "savanna grazer; SAVANNA-GRAZERS guild. AM spawns via AMConfig.gazelleSpawnRolls, max cluster 8, isMaxGroupSizeReached always false (large loose herds). Source: EntityGazelle.checkSpawnRules / getMaxSpawnClusterSize.",
     "diet": "herbivore grazer. Native EntityGazelle.tick() plays ANIMATION_EAT_GRASS when standing on a minecraft:grass_block (random 1-in-3 within a 1-in-70 idle roll) — a cosmetic Citadel grazing animation with no heal. herbivore_food_targets here documents that grass diet as ecosystem data (graze / animation 'eat' to mirror the native ANIMATION_EAT_GRASS); small body so heal 1.0 / cooldown 200. Source-verified: EntityGazelle.tick() lines reading Blocks.GRASS_BLOCK + setAnimation(ANIMATION_EAT_GRASS).",
@@ -63,6 +138,8 @@
     "young_threats_note": "Empty. Gazelles do not mob or chase predators to defend fawns — the entire species response is flight (AnimalAIHerdPanic / herd revengeCooldown). No native protective target goal exists.",
     "neutral_note": "Own id first, then fellow savanna/pasture herbivores it coexists with (zebra, giraffe, the elephant and rhino collision pairs — both twin ids each — hippo, deer, boar, bison, moose, kangaroo, cow, sheep, horse). No minecraft:creeper/enderman: that convention is reserved for predatory/bitey species with target goals to suppress; a gazelle has no target goals, so it is not applicable. Reciprocates elephant.json.neutral and rhinoceros.json.neutral, which both list alexsmobs:gazelle.",
     "native_audit": "Read EntityGazelle.java (registerGoals, hurt, tick, isFood, bakeAttributes 8 HP / speed 0.25) and data/alexsmobs/tags/items/gazelle_breedables.json (wheat + alexsmobs:acacia_blossom — the TemptGoal/isFood item, not a block-food and left out of herbivore_food_targets).",
-    "consumer_status": "DATA ONLY — no BuildingBridges goal consumes this file yet (same status as rhinoceros.json's herbivore block). EcosystemLoader parses every field, but no prey/forage goal is keyed to alexsmobs:gazelle. There is NO hardcoded per-species prey mixin for gazelle in this repo (not in the AlexsMobs*PreyMixin set), so nothing is being left untouched here — gazelle is purely prey/forage data."
+    "consumer_status": "DATA ONLY — no BuildingBridges goal consumes this file yet (same status as rhinoceros.json's herbivore block). EcosystemLoader parses every field, but no prey/forage goal is keyed to alexsmobs:gazelle. There is NO hardcoded per-species prey mixin for gazelle in this repo (not in the AlexsMobs*PreyMixin set), so nothing is being left untouched here — gazelle is purely prey/forage data.",
+    "sleep_note": "Wave 3a (2026-11-07): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 4 (ties Tempt and FollowParent, ahead of the wander 5) by AlexsMobsSleepBehaviorEvents (adults only; a herd-bolting gazelle never naps). Light sleeper: short naps (1500-3000 ticks) through the night, 13500-22500, where it stands. Wide wake radii: player 12, fear 14 (above BB's 10-block fear avoid at priority 2), noise 6. HerdPanic (1) and the fear goal (2) pre-empt the nap (counts as a wake), so the herd still bolts together. The adapter (AMGazelleSleepStateMixin) drops AM's ear/tail flicks and grazing while asleep. AM gives the gazelle no idle call, so there is nothing to mute. Pose = BB hand-made Citadel pose (client.sleep.AmSleepPoses, FK-checked by wave-3/tools/am_sleep_fk_w3a.py, unseen in game), closed eyes = buildingbridges:textures/entity/am/sleep/<base>_eyes_closed.png, sounds = am.gazelle.sleep.* ('sounds' block = wave-3/sounds-3a/sleep-sound-defaults.json verbatim; placeholder, unheard). While asleep it picks no new target from a NearestAttackableTargetGoal and ignores dropped items (AMSleepPreyTargetGateMixin, AMSleepItemTargetGateMixin).",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 3a). The rest of this file stays as described in consumer_status."
   }
 }

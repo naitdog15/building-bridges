@@ -82,6 +82,10 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
     private static final String ANNIHILATION_PLANE_SKY_DUST_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.compat.AnnihilationPlaneSkyDustMixin";
 
+    /** AE2 x Oh My Meteors bridge: hooks Oh My Meteors' explodeMeteor() to land AE2 variant meteors. Needs BOTH mods. */
+    private static final String METEOR_AE2_VARIANT_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.MeteorProjectileAe2VariantMixin";
+
     private static final String CORPSE_SMALL_ENTITY_COLLISION_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.common.CorpseSmallEntityCollisionMixin";
     private static final String SHIBA_ARMOR_MIXIN =
@@ -145,6 +149,10 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
             "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistBearTamingMixin";
     private static final String NATURALIST_SLEEP_GOAL_FORCE_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.compat.NaturalistSleepGoalForceMixin";
+    /** Targets vanilla Mob#playAmbientSound but only ever mutes the Alex's Mobs / Naturalist native
+     *  sleepers (NativeSleepCatalog): needs Alex's Mobs OR Naturalist, pointless with neither. */
+    private static final String NATIVE_SLEEP_AMBIENT_MUTE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.common.NativeSleepAmbientMuteMixin";
     /** Targets vanilla Potion#getEffects() but only ever matches Naturalist's own three Forest
      *  Dasher potion registry ids (HEIGHTENED_SENSES_PLAN.md §7) — pointless to apply at all
      *  without Naturalist present, so it's gated the same as every other Naturalist-only mixin
@@ -276,6 +284,127 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
             "com.temog.notminelegacy.buildingbridges.mixin.compat.AMCrocodileGripStateMixin";
     private static final String AM_GIANT_SQUID_GRIP_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.compat.AMGiantSquidGripMixin";
+    private static final String AM_CACHALOT_SLEEP_FLOAT_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMCachalotSleepFloatMixin";
+    // Wave B2 (AM raccoon + tasmanian devil BB sleep): all AM-only (no Naturalist class referenced).
+    private static final String AM_RACCOON_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMRaccoonSleepStateMixin";
+    private static final String AM_TASMANIAN_DEVIL_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMTasmanianDevilSleepStateMixin";
+    private static final String AM_SLEEP_ITEM_TARGET_GATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMSleepItemTargetGateMixin";
+    private static final String AM_SLEEP_PREY_TARGET_GATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMSleepPreyTargetGateMixin";
+    private static final String AM_RACCOON_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMRaccoonModelSleepMixin";
+    private static final String AM_TASMANIAN_DEVIL_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMTasmanianDevilModelSleepMixin";
+    private static final String AM_RACCOON_RENDERER_SLEEP_EYES_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMRaccoonRendererSleepEyesMixin";
+    private static final String AM_TASMANIAN_DEVIL_RENDERER_SLEEP_EYES_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMTasmanianDevilRendererSleepEyesMixin";
+    private static final String AM_RACCOON_EYES_LAYER_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMRaccoonEyesLayerSleepMixin";
+    private static final String AM_RACCOON_ITEM_LAYER_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMRaccoonItemLayerSleepMixin";
+    // Wave 2, Alex's Mobs half (gorilla, capuchin, kangaroo, sugar glider, skunk, maned wolf, seal, warped toad BB sleep):
+    // all AM-only (no Naturalist class referenced).
+    private static final String AM_GORILLA_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMGorillaSleepStateMixin";
+    private static final String AM_CAPUCHIN_MONKEY_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMCapuchinMonkeySleepStateMixin";
+    private static final String AM_KANGAROO_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMKangarooSleepStateMixin";
+    private static final String AM_SEAL_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMSealSleepStateMixin";
+    private static final String AM_SLEEP_FLAG_ADAPTER_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMSleepFlagAdapterMixin";
+    private static final String AM_GORILLA_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMGorillaModelSleepMixin";
+    private static final String AM_CAPUCHIN_MONKEY_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMCapuchinMonkeyModelSleepMixin";
+    private static final String AM_KANGAROO_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMKangarooModelSleepMixin";
+    private static final String AM_SUGAR_GLIDER_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMSugarGliderModelSleepMixin";
+    private static final String AM_SKUNK_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMSkunkModelSleepMixin";
+    private static final String AM_MANED_WOLF_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMManedWolfModelSleepMixin";
+    private static final String AM_SEAL_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMSealModelSleepMixin";
+    private static final String AM_WARPED_TOAD_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMWarpedToadModelSleepMixin";
+    private static final String AM_WAVE2_RENDERER_SLEEP_EYES_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMWave2RendererSleepEyesMixin";
+    private static final String AM_GORILLA_ITEM_LAYER_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMGorillaItemLayerSleepMixin";
+    private static final String AM_CAPUCHIN_MONKEY_ITEM_LAYER_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMCapuchinMonkeyItemLayerSleepMixin";
+    private static final String AM_KANGAROO_ITEM_LAYER_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMKangarooItemLayerSleepMixin";
+    private static final String AM_SEAL_ITEM_LAYER_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMSealItemLayerSleepMixin";
+    private static final String AM_SEAL_TEARS_LAYER_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMSealTearsLayerSleepMixin";
+    private static final String AM_WARPED_TOAD_BLINK_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMWarpedToadBlinkSleepMixin";
+    // Wave 3a (bison, gazelle, tusklin, anteater, gelada monkey, platypus BB sleep): all AM-only.
+    private static final String AM_BISON_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMBisonSleepStateMixin";
+    private static final String AM_GAZELLE_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMGazelleSleepStateMixin";
+    private static final String AM_TUSKLIN_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMTusklinSleepStateMixin";
+    private static final String AM_ANTEATER_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMAnteaterSleepStateMixin";
+    private static final String AM_GELADA_MONKEY_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMGeladaMonkeySleepStateMixin";
+    private static final String AM_PLATYPUS_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMPlatypusSleepStateMixin";
+    private static final String AM_BISON_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMBisonModelSleepMixin";
+    private static final String AM_GAZELLE_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMGazelleModelSleepMixin";
+    private static final String AM_TUSKLIN_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMTusklinModelSleepMixin";
+    private static final String AM_ANTEATER_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMAnteaterModelSleepMixin";
+    private static final String AM_GELADA_MONKEY_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMGeladaMonkeyModelSleepMixin";
+    private static final String AM_PLATYPUS_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMPlatypusModelSleepMixin";
+    private static final String AM_ANTEATER_TONGUE_ITEM_LAYER_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMAnteaterTongueItemLayerSleepMixin";
+    // Wave 3b/3c (komodo dragon, emu, shoebill, anaconda, crocodile, caiman, orca BB sleep): all AM-only.
+    private static final String AM_KOMODO_DRAGON_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMKomodoDragonSleepStateMixin";
+    private static final String AM_EMU_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMEmuSleepStateMixin";
+    private static final String AM_SHOEBILL_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMShoebillSleepStateMixin";
+    private static final String AM_ANACONDA_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMAnacondaSleepStateMixin";
+    private static final String AM_CROCODILE_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMCrocodileSleepStateMixin";
+    private static final String AM_CAIMAN_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMCaimanSleepStateMixin";
+    private static final String AM_ORCA_SLEEP_STATE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMOrcaSleepStateMixin";
+    private static final String AM_ORCA_SLEEP_FLOAT_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.AMOrcaSleepFloatMixin";
+    private static final String AM_KOMODO_DRAGON_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMKomodoDragonModelSleepMixin";
+    private static final String AM_EMU_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMEmuModelSleepMixin";
+    private static final String AM_SHOEBILL_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMShoebillModelSleepMixin";
+    private static final String AM_ANACONDA_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMAnacondaModelSleepMixin";
+    private static final String AM_CROCODILE_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMCrocodileModelSleepMixin";
+    private static final String AM_CAIMAN_MODEL_SLEEP_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.client.AMCaimanModelSleepMixin";
     private static final String CROCODILE_DEATH_ROLL_SPIN_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.client.CrocodileDeathRollSpinMixin";
     private static final String NATURALIST_ALLIGATOR_BRIDGE_MIXIN =
@@ -483,7 +612,8 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
                 || mixinClassName.startsWith("com.temog.notminelegacy.buildingbridges.mixin.client.Naturalist")) {
             return EarlyModCheck.isModLoadedEarlySafe(NATURALIST_MODID);
         }
-        if (CROCODILIAN_GRIP_STEAL_MIXIN.equals(mixinClassName)) {
+        if (CROCODILIAN_GRIP_STEAL_MIXIN.equals(mixinClassName)
+                || NATIVE_SLEEP_AMBIENT_MUTE_MIXIN.equals(mixinClassName)) {
             return EarlyModCheck.isModLoadedEarlySafe(NATURALIST_MODID)
                 || EarlyModCheck.isModLoadedEarlySafe(ALEXSMOBS_MODID);
         }
@@ -577,6 +707,71 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
             return EarlyModCheck.isModLoadedEarlySafe(ALEXSMOBS_MODID)
                 && EarlyModCheck.isModLoadedEarlySafe(MIXEDBLESSINGS_MODID);
         }
+        if (AM_CACHALOT_SLEEP_FLOAT_MIXIN.equals(mixinClassName)
+                || AM_RACCOON_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_TASMANIAN_DEVIL_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_SLEEP_ITEM_TARGET_GATE_MIXIN.equals(mixinClassName)
+                || AM_SLEEP_PREY_TARGET_GATE_MIXIN.equals(mixinClassName)
+                || AM_RACCOON_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_TASMANIAN_DEVIL_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_RACCOON_RENDERER_SLEEP_EYES_MIXIN.equals(mixinClassName)
+                || AM_TASMANIAN_DEVIL_RENDERER_SLEEP_EYES_MIXIN.equals(mixinClassName)
+                || AM_RACCOON_EYES_LAYER_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_RACCOON_ITEM_LAYER_SLEEP_MIXIN.equals(mixinClassName)
+                // Wave 2, Alex's Mobs half
+                || AM_GORILLA_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_CAPUCHIN_MONKEY_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_KANGAROO_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_SEAL_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_SLEEP_FLAG_ADAPTER_MIXIN.equals(mixinClassName)
+                || AM_GORILLA_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_CAPUCHIN_MONKEY_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_KANGAROO_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_SUGAR_GLIDER_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_SKUNK_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_MANED_WOLF_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_SEAL_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_WARPED_TOAD_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_WAVE2_RENDERER_SLEEP_EYES_MIXIN.equals(mixinClassName)
+                || AM_GORILLA_ITEM_LAYER_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_CAPUCHIN_MONKEY_ITEM_LAYER_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_KANGAROO_ITEM_LAYER_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_SEAL_ITEM_LAYER_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_SEAL_TEARS_LAYER_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_WARPED_TOAD_BLINK_SLEEP_MIXIN.equals(mixinClassName)
+                // Wave 3a, Alex's Mobs
+                || AM_BISON_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_GAZELLE_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_TUSKLIN_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_ANTEATER_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_GELADA_MONKEY_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_PLATYPUS_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_BISON_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_GAZELLE_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_TUSKLIN_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_ANTEATER_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_GELADA_MONKEY_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_PLATYPUS_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_ANTEATER_TONGUE_ITEM_LAYER_SLEEP_MIXIN.equals(mixinClassName)
+                // Wave 3b/3c, Alex's Mobs
+                || AM_KOMODO_DRAGON_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_EMU_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_SHOEBILL_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_ANACONDA_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_CROCODILE_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_CAIMAN_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_ORCA_SLEEP_STATE_MIXIN.equals(mixinClassName)
+                || AM_ORCA_SLEEP_FLOAT_MIXIN.equals(mixinClassName)
+                || AM_KOMODO_DRAGON_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_EMU_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_SHOEBILL_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_ANACONDA_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_CROCODILE_MODEL_SLEEP_MIXIN.equals(mixinClassName)
+                || AM_CAIMAN_MODEL_SLEEP_MIXIN.equals(mixinClassName)) {
+            // Wave B2 and wave-2 AM mixins share the cachalot's AM-only gate. AMSleepPreyTargetGateMixin targets a vanilla class
+            // but only ever acts on AM raccoons / devils, so it is pointless (and kept out) without Alex's Mobs.
+            return EarlyModCheck.isModLoadedEarlySafe(ALEXSMOBS_MODID);
+        }
         if (AM_RHINOCEROS_BRIDGE_MIXIN.equals(mixinClassName)
                 || AM_RHINOCEROS_SLEEP_MODEL_MIXIN.equals(mixinClassName)
                 || AM_RHINOCEROS_PREPARE_CHARGE_MODEL_MIXIN.equals(mixinClassName)
@@ -618,6 +813,13 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
             // Targets AE2's AnnihilationPlanePart by name; only meaningful together with Oh My Meteors
             // (sky dust must then come from impact craters only). The blockPlaneSkyDust config flag is
             // read at run time inside the handler, not here, because config is not loaded this early.
+            return EarlyModCheck.isModLoadedEarlySafe("ae2")
+                && EarlyModCheck.isModLoadedEarlySafe("ohmymeteors");
+        }
+        if (METEOR_AE2_VARIANT_MIXIN.equals(mixinClassName)) {
+            // Targets Oh My Meteors' MeteorProjectileEntity by name. The variant needs AE2's blocks too, so
+            // both mods must be present. The ae2VariantEnabled switch and the omm_variant claim are read at
+            // run time inside the handler, not here, because config is not loaded this early.
             return EarlyModCheck.isModLoadedEarlySafe("ae2")
                 && EarlyModCheck.isModLoadedEarlySafe("ohmymeteors");
         }

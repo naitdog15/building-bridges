@@ -36,12 +36,55 @@
     "heal_amount": 1.0
   },
   "defense_response": "flee",
+  "sleep_cycle": {
+    "activity_pattern": "nocturnal",
+    "rest_windows": [
+      {
+        "start": 1000,
+        "end": 11000
+      }
+    ],
+    "min_rest_ticks": 2400,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 600,
+    "wake_lock_ticks": 400,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 4,
+      "timeout_ticks": 200,
+      "blocks": [
+        "minecraft:vine",
+        "minecraft:fern"
+      ],
+      "tags": [
+        "minecraft:leaves"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": true,
+      "max_sky_light": 10
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "rain_exposure"
+    ],
+    "player_wake_radius": 2.0,
+    "fear_wake_radius": 6.0,
+    "visual": "none"
+  },
   "doc": {
     "habitat": "forest, jungle. TamableAnimal, eats leaves (leaf_insect_food = #minecraft:leaves), camouflage-themed.",
     "diet": "leaves, non-destructive 'browse' (leaf block survives).",
     "fears_note": "Songbirds, lizard, frogs, spiders, emu and roadrunner (roadrunner re-applied as the reciprocal of its large-insect prey). emu small_prey was NOT edited (not audited).",
     "neutral_note": "own id only.",
-    "consumer_status": "DATA ONLY. No browse goal attached.",
+    "consumer_status": "DATA ONLY. No browse goal attached. sleep_cycle: consumed by EcosystemSleepGoal (FX-33), attached by CrittersEcosystemBehaviorEvents.",
+    "sleep_note": "FX-33 sleep_cycle (2026-11-05): nocturnal, rests 1000-11000, leaves strongly preferred but a safe in-place rest is allowed, no visual change (visual none). Disabled by default in config; remove from [sleep] disabledMobs to enable.",
     "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
   }

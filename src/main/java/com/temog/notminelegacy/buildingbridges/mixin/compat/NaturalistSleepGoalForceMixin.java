@@ -64,7 +64,31 @@ public abstract class NaturalistSleepGoalForceMixin {
     private boolean bb$bearStaysAwake() {
         if (!(this.mob instanceof Bear bear)) return false;
         if (bear.getTarget() != null) return true;
-        return ((IBearTameCompanion) bear).buildingbridges$isWakeLocked();
+        IBearTameCompanion tame = (IBearTameCompanion) bear;
+        if (tame.buildingbridges$isWakeLocked()) return true;
+        return bb$honeyedOwnerAway(bear, tame);
+    }
+
+    /**
+     * A tamed, honeyed bear that should be walking to its owner stays awake (and is roused): temper 1
+     * beyond {@code NaturalistBearFollowWhenHoneyed}'s start distance (7 blocks), temper 2 beyond the
+     * {@code honeyedTetherDist} of {@code NaturalistBearTetherGoal}. Those goals sit at priority 3 / 4, so
+     * they can never interrupt Naturalist's priority-3 {@code SleepGoal} once it runs. Only reachable since
+     * {@code NaturalistCanSleepDayFixMixin} lets bears sleep every day (before it they slept on day 1 only).
+     */
+    @Unique
+    private static boolean bb$honeyedOwnerAway(Bear bear, IBearTameCompanion tame) {
+        if (!tame.buildingbridges$isTame() || !tame.buildingbridges$isHoneyed()
+                || tame.buildingbridges$isOrderedToSit()) return false;
+        int temper = tame.buildingbridges$getTemper();
+        if (temper != 1 && temper != 2) return false;
+        java.util.UUID ownerId = tame.buildingbridges$getOwnerUUID();
+        if (ownerId == null) return false;
+        net.minecraft.world.entity.player.Player owner = bear.level().getPlayerByUUID(ownerId);
+        if (owner == null || !owner.isAlive()) return false;
+        double dist = temper == 1 ? 7.0D
+                : com.temog.notminelegacy.buildingbridges.config.BearConfig.HONEYED_TETHER_DIST.get();
+        return bear.distanceToSqr(owner) > dist * dist;
     }
 
     @Unique

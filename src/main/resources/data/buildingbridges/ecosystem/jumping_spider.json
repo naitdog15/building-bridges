@@ -32,12 +32,50 @@
     "alexsmobs:rain_frog"
   ],
   "defense_response": "flee",
+  "sleep_cycle": {
+    "activity_pattern": "diurnal",
+    "rest_windows": [
+      {
+        "start": 13000,
+        "end": 23000
+      }
+    ],
+    "min_rest_ticks": 2400,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 600,
+    "wake_lock_ticks": 400,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 4,
+      "timeout_ticks": 200,
+      "tags": [
+        "minecraft:leaves",
+        "minecraft:logs"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": true,
+      "max_sky_light": 12
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise"
+    ],
+    "player_wake_radius": 2.0,
+    "fear_wake_radius": 8.0
+  },
   "doc": {
     "habitat": "forest, jungle, lush caves. TamableAnimal, tameable with dragonfly_wing, melee 8.0, leap goal. Spawn predicate is '-> true' (catalog defect; the runtime spawn guard is a later task, not data).",
     "diet": "CAC natively targets untamed Endermite, Silverfish and CAC Dragonfly (NonTameRandomTargetGoal). Extended here with naturalist:dragonfly, alexsmobs:fly and cockroach as plausible small prey (per plan).",
     "fears_note": "Songbirds, lizard and frogs; alexsmobs:tarantula_hawk was removed (it specialises on tarantulas, not tiny salticids). 'Vanilla predators' from the plan not listed (no verified hunter).",
     "neutral_note": "own id first; creeper/enderman per predator convention.",
-    "consumer_status": "DATA ONLY. Native NonTameRandomTargetGoal ignores this data; extending it to the ecosystem list is a P2/P5 goal.",
+    "consumer_status": "DATA ONLY. Native NonTameRandomTargetGoal ignores this data; extending it to the ecosystem list is a P2/P5 goal. sleep_cycle: consumed by EcosystemSleepGoal (FX-33), attached by CrittersEcosystemBehaviorEvents.",
+    "sleep_note": "FX-33 sleep_cycle (2026-11-05): diurnal, rests 13000-23000, prefers cover with sky light <= 12, visual = vanilla sit flag. Disabled by default in config; remove from [sleep] disabledMobs to enable.",
     "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
   }

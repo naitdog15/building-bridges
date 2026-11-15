@@ -33,12 +33,53 @@
     "triggers_breeding": false
   },
   "defense_response": "flee",
+  "sleep_cycle": {
+    "activity_pattern": "diurnal",
+    "rest_windows": [
+      {
+        "start": 13000,
+        "end": 23000
+      }
+    ],
+    "min_rest_ticks": 2400,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 600,
+    "wake_lock_ticks": 400,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 4,
+      "timeout_ticks": 200,
+      "blocks": [
+        "minecraft:hay_block"
+      ],
+      "tags": [
+        "minecraft:leaves",
+        "minecraft:crops"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": true
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "rain_exposure"
+    ],
+    "player_wake_radius": 2.0,
+    "fear_wake_radius": 6.0
+  },
   "doc": {
     "habitat": "forest. TamableAnimal + RangedAttackMob, tameable with acorn (weevil_food tag = crittersandcompanions:acorn, verified in the jar), tamed ranged mud ball 3.0.",
     "diet": "acorns as dropped-item foraging (scavenge_items; crittersandcompanions:acorn is an ITEM id).",
     "fears_note": "Birds, lizards, frogs, spiders and roadrunner (re-applied reciprocal of roadrunner ground-insect predation). Predator-side small_prey edits: blue_jay, crow, lizard, roadrunner.",
     "neutral_note": "own id only.",
-    "consumer_status": "DATA ONLY. No goal attached; the owner friendly-fire fix is P4.",
+    "consumer_status": "DATA ONLY. No goal attached; the owner friendly-fire fix is P4. sleep_cycle: consumed by EcosystemSleepGoal (FX-33), attached by CrittersEcosystemBehaviorEvents.",
+    "sleep_note": "FX-33 sleep_cycle (2026-11-05): diurnal, rests 13000-23000, visual = vanilla sit flag. Disabled by default in config; remove from [sleep] disabledMobs to enable.",
     "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
   }

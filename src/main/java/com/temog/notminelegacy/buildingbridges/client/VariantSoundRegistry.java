@@ -1,5 +1,11 @@
 package com.temog.notminelegacy.buildingbridges.client;
 
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import com.temog.notminelegacy.buildingbridges.ecosystem.sleep.NativeSleepCatalog;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -90,6 +96,56 @@ public final class VariantSoundRegistry {
 
     // ── CAC snail egg laying (replaces vanilla turtle lay-egg sound/subtitle) ─────
     public static final RegistryObject<SoundEvent> CAC_SNAIL_LAY_EGG = reg("entity.cac_snail.lay_egg");
+
+    // ── Sleep sounds (placeholder takes) ─────────────────────────────────────────
+    // Events "<set>.sleep.<kind>", looked up through CacSleepSounds.get(mob, kind) (CAC) or
+    // CacSleepSounds.getForSet(set, kind) (any set). Event keys must match the keys in
+    // assets/buildingbridges/sounds.json.
+    //  - CAC (21): sets cac.<mob> for the five full-treatment CAC mobs, 4 kinds each + otter water_lap.
+    //    See _reference/building-bridges/docs/cac/sleep-assets-2026-11-04.
+    //  - Alex's Mobs / Naturalist native sleepers (32): one set per row group of NativeSleepCatalog
+    //    (nat.lion, nat.snake, am.tiger, am.snow_leopard, am.jerboa, am.bunfungus, am.potoo,
+    //    am.cachalot_whale), 4 kinds each. Registered unconditionally (like the CAC events) so the
+    //    synced sound registry is identical whichever mods are present.
+    //    See _reference/building-bridges/docs/am-nat-sleep-2026-11-07.
+    //  - Wave B1 (8): the catalog's GOAL rows nat.deer and nat.lizard (BB sleep goal), 4 kinds each, registered by
+    //    the same loop after the native sets.
+    //  - Wave 2, Naturalist half (12): GOAL rows nat.boar, nat.hippo, nat.duck, 4 kinds each, same catalog loop
+    //    (no code change needed here; the rows in NativeSleepCatalog register them).
+    private static final String[] SLEEP_KINDS = {"settle", "breath", "rare", "wake"};
+    private static final List<String> CAC_SLEEP_SETS =
+            List.of("cac.ferret", "cac.red_panda", "cac.otter", "cac.shima_enaga", "cac.snail");
+    private static final Map<String, RegistryObject<SoundEvent>> SLEEP = new LinkedHashMap<>();
+    static {
+        // CAC first, in the original order (kind outer, mob inner), then the otter's extra kind.
+        for (String kind : SLEEP_KINDS) {
+            for (String set : CAC_SLEEP_SETS) {
+                sleep(set, kind);
+            }
+        }
+        sleep("cac.otter", "water_lap");
+        // Native sleepers (list-driven from the catalog).
+        for (String set : NativeSleepCatalog.soundSets()) {
+            for (String kind : SLEEP_KINDS) {
+                sleep(set, kind);
+            }
+        }
+    }
+
+    private static void sleep(String set, String kind) {
+        SLEEP.put(set + "." + kind, reg(set + ".sleep." + kind));
+    }
+
+    /** Registered CAC sleep event for {@code mob}/{@code kind}, or null when unknown or not yet registered. */
+    public static SoundEvent getCacSleep(String mob, String kind) {
+        return getSleep("cac." + mob, kind);
+    }
+
+    /** Registered sleep event {@code <set>.sleep.<kind>}, or null when unknown or not yet registered. */
+    public static SoundEvent getSleep(String set, String kind) {
+        RegistryObject<SoundEvent> ro = SLEEP.get(set + "." + kind);
+        return ro != null && ro.isPresent() ? ro.get() : null;
+    }
 
     private static RegistryObject<SoundEvent> reg(String name) {
         return SOUNDS.register(name,

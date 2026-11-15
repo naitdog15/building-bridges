@@ -12,6 +12,87 @@
     "minecraft:enderman"
   ],
   "fears": [],
+  "sleep_cycle": {
+    "activity_pattern": "crepuscular",
+    "rest_windows": [
+      {
+        "start": 4000,
+        "end": 11000
+      }
+    ],
+    "min_rest_ticks": 4000,
+    "max_rest_ticks": 7000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 600,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 12,
+      "vertical_radius": 3,
+      "timeout_ticks": 240,
+      "blocks": [
+        "minecraft:tall_grass",
+        "minecraft:large_fern",
+        "minecraft:fern"
+      ],
+      "tags": [
+        "minecraft:leaves"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 6.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 4.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          90,
+          200
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.1
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "native_audit": "Read AM EntityAnteater.java (source-verified). extends Animal implements NeutralMob, IAnimatedEntity, ITargetsDroppedItems. registerGoals(): goalSelector = FloatGoal(1), AIMelee(2, inner claw-slash goal), AnteaterAIRaidNest(3), BreedGoal(4), AnimalAIRideParent(5), TemptGoal(6, #alexsmobs:anteater_foodstuffs), wander(7)/look(8)/lookAround(9); targetSelector = CreatureAITargetItems(1, dropped insect items), AnimalAIHurtByTargetNotBaby(2, retaliate-when-hit, adults only), AITargetAnts(3). AITargetAnts = NearestAttackableTargetGoal over EntityLeafcutterAnt (range 30) with predicate QUEEN_ANT = !isQueen (queen ants are never targeted) and gated on !isAngry && !isBaby && !hasAntOnTongue && !isStanding. This is a LIVE native hunt of alexsmobs:leafcutter_ant. AnteaterAIRaidNest additionally makes it raid leafcutter anthill blocks. Ants are eaten via a tongue mechanic (ANT_ON_TONGUE, heals 6) or via the AIMelee claw slashes (ANIMATION_SLASH_L/R, doHurtTarget = 6 ATTACK_DAMAGE + 0.5 knockback). isInvulnerableTo leafcutter-ant damage; canCollideWith/push ignore leafcutter ants. isFood = anteater_breedables = alexsmobs:leafcutter_ant_pupa; anteater_foodstuffs = #alexsmobs:insect_items (heal+tempt). MAX_HEALTH 20. There is NO AvoidEntityGoal — the anteater never flees; it stands (AIMelee sets standing) and claws.",
     "habitat": "savanna/grassland and jungle edge (canAnteaterSpawn requires raw brightness > 8; wanders near leafcutter anthills). Relationships limited to mobs that plausibly share ant-rich warm biomes.",
@@ -23,6 +104,8 @@
     "young_threats_note": "Empty. The anteater has no cub-defense targetSelector goal (babies ride the parent via AnimalAIRideParent and the adult's only aggression is ant-hunting + hurt-retaliation). No native or consumer basis for young_threats.",
     "fears_note": "Empty — deliberately. The AM anteater has NO AvoidEntityGoal and never flees any entity (crocodile.json 'never flees' precedent). Its real predators (jaguar/puma/anaconda) are handled by the stand-and-claw retaliation documented in claw_defense_note, not by a flee list. Adding data-only fears here would contradict the native behaviour (an anteater that clawed back would not also be fleeing), so fears is left empty and the anti-predator behaviour is documented instead.",
     "neutral_note": "Own id first. minecraft:creeper + minecraft:enderman added per the bitey-predator convention (the anteater is an active hunter with a claw attack that retaliates broadly via HurtByTarget) — mobs it refuses to pick fights with. NOTE the leafcutter ant is NOT neutral (it is small_prey); only the queen sub-type is spared, which cannot be listed as a type. No allied/twin species (naturalist has no anteater).",
-    "consumer_status": "DATA ONLY — no EcosystemLoader-driven BuildingBridges goal consumes anteater.json. There is NO hardcoded per-species anteater mixin in mixin/compat/ (verified). The anteater's ant-hunting (AITargetAnts), nest raiding (AnteaterAIRaidNest), dropped-item lapping (CreatureAITargetItems), and hurt-retaliation are ALL AM-native and untouched. This file documents the profile for future tooling; it changes no runtime behaviour."
+    "consumer_status": "DATA ONLY — no EcosystemLoader-driven BuildingBridges goal consumes anteater.json. There is NO hardcoded per-species anteater mixin in mixin/compat/ (verified). The anteater's ant-hunting (AITargetAnts), nest raiding (AnteaterAIRaidNest), dropped-item lapping (CreatureAITargetItems), and hurt-retaliation are ALL AM-native and untouched. This file documents the profile for future tooling; it changes no runtime behaviour.",
+    "sleep_note": "Wave 3a (2026-11-07): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 3 (ties AM's nest raid, which would otherwise cut a nap whenever its ant cooldown ran out) by AlexsMobsSleepBehaviorEvents (adults only; an anteater with an ant on its tongue or an item in its paw, reared up or angry never naps; a mother carrying a baby is a vehicle and does not sleep). Rests through the heat of the day (real giant anteaters sleep up to 15 h, in hot habitats by day, curled under the tail), 4000-11000, in tall grass, ferns or under leaves within 12 blocks, else where it stands. The adapter (AMAnteaterSleepStateMixin) clears rearing/leaning and drops the idle tongue flick; the tongue-item layer is hidden while posed. Radii: player 6, fear 12 (no fears listed; symmetry), noise 4. AM gives the anteater no idle call. Pose = BB hand-made Citadel pose (client.sleep.AmSleepPoses, FK-checked by wave-3/tools/am_sleep_fk_w3a.py, unseen in game), closed eyes = buildingbridges:textures/entity/am/sleep/<base>_eyes_closed.png, sounds = am.anteater.sleep.* ('sounds' block = wave-3/sounds-3a/sleep-sound-defaults.json verbatim; placeholder, unheard). While asleep it picks no new target from a NearestAttackableTargetGoal and ignores dropped items (AMSleepPreyTargetGateMixin, AMSleepItemTargetGateMixin).",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 3a). The rest of this file stays as described in consumer_status."
   }
 }

@@ -14,6 +14,91 @@
 
   "nest_raiders": ["alexsmobs:raccoon", "naturalist:boar"],
 
+  "sleep_cycle": {
+    "activity_pattern": "diurnal",
+    "rest_windows": [
+      {
+        "start": 13500,
+        "end": 23000
+      }
+    ],
+    "min_rest_ticks": 3000,
+    "max_rest_ticks": 8000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 600,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 3,
+      "timeout_ticks": 300,
+      "blocks": [
+        "minecraft:mud",
+        "minecraft:clay",
+        "minecraft:muddy_mangrove_roots",
+        "minecraft:mangrove_roots",
+        "minecraft:dirt",
+        "minecraft:coarse_dirt"
+      ],
+      "tags": [
+        "minecraft:sand"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "water_mode": "land",
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 12.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 6.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          170,
+          360
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.08
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "expansion_2026_07_10": "DATA-ONLY (young_threats unconsumed; NaturalistAlligatorNestTargetVetoMixin/nest goals read only neutral): young_threats += raccoon (most-documented gator-egg predator; reciprocates raccoon.json's fear of naturalist:alligator) + naturalist:boar (documented feral-hog gator-nest raider). Documentation only.",
@@ -22,6 +107,8 @@
     "taming": "Brand-new mechanic built by BB from scratch - Alligator has zero native tame/owner code (confirmed: extends NaturalistAnimal implements EggLayingAnimal, not TamableAnimal; no mobInteract override; zero 'imprint' hits anywhere in Naturalist's source). Imprint-on-hatch is grafted via NaturalistAlligatorEggImprintMixin, modeled directly on AM Crocodile's own BlockReptileEgg mechanism for parity (same 20-block nearest-player-at-hatch rule, unconditional, no RNG roll). Tamed behavior (sit toggle, meat-heal) mirrors AM Crocodile's mobInteract via a dispatch mixin onto vanilla Animal.mobInteract.",
     "nest_defense": "Native mechanic is ALREADY exactly what was asked for (proximity-based, extreme, targetSelector priority 1, 5x5x5 box around any candidate target within a 16-block FOLLOW_RANGE search). BB only adds: (a) a veto so Creeper/Enderman (and the alligator's own owner, once tamed) are never acquired as targets (NaturalistAlligatorNestTargetVetoMixin, dispatch-mixin onto vanilla Mob.setTarget), and (b) a leash/return-to-nest goal (AlligatorReturnToNestGoal), since native code has neither. neutral list above documents the exclusion set.",
     "drops": "Zero native drops of any kind (no data/naturalist/loot_tables/entities/alligator.json exists). A blended buildingbridges:reptile_hide death drop was added and then removed on 2026-07-07 (CrocodilianDropEvents deleted) - no BB-added death drop for alligator currently. BB still adds alexsmobs:crocodile_scute on egg hatch (1 per hatched egg, pure registry-lookup, silently skipped if alexsmobs is absent) - this is the one species where a hatch-time scute drop is genuinely new/needed, since Alligator has no other scute source at all.",
-    "tag_approval_2026_07_10": "Added nest_raiders (raccoon/boar — documented egg predators for the nest-defense goals to prioritize) per the user-greenlit 2026-07-10 tag proposals; distinct from young_threats, which is entity-young-gated rather than egg-focused."
+    "tag_approval_2026_07_10": "Added nest_raiders (raccoon/boar — documented egg predators for the nest-defense goals to prioritize) per the user-greenlit 2026-07-10 tag proposals; distinct from young_threats, which is entity-young-gated rather than egg-focused.",
+    "sleep_note": "Wave 3b/3c (2026-11-08): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 4 by NaturalistSleepBehaviorEvents (ahead of RandomSwimming/RandomStroll/BB ReturnToNest 5 and BB AlligatorBask 6, which therefore never starts while asleep). Alligators sleep at NIGHT, the cool hours (13500-23000, rest 3000-8000 ticks); by day BB's own bask goal already gives them a still sunning beat on the bank (basking itself is a separate, pending pass and is not changed here). water_mode either: it rests on the bank, or lying in shallow water it is already in; the goal refuses a start with the eyes under water, and speciesBusy (AlligatorSleepSupport.busy) blocks and ends a nap in water deeper than 0.5 block (BB removed Naturalist's FloatGoal and gave it an amphibious navigator, so it never floats at the surface). speciesBusy also covers hatchlings, BB-tamed or sitting alligators (BB taming is not TamableAnimal, so the goal's own tame guard would not see it), an alligator carrying or laying an egg (Naturalist LayEggGoal, priority 1, would pre-empt every nap) and one gripping a victim. Shelter: a cell whose floor or side is mud / clay / mangrove roots / dirt / coarse dirt / sand (banks, swamp and river beds) within 10 blocks, else it rests where it stands. While asleep it acquires no target by sight (NaturalistAlligatorSleepTargetGateMixin: BB's 80-block player hunt, Naturalist's egg-box and hostiles targets, BB prey and nest-raider targets), so it wakes only by the triggers below, then those goals resume at once; being hit still wakes it and HurtBy targeting answers. Radii: player 12 (Naturalist and BB give the adult alligator no proximity flee or avoid goal; BB's CrocodilianFleeGoal is armed only after a grip ejection, never on a sleeper), fear 12 (fears is empty; kept for consistency), noise 6. Pose = BB clips bb_sleep_lie_enter -> loop (exit on waking) from buildingbridges:animations/entity/nat/alligator_sleep.animation.json (belly flat, legs folded back, tail curved, chin on the ground), closed eyes = buildingbridges:textures/entity/nat/sleep/alligator_alligator_eyes_closed.png with Naturalist's glowmask eye layer skipped while asleep, sounds = nat.alligator.sleep.* (slow breathing), native ambient muted while asleep. canBreatheUnderwater is true, so the out-of-air wake never fires. 'sounds' block = wave-3bc/sounds/sleep-sound-defaults.json mobs[\"nat.alligator\"] verbatim (placeholder takes, unheard); the NativeSleepCatalog row holds the same numbers as the fallback.",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 3b/3c). The rest of this file keeps the status described in its other doc keys."
   }
 }

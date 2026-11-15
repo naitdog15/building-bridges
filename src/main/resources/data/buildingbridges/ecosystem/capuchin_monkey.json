@@ -55,6 +55,84 @@
     "cooldown_ticks": 300,
     "heal_amount": 2
   },
+  "sleep_cycle": {
+    "activity_pattern": "diurnal",
+    "rest_windows": [
+      {
+        "start": 12800,
+        "end": 23200
+      }
+    ],
+    "min_rest_ticks": 3000,
+    "max_rest_ticks": 7000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 600,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 3,
+      "timeout_ticks": 240,
+      "blocks": [],
+      "tags": [
+        "minecraft:leaves",
+        "minecraft:logs"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 5.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 4.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          60,
+          140
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.12
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "habitat": "tropical forest / jungle canopy. Source-verified: canCapuchinSpawn gates on #alexsmobs:capuchin_monkey_spawns (or air), brightness > 8; LEAVES malus 0, setMaxUpStep(2), no fall damage (causeFallDamage returns false) — a nimble arboreal climber. Single BB entity type (no Naturalist capuchin twin).",
     "diet": "omnivore / tool-user. Source-verified: getAllFoods() = #alexsmobs:capuchin_monkey_breedables (=#alexsmobs:insect_items) + #alexsmobs:capuchin_monkey_foodstuffs (=#forge:eggs); tameables = #alexsmobs:bananas; onGetItem heals 5 and drops a banana_peel from #alexsmobs:bananas. The insect-items breedable and egg foodstuff directly confirm the real capuchin's insectivore/egg-raiding omnivory. Native ranged attack throws items/ancient darts (EntityTossedItem, CapuchinAIRangedAttack).",
@@ -64,6 +142,8 @@
     "fears_note": "as a 10 HP prey-sized monkey its main defence is flight. Real capuchin predators map as: alexsmobs:bald_eagle (harpy-eagle analogue — the single biggest wild capuchin killer), arboreal/large cats (tiger, snow_leopard, lion), komodo_dragon, riverine reptiles it forages beside (crocodile/alligator/caiman), and dropbear (arboreal ambush). Snakes are deliberately in young_threats (mobbed) not fears.",
     "herbivore_food_notes": "capuchins are heavily frugivorous; this small DATA-ONLY fruit-browse (sweet_berry_bush, melon, cocoa) rounds out the omnivore diet the item-foodstuff pipeline (eggs/insects) already covers. consume_behavior 'eat' (destroy, no drop, +2 HP, 300t cooldown, animation 'eat'), scaled small for a 10 HP body. Immature CropBlocks are never matched by the loader.",
     "native_audit": "Read EntityCapuchinMonkey.java in full: TamableAnimal + IFollower + ITargetsDroppedItems; 10 HP, ATK 2, MOVEMENT_SPEED 0.4; registerGoals has no NearestAttackableTargetGoal on any wild species. Read capuchin_monkey_foodstuffs.json (#forge:eggs), capuchin_monkey_breedables.json (#alexsmobs:insect_items), capuchin_monkey_tameables.json (#alexsmobs:bananas). Read the repo's AlexsMobsCapuchinMonkeyPreyMixin.",
-    "consumer_status": "DATA ONLY — no EcosystemLoader-driven BuildingBridges goal consumes this file yet (rhinoceros.json precedent). A HARDCODED prey mixin already exists and is left untouched: AlexsMobsCapuchinMonkeyPreyMixin (mixin/compat/) adds NearestAttackableTargetGoal against naturalist:caterpillar (targetSelector 4) and naturalist:butterfly (5), gated !isOrderedToSit. Those two ids are echoed in small_prey above for documentation; the mixin — not this file — is what makes them actually huntable today."
+    "consumer_status": "DATA ONLY — no EcosystemLoader-driven BuildingBridges goal consumes this file yet (rhinoceros.json precedent). A HARDCODED prey mixin already exists and is left untouched: AlexsMobsCapuchinMonkeyPreyMixin (mixin/compat/) adds NearestAttackableTargetGoal against naturalist:caterpillar (targetSelector 4) and naturalist:butterfly (5), gated !isOrderedToSit. Those two ids are echoed in small_prey above for documentation; the mixin — not this file — is what makes them actually huntable today.",
+    "sleep_note": "Wave 2 (2026-11-07): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 4 by AlexsMobsSleepBehaviorEvents (wild adults only; tamed monkeys never BB-sleep and obey their owner's sit/follow/wander command; babies excluded (1.75x head)). Diurnal: sleeps through the night, 12800-23200, in the trees if it can (feet cell next to leaves or a log) within 10 blocks, else where it stands. Pose = BB hand-made Citadel pose (curled ball, tail round the flank to the face, head tucked into the tail), closed eyes = .../am/sleep/capuchin_monkey_<0..3>_eyes_closed.png, AM's random sit and head tilt are held off while asleep (AMCapuchinMonkeySleepStateMixin), the dart / stone layer is hidden while posed, sounds = am.capuchin_monkey.sleep.*. Radii: player 5 (no AM avoid-player goal), fear 12 (above BB's EcosystemFearAvoid 10 at priority 2), noise 4. AM's idle call muted while asleep. While asleep it picks no new prey and ignores dropped items (AMSleepPreyTargetGateMixin, AMSleepItemTargetGateMixin). 'sounds' block = wave-2/sounds/sleep-sound-defaults.json am.<mob> verbatim (placeholder, unheard).",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 2). The rest of this file stays as described in consumer_status."
   }
 }

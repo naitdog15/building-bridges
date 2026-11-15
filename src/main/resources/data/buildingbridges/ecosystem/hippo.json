@@ -60,6 +60,90 @@
     "cooldown_ticks": 400,
     "heal_amount": 3
   },
+  "sleep_cycle": {
+    "activity_pattern": "nocturnal",
+    "rest_windows": [
+      {
+        "start": 1000,
+        "end": 11000
+      }
+    ],
+    "min_rest_ticks": 3000,
+    "max_rest_ticks": 8000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 600,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 12,
+      "vertical_radius": 3,
+      "timeout_ticks": 300,
+      "blocks": [
+        "minecraft:clay",
+        "minecraft:mud",
+        "minecraft:gravel",
+        "minecraft:dirt",
+        "minecraft:coarse_dirt"
+      ],
+      "tags": [
+        "minecraft:sand"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "water_mode": "either",
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 11.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 6.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          160,
+          340
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.08
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "habitat": "river/lake water in warm biomes -- source-verified via Hippo.checkHippoSpawnRules (requires WATER fluid within a 16-block radius over ANIMALS_SPAWNABLE_ON, bright enough). Semi-aquatic: canBreatheUnderwater()=true, canMate requires both parents in water, getWaterSlowDown 0.98 (near-frictionless swimmer). Grazes on land, retreats to water.",
     "diet": "mega-herbivore. Native isFood = melon ITEM only (Ingredient.of(Blocks.MELON.asItem())) -- that is the hand-fed breeding/tempt food (goalSelector[2] TemptGoal), NOT a foraged block. Real hippos are nocturnal grass grazers; herbivore_food_targets encodes that as a rhino-style graze on grass blocks. No native block-foraging goal exists.",
@@ -72,6 +156,8 @@
     "native_behaviours_untouched": "HippoAttackBoatsGoal (rams boats), the in-water NearestAttackableTargetGoal<Player>, melon TemptGoal/BreedGoal, and BabyHurtByTargetGoal are all native Naturalist and left as-is.",
     "consumer_status": "DATA ONLY -- no EcosystemLoader-driven BuildingBridges goal consumes hippo.json yet, and there is NO hardcoded per-species hippo mixin anywhere in the repo (Glob of mixin/compat/*Hippo* returns nothing; hippo is absent from the hardcoded-prey-mixin roster). Every relationship above is documentation reserved for a future consumer; native Naturalist AI is unchanged.",
     "tag_approval_2026_07_10": "Replaced the plain alexsmobs:crocodile string in threats with a conditional object entry ({id, condition target_in_water, range 16}) per the user-greenlit 2026-07-10 tag proposals — native hippo territoriality is water-gated, so the condition scopes the sight-aggro to targets in water within range; the other two crocodilian strings stay plain.",
-    "consumer_wiring_2026_07_11": "Normalized: naturalist:alligator and alexsmobs:caiman converted from plain unconditional strings to the same object form as alexsmobs:crocodile ({condition: target_in_water, range: 16}). The 2026-07-10 pass above only converted the crocodile entry, leaving an asymmetry the threats_note's own prose never intended (it already describes all three crocodilians receiving identical water-gated aggro) — this closes that gap now that EcosystemThreatTargetGoal (buildingbridges/ecosystem/goal/) is wired onto Hippo at targetSelector priority 3 and actually reads these conditions at runtime; before this consumer existed the asymmetry was harmless (data-only)."
+    "consumer_wiring_2026_07_11": "Normalized: naturalist:alligator and alexsmobs:caiman converted from plain unconditional strings to the same object form as alexsmobs:crocodile ({condition: target_in_water, range: 16}). The 2026-07-10 pass above only converted the crocodile entry, leaving an asymmetry the threats_note's own prose never intended (it already describes all three crocodilians receiving identical water-gated aggro) — this closes that gap now that EcosystemThreatTargetGoal (buildingbridges/ecosystem/goal/) is wired onto Hippo at targetSelector priority 3 and actually reads these conditions at runtime; before this consumer existed the asymmetry was harmless (data-only).",
+    "sleep_note": "Wave 2 (2026-11-07): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 6 by NaturalistSleepBehaviorEvents (adults only). Hippos rest by DAY (1000-11000) and are active at night. water_mode either: it rests on land or standing in water, but speciesBusy blocks and ends a nap wherever Naturalist's SmoothFloatGoal (priority 0, JUMP flag) would float it (in water with fluid height above getFluidJumpThreshold, 1.0 for adults), so in practice it rests on the bank or in water up to about one block deep. Shelter: a cell whose floor or side is clay / mud / gravel / dirt / coarse dirt / sand (river and lake beds and banks) within 12 blocks; in water this only matches one-block-deep cells (a deeper surface cell has water below it), else it rests where it stands. Pose = BB clips bb_sleep_lie_enter -> loop (exit on waking) from buildingbridges:animations/entity/nat/hippo_sleep.animation.json, closed eyes = buildingbridges:textures/entity/nat/sleep/hippo_eyes_closed.png, sounds = nat.hippo.sleep.* (slow breathing), native ambient muted while asleep. Radii: player 11 (above BB's fear distance 10; Naturalist gives an adult hippo no flee goal, and a player in water is targeted by its own NearestAttackableTargetGoal, which the combat_target trigger turns into a wake), fear 12 (fears is empty; kept for consistency), noise 6. HippoAttackBoatsGoal (priority 3, boats within 8) pre-empts a nap; that counts as a wake. canBreatheUnderwater is true, so the out-of-air wake never fires. 'sounds' block = wave-2/sounds/sleep-sound-defaults.json verbatim (placeholder takes, unheard); the NativeSleepCatalog row holds the same numbers as the fallback.",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 2). The rest of this file keeps the status described in consumer_status."
   }
 }

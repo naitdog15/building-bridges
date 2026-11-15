@@ -22,12 +22,54 @@
     "minecraft:axolotl"
   ],
   "defense_response": "flee",
+  "sleep_cycle": {
+    "activity_pattern": "diurnal",
+    "rest_windows": [
+      {
+        "start": 13000,
+        "end": 23000
+      }
+    ],
+    "min_rest_ticks": 2400,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 600,
+    "wake_lock_ticks": 400,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 4,
+      "timeout_ticks": 200,
+      "blocks": [
+        "minecraft:lily_pad",
+        "minecraft:kelp",
+        "minecraft:kelp_plant",
+        "minecraft:seagrass",
+        "minecraft:tall_seagrass"
+      ],
+      "require_ground": false,
+      "require_water": true,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "water_loss"
+    ],
+    "player_wake_radius": 2.0,
+    "fear_wake_radius": 8.0,
+    "visual": "none"
+  },
   "doc": {
     "habitat": "rivers, schooling 2-5 (CAC native school behaviour, do not re-add). AbstractSchoolingFish, not Animal/Tameable, in #minecraft:fishes.",
     "diet": "none modelled.",
     "fears_note": "explicit predator list so ecosystem predators agree with CAC's #fishes membership: otter, bear, catfish (both twins), alligator/crocodile/caiman, shoebill, seagull, bald eagle, and axolotl (CAC axolotl_hunt_targets). Reciprocal water_prey edits made on bear, catfish_medium/large, crocodile, caiman, shoebill, seagull, bald_eagle; alligator has no water_prey list, so only otter was added to its small_prey (koi not added there).",
     "neutral_note": "own id only.",
-    "consumer_status": "DATA ONLY for this file (no flee goal attached). Predator-side lists are consumed by whatever native/bespoke goals each predator already has.",
+    "consumer_status": "DATA ONLY for this file (no flee goal attached). Predator-side lists are consumed by whatever native/bespoke goals each predator already has. sleep_cycle: consumed by EcosystemSleepGoal (FX-33), attached by CrittersEcosystemBehaviorEvents.",
+    "sleep_note": "FX-33 sleep_cycle (2026-11-05): diurnal, rests 13000-23000, aquatic, no visual change (visual none; the fish simply holds still). Disabled by default in config; remove from [sleep] disabledMobs to enable.",
     "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
   }
 }

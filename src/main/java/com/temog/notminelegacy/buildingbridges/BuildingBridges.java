@@ -93,6 +93,7 @@ import com.temog.notminelegacy.buildingbridges.config.NekomasTrialsConfig;
 import com.temog.notminelegacy.buildingbridges.config.ReachMergeConfig;
 import com.temog.notminelegacy.buildingbridges.config.ShibaArmorConfig;
 import com.temog.notminelegacy.buildingbridges.config.SkreecherBridgeConfig;
+import com.temog.notminelegacy.buildingbridges.config.SleepAnimationClientConfig;
 import com.temog.notminelegacy.buildingbridges.config.SpawnFrameworkConfig;
 import com.temog.notminelegacy.buildingbridges.config.TaxTreeGiantCompatConfig;
 import com.temog.notminelegacy.buildingbridges.config.VultureConfig;
@@ -264,6 +265,19 @@ public class BuildingBridges {
                 ReachMergeConfig.SPEC, "buildingbridges/deep-aether-&-overdue-overhauls-reach.toml");
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
                 CrittersBridgeConfig.SPEC, "buildingbridges/critters-and-companions-&-naturalist-snails-dragonflies.toml");
+        // Alex's Mobs + Naturalist native sleepers: sleep sounds, ambient mute, Naturalist sleep-window fix.
+        // Registered unconditionally like every spec above; accessors are runtime-safe.
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                com.temog.notminelegacy.buildingbridges.config.AmNatSleepConfig.SPEC,
+                "buildingbridges/alex-mobs-&-naturalist-sleep.toml");
+        // CLIENT-type: per-player sleep animation preferences (not synced); filename follows the
+        // "mod set + subject" rule, with a -client suffix.
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT,
+                SleepAnimationClientConfig.SPEC, "buildingbridges/critters-and-companions-sleep-animations-client.toml");
+        // Wave B1: sleep look (native clip, closed eyes) of the Naturalist deer and lizard; CLIENT, not synced.
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT,
+                com.temog.notminelegacy.buildingbridges.config.AmNatSleepClientConfig.SPEC,
+                "buildingbridges/alex-mobs-&-naturalist-sleep-animations-client.toml");
         if (ModList.get().isLoaded("quark") && ModList.get().isLoaded("vanillabackport")) {
             ShibaWolfArmorHandler.register();
             if (ModList.get().isLoaded("overdueoverhauls")) {
@@ -386,6 +400,26 @@ public class BuildingBridges {
                 com.temog.notminelegacy.buildingbridges.events.CritterDragonflyDrops.register();
                 com.temog.notminelegacy.buildingbridges.events.CritterSnailEggEvents.register();
             }
+        }
+
+        // Sleep facing lock: every sleeping mob (BB sleep goal: CAC + AM/Nat, and the observed native sleepers) keeps
+        // the yaw it fell asleep with. Mod-agnostic (vanilla Mob fields only), so no ModList gate; the accessor is
+        // a method reference read each tick (server config holdFacingWhileAsleep).
+        com.temog.notminelegacy.buildingbridges.ecosystem.sleep.SleepFacingLock.register(
+                com.temog.notminelegacy.buildingbridges.config.AmNatSleepConfig::holdFacingWhileAsleep);
+
+        // Alex's Mobs / Naturalist native sleepers (wave A): sleep sounds + ambient mute driven by the
+        // mobs' own isSleeping(). Mod-import-free (registry ids only), enabled per namespace so a missing
+        // mod's ids are never watched; one shared Forge listener. Never attaches EcosystemSleepGoal.
+        if (ModList.get().isLoaded("alexsmobs")) {
+            com.temog.notminelegacy.buildingbridges.ecosystem.sleep.NativeSleepObserver.enable("alexsmobs");
+            // Wave B2: BB sleep cycle (EcosystemSleepGoal) for AM raccoon and tasmanian devil, which never sleep natively.
+            com.temog.notminelegacy.buildingbridges.events.AlexsMobsSleepBehaviorEvents.register();
+        }
+        if (ModList.get().isLoaded("naturalist")) {
+            com.temog.notminelegacy.buildingbridges.ecosystem.sleep.NativeSleepObserver.enable("naturalist");
+            // Wave B1: BB sleep cycle (EcosystemSleepGoal) for Naturalist deer and lizard, which never sleep natively.
+            com.temog.notminelegacy.buildingbridges.events.NaturalistSleepBehaviorEvents.register();
         }
 
         if (ModList.get().isLoaded("naturalist")) {

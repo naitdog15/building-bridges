@@ -38,6 +38,91 @@
     "minecraft:ocelot",
     "minecraft:cat"
   ],
+  "sleep_cycle": {
+    "activity_pattern": "diurnal",
+    "rest_windows": [
+      {
+        "start": 13000,
+        "end": 23000
+      }
+    ],
+    "min_rest_ticks": 3000,
+    "max_rest_ticks": 8000,
+    "entry_jitter_ticks": 600,
+    "wake_lock_ticks": 400,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 8,
+      "vertical_radius": 3,
+      "timeout_ticks": 200,
+      "blocks": [
+        "minecraft:sandstone",
+        "minecraft:red_sandstone",
+        "minecraft:cobblestone",
+        "minecraft:mossy_cobblestone",
+        "minecraft:terracotta"
+      ],
+      "tags": [
+        "minecraft:base_stone_overworld",
+        "minecraft:sand",
+        "minecraft:logs"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "rain_exposure"
+    ],
+    "player_wake_radius": 4.0,
+    "fear_wake_radius": 8.0,
+    "noise_wake_radius": 3.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          200,
+          480
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.75
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.04
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "habitat": "Naturalist Lizard.finalizeSpawn keys variant off biome: SAVANNA, IS_JUNGLE, DESERT, else default — warm land biomes. TamableAnimal, insectivore.",
@@ -47,6 +132,8 @@
     "young_threats_note": "Empty. Lizards have no parental care — getBreedOffspring() returns null, so there is no young to defend.",
     "neutral_note": "Own id only. Creeper/enderman deliberately NOT added: the lizard has no broad step-reflex or indiscriminate aggro (its only real targeting is the cockroach-specific hardcoded mixin), so the 'refuses to pick fights with anything' predator convention does not apply.",
     "native_audit": "See structured native_audit field: registerGoals has no attack goal, tail-autotomy escape in hurt(), spider_eye tempt, no breeding.",
-    "consumer_status": "DATA ONLY — no EcosystemLoader goal consumes naturalist:lizard. The only live per-species mixin is NaturalistLizardCockroachPredationMixin (hardcoded AM-cockroach grabber), left untouched and NOT reading this file."
+    "consumer_status": "DATA ONLY — no EcosystemLoader goal consumes naturalist:lizard. The only live per-species mixin is NaturalistLizardCockroachPredationMixin (hardcoded AM-cockroach grabber), left untouched and NOT reading this file.",
+    "sleep_note": "Wave B1 (2026-11-07): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 7 by NaturalistSleepBehaviorEvents. Diurnal, rests at night 13000-23000 on or beside stone / sand / sandstone / terracotta / logs within 8 blocks, else in place. Wild lizards only (tamed lizards never BB-sleep). Visual = the vanilla sitting pose (EcosystemSleepVisualSupport fallback, never saved: TamableAnimal reloads it from orderedToSit), replaced on the client by Naturalist's unused animation.sf_nba.lizard.sleep clip; closed eyes = buildingbridges:textures/entity/nat/sleep/lizard_<skin>_eyes_closed.png; sounds = nat.lizard.sleep.* (timing in NativeSleepCatalog). Naturalist's LizardAvoidEntityGoal<Player> (priority 4, 16 blocks, untamed) pre-empts the nap whenever a survival player is in sight; that counts as a wake (sound + wake lock). No ambient sound to mute (Lizard has no getAmbientSound override). 'sounds' block = wave-b1/sounds/sleep-sound-defaults.json verbatim (placeholder, unheard); the NativeSleepCatalog row holds the same numbers as the fallback.",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave B1); EcosystemFearAvoidGoal also reads fears (NaturalistEcosystemBehaviorEvents)."
   }
 }

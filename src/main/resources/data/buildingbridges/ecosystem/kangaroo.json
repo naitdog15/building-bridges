@@ -51,6 +51,83 @@
     "cooldown_ticks": 300,
     "heal_amount": 3
   },
+  "sleep_cycle": {
+    "activity_pattern": "crepuscular",
+    "rest_windows": [
+      {
+        "start": 4500,
+        "end": 10500
+      }
+    ],
+    "min_rest_ticks": 3000,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 600,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 12,
+      "vertical_radius": 3,
+      "timeout_ticks": 240,
+      "blocks": [],
+      "tags": [
+        "minecraft:leaves"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 6.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 4.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          90,
+          200
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.1
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "habitat": "SAVANNA_AND_MESA (source-verified: BiomeConfig.kangaroo = DefaultBiomes.SAVANNA_AND_MESA; AMWorldRegistry adds it as a CREATURE spawner group 3-5, spawn block #alexsmobs:kangaroo_spawns -> #alexsmobs:am_spawns with brightness > 8). Shares its range with AM's savanna roster (emu, gazelle, bison) and the megaherbivore twins (elephant/rhino).",
     "diet": "grazing macropod herbivore. Real-life: grasses and low shrubs. Native AM (source-verified EntityKangaroo.tick lines ~507-515): while standing on a GRASS_BLOCK below health, it plays ANIMATION_EAT_GRASS, heals 6, and converts grass_block -> DIRT (sheep-style surface conversion). Breeding food is #alexsmobs:kangaroo_breedables = minecraft:dead_bush + minecraft:grass (item); taming food is #alexsmobs:kangaroo_tameables = minecraft:carrot (source-verified tag reads).",
@@ -61,6 +138,8 @@
     "fears_note": "the curated 'dangerous adult' predator roster reused from elephant.json/rhinoceros.json young_threats (and, like rattlesnake.json, repurposed here as a prey species' flee list), scoped to predators that would actually take an adult kangaroo, plus naturalist:bear + alexsmobs:grizzly_bear (both twin ids). Directly reciprocates the in-repo predators that ALREADY hunt kangaroo: crocodile (native #alexsmobs:crocodile_targets tag lists alexsmobs:kangaroo - source-verified; naturalist:alligator + alexsmobs:caiman added as the other in-game crocodilians), alexsmobs:dropbear (AlexsMobsDropBearPreyMixin adds a NearestAttackableTargetGoal on the kangaroo class), alexsmobs:tasmanian_devil (AlexsMobsTasmanianDevilPreyMixin targets the wild/untamed kangaroo class - source-verified), and naturalist:bear/alexsmobs:grizzly_bear (bear.json.large_prey lists alexsmobs:kangaroo).",
     "herbivore_food_notes": "grasses/ferns + dead_bush (its own breeding-item plant, real desert-fringe forage). 'graze' consume_behavior mirrors AM's own native grass_block -> dirt surface conversion (see diet) rather than destroying a block outright; heal_amount 3.0 / cooldown 300t scaled to a mid-size (22 HP) macropod, between the elephant (5.0/200t) and rhino-graze (2.0/400t) precedents.",
     "consumer_status": "young_threats is EcosystemLoader-driven as of AMKangarooJoeyDefenseGoal/AMKangarooBridgeMixin (registerGoals targetSelector priority 4; native KangarooAIMelee, goalSelector priority 1, does the actual approach/ANIMATION_KICK-PUNCH once a target is set - no new goal was needed for that half). herbivore_food_targets remains DATA ONLY (same status as rhinoceros.json's herbivore data) - no consuming goal yet. Kangaroo has NO hunt-mixin of its own (it hunts nothing). It appears only as PREY in two existing HARDCODED prey mixins - AlexsMobsDropBearPreyMixin and AlexsMobsTasmanianDevilPreyMixin - which are NOT EcosystemLoader-driven and are left untouched; this file's fears list documents (does not drive) those relationships.",
-    "native_audit": "Read EntityKangaroo.java in full (registerGoals, tick, mobInteract, isFood), the item tags kangaroo_breedables/kangaroo_tameables, the block tag kangaroo_spawns, BiomeConfig/AMWorldRegistry for spawn biome, crocodile_targets.json, and the two repo prey mixins that reference the kangaroo class."
+    "native_audit": "Read EntityKangaroo.java in full (registerGoals, tick, mobInteract, isFood), the item tags kangaroo_breedables/kangaroo_tameables, the block tag kangaroo_spawns, BiomeConfig/AMWorldRegistry for spawn biome, crocodile_targets.json, and the two repo prey mixins that reference the kangaroo class.",
+    "sleep_note": "Wave 2 (2026-11-07): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 4 by AlexsMobsSleepBehaviorEvents (wild adults only; tamed kangaroos never BB-sleep; babies excluded; a mother carrying a joey is a vehicle and does not sleep, and a sleeping one accepts no joey until she wakes, AMKangarooSleepStateMixin). Midday rest, 4500-10500: kangaroos are crepuscular and lie up in shade through the heat of the day (the brief's night window was adjusted on purpose); it seeks a cell beside leaves (tree shade) within 12 blocks, else rests where it stands. Pose = BB hand-made Citadel pose (lying on its left side, legs stretched out, head on the ground), closed eyes = .../am/sleep/kangaroo_eyes_closed.png (the joey in the pouch keeps open eyes), AM's random sit/stand and grass eating are held off while asleep, the held-item layer is hidden while posed, sounds = am.kangaroo.sleep.* (AM gives the kangaroo no ambient call, so the mute is moot). Radii: player 6, fear 12 (above BB's EcosystemFearAvoid 10 at priority 0), noise 4. AM's idle call muted while asleep. While asleep it picks no new prey and ignores dropped items (AMSleepPreyTargetGateMixin, AMSleepItemTargetGateMixin). 'sounds' block = wave-2/sounds/sleep-sound-defaults.json am.<mob> verbatim (placeholder, unheard).",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 2). The rest of this file stays as described in consumer_status."
   }
 }

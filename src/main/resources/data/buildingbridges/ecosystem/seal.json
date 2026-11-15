@@ -28,6 +28,85 @@
     "alexsmobs:hammerhead_shark",
     "alexsmobs:frilled_shark"
   ],
+  "sleep_cycle": {
+    "activity_pattern": "diurnal",
+    "rest_windows": [
+      {
+        "start": 5000,
+        "end": 8500
+      }
+    ],
+    "min_rest_ticks": 1500,
+    "max_rest_ticks": 2800,
+    "entry_jitter_ticks": 400,
+    "wake_lock_ticks": 400,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 6,
+      "vertical_radius": 3,
+      "timeout_ticks": 160,
+      "blocks": [],
+      "tags": [
+        "minecraft:sand",
+        "minecraft:ice",
+        "minecraft:base_stone_overworld"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 6.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 4.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          140,
+          300
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.08
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "habitat": "arctic/coastal ocean -- source-verified via EntitySeal.canSealSpawn: spawns on ICE in FROZEN_OCEAN/DEEP_FROZEN_OCEAN or on the AMTagRegistry.SEAL_SPAWNS block set with brightness>8. Semi-aquatic (ISemiAquatic): basks and digs on land, hunts and flees in water.",
     "diet": "piscivore/carnivore -- native NearestAttackableTargetGoal targets EntityFlyingFish only (55-block range, source-read from registerGoals); repo AlexsMobsSealPreyMixin extends this to naturalist:bass and alexsmobs:catfish (size<=1). SEAL_BREEDABLES is lobster_tail items and SEAL_OFFERINGS is #minecraft:fishes (thrown-fish feeding), confirming a fish/crustacean diet. water_prey here maps a realistic pinniped diet (fish, squid, small crustaceans) onto the allowed universe -- see water_prey_note.",
@@ -36,6 +115,8 @@
     "young_threats_note": "Empty. The seal is a timid basker/herd-panicker (IHerdPanic, canPanic/onPanic), not a young-defender -- it FLEES threats rather than aggroing them to protect pups, so pup predators live in fears, not here.",
     "neutral_note": "Own id first. alexsmobs:rhinoceros + naturalist:rhino reciprocate rhinoceros.json's neutral (which lists alexsmobs:seal) per the RECIPROCATE directive -- harmless mutual indifference even though the two rarely share a biome. minecraft:dolphin added as a fellow marine mammal it ignores. NO minecraft:creeper/enderman here: the seal's only targeting goals are FlyingFish/Bass/Catfish(size<=1) + dropped fish items -- it never targets a generic mob, so the 'refuses to pick fights' creeper/enderman convention (for predators that would otherwise bite anything) does not apply.",
     "native_behaviours_untouched": "Basking (SealAIBask), land digging (SealAIDiveForItems / DIGGING), herd panic (AnimalAIHerdPanic), the thrown-fish soft-feeding loop (feederUUID after 3 SEAL_OFFERINGS feeds), and the AvoidEntityGoal<Orca> flee are all native AM and left as-is.",
-    "consumer_status": "DATA ONLY -- no EcosystemLoader-driven BuildingBridges goal consumes seal.json yet (same status as rhinoceros.json/catfish profiles). The species DOES have a hardcoded, non-EcosystemLoader prey mixin: AlexsMobsSealPreyMixin (adds MeleeAttackGoal + NearestAttackableTargetGoal against naturalist:bass and alexsmobs:catfish size<=1). That mixin is left untouched; this file documents the fuller ecological picture but does not feed it."
+    "consumer_status": "DATA ONLY -- no EcosystemLoader-driven BuildingBridges goal consumes seal.json yet (same status as rhinoceros.json/catfish profiles). The species DOES have a hardcoded, non-EcosystemLoader prey mixin: AlexsMobsSealPreyMixin (adds MeleeAttackGoal + NearestAttackableTargetGoal against naturalist:bass and alexsmobs:catfish size<=1). That mixin is left untouched; this file documents the fuller ecological picture but does not feed it.",
+    "sleep_note": "Wave 2 (2026-11-07): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority -1 by AlexsMobsSleepBehaviorEvents (adults only; babies excluded, they also share the brown adult skin). A short haul-out nap at midday, 5000-8500, 1500-2800 ticks, on land only (water_mode land: a seal in water never naps), on or beside sand, ice or stone within 6 blocks, else where it lies. Priority -1 because AM's SealAIBask (priority 0) runs almost all the time on land and only an earlier slot can start over it; the adapter keeps basking off while asleep (AMSealSleepStateMixin), and FindWater (3) cannot cut the nap short. Pose = BB hand-made Citadel pose (head down on the ground, flippers tucked back), closed eyes = .../am/sleep/seal_seal_<brown|arctic>_<0|1>_eyes_closed.png (subfolder rule: seal/seal_brown_0 -> seal_seal_brown_0), the held-item layer and the crying easter-egg layer are hidden while asleep, sounds = am.seal.sleep.*. Radii: player 6 (no AM avoid-player goal), fear 12 (above BB's EcosystemFearAvoid 10 at priority 3; AM's orca avoid sits at 9 and cannot interrupt), noise 4. AM's idle call muted while asleep. While asleep it picks no new prey and ignores dropped items (AMSleepPreyTargetGateMixin, AMSleepItemTargetGateMixin). 'sounds' block = wave-2/sounds/sleep-sound-defaults.json am.<mob> verbatim (placeholder, unheard).",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 2). The rest of this file stays as described in consumer_status."
   }
 }

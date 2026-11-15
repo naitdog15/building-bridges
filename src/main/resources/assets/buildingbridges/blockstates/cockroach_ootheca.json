@@ -8,6 +8,9 @@
     "eggs=2,hatch=2": { "model": "buildingbridges:block/two_cockroach_oothecas" },
     "eggs=3,hatch=0": { "model": "buildingbridges:block/three_cockroach_oothecas" },
     "eggs=3,hatch=1": { "model": "buildingbridges:block/three_cockroach_oothecas" },
-    "eggs=3,hatch=2": { "model": "buildingbridges:block/three_cockroach_oothecas" }
+    "eggs=3,hatch=2": { "model": "buildingbridges:block/three_cockroach_oothecas" },
+    "eggs=4,hatch=0": { "model": "buildingbridges:block/three_cockroach_oothecas" },
+    "eggs=4,hatch=1": { "model": "buildingbridges:block/three_cockroach_oothecas" },
+    "eggs=4,hatch=2": { "model": "buildingbridges:block/three_cockroach_oothecas" }
   }
 }

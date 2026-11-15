@@ -38,12 +38,55 @@
     "naturalist:butterfly"
   ],
   "defense_response": "flee",
+  "sleep_cycle": {
+    "activity_pattern": "diurnal",
+    "rest_windows": [
+      {
+        "start": 13000,
+        "end": 23000
+      }
+    ],
+    "min_rest_ticks": 2400,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 600,
+    "wake_lock_ticks": 400,
+    "shelter": {
+      "strategy": "required",
+      "radius": 10,
+      "vertical_radius": 4,
+      "timeout_ticks": 200,
+      "blocks": [
+        "minecraft:sugar_cane",
+        "minecraft:lily_pad"
+      ],
+      "tags": [
+        "minecraft:leaves",
+        "minecraft:flowers"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": true
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "rain_exposure",
+      "thunder"
+    ],
+    "player_wake_radius": 3.0,
+    "fear_wake_radius": 10.0
+  },
   "doc": {
     "habitat": "rivers, swamps, mangrove swamps, lush caves (CAC spawning config). TamableAnimal, flying via FlyingPathNavigation + DragonflyMoveControl, tameable with spider_eye, armour slot (DragonflyArmorItem), loot dragonfly_wing.",
     "diet": "aerial insectivore (mirrors naturalist:dragonfly.json air_prey). Aspirational: the CAC dragonfly has no hunt goal; its only attack is MeleeAttackGoal(2.0) triggered by OwnerHurtByTargetGoal.",
     "fears_note": "Mirrors naturalist:dragonfly.json plus jumping_spider (CAC avoids it natively via FlyingAvoidJumpingSpidersGoal) and toucan (reciprocal of toucan insect prey). frog.json air_prey now lists crittersandcompanions:dragonfly and FrogFlyHuntGoal rejects tamed and armoured dragonflies.",
     "neutral_note": "own id first; naturalist:dragonfly listed as the exact-species twin (neutral only, NOT a collision decision: D1 is open and no collision JSON is created here). creeper/enderman per predator convention.",
-    "consumer_status": "DATA ONLY for this mob's own lists (fears need an EcosystemFearAvoidGoal attach handler; the CAC dragonfly has no hunt goal). frog.json air_prey is consumed by FrogFlyHuntGoal, which skips tamed and armoured dragonflies.",
+    "consumer_status": "DATA ONLY for this mob's own lists (fears need an EcosystemFearAvoidGoal attach handler; the CAC dragonfly has no hunt goal). frog.json air_prey is consumed by FrogFlyHuntGoal, which skips tamed and armoured dragonflies. sleep_cycle: consumed by EcosystemSleepGoal (FX-33), attached by CrittersEcosystemBehaviorEvents.",
+    "sleep_note": "FX-33 sleep_cycle (2026-11-05): diurnal, rests 13000-23000, shelter REQUIRED (exposed flyer: no shelter, no rest), visual = vanilla sit flag; the goal must apply the -0.16/tick descent because the dragonfly holds noGravity. Disabled by default in config; remove from [sleep] disabledMobs to enable.",
     "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. BB attaches EcosystemFlyingFearAvoidGoal (goal priority 3, toggle flyingFearAvoid) to this mob via CrittersEcosystemBehaviorEvents; frog hunting of dragonflies is guarded for tamed/armoured dragonflies."
   }

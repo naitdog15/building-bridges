@@ -51,6 +51,89 @@
     "naturalist:bear",
     "alexsmobs:grizzly_bear"
   ],
+  "sleep_cycle": {
+    "activity_pattern": "nocturnal",
+    "rest_windows": [
+      {
+        "start": 1000,
+        "end": 11000
+      }
+    ],
+    "min_rest_ticks": 4000,
+    "max_rest_ticks": 8000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 600,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 3,
+      "timeout_ticks": 240,
+      "blocks": [
+        "minecraft:tall_grass",
+        "minecraft:large_fern",
+        "minecraft:fern",
+        "minecraft:mud"
+      ],
+      "tags": [
+        "minecraft:leaves"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "water_mode": "land",
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 8.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 4.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          170,
+          360
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.08
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "habitat": "freshwater / swamp — ISemiAquatic ambush constrictor. Spawns near/below sea level on the #alexsmobs:anaconda_spawns block tag (EntityAnaconda.canAnacondaSpawn: pos.getY() < seaLevel + 4, source-verified). Switches between a ground and a semi-aquatic navigator; drags land prey into water and constricts it (STRANGLING state) — so water_prey IS used, alongside land small/large_prey for the shore ambushes.",
     "diet": "large aquatic ambush constrictor. Native targetSelector (EntityAnaconda.registerGoals, source-verified): NearestAttackableTargetGoal vs LivingEntity gated on the #alexsmobs:anaconda_targets tag at range 200, plus an aggressive Player target (suppressed while inLove/passiveFor/PEACEFUL) and HurtByTargetGoal. Read anaconda_targets.json directly — it is a verbatim copy of the tiger target list (its own __comment even reads 'all non-player targets of the tiger mob'): #passive_land_animals, #villagers, kangaroo, crocodile, snow_leopard, moose, gelada_monkey, terrapin, dolphin, catfish, flying_fish, devils_hole_pupfish, caiman, triops. The AIMelee goal only sets STRANGLING when target.getBbWidth() <= 2.0F and the target is not another anaconda (source-verified), so constriction is a small/medium-target mechanic.",
@@ -62,6 +145,8 @@
     "fears_note": "adult anaconda is 40 HP and near-apex in freshwater, so fears is a conservative jaguar-analogue list: large crocodilians (alexsmobs:crocodile, naturalist:alligator) and big cats/bears (alexsmobs:tiger, naturalist:lion, naturalist:bear + suppressed-twin alexsmobs:grizzly_bear) — the closest in-universe stand-ins for the real anaconda's only serious predators (jaguars, large caimans, humans). Ocean-only threats (orca, cachalot_whale, giant_squid) are deliberately excluded on habitat-realism grounds — a freshwater anaconda never meets them.",
     "neutral_note": "own id first (house rule 4) + minecraft:creeper/minecraft:enderman under the bitey-predator 'refuses to pick fights' convention. Anaconda is in no collision pair.",
     "native_audit": "Read EntityAnaconda.java (registerGoals, the private AIMelee constriction goal with its bbWidth<=2.0 strangle gate, canAttack/passiveFor player logic, mobInteract feeding), anaconda_targets.json, passive_land_animals.json, anaconda_foodstuffs.json (minecraft:cod — tempt/breed food, an item relationship, omitted), and caiman_targets.json (to confirm the caiman<->anaconda plausibility).",
-    "consumer_status": "DATA ONLY — no EcosystemLoader-driven goal consumes this file yet (rhinoceros.json precedent). The existing hardcoded prey mixin AlexsMobsAnacondaPreyMixin (adds Naturalist Deer/Boar at target priority 3 and Duck at 4 via NearestAttackableTargetGoal, range 5) is NOT EcosystemLoader-driven and is left untouched; its Deer/Boar/Duck picks are mirrored into this file for documentation parity."
+    "consumer_status": "DATA ONLY — no EcosystemLoader-driven goal consumes this file yet (rhinoceros.json precedent). The existing hardcoded prey mixin AlexsMobsAnacondaPreyMixin (adds Naturalist Deer/Boar at target priority 3 and Duck at 4 via NearestAttackableTargetGoal, range 5) is NOT EcosystemLoader-driven and is left untouched; its Deer/Boar/Duck picks are mirrored into this file for documentation parity.",
+    "sleep_note": "BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 3 (ties FindWater, which wants water after 1000 ticks ashore: the platypus lesson) by AlexsMobsSleepBehaviorEvents (adults only; never while strangling). Night hunter: rests by day, 1000-11000, coiled in brush, under leaves or on mud within 10 blocks, else where it lies; land only. The body segments (EntityAnacondaPart) curl into a loose coil while asleep (AMAnacondaSleepStateMixin, server side); the head pose only holds the head still with the jaw closed. Radii: player 8 (AM's player hunt), fear 12 (above BB's 10-block FearAvoid), noise 4. AM's anaconda has no idle call, so nothing is muted. Pose = BB hand-made Citadel pose (client.sleep.AmSleepPoses, FK-checked by wave-3bc/java-am/tools/am_sleep_fk_w3bc.py, unseen in game), closed eyes = buildingbridges:textures/entity/am/sleep/<base>_eyes_closed.png, sounds = am.anaconda.sleep.* ('sounds' block = wave-3bc/sounds/sleep-sound-defaults.json verbatim; placeholder, unheard). While asleep it picks no new target from any NearestAttackableTargetGoal (AM's EntityAINearestTarget3D included) and ignores dropped items (AMSleepPreyTargetGateMixin, AMSleepItemTargetGateMixin).",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 3b/3c)."
   }
 }

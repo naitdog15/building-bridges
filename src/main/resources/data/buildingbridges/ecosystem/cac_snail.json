@@ -45,13 +45,96 @@
     "triggers_breeding": false
   },
   "defense_response": "flee",
+  "sleep_cycle": {
+    "activity_pattern": "nocturnal",
+    "rest_windows": [
+      {
+        "start": 1000,
+        "end": 11000
+      }
+    ],
+    "min_rest_ticks": 2400,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 600,
+    "wake_lock_ticks": 400,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 4,
+      "timeout_ticks": 200,
+      "blocks": [
+        "minecraft:moss_block",
+        "minecraft:moss_carpet",
+        "minecraft:fern",
+        "minecraft:vine"
+      ],
+      "tags": [
+        "minecraft:leaves",
+        "minecraft:logs"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": true,
+      "max_sky_light": 10
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "rain_exposure"
+    ],
+    "player_wake_radius": 2.0,
+    "fear_wake_radius": 10.0,
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          160,
+          400
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.85
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.06
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "habitat": "forest, swamp, lush caves. TamableAnimal, tameable with carrot, wall climber, slime harvest, 'Gary'.",
     "diet": "clone of the naturalist:snail profile (moss, lichen, fungi, leaves; rotten flesh).",
     "fears_note": "Generic snake, blue jays, crow, roadrunner, raccoon and maned wolf; coral snakes and rattlesnakes were removed as poor mollusc predators. The four hardcoded AlexsMobs PreyMixins target Naturalist Snail only, while the hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.",
     "neutral_note": "own id first; naturalist:snail listed as the exact-species twin. This is NOT a collision decision (D2 is open; no collision JSON created).",
     "herbivore_food_notes": "DATA ONLY; 'eat' is destructive, a consumer lacking it must skip, never destroy (plan prefers non-destructive for CAC; revisit when D2 is decided).",
-    "consumer_status": "Hardcoded CAC-snail consumers exist and are guarded by EcosystemTameGuard; the herbivore_food_targets/scavenge_items sections here are DATA ONLY (no goal attached).",
+    "consumer_status": "Hardcoded CAC-snail consumers exist and are guarded by EcosystemTameGuard; the herbivore_food_targets/scavenge_items sections here are DATA ONLY (no goal attached). sleep_cycle: consumed by EcosystemSleepGoal (FX-33), attached by CrittersEcosystemBehaviorEvents.",
+    "sleep_note": "FX-33 sleep_cycle (2026-11-05): nocturnal, rests 1000-11000, prefers cover with sky light <= 10, visual = vanilla sit flag (never setOrderedToSit); a pregnant snail never sleeps and wakes at once so CacSnailLayEggGoal can run. 'sounds' block = candidate values from sleep-sound-defaults.json key 'snail' (placeholder, unheard).",
     "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. BB attaches EcosystemFearAvoidGoal (goal priority 6) and EcosystemScavengeItemsGoal (target priority 1) to this mob via CrittersEcosystemBehaviorEvents, both guarded by EcosystemTameGuard."
   }

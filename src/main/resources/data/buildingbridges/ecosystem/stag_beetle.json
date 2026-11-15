@@ -22,12 +22,49 @@
     "minecraft:frog"
   ],
   "defense_response": "flee",
+  "sleep_cycle": {
+    "activity_pattern": "nocturnal",
+    "rest_windows": [
+      {
+        "start": 1000,
+        "end": 11000
+      }
+    ],
+    "min_rest_ticks": 2400,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 600,
+    "wake_lock_ticks": 400,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 4,
+      "timeout_ticks": 200,
+      "tags": [
+        "minecraft:logs",
+        "minecraft:leaves"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": true
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise"
+    ],
+    "player_wake_radius": 2.0,
+    "fear_wake_radius": 6.0
+  },
   "doc": {
     "habitat": "forest, lush caves. TamableAnimal, tameable with berries, owner-defender melee 4.0 with wind-up.",
     "diet": "Sap/fruit drinker (larvae eat rotten wood); no ecosystem prey is modelled.",
     "fears_note": "Birds, lizards and frogs; bear was removed. Keeps its native tamed owner-defender role.",
     "neutral_note": "own id first; creeper/enderman per predator convention.",
-    "consumer_status": "DATA ONLY. Native AI attacks only via owner-defence; there is no ecosystem prey.",
+    "consumer_status": "DATA ONLY. Native AI attacks only via owner-defence; there is no ecosystem prey. sleep_cycle: consumed by EcosystemSleepGoal (FX-33), attached by CrittersEcosystemBehaviorEvents.",
+    "sleep_note": "FX-33 sleep_cycle (2026-11-05): nocturnal, rests 1000-11000, visual = vanilla sit flag. Disabled by default in config; remove from [sleep] disabledMobs to enable.",
     "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
   }

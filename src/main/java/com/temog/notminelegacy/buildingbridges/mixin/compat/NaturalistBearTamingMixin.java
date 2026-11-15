@@ -312,6 +312,22 @@ public abstract class NaturalistBearTamingMixin extends LivingEntity implements 
     // ================================================================
 
     static {
+        // This static block is merged into Mob.<clinit>, i.e. it runs BEFORE AgeableMob/Animal/Bear are initialised.
+        // Allocating the Bear accessor ids here therefore handed out the ids right after Mob's own (the id pool walks
+        // up to the nearest registered ancestor), which are the very ids AgeableMob.DATA_BABY_ID (and Bear's own
+        // fields) receive later -> "Duplicate id value for N!" on every Bear construction. The accessors are now
+        // allocated lazily, on the first Bear construction (see buildingbridges$ensureAccessors), when Bear's class
+        // initialisation has already registered its own ids.
+        buildingbridges$BEAR_RL       = new ResourceLocation("naturalist", "bear");
+        LogUtils.getLogger().info("[BuildingBridges] Naturalist Bear taming mixin initialised");
+    }
+
+    @Unique private static volatile boolean buildingbridges$accessorsReady;
+
+    /** Allocates the Bear accessor ids once, after Bear's own class initialisation (called from defineSynchedData). */
+    @Unique
+    private static synchronized void buildingbridges$ensureAccessors() {
+        if (buildingbridges$accessorsReady) return;
         var bear = com.starfish_studios.naturalist.common.entity.Bear.class;
         buildingbridges$IS_TAME       = SynchedEntityData.defineId(bear, EntityDataSerializers.BOOLEAN);
         buildingbridges$ORDERED_SIT   = SynchedEntityData.defineId(bear, EntityDataSerializers.BOOLEAN);
@@ -325,8 +341,7 @@ public abstract class NaturalistBearTamingMixin extends LivingEntity implements 
         buildingbridges$IS_RAIDING    = SynchedEntityData.defineId(bear, EntityDataSerializers.BOOLEAN);
         buildingbridges$IS_STANDOFF   = SynchedEntityData.defineId(bear, EntityDataSerializers.BOOLEAN);
         buildingbridges$IS_SHAKING    = SynchedEntityData.defineId(bear, EntityDataSerializers.BOOLEAN);
-        buildingbridges$BEAR_RL       = new ResourceLocation("naturalist", "bear");
-        LogUtils.getLogger().info("[BuildingBridges] Naturalist Bear taming mixin initialised");
+        buildingbridges$accessorsReady = true;
     }
 
     // ================================================================
@@ -336,6 +351,7 @@ public abstract class NaturalistBearTamingMixin extends LivingEntity implements 
     @Inject(method = "defineSynchedData", at = @At("TAIL"))
     private void buildingbridges$defineData(CallbackInfo ci) {
         if (!(((Object) this) instanceof com.starfish_studios.naturalist.common.entity.Bear)) return;
+        buildingbridges$ensureAccessors();
         this.entityData.define(buildingbridges$IS_TAME,       false);
         this.entityData.define(buildingbridges$ORDERED_SIT,   false);
         this.entityData.define(buildingbridges$OWNER,         Optional.empty());

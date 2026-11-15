@@ -31,6 +31,87 @@
     "amplifier": 0,
     "trigger": "on_hurt_by_living"
   },
+  "sleep_cycle": {
+    "activity_pattern": "nocturnal",
+    "rest_windows": [
+      {
+        "start": 1000,
+        "end": 11000
+      }
+    ],
+    "min_rest_ticks": 3000,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 600,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 8,
+      "vertical_radius": 3,
+      "timeout_ticks": 200,
+      "blocks": [
+        "minecraft:clay",
+        "minecraft:mud",
+        "minecraft:gravel"
+      ],
+      "tags": [
+        "minecraft:sand"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 5.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 4.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          70,
+          160
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.1
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "habitat": "ICE_FREE_RIVER (source-verified: BiomeConfig.platypus = DefaultBiomes.ICE_FREE_RIVER; AMWorldRegistry adds it as a CREATURE spawner group 1-2, spawn block #alexsmobs:platypus_spawns -> #alexsmobs:am_spawns, and canPlatypusSpawn requires pos.getY() < seaLevel + 4). Semi-aquatic freshwater riverine - ISemiAquatic, dives and holds air (getMaxAirSupply 4800), switches between land and SemiAquaticPathNavigator. Freshwater ONLY: never relate it to ocean mobs.",
     "diet": "semi-aquatic benthic INVERTEBRATE hunter. Real-life: insect larvae, worms, freshwater shrimp/crayfish, and other bottom-dwelling invertebrates located by electroreception (the bill-sensing modelled as the SENSING/SENSING_VISUAL flags + PLATYPUS_SENSE particles, source-verified). HONEST GAP: this real benthic-larvae/worm diet has almost NO in-game analogue - the universe has no aquatic-insect-larva or worm entity. water_prey is therefore a best-effort of the only two fitting freshwater critters: minecraft:tadpole and alexsmobs:triops (a small freshwater crustacean). alexsmobs:lobster is the platypus's real crayfish analogue AND its breeding food (#alexsmobs:platypus_breedables = alexsmobs:lobster_tail, source-verified) but is DELIBERATELY EXCLUDED from water_prey because AM's lobster spawns in oceans, not freshwater rivers - a habitat mismatch (per the habitat-overlap-realism rule).",
@@ -41,6 +122,8 @@
     "fears_note": "documentary (AM platypus flees generically via PanicGoal - it has no AvoidEntityGoal keyed to species). Scoped to FRESHWATER/riverbank predators that a small semi-aquatic mammal actually faces: crocodilians sharing rivers (alexsmobs:crocodile, naturalist:alligator, alexsmobs:caiman, alexsmobs:alligator_snapping_turtle), the semi-aquatic constrictor alexsmobs:anaconda, an aquatic-tolerant snake (naturalist:snake), riverbank land predators (minecraft:fox, minecraft:wolf, alexsmobs:maned_wolf - real platypus land predators are foxes and dogs), and river-fishing bears (naturalist:bear + alexsmobs:grizzly_bear, both twin ids; a bear's fish-hunt goal reaches into water). Ocean apex predators (sharks, orca) intentionally omitted - wrong water body.",
     "consumer_status": "DATA ONLY - no BuildingBridges EcosystemLoader-driven goal consumes platypus.json yet (rhinoceros.json precedent). Platypus has NO hardcoded prey mixin in this repo, and no other species' hardcoded mixin targets it. Its native feeding (dropped-item pickup / dig) and its defensive venom are entirely AM's own, untouched.",
     "native_audit": "Read EntityPlatypus.java in full (registerGoals, hurt, tick, mobInteract, isFood, canTargetItem/onGetItem, MateGoal + LayEggGoal inner classes, ISemiAquatic overrides), the item tags platypus_breedables/platypus_chargeables/platypus_foodstuffs/platypus_super_chargeables, the block tag platypus_spawns, and BiomeConfig/AMWorldRegistry for the ICE_FREE_RIVER spawn placement + group size.",
-    "tag_approval_2026_07_10": "Added defensive_contact_effect (minecraft:poison, 100 ticks, amplifier 0, trigger on_hurt_by_living — native venom-spur parity with EntityPlatypus.hurt()) per the user-greenlit 2026-07-10 tag proposals."
+    "tag_approval_2026_07_10": "Added defensive_contact_effect (minecraft:poison, 100 ticks, amplifier 0, trigger on_hurt_by_living — native venom-spur parity with EntityPlatypus.hurt()) per the user-greenlit 2026-07-10 tag proposals.",
+    "sleep_note": "Wave 3a (2026-11-07): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 1 (ties AM's FindWater, which wants water after about 1000 ticks ashore and would otherwise cut every nap short) by AlexsMobsSleepBehaviorEvents (adults only; a digging, sensing or egg-carrying platypus never naps). Nocturnal: rests by day, 1000-11000, ON LAND only (water_mode land: it never naps floating), on a bank cell beside clay, mud, gravel or sand within 8 blocks, else where it stands. Radii: player 5, fear 12 (above BB's 10-block fear avoid at priority 2), noise 4. AM's idle call muted while asleep. Pose = BB hand-made Citadel pose (client.sleep.AmSleepPoses, FK-checked by wave-3/tools/am_sleep_fk_w3a.py, unseen in game), closed eyes = buildingbridges:textures/entity/am/sleep/<base>_eyes_closed.png, sounds = am.platypus.sleep.* ('sounds' block = wave-3/sounds-3a/sleep-sound-defaults.json verbatim; placeholder, unheard). While asleep it picks no new target from a NearestAttackableTargetGoal and ignores dropped items (AMSleepPreyTargetGateMixin, AMSleepItemTargetGateMixin).",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 3a). The rest of this file stays as described in consumer_status."
   }
 }

@@ -147,7 +147,7 @@ final class DragonflyLoopSoundInstance extends AbstractTickableSoundInstance {
             this.x = entity.getX();
             this.y = entity.getY();
             this.z = entity.getZ();
-            boolean sitting = entity instanceof TamableAnimal t && t.isOrderedToSit();
+            boolean sitting = entity instanceof TamableAnimal t && (t.isOrderedToSit() || t.isInSittingPose());
             boolean audible = !released && !sitting; // both modes mirror CAC: constant while flying or landed
             fade = audible ? Math.min(1.0F, fade + FADE_IN) : Math.max(0.0F, fade - FADE_OUT);
             if (released && fade <= 0.0F) {

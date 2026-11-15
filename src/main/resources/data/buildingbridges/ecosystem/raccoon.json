@@ -65,6 +65,88 @@
     "cooldown_ticks": 200,
     "heal_amount": 2
   },
+  "sleep_cycle": {
+    "activity_pattern": "nocturnal",
+    "rest_windows": [
+      {
+        "start": 500,
+        "end": 11500
+      }
+    ],
+    "min_rest_ticks": 3000,
+    "max_rest_ticks": 7000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 600,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 12,
+      "vertical_radius": 3,
+      "timeout_ticks": 240,
+      "blocks": [
+        "minecraft:barrel",
+        "minecraft:composter",
+        "minecraft:hay_block"
+      ],
+      "tags": [
+        "minecraft:logs",
+        "minecraft:leaves"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 5.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 4.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          70,
+          160
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.12
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "habitat": "North American woodland / wetland / urban fringe; in-game rides AM's own spawn placement (AMConfig.raccoonSpawnRolls).",
@@ -75,6 +157,8 @@
     "fears_note": "Real predators - coyote/dog (minecraft:wolf), fox, the big-cat roster (bobcat/cougar via lion/tiger/snow_leopard), bears twin-listed naturalist:bear + alexsmobs:grizzly_bear (reciprocates bear.json small_prey, which lists raccoon), alligator/caiman/crocodile, and eagle/owl raptors (alexsmobs:bald_eagle). The raccoon has no native AvoidEntityGoal, so this is ecology for a future flee consumer; AMRaccoonBridgeMixin already handles the special-case blue-jay team defense + glow-berry trust/pacify, which is a targeting behaviour, not a flee.",
     "herbivore_food_notes": "DATA ONLY - no raccoon forage goal consumes this. consume_behavior 'break_and_drop' (immature CropBlocks are never matched by the loader) because the raccoon's native CreatureAITargetItems / isRaccoonFood pipeline already picks up and washes dropped edible crop items; heal 2.0 / 200t scaled to its small body.",
     "native_audit": "Read EntityRaccoon.java (registerGoals, mobInteract, isRaccoonFood, tick, onEatItem, AIStealFromVillagers, isAlliedTo), raccoon_breedables.json (bread), raccoon_foodstuffs.json (#forge:eggs, sugar), raccoon_tameables.json (#forge:eggs), raccoon_teaming_foods.json (glow_berries), and this repo's AlexsMobsRaccoonPreyMixin.java + AMRaccoonBridgeMixin.java.",
-    "consumer_status": "DATA ONLY - no EcosystemLoader goal consumes raccoon.json. Hunting = the hardcoded AlexsMobsRaccoonPreyMixin; blue-jay bond / glow-berry trust = AMRaccoonBridgeMixin. Both are NOT EcosystemLoader-driven and are left untouched."
+    "consumer_status": "DATA ONLY - no EcosystemLoader goal consumes raccoon.json. Hunting = the hardcoded AlexsMobsRaccoonPreyMixin; blue-jay bond / glow-berry trust = AMRaccoonBridgeMixin. Both are NOT EcosystemLoader-driven and are left untouched.",
+    "sleep_note": "Wave B2 (2026-11-07): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 7 by AlexsMobsSleepBehaviorEvents (wild adults only: tamed raccoons never BB-sleep, so they never fight their owner's commands; babies are excluded because AM renders them with a 1.65x head the pose is not checked for; a raccoon holding food finishes washing/eating it first; non-food loot does not block sleep). Nocturnal: rests by day, 500-11500, in a den-like spot (feet cell next to a log, leaves, a barrel, a composter or a hay bale) within 12 blocks, else where it stands. Pose = BB hand-made Citadel pose (client.sleep.AmSleepPoses: belly down, tail laid forward along the flank, head turned onto the tail), closed eyes = buildingbridges:textures/entity/am/sleep/<base>_eyes_closed.png (raccoon / raccoon_rigby), AM's glow-eye layer hidden while asleep, sounds = am.raccoon.sleep.* (knobs in alex-mobs-&-naturalist-sleep.toml), AM's idle call muted while asleep. Radii: player 5 (AM gives the raccoon no avoid-player goal, so nothing pre-empts the nap first; sneaking players are ignored until 1.5 blocks), fear 12 (above BB's EcosystemFearAvoidGoal flee distance 10, which outranks the sleep at priority 3; a pre-emption still counts as a wake), noise 4. While asleep it picks no new prey and ignores dropped food (AMSleepPreyTargetGateMixin, AMSleepItemTargetGateMixin). 'sounds' block = wave-b1/sounds/sleep-sound-defaults.json am.raccoon verbatim (placeholder, unheard).",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave B2). The rest of this file stays DATA ONLY as described in consumer_status."
   }
 }

@@ -57,6 +57,82 @@
     "cooldown_ticks": 40,
     "pursue": false
   },
+  "sleep_cycle": {
+    "activity_pattern": "diurnal",
+    "rest_windows": [
+      {
+        "start": 13000,
+        "end": 23000
+      }
+    ],
+    "min_rest_ticks": 1200,
+    "max_rest_ticks": 3000,
+    "entry_jitter_ticks": 1000,
+    "wake_lock_ticks": 1200,
+    "shelter": {
+      "strategy": "in_place",
+      "radius": 8,
+      "vertical_radius": 3,
+      "timeout_ticks": 200,
+      "blocks": [],
+      "tags": [],
+      "require_ground": true,
+      "require_water": false,
+      "water_mode": "land",
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 12.0,
+    "fear_wake_radius": 16.0,
+    "noise_wake_radius": 6.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          120,
+          260
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.08
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "habitat": "savanna browser; SAVANNA-GRAZERS guild. naturalist:giraffe is a live (non-collision) species — no suppressed twin. Spawns in has_giraffe biomes (data/naturalist/tags/worldgen/biome/has_giraffe.json). 35 HP (Giraffe.createAttributes), tall body with setMaxUpStep(1.0).",
     "diet": "browser (leaves), not a grazer — the defining trait. Native isFood/TemptGoal use NaturalistTags GIRAFFE_FOOD_ITEMS (source-read: minecraft:apple, minecraft:golden_apple, minecraft:hay_block) and Giraffe.handleEating heals 2.0 for those (20.0 for a hay block); those are hand-fed items, not block-food. herbivore_food_targets adds the browse diet as ecosystem data: minecraft:leaves tag (with minecraft:acacia_leaves called out as the real-world savanna staple), heal 4.0 / cooldown 300 scaled to its 35 HP body.",
@@ -67,6 +143,8 @@
     "neutral_note": "Own id first, then fellow savanna herbivores (zebra, gazelle, the elephant + rhino collision pairs with both twin ids each, hippo, bison, moose, cow, sheep, horse, deer, boar). No creeper/enderman — that convention is for predatory species with target goals; giraffe has none. Reciprocates elephant.json.neutral and rhinoceros.json.neutral, which both list naturalist:giraffe.",
     "native_audit": "Read Giraffe.java (createAttributes 35 HP; registerGoals with no targetSelector; isFood = GIRAFFE_FOOD_ITEMS; handleEating heals 2.0 items / 20.0 hay + tame-by-feeding TameTicks + rideable-when-tame doPlayerRide; BigPanicGoal 1.4) and data/naturalist/tags/items/giraffe_food_items.json (apple, golden_apple, hay_block). Confirmed browser has no block-food or target goal natively.",
     "consumer_status": "DATA ONLY — no BuildingBridges goal consumes this file yet (same status as rhinoceros.json's herbivore block; EcosystemLoader parses herbivore_food_targets but no giraffe forage/browse goal reads it). No hardcoded per-species prey mixin exists for giraffe in this repo — nothing is left untouched; it is purely prey/browse data.",
-    "tag_approval_2026_07_10": "User greenlit the 2026-07-10 tag proposals: herbivore_food_targets.consume_behavior switched from the 'eat' stand-in to the new non-destructive 'browse' (block persists), and the proposed defensive_kick block (targets fears, damage 4.0, knockback 1.2, 40t cooldown, no pursue) was added as data."
+    "tag_approval_2026_07_10": "User greenlit the 2026-07-10 tag proposals: herbivore_food_targets.consume_behavior switched from the 'eat' stand-in to the new non-destructive 'browse' (block persists), and the proposed defensive_kick block (targets fears, damage 4.0, knockback 1.2, 40t cooldown, no pursue) was added as data.",
+    "sleep_note": "Wave 3d (2026-11-08): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 4 by NaturalistSleepBehaviorEvents (ties the calf-only FollowParent 4; ahead of WaterAvoidingRandomStroll 5, BB browse EcosystemNonDestructiveForage 5, LookAtPlayer 6 and RandomLookAround 7; behind FloatGoal 0, BigPanic 1, Breed 2 and Tempt 3, whose pre-emption counts as a wake). Giraffes sleep very little and in short bouts: night window 13000-23000, naps of 1200-3000 ticks (1-2.5 min), entry jitter 1000, wake lock 1200, so a night holds a few short naps. Land only (water_mode land), rests where it stands (strategy in_place: a 5-block-tall animal should not walk under trees to sleep). speciesBusy (GiraffeSleepSupport.busy): calves, Naturalist-tamed giraffes (TameTicks > 0; the giraffe is not a TamableAnimal, so the goal's own tame guard would miss it), and a giraffe carrying a rider or riding. The giraffe has no targetSelector goals (Naturalist none, BB none), so no target gate is needed; BB's defensive kick has no goal flags and stays a reflex. Radii: player 12 (beyond TemptGoal's 10 and LookAtPlayer's 6; the giraffe has no flee/avoid goal at all, only BigPanic on damage), fear 16 (vigilant, tall; no fear-avoid goal is attached to the giraffe, so any radius is beyond its own flee distance), noise 6. Pose = BB clips bb_sleep_lie_enter -> loop (exit on waking) from buildingbridges:animations/entity/nat/giraffe_sleep.animation.json (legs folded, neck turned back and laid along the body, head over the left hip, tail out to the right; the clips key the head/upper-neck bone and the Java restores it over Naturalist's look-at), closed eyes = buildingbridges:textures/entity/nat/sleep/giraffe_eyes_closed.png, sounds = nat.giraffe.sleep.*, native ambient muted while asleep. 'sounds' block = wave-3d/sounds/sleep-sound-defaults.json mobs[\"nat.giraffe\"] verbatim (placeholder takes, unheard); the NativeSleepCatalog row holds the same numbers as the fallback.",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 3d). The rest of this file keeps the status described in its other doc keys."
   }
 }

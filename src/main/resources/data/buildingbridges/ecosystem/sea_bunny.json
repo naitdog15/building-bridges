@@ -11,12 +11,53 @@
     "minecraft:axolotl"
   ],
   "defense_response": "flee",
+  "sleep_cycle": {
+    "activity_pattern": "nocturnal",
+    "rest_windows": [
+      {
+        "start": 1000,
+        "end": 11000
+      }
+    ],
+    "min_rest_ticks": 2400,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 600,
+    "wake_lock_ticks": 400,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 4,
+      "timeout_ticks": 200,
+      "blocks": [
+        "minecraft:seagrass",
+        "minecraft:tall_seagrass",
+        "minecraft:kelp",
+        "minecraft:kelp_plant"
+      ],
+      "require_ground": false,
+      "require_water": true,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "water_loss"
+    ],
+    "player_wake_radius": 2.0,
+    "fear_wake_radius": 6.0,
+    "visual": "none"
+  },
   "doc": {
     "habitat": "ocean / warm / lukewarm. AgeableWaterAnimal (Animal, not Tameable), wall climber, bottle slime harvest. Distinct from aerbunny/blightbunny.",
     "diet": "Jorunna eats toxic sponges and sequesters their defences; kelp/seagrass block-foraging was removed and none is modelled.",
     "fears_note": "Axolotl only, retained because CAC natively enforces that gameplay relationship; catfish, lobster and mantis shrimp were removed as unsupported predators. 'Squid hunters' from the plan omitted: no verified id.",
     "neutral_note": "own id only.",
-    "consumer_status": "DATA ONLY. No goal attached; the harvestCooldown fix is a separate P4 task.",
+    "consumer_status": "DATA ONLY. No goal attached; the harvestCooldown fix is a separate P4 task. sleep_cycle: consumed by EcosystemSleepGoal (FX-33), attached by CrittersEcosystemBehaviorEvents.",
+    "sleep_note": "FX-33 sleep_cycle (2026-11-05): nocturnal, rests 1000-11000, aquatic, no visual change (visual none). Disabled by default in config; remove from [sleep] disabledMobs to enable.",
     "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
   }
 }

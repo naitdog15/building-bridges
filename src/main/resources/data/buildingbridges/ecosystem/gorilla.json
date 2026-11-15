@@ -45,6 +45,84 @@
     "cooldown_ticks": 200,
     "heal_amount": 4
   },
+  "sleep_cycle": {
+    "activity_pattern": "diurnal",
+    "rest_windows": [
+      {
+        "start": 12800,
+        "end": 23200
+      }
+    ],
+    "min_rest_ticks": 4000,
+    "max_rest_ticks": 8000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 600,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 3,
+      "timeout_ticks": 240,
+      "blocks": [],
+      "tags": [
+        "minecraft:leaves",
+        "minecraft:logs"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 6.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 4.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          120,
+          260
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.08
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "habitat": "tropical forest / jungle. Source-verified: EntityGorilla.canGorillaSpawn gates on #alexsmobs:gorilla_spawns (or air) with brightness > 8; no water pathfinding (setPathfindingMalus WATER -1.0), LEAVES malus 0 (arboreal-canopy forager). A single BB entity type (no Naturalist gorilla twin exists).",
     "diet": "herbivorous folivore/frugivore. Source-verified native food set: GorillaAIForageLeaves + AIBreakBlock forage #alexsmobs:gorilla_breakables blocks (#minecraft:leaves + minecraft:bamboo); canTargetItem accepts #alexsmobs:gorilla_foodstuffs dropped items (gorilla_tameables=#alexsmobs:bananas, gorilla_breedables=#alexsmobs:bananas, #minecraft:leaves, sugar_cane, apple, bamboo); eating heals 4 HP (tick() eatingTime>100). Tames on a thrown banana (1-in-3, onGetItem/tick bananaThrowerID roll).",
@@ -54,6 +132,8 @@
     "fears_note": "EMPTY. An adult/silverback gorilla is imposing (30-50 HP, KB resistance 0.5) and stands its ground rather than fleeing; native AI has no AvoidEntityGoal. Real adult silverbacks have essentially no non-human predator, so no flee list is modelled.",
     "herbivore_food_notes": "DATA-ONLY complement to the native forager, NOT the native leaves/bamboo path. Native GorillaAIForageLeaves/AIBreakBlock already own #minecraft:leaves + bamboo (deliberately omitted here to avoid double-claiming). The added blocks are jungle fruit/foliage a gorilla realistically browses — sweet_berry_bush, melon, cocoa, big/small dripleaf, vine, azalea/flowering_azalea — grazed directly (consume_behavior 'eat': destroy, no drop, +4 HP, 200t cooldown, animation 'eat'), scaled to a 30-50 HP body. No column-litter blocks (sugar_cane/bamboo excluded, elephant.json precedent). Immature CropBlocks are never matched by the loader.",
     "native_audit": "Read EntityGorilla.java in full (reference/AlexsMobs-1.20): TamableAnimal + IAnimatedEntity + ITargetsDroppedItems; 30 HP base / silverback 50, ATK 7 / 10; registerGoals target side is HurtByTargetGoal(setAlertOthers)+OwnerHurt*+CreatureAITargetItems only (no species hunting). Read gorilla_foodstuffs.json, gorilla_breedables.json (#alexsmobs:bananas), gorilla_breakables.json (#minecraft:leaves + bamboo).",
-    "consumer_status": "DATA ONLY — no BuildingBridges goal consumes this file yet (rhinoceros.json herbivore precedent). No hardcoded per-species prey mixin exists for gorilla in mixin/compat/ (grep-verified: none of the AlexsMobs*PreyMixin classes target EntityGorilla). Native GorillaAIChargeLooker / forage / taming are untouched."
+    "consumer_status": "DATA ONLY — no BuildingBridges goal consumes this file yet (rhinoceros.json herbivore precedent). No hardcoded per-species prey mixin exists for gorilla in mixin/compat/ (grep-verified: none of the AlexsMobs*PreyMixin classes target EntityGorilla). Native GorillaAIChargeLooker / forage / taming are untouched.",
+    "sleep_note": "Wave 2 (2026-11-07): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 1 (ahead of AM's caravan follow, which otherwise holds a troop gorilla all the time) by AlexsMobsSleepBehaviorEvents (wild adults only; tamed gorillas never BB-sleep and keep their owner's sit command; babies excluded (1.35x head, pose not checked for it); a gorilla holding anything is eating and finishes first; a mother carrying a baby is a vehicle and does not sleep). Diurnal: sleeps through the night, 12800-23200, in a nest-like spot (feet cell next to leaves or a log) within 10 blocks, else where it stands. Pose = BB hand-made Citadel pose (client.sleep.AmSleepPoses: prone, legs back, arms forward, head down between the forearms), closed eyes = buildingbridges:textures/entity/am/sleep/<base>_eyes_closed.png (gorilla / gorilla_silverback / gorilla_dk; the funky skin keeps open eyes), AM's random sit and the silverback chest pound are held off while asleep (AMGorillaSleepStateMixin), the held-item layer is hidden while posed (the Harambe halo stays), sounds = am.gorilla.sleep.*. Radii: player 6 (AM gives the gorilla no avoid goal; the silverback charge-looker sits at priority 3 and cannot interrupt it), fear 12 (above BB's 10-block fear distance), noise 4. AM's idle call muted while asleep. While asleep it picks no new prey and ignores dropped items (AMSleepPreyTargetGateMixin, AMSleepItemTargetGateMixin). 'sounds' block = wave-2/sounds/sleep-sound-defaults.json am.<mob> verbatim (placeholder, unheard).",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 2). The rest of this file stays as described in consumer_status."
   }
 }

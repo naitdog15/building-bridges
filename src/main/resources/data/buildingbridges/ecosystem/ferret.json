@@ -27,12 +27,91 @@
     "triggers_breeding": false
   },
   "defense_response": "flee",
+  "sleep_cycle": {
+    "activity_pattern": "diurnal",
+    "rest_windows": [
+      {
+        "start": 13000,
+        "end": 23000
+      }
+    ],
+    "min_rest_ticks": 2400,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 600,
+    "wake_lock_ticks": 400,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 4,
+      "timeout_ticks": 200,
+      "blocks": [
+        "minecraft:hay_block"
+      ],
+      "tags": [
+        "minecraft:leaves",
+        "minecraft:logs"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": true
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "rain_exposure"
+    ],
+    "player_wake_radius": 3.0,
+    "fear_wake_radius": 10.0,
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          70,
+          170
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.14
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "habitat": "forest and plains (CAC spawning, group 2-3). TamableAnimal, tameable with chicken, digs loot (FerretDigGoal), sits on chests/furnaces/beds.",
     "diet": "carnivore: CAC natively hunts UNTAMED Chicken and Rabbit (melee 3.0). small_prey aligns BB data with that; BB must not add a second hunt goal that duplicates it. scavenge_items (eggs) is the plan's coop-raid idea expressed as dropped-item foraging.",
     "fears_note": "Fox, wolf and bald eagle; the snake family was removed (small game snakes are prey/competitors, not credible adult-ferret predators). Only bald_eagle small_prey carries the reciprocal; fox/wolf/cat/ocelot small_prey were not edited.",
     "neutral_note": "own id first; creeper/enderman per predator convention.",
-    "consumer_status": "DATA ONLY from BB. CAC already hunts untamed chicken/rabbit with its own goal; scavenge_items has no consumer attached for the ferret.",
+    "consumer_status": "DATA ONLY from BB. CAC already hunts untamed chicken/rabbit with its own goal; scavenge_items has no consumer attached for the ferret. sleep_cycle: consumed by EcosystemSleepGoal (FX-33), attached by CrittersEcosystemBehaviorEvents.",
+    "sleep_note": "FX-33 sleep_cycle (2026-11-05): diurnal, rests 13000-23000 for wild ferrets only (tamed never sleep via BB), visual via the native setSleeping adapter (sleep clip, null ambient). 'sounds' block = candidate values from sleep-sound-defaults.json (placeholder, unheard).",
     "tame_guard_note": "Live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard.isProtectedPet (tamed CAC pets and tamed capybaras are never hunted); many other lists are inert (no consumer). EcosystemFearAvoidGoal and small-catfish avoidance still let a tamed CAC pet act as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "native_audit": "P0-verified: registry id exists in crittersandcompanions-forge-1.20.1-2.7.1.jar. NO CAC goal or BB goal is attached to this mob yet (P2)."
   }

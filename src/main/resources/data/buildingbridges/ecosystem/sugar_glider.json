@@ -32,6 +32,84 @@
     "heal_amount": 0.0,
     "forage_drops": true
   },
+  "sleep_cycle": {
+    "activity_pattern": "nocturnal",
+    "rest_windows": [
+      {
+        "start": 500,
+        "end": 11500
+      }
+    ],
+    "min_rest_ticks": 3000,
+    "max_rest_ticks": 7000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 600,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 10,
+      "vertical_radius": 3,
+      "timeout_ticks": 240,
+      "blocks": [],
+      "tags": [
+        "minecraft:logs",
+        "minecraft:leaves"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 4.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 3.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          50,
+          120
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.8
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.06
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "native_audit": "Read AM EntitySugarGlider.java (source-verified). extends TamableAnimal implements IFollower. registerGoals() = FloatGoal(0), SitWhenOrderedToGoal(1), FlyingAIFollowOwner(2), TemptGoal(3, breedables+tameables), BreedGoal(4), GlideGoal(5), PanicGoal(6), AnimalAIWanderRanged(7), LookAtPlayerGoal(8), RandomLookAroundGoal(9). There is NO targetSelector and NO attack/hunt goal — the glider hunts no entity in code (its 2.0 ATTACK_DAMAGE attribute is never used by an attack goal). isFood = sugar_glider_breedables = minecraft:honeycomb; sugar_glider_tameables = minecraft:sweet_berries (tame roll 1-in-2); a TAMED glider eats #alexsmobs:insect_items (maggot/mosquito_larva/leafcutter_ant_pupa) from the hand to heal 5. Native LEAF FORAGE (tick loop, tame + off-cooldown only): while attached to a #minecraft:leaves block it spends 100t foraging then spawns loot (LEAF_TO_SAPLING saplings, LEAF_TO_RARES apple/banana/ant-pupa/cocoa/acacia_blossom, else the sugar_glider_reward loot table) — the leaf block is NOT destroyed, only loot is dropped, then an 8000-16000t cooldown. Arboreal climber/glider (WallClimberNavigation + GlideGoal). Nocturnal-ish (spawns at bright light but real behaviour is nocturnal).",
     "habitat": "arboreal forest canopy (spawns on/over leaves, logs, or grass_block per checkSpawnObstruction). Fears are the arboreal/nocturnal small-predator set; caiman is the one water-reptile, kept only as an explicit reciprocation.",
@@ -42,6 +120,8 @@
     "neutral_note": "Own id only. No collision twin (naturalist has no sugar glider). No creeper/enderman entries — the glider is a pure prey species with no target goals, so the bitey-predator convention does not apply.",
     "fears_note": "DATA ONLY — the glider's only live flee is the generic native PanicGoal; no AvoidEntityGoal reads this list. Roster is the realistic arboreal/nocturnal-glider predator set and reciprocates the files that already list the glider as prey: alexsmobs:caiman (caiman.json small_prey — orchestrator-mandated), alexsmobs:maned_wolf (maned_wolf.json small_prey), alexsmobs:tasmanian_devil (tasmanian_devil.json small_prey — a dasyurid quoll analog, a real glider predator). Added realistic predators: minecraft:cat + minecraft:fox (feral cats and foxes are the dominant real-world sugar-glider predators), alexsmobs:dropbear (arboreal ambush predator from the established roster — canopy gliders are exactly its niche), alexsmobs:komodo_dragon (goanna/monitor-lizard analog — monitors raid tree hollows), alexsmobs:anaconda (arboreal constrictor), and the four snake variants naturalist:snake / naturalist:coral_snake / naturalist:rattlesnake + the suppressed alexsmobs:rattlesnake (tree/climbing snakes take gliders; rattlesnake pair listed together per the collision-twin rule). No raptor listed (no existing file targets the glider and AM's owl-niche birds do not hunt it).",
     "consumer_status": "DATA ONLY — no EcosystemLoader-driven BuildingBridges goal consumes sugar_glider.json. There is NO hardcoded per-species sugar-glider mixin in mixin/compat/ (verified). The glider's native flee (PanicGoal), leaf-forage, taming and follow behaviours are all AM-native and untouched; predator-side references to the glider (caiman/maned_wolf/tasmanian_devil small_prey) are their own files' concern. This file changes no runtime behaviour.",
-    "tag_approval_2026_07_10": "Added herbivore_food_targets using the newly approved non-destructive 'forage' consume_behavior with forage_drops true (#minecraft:leaves, 8000t cooldown, heal 0.0), mirroring AM's native EntitySugarGlider leaf forage — user greenlit the 2026-07-10 tag proposals. DATA ONLY."
+    "tag_approval_2026_07_10": "Added herbivore_food_targets using the newly approved non-destructive 'forage' consume_behavior with forage_drops true (#minecraft:leaves, 8000t cooldown, heal 0.0), mirroring AM's native EntitySugarGlider leaf forage — user greenlit the 2026-07-10 tag proposals. DATA ONLY.",
+    "sleep_note": "Wave 2 (2026-11-07): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 3 by AlexsMobsSleepBehaviorEvents (wild adults only; tamed gliders never BB-sleep; babies excluded). Nocturnal: sleeps by day, 500-11500, beside a log or leaves (tree hollow / leaf nest stand-in) within 10 blocks, else where it stands; only on the ground or a block top (a glider attached to a wall or gliding never starts a nap). Pose = BB hand-made Citadel pose (flat and tucked, membranes pulled in, tail round to the face), closed eyes = .../am/sleep/sugar_glider_eyes_closed.png, sounds = am.sugar_glider.sleep.*. Radii: player 4, fear 12 (above BB's EcosystemFearAvoid 10 at priority 2), noise 3. AM's idle call muted while asleep. While asleep it picks no new prey and ignores dropped items (AMSleepPreyTargetGateMixin, AMSleepItemTargetGateMixin). 'sounds' block = wave-2/sounds/sleep-sound-defaults.json am.<mob> verbatim (placeholder, unheard).",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 2). The rest of this file stays as described in consumer_status."
   }
 }

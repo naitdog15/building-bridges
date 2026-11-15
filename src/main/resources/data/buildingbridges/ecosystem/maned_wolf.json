@@ -53,6 +53,87 @@
     "cooldown_ticks": 300,
     "heal_amount": 2
   },
+  "sleep_cycle": {
+    "activity_pattern": "crepuscular",
+    "rest_windows": [
+      {
+        "start": 4000,
+        "end": 10000
+      }
+    ],
+    "min_rest_ticks": 3000,
+    "max_rest_ticks": 6000,
+    "entry_jitter_ticks": 800,
+    "wake_lock_ticks": 600,
+    "shelter": {
+      "strategy": "seek_then_fallback",
+      "radius": 12,
+      "vertical_radius": 3,
+      "timeout_ticks": 240,
+      "blocks": [
+        "minecraft:tall_grass",
+        "minecraft:large_fern",
+        "minecraft:sweet_berry_bush"
+      ],
+      "tags": [
+        "minecraft:leaves"
+      ],
+      "require_ground": true,
+      "require_water": false,
+      "require_cover": false
+    },
+    "wake_triggers": [
+      "schedule_end",
+      "damage",
+      "combat_target",
+      "feared_entity",
+      "player_proximity",
+      "noise",
+      "thunder"
+    ],
+    "player_wake_radius": 6.0,
+    "fear_wake_radius": 12.0,
+    "noise_wake_radius": 4.0,
+    "visual": "auto",
+    "sounds": {
+      "settle": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "breath": {
+        "interval": [
+          90,
+          200
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      },
+      "rare": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 0.1
+      },
+      "wake": {
+        "interval": [
+          0,
+          0
+        ],
+        "volume": 1.0,
+        "pitch": 1.0,
+        "chance": 1.0
+      }
+    }
+  },
   "doc": {
     "cac_tame_guard_note": "CAC reciprocal edit: crittersandcompanions: ids here are data for CAC mobs; the live bear, snake, blue-jay, catfish, frog and hardcoded CAC-snail consumers are guarded by EcosystemTameGuard (tamed CAC pets and capybaras are skipped), while many other lists are inert (no consumer). EcosystemFearAvoidGoal/small-catfish avoidance still treats a tamed CAC pet as a harmless scare source (audit A7/A8, intentionally unguarded).",
     "habitat": "South American grassland / cerrado; in-game rides AM's own spawn placement (AMConfig.manedWolfSpawnRolls).",
@@ -64,6 +145,8 @@
     "neutral_note": "Own id first; creeper + enderman per the predator 'won't pick fights' convention; capybara_uam:capybara for shared South American range; elephant/rhino megafauna adults are never attacked (those files list maned_wolf only as a calf-specific young_threat, not mutual sight-aggro).",
     "herbivore_food_notes": "DATA ONLY - no maned-wolf forage goal consumes this. consume_behavior 'eat' (destroy + heal 2.0, animation 'none' - the maned wolf has no eat animation, only the scent-shake) is used over 'break_and_drop' because sweet berries / melon are not in MANED_WOLF_BREEDABLES or MANED_WOLF_STENCH_FOODS, so a dropped item would never enter its CreatureAITargetItems pipeline.",
     "native_audit": "Read EntityManedWolf.java (registerGoals, isFood, canTargetItem, mobInteract, tick/attractAnimals/pollinateAnthill), maned_wolf_breedables.json (rabbit, cooked_rabbit, chicken, cooked_chicken), maned_wolf_stench_foods.json (apple), and this repo's AlexsMobsManedWolfPreyMixin.java.",
-    "consumer_status": "DATA ONLY - no EcosystemLoader goal consumes maned_wolf.json. Hunting is handled entirely by the pre-existing hardcoded AlexsMobsManedWolfPreyMixin, which is NOT EcosystemLoader-driven and is left untouched."
+    "consumer_status": "DATA ONLY - no EcosystemLoader goal consumes maned_wolf.json. Hunting is handled entirely by the pre-existing hardcoded AlexsMobsManedWolfPreyMixin, which is NOT EcosystemLoader-driven and is left untouched.",
+    "sleep_note": "Wave 2 (2026-11-07): BB sleep cycle consumed by EcosystemSleepGoal, attached at priority 3 by AlexsMobsSleepBehaviorEvents (adults only; babies excluded (longer-legged scaled young); a dancing or shaking wolf finishes first). Crepuscular: one long midday rest, 4000-10000, lying up in tall grass, a large fern, a berry bush or under leaves within 12 blocks, else where it stands. Pose = BB hand-made Citadel pose (AM has no sit: canid curl, head on the forepaw, tail along the flank, ears folded), closed eyes = .../am/sleep/maned_wolf_eyes_closed.png / maned_wolf_ender_eyes_closed.png, sounds = am.maned_wolf.sleep.*. Radii: player 6 (no AM avoid goal), fear 12 (above BB's EcosystemFearAvoid 10 at priority 2), noise 4. AM's idle call muted while asleep. While asleep it picks no new prey and ignores dropped items (AMSleepPreyTargetGateMixin, AMSleepItemTargetGateMixin). 'sounds' block = wave-2/sounds/sleep-sound-defaults.json am.<mob> verbatim (placeholder, unheard).",
+    "consumer_status_sleep": "sleep_cycle: consumed by EcosystemSleepGoal (wave 2). The rest of this file stays as described in consumer_status."
   }
 }
