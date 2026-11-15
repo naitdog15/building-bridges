@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft:rooted_sulfur_spring",
+  "feature": "buildingbridges:dunes_vb/rooted_sulfur_spring_pipe",
   "placement": [
     {
       "type": "thedunes:sulfur_anchor_lattice"

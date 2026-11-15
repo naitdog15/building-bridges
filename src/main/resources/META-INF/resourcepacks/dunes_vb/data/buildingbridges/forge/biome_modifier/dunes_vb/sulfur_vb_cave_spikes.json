@@ -2,8 +2,8 @@
   "type": "forge:add_features",
   "biomes": "thedunes:sulfur_caves",
   "features": [
-    "minecraft:sulfur_spike_cluster",
-    "minecraft:sulfur_spike"
+    "buildingbridges:dunes_vb/vb_cave_spike_cluster",
+    "buildingbridges:dunes_vb/vb_cave_spike"
   ],
   "step": "underground_decoration"
 }

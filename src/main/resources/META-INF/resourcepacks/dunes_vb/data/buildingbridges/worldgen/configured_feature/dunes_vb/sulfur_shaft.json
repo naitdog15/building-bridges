@@ -2,7 +2,7 @@
   "type": "thedunes:sulfur_shaft",
   "config": {
     "blocks": {
-      "polished_sulfur": "minecraft:polished_sulfur",
+      "sulfur": "minecraft:sulfur",
       "sulfur_bricks": "minecraft:sulfur_bricks",
       "chiseled_sulfur": "minecraft:chiseled_sulfur",
       "potent_sulfur": {

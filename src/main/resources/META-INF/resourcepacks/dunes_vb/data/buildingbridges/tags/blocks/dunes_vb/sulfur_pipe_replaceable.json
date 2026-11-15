@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:azalea_root_replaceable",
+    "thedunes:scorched_rock",
+    "thedunes:dune_stone",
+    "thedunes:exposed_dune_stone",
+    "thedunes:deep_dune_stone",
+    "thedunes:sulfur_crust",
+    "thedunes:heated_shale",
+    "minecraft:sulfur",
+    "minecraft:cinnabar",
+    "thedunes:scorched_sand",
+    "thedunes:scorched_sandstone",
+    "thedunes:sulfur_block",
+    "thedunes:ashen_tuff",
+    "thedunes:rosy_granite",
+    "thedunes:bitumen",
+    "thedunes:dune_sand",
+    "thedunes:desert_shale",
+    "thedunes:packed_sand"
+  ]
+}

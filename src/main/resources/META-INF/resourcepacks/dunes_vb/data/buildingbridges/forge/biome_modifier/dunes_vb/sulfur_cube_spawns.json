@@ -1,6 +1,6 @@
 {
   "type": "forge:add_spawns",
-  "biomes": "thedunes:sulfur_wastes",
+  "biomes": ["thedunes:sulfur_wastes", "thedunes:sulfur_caves"],
   "spawners": {
     "type": "minecraft:sulfur_cube",
     "weight": 100,

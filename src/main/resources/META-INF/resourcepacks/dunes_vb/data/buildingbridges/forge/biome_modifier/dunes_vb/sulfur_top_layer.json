@@ -1,8 +1,10 @@
 {
-  "type": "forge:add_features",
+  "type": "thedunes:sulfur_gated_add_features",
   "biomes": "#thedunes:sulfur_province",
   "features": [
     "buildingbridges:dunes_vb/sulfur_surface"
   ],
-  "step": "top_layer_modification"
+  "step": "top_layer_modification",
+  "position": "first",
+  "required_source": "VANILLA_BACKPORT"
 }
