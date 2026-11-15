@@ -75,6 +75,7 @@ public final class MeteorsStatusCommand {
                     + ", End meteors blocked: " + MeteorsStatus.endMeteorsBlocked.get());
             send(src, "Packs registered: server data=" + MeteorsStatus.serverPackRegistered
                     + ", client resources=" + MeteorsStatus.clientPackRegistered);
+            sendAe2Variant(src, active);
             if (!MeteorsStartupAudit.hasRun()) {
                 send(src, "Startup audit: not run in this session (compat was inactive when the server started).");
             } else {
@@ -96,6 +97,51 @@ public final class MeteorsStatusCommand {
             LOGGER.warn("[BuildingBridges] Meteors status command failed", e);
             src.sendFailure(Component.literal("Meteors status could not be read; see the log."));
             return 0;
+        }
+    }
+
+    /** AE2 meteor variant block of the status report. Reads config and static status fields only; never throws. */
+    private static void sendAe2Variant(CommandSourceStack src, boolean active) {
+        try {
+            boolean on = MeteorsCompatConfig.ae2VariantEnabled();
+            send(src, "AE2 meteor variant: " + (!active ? "inactive (compat inactive)" : on ? "ON" : "OFF (ae2VariantEnabled=false)")
+                    + ", chance " + MeteorsCompatConfig.ae2VariantChancePercent() + "%"
+                    + ", sizes " + MeteorsCompatConfig.ae2VariantMinSize() + ".." + MeteorsCompatConfig.ae2VariantMaxSize()
+                    + ", radius " + MeteorsCompatConfig.ae2VariantMinRadius() + ".." + MeteorsCompatConfig.ae2VariantMaxRadius()
+                    + ", dimensions " + MeteorsCompatConfig.ae2VariantAllowedDimensions());
+            send(src, "AE2 variant site: craters " + MeteorsCompatConfig.ae2VariantCraterWeights()
+                    + ", cube " + MeteorsCompatConfig.ae2VariantCubeChancePercent() + "%"
+                    + ", certusFloor=" + MeteorsCompatConfig.ae2VariantCertusFloor()
+                    + ", blast " + MeteorsCompatConfig.ae2VariantBlastPower()
+                    + ", maxChanges " + MeteorsCompatConfig.ae2VariantMaxChanges()
+                    + ", requireGriefing=" + MeteorsCompatConfig.ae2VariantRequireMeteorGriefing()
+                    + ", trail=" + MeteorsCompatConfig.ae2VariantTrailEnabled()
+                    + " (every " + MeteorsCompatConfig.ae2VariantTrailIntervalTicks() + " ticks)"
+                    + ", impactFx=" + MeteorsCompatConfig.ae2VariantImpactFxEnabled());
+            send(src, "AE2 variant counts: rolled " + MeteorsStatus.ae2VariantsRolled.get()
+                    + ", landed " + MeteorsStatus.ae2VariantsLanded.get()
+                    + ", fell back to plain " + MeteorsStatus.ae2VariantsFallback.get()
+                    + ", failed " + MeteorsStatus.ae2VariantsFailed.get()
+                    + ", tracked in flight " + MeteorsStatus.ae2TrailTracked);
+            send(src, "AE2 variant hook: mixin observed=" + MeteorsStatus.ae2HookObserved
+                    + (MeteorsStatus.ae2HookObserved ? "" : " (not seen yet: no Oh My Meteors meteor has exploded since start, or the mixin did not apply)")
+                    + ", Oh My Meteors seam resolved=" + MeteorsStatus.ae2OmmSeamResolved
+                    + ", " + (active ? describeSeam() : "seam not checked while inactive"));
+            String failure = MeteorsStatus.ae2LastFailure;
+            send(src, "AE2 variant last seed: " + MeteorsStatus.ae2LastSeed + ", last fallback/failure: "
+                    + (failure == null || failure.isEmpty() ? "none" : failure));
+        } catch (RuntimeException e) {
+            LOGGER.warn("[BuildingBridges] Meteors AE2 variant status lines failed", e);
+            send(src, "AE2 meteor variant: status could not be read; see the log.");
+        }
+    }
+
+    /** One line from the reflection helper. It lives in another class, so guard against it being absent or broken. */
+    private static String describeSeam() {
+        try {
+            return MeteorsOmmReflection.describe();
+        } catch (RuntimeException | LinkageError e) {
+            return "seam description unavailable";
         }
     }
 

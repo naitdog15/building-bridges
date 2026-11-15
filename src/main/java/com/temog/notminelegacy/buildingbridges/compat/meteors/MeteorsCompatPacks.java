@@ -187,6 +187,16 @@ public final class MeteorsCompatPacks {
                     MeteorsCompatConfig.cleanExistingVillagers(), MeteorsCompatConfig.endGuardEnabled(),
                     MeteorsCompatConfig.blockPlaneSkyDust(),
                     MeteorsStatus.serverPackRegistered, MeteorsStatus.clientPackRegistered);
+            LOGGER.info("[BuildingBridges] Meteors compat AE2 variant: enabled={}, chance={}%, sizes={}..{}, radius={}..{}, dimensions={}, "
+                            + "craters={}, cube={}%, certusFloor={}, blast={}, maxChanges={}, requireGriefing={}, trail={} (every {} ticks), impactFx={}",
+                    MeteorsCompatConfig.ae2VariantEnabled(), MeteorsCompatConfig.ae2VariantChancePercent(),
+                    MeteorsCompatConfig.ae2VariantMinSize(), MeteorsCompatConfig.ae2VariantMaxSize(),
+                    MeteorsCompatConfig.ae2VariantMinRadius(), MeteorsCompatConfig.ae2VariantMaxRadius(),
+                    MeteorsCompatConfig.ae2VariantAllowedDimensions(), MeteorsCompatConfig.ae2VariantCraterWeights(),
+                    MeteorsCompatConfig.ae2VariantCubeChancePercent(), MeteorsCompatConfig.ae2VariantCertusFloor(),
+                    MeteorsCompatConfig.ae2VariantBlastPower(), MeteorsCompatConfig.ae2VariantMaxChanges(),
+                    MeteorsCompatConfig.ae2VariantRequireMeteorGriefing(), MeteorsCompatConfig.ae2VariantTrailEnabled(),
+                    MeteorsCompatConfig.ae2VariantTrailIntervalTicks(), MeteorsCompatConfig.ae2VariantImpactFxEnabled());
         } catch (RuntimeException e) {
             LOGGER.warn("[BuildingBridges] Could not write the Meteors compat summary", e);
         }

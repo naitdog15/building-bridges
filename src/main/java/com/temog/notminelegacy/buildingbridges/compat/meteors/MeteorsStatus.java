@@ -35,5 +35,34 @@ public final class MeteorsStatus {
     /** Result of the warn-only version pin check. Starts true so nothing is blamed before the check runs. */
     public static volatile boolean versionOk = true;
 
+    // ---- AE2 meteor variant (written by MeteorsAe2Variant, MeteorsAe2Impact, MeteorsAe2Trail, MeteorsOmmReflection) ----
+
+    /** Rolls that came out "AE2". */
+    public static final AtomicInteger ae2VariantsRolled = new AtomicInteger();
+
+    /** Sites actually placed. */
+    public static final AtomicInteger ae2VariantsLanded = new AtomicInteger();
+
+    /** Tagged meteors that landed as plain Oh My Meteors because a precondition failed. */
+    public static final AtomicInteger ae2VariantsFallback = new AtomicInteger();
+
+    /** Exceptions after the point of no return (the meteor was already taken over). */
+    public static final AtomicInteger ae2VariantsFailed = new AtomicInteger();
+
+    /** True once MeteorsAe2Impact.tryHandle has run at least once, which proves the mixin applied. */
+    public static volatile boolean ae2HookObserved;
+
+    /** True once the audit or first use resolved every reflective handle into Oh My Meteors. */
+    public static volatile boolean ae2OmmSeamResolved;
+
+    /** Short text of the last fallback or failure reason. */
+    public static volatile String ae2LastFailure = "";
+
+    /** Site seed of the last landing attempt. */
+    public static volatile long ae2LastSeed;
+
+    /** Live tagged meteors being tracked for the particle trail. */
+    public static volatile int ae2TrailTracked;
+
     private MeteorsStatus() {}
 }

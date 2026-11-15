@@ -46,7 +46,10 @@ public final class MeteorsStartupAudit {
     private static final String OMM_SECTION_BEHAVIOUR = "meteorBehaviourSection";
     private static final ResourceLocation THE_END = new ResourceLocation("minecraft", "the_end");
 
-    /** The six Oh My Meteors inputs behind the roughly 10.8% impact odds, with the defaults the odds were worked out for. */
+    /**
+     * The six Oh My Meteors inputs behind the roughly 10.8% impact odds, with the defaults the odds were worked out for.
+     * That figure covers only the static ae2_impact_a/b structure files; the procedural AE2 variants come on top of it.
+     */
     private static final Map<String, Integer> ODDS_INPUTS = new LinkedHashMap<>();
 
     static {
@@ -109,6 +112,7 @@ public final class MeteorsStartupAudit {
         } catch (RuntimeException e) {
             LOGGER.warn("[BuildingBridges] Meteors compat config audit could not run; skipping it", e);
         }
+        auditVariantSeam(findings);
         List<String> templates = auditTemplates(server);
 
         lastFindings = List.copyOf(findings);
@@ -183,7 +187,8 @@ public final class MeteorsStartupAudit {
                 Number value = number(spawning, input.getKey());
                 if (value != null && value.doubleValue() != input.getValue()) {
                     findings.add("ohmymeteors " + input.getKey() + " is " + format(value) + " (default " + input.getValue()
-                            + "); the AE2 impact odds (about 10.8% of meteors) were worked out for the default.");
+                            + "); the odds of the static ae2_impact_a/b impacts (about 10.8% of meteors; the procedural AE2 variants "
+                            + "come on top of that) were worked out for the default.");
                 }
             }
         }
@@ -195,6 +200,15 @@ public final class MeteorsStartupAudit {
             Boolean onlyAir = bool(behaviour, "only_replace_air");
             if (onlyAir != null && onlyAir) {
                 findings.add("ohmymeteors only_replace_air is true, so an impact buried in rock may not place its cube.");
+            }
+            if (variantWanted()) {
+                if (structure != null && !structure) {
+                    findings.add("AE2 variant is inert: ohmymeteors meteor_structure is false, so Oh My Meteors places no structure "
+                            + "and the AE2 meteors land as plain explosions.");
+                }
+                if (onlyAir != null && onlyAir) {
+                    findings.add("AE2 variant is inert: ohmymeteors only_replace_air is true, but the AE2 landing site must carve terrain.");
+                }
             }
         }
     }
@@ -225,6 +239,42 @@ public final class MeteorsStartupAudit {
         if (endAllowed) {
             findings.add("ohmymeteors lets meteors spawn in the End (spawn_dimensions / dimension_list_mode); "
                     + "the compat expects the Overworld only. The End guard still cancels them at runtime while it is enabled.");
+        }
+    }
+
+    // ---------------------------------------------------------------- AE2 variant
+
+    /** True when the AE2 variant is switched on and can actually roll (chance above zero). */
+    private static boolean variantWanted() {
+        try {
+            return MeteorsCompatConfig.ae2VariantEnabled() && MeteorsCompatConfig.ae2VariantChancePercent() > 0.0;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    /**
+     * Asks the reflection helper whether every Oh My Meteors member the AE2 variant needs can be found. Runs at
+     * ServerStartedEvent, when the entity class is loaded. One finding per problem. Never throws.
+     */
+    private static void auditVariantSeam(List<String> findings) {
+        if (!variantWanted()) {
+            return;
+        }
+        try {
+            List<String> problems = MeteorsOmmReflection.auditSeam();
+            if (problems == null) {
+                return;
+            }
+            for (String problem : problems) {
+                // Optional members only lose a side feature, so they are worded as minor, not as a fault.
+                boolean minor = problem != null && problem.startsWith("optional:");
+                findings.add(minor ? "AE2 variant (minor): " + problem.substring("optional:".length()).trim()
+                        : "AE2 variant: " + problem);
+            }
+        } catch (RuntimeException | LinkageError e) {
+            LOGGER.warn("[BuildingBridges] Meteors audit: AE2 variant seam check failed; skipping it", e);
+            findings.add("AE2 variant: the Oh My Meteors seam check could not run (see the log).");
         }
     }
 
