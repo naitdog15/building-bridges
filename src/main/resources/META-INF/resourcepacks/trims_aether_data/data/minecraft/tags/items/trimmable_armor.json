@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "aether:valkyrie_helmet",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_chestplate",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_leggings",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_boots",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_gloves",
+      "required": false
+    },
+    {
+      "id": "aether:sentry_boots",
+      "required": false
+    }
+  ]
+}
