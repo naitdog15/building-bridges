@@ -35,8 +35,8 @@ public final class MeteorsAe2ImpactFx {
     private static final double RANGE_SQ = 128.0 * 128.0;
     private static final int SOUND_DELAY_TICKS = 3;
 
-    private static final DustParticleOptions VIOLET = new DustParticleOptions(new Vector3f(0.48f, 0.30f, 0.85f), 1.25f);
-    private static final DustParticleOptions BLUE = new DustParticleOptions(new Vector3f(0.55f, 0.83f, 0.95f), 1.0f);
+    private static final DustParticleOptions VIOLET = new DustParticleOptions(new Vector3f(0.48f, 0.36f, 0.88f), 1.25f);
+    private static final DustParticleOptions BLUE = new DustParticleOptions(new Vector3f(0.38f, 0.86f, 0.90f), 1.0f);
 
     private static final ResourceLocation SKY_STONE = new ResourceLocation("ae2", "sky_stone_block");
     private static final ResourceLocation CRACK_SOUND = new ResourceLocation("minecraft", "block.amethyst_block.break");

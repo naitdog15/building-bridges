@@ -43,6 +43,11 @@ import com.temog.notminelegacy.buildingbridges.compat.chestvariants.ChestVariant
 // ReachMergeGate imports nothing from any bridged mod, so it is safe to load unconditionally;
 // ReachMergeBridge imports Aether directly and is only ever touched behind ReachMergeGate#isOpen.
 import com.temog.notminelegacy.buildingbridges.compat.deepaether.ReachMergeBridge;
+import com.temog.notminelegacy.buildingbridges.compat.meteors.MeteorsSkyStoneLook;
+import com.temog.notminelegacy.buildingbridges.compat.meteors.rites.MeteorRitesBridge;
+import com.temog.notminelegacy.buildingbridges.compat.meteors.rites.MeteorRitesGate;
+import com.temog.notminelegacy.buildingbridges.compat.meteors.ward.MeteorWardBridge;
+import com.temog.notminelegacy.buildingbridges.compat.meteors.ward.MeteorWardGate;
 import com.temog.notminelegacy.buildingbridges.compat.deepaether.ReachMergeGate;
 import com.temog.notminelegacy.buildingbridges.compat.lso.LsoBridge;
 // Importing LsoIntegration here is safe even when LSO is absent: an import alone never
@@ -517,6 +522,28 @@ public class BuildingBridges {
                 && ModList.get().isLoaded(ReachMergeGate.DEEP_AETHER_MODID)) {
             LOGGER.debug("[BuildingBridges] Reach merge bridge skipped — required mods missing: {}",
                     ReachMergeGate.missing());
+        }
+
+        // Meteor rites: Remnant Stars rituals that call an Oh My Meteors meteor (and Oh No, More Meteors! variants).
+        // Needs only Remnant Stars and Oh My Meteors; the gate imports nothing from either mod.
+        if (MeteorRitesGate.isOpen()) {
+            MeteorRitesBridge.register(modEventBus);
+            LOGGER.info("[buildingbridges] {} bridge active", "meteor-rites");
+        }
+
+        // Sky Ward: Remnant Stars ward ritual hooks (meteor veto, tribute chest) and the AE2 Star Lens highlight. The
+        // gate imports nothing from either mod; an older Remnant Stars without SkyWardApi leaves the hooks off.
+        if (MeteorWardGate.anyOpen()) {
+            MeteorWardBridge.register(modEventBus);
+            LOGGER.info("[buildingbridges] {} bridge active", "meteor-ward");
+        } else {
+            LOGGER.debug("[BuildingBridges] Meteor ward bridge skipped, it needs Remnant Stars with Oh My Meteors or AE2");
+        }
+
+        // Sky Stone (AE2) meteor look for Oh No, More Meteors!, sent over InterModComms. The listener itself
+        // re-checks that AE2, Oh My Meteors and the variant switch are all on.
+        if (ModList.get().isLoaded(MeteorsSkyStoneLook.ONMM_MODID)) {
+            MeteorsSkyStoneLook.register(modEventBus);
         }
 
         // DungeonNowLoading Great Bottle bridge — active only after this constructor has run, and

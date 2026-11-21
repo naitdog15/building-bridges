@@ -33,9 +33,20 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * once on the client and never cancels there. A throwing handler never cancels. Applied only when both ae2 and
  * ohmymeteors are installed (see BuildingBridgesMixinPlugin). Written against Oh My Meteors 1.5.0 source and
  * not yet run in game.
+ *
+ * <p>Priority 1100 (default 1000): this callback must run AFTER Oh No, More Meteors!' own HEAD callback on the same
+ * method (MeteorProjectileEntityMixin, default priority), which plays the distant impact sound once for every meteor,
+ * including BB's, and sets OMM's exploded flag. Mixin 0.8.7 finds every HEAD injection point on the original code
+ * first (pre-inject pass), then applies the injectors in order value, then mixin priority, each one inserted before
+ * that same first instruction. So the mixin applied later (the higher priority number) runs later. The default
+ * order (1000) is kept, so the priority alone decides. MeteorsAe2Impact.observeOrder checks it at run time.
+ *
+ * <p>A paid meteor rite (sky stone claim plus rite provenance) never falls back to the plain impact: if this hook
+ * itself throws for one, the meteor is discarded, OMM is cancelled and the delivery queue builds the site later.
+ * Natural meteors keep the old rule (never cancel on an error).
  */
 @Pseudo
-@Mixin(targets = "me.emafire003.dev.ohmymeteors.entities.MeteorProjectileEntity", remap = false)
+@Mixin(targets = "me.emafire003.dev.ohmymeteors.entities.MeteorProjectileEntity", remap = false, priority = 1100)
 public abstract class MeteorProjectileAe2VariantMixin {
 
     @Unique private static final Logger BB_LOGGER = LoggerFactory.getLogger("BuildingBridges/MeteorAe2Variant");
@@ -43,20 +54,47 @@ public abstract class MeteorProjectileAe2VariantMixin {
 
     @Inject(method = "explodeMeteor", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private void bb$replaceImpact(CallbackInfo ci) {
+        Entity self = null;
         try {
-            Entity self = (Entity) (Object) this;
+            self = (Entity) (Object) this;
             if (self.level().isClientSide()) {
                 return;
             }
+            MeteorsAe2Impact.observeOrder(self);
             if (MeteorsAe2Impact.tryHandle(self)) {
                 ci.cancel();
             }
         } catch (Throwable t) {
-            // Never cancel on an error: Oh My Meteors then runs its normal impact.
             if (!bb$warnedFailure) {
                 bb$warnedFailure = true;
-                BB_LOGGER.warn("[BuildingBridges] The AE2 meteor impact hook failed; Oh My Meteors keeps its normal impact.", t);
+                BB_LOGGER.warn("[BuildingBridges] The AE2 meteor impact hook failed; Oh My Meteors keeps its normal impact (paid rite meteors excepted).", t);
             }
+            // A paid rite meteor: cancel OMM anyway. Vanilla calls only here, since BB's own classes may be what broke.
+            if (self != null && bb$isPaidSkyStone(self)) {
+                try {
+                    self.discard();
+                } catch (Throwable ignored) {
+                    // already removed
+                }
+                ci.cancel();
+                try {
+                    com.temog.notminelegacy.buildingbridges.compat.meteors.rites.MeteorRiteQueue.hookFailed(self);
+                } catch (Throwable t2) {
+                    BB_LOGGER.error("[BuildingBridges] A paid AE2 meteor could not be queued for its site after a hook failure.", t2);
+                }
+            }
+        }
+    }
+
+    /** Claim buildingbridges:ae2 plus a rite delivery id, read with vanilla calls only. Never throws. */
+    @Unique
+    private static boolean bb$isPaidSkyStone(Entity e) {
+        try {
+            net.minecraft.nbt.CompoundTag root = e.getPersistentData();
+            return "buildingbridges:ae2".equals(root.getString("omm_variant"))
+                    && root.contains("buildingbridges", 10) && root.getCompound("buildingbridges").hasUUID("riteDelivery");
+        } catch (Throwable t) {
+            return false;
         }
     }
 }

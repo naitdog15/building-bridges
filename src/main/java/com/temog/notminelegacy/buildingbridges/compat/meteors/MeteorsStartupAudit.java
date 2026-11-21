@@ -33,8 +33,8 @@ import java.util.Map;
  *    logs one WARN per setting that no longer matches what the compat's rulings expect (for example presses still
  *    spawning in AE2 meteorites, the End still a meteor dimension, or one of the six inputs behind the impact odds
  *    changed). A missing file is normal before the first launch of the other mod and is only logged at INFO.
- * 2. Template presence: asks the structure template manager for ohmymeteors:big/ae2_impact_a and _b and logs
- *    whether each loads.
+ * 2. Template presence: retired. The static ohmymeteors:big/ae2_impact_a and _b structures were deleted when the
+ *    Sky Stone meteor became a real variant, so there is nothing to look for any more.
  *
  * The result is kept so '/bb meteors status' can show it. No AE2 or OMM classes are referenced.
  */
@@ -47,8 +47,7 @@ public final class MeteorsStartupAudit {
     private static final ResourceLocation THE_END = new ResourceLocation("minecraft", "the_end");
 
     /**
-     * The six Oh My Meteors inputs behind the roughly 10.8% impact odds, with the defaults the odds were worked out for.
-     * That figure covers only the static ae2_impact_a/b structure files; the procedural AE2 variants come on top of it.
+     * The six Oh My Meteors inputs behind the natural meteor odds, with the defaults the variant rates were worked out for.
      */
     private static final Map<String, Integer> ODDS_INPUTS = new LinkedHashMap<>();
 
@@ -61,14 +60,10 @@ public final class MeteorsStartupAudit {
         ODDS_INPUTS.put("special_meteors_chance", 10);
     }
 
-    private static final List<ResourceLocation> TEMPLATES = List.of(
-            new ResourceLocation("ohmymeteors", "big/ae2_impact_a"),
-            new ResourceLocation("ohmymeteors", "big/ae2_impact_b"));
-
     /** Findings of the latest audit, one plain sentence each. Empty means "no drift found". */
     private static volatile List<String> lastFindings = List.of();
 
-    /** Latest template result lines ("ohmymeteors:big/ae2_impact_a: found"), empty before the first audit. */
+    /** Latest template result lines. Always empty now that the static impact structures are gone; kept for the status command. */
     private static volatile List<String> lastTemplates = List.of();
 
     /** True once an audit has run in this JVM. */
@@ -113,10 +108,9 @@ public final class MeteorsStartupAudit {
             LOGGER.warn("[BuildingBridges] Meteors compat config audit could not run; skipping it", e);
         }
         auditVariantSeam(findings);
-        List<String> templates = auditTemplates(server);
 
         lastFindings = List.copyOf(findings);
-        lastTemplates = List.copyOf(templates);
+        lastTemplates = List.of();
         ran = true;
 
         if (findings.isEmpty()) {
@@ -187,8 +181,7 @@ public final class MeteorsStartupAudit {
                 Number value = number(spawning, input.getKey());
                 if (value != null && value.doubleValue() != input.getValue()) {
                     findings.add("ohmymeteors " + input.getKey() + " is " + format(value) + " (default " + input.getValue()
-                            + "); the odds of the static ae2_impact_a/b impacts (about 10.8% of meteors; the procedural AE2 variants "
-                            + "come on top of that) were worked out for the default.");
+                            + "); the Sky Stone meteor rates were worked out for the default.");
                 }
             }
         }
@@ -276,31 +269,6 @@ public final class MeteorsStartupAudit {
             LOGGER.warn("[BuildingBridges] Meteors audit: AE2 variant seam check failed; skipping it", e);
             findings.add("AE2 variant: the Oh My Meteors seam check could not run (see the log).");
         }
-    }
-
-    // ---------------------------------------------------------------- templates
-
-    private static List<String> auditTemplates(MinecraftServer server) {
-        List<String> lines = new ArrayList<>();
-        for (ResourceLocation id : TEMPLATES) {
-            String state;
-            try {
-                boolean present = server.getStructureManager().get(id).isPresent();
-                state = present ? "found" : "MISSING";
-            } catch (RuntimeException e) {
-                state = "could not be checked";
-                LOGGER.warn("[BuildingBridges] Meteors audit: structure template check failed for {}", id, e);
-            }
-            lines.add(id + ": " + state);
-            if ("found".equals(state)) {
-                LOGGER.info("[BuildingBridges] Meteors audit: impact structure {} found", id);
-            } else if ("MISSING".equals(state)) {
-                LOGGER.warn("[BuildingBridges] Meteors audit: impact structure {} is MISSING (server pack registered: {}). "
-                                + "AE2 impacts will not place their cube.",
-                        id, MeteorsStatus.serverPackRegistered);
-            }
-        }
-        return lines;
     }
 
     // ---------------------------------------------------------------- small readers

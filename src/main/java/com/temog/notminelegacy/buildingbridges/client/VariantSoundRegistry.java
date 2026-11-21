@@ -97,6 +97,10 @@ public final class VariantSoundRegistry {
     // ── CAC snail egg laying (replaces vanilla turtle lay-egg sound/subtitle) ─────
     public static final RegistryObject<SoundEvent> CAC_SNAIL_LAY_EGG = reg("entity.cac_snail.lay_egg");
 
+    // ── Sky Stone (AE2) meteor: distant crash heard by Oh No, More Meteors! (see MeteorsSkyStoneLook) ──
+    public static final RegistryObject<SoundEvent> DISTANT_SKY_STONE_FAR = reg("distant.sky_stone.far");
+    public static final RegistryObject<SoundEvent> DISTANT_SKY_STONE_VERY_FAR = reg("distant.sky_stone.very_far");
+
     // ── Sleep sounds (placeholder takes) ─────────────────────────────────────────
     // Events "<set>.sleep.<kind>", looked up through CacSleepSounds.get(mob, kind) (CAC) or
     // CacSleepSounds.getForSet(set, kind) (any set). Event keys must match the keys in

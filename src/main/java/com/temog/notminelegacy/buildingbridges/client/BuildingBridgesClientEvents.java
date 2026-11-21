@@ -7,6 +7,7 @@ import com.temog.notminelegacy.buildingbridges.client.model.JarredNaturalistFire
 import com.temog.notminelegacy.buildingbridges.client.particle.BlightSwirlParticle;
 import com.temog.notminelegacy.buildingbridges.client.particle.GeneratedSwirlParticle;
 import com.temog.notminelegacy.buildingbridges.client.particle.ImmobilizedSwirlParticle;
+import com.temog.notminelegacy.buildingbridges.client.particle.SkyStoneMeteorParticle;
 import com.temog.notminelegacy.buildingbridges.compat.aether.BetterAerbunnyModel;
 import com.temog.notminelegacy.buildingbridges.compat.chestvariants.ChestVariantBridge;
 import com.temog.notminelegacy.buildingbridges.registry.BuildingBridgesParticles;
@@ -64,6 +65,17 @@ public final class BuildingBridgesClientEvents {
         });
         event.registerSpriteSet(BuildingBridgesParticles.GENERATED_EFFECT_SWIRL.get(),
                 sprites -> new GeneratedSwirlParticle.Provider());
+        // Sky Stone (AE2) meteor look.
+        event.registerSpriteSet(BuildingBridgesParticles.SKY_STONE_FLAME.get(),
+                sprites -> new SkyStoneMeteorParticle.Provider(sprites, SkyStoneMeteorParticle.Kind.FLAME));
+        event.registerSpriteSet(BuildingBridgesParticles.SKY_STONE_SMOKE.get(),
+                sprites -> new SkyStoneMeteorParticle.Provider(sprites, SkyStoneMeteorParticle.Kind.SMOKE));
+        event.registerSpriteSet(BuildingBridgesParticles.SKY_STONE_FLASH.get(),
+                sprites -> new SkyStoneMeteorParticle.Provider(sprites, SkyStoneMeteorParticle.Kind.FLASH));
+        event.registerSpriteSet(BuildingBridgesParticles.SKY_STONE_SPARK.get(),
+                sprites -> new SkyStoneMeteorParticle.Provider(sprites, SkyStoneMeteorParticle.Kind.SPARK));
+        event.registerSpriteSet(BuildingBridgesParticles.SKY_STONE_BURST.get(),
+                sprites -> new SkyStoneMeteorParticle.Provider(sprites, SkyStoneMeteorParticle.Kind.BURST));
     }
 
     @SubscribeEvent

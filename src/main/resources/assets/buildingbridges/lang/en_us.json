@@ -10,6 +10,8 @@
   "subtitles.buildingbridges.entity.vulture.purr": "Vulture purrs",
   "subtitles.buildingbridges.entity.soul_vulture.purr": "Soul Vulture hisses",
   "subtitles.buildingbridges.entity.cac_snail.lay_egg": "Snail lays egg",
+  "subtitles.buildingbridges.distant.sky_stone": "Sky stone meteor crashes in the distance",
+  "buildingbridges.meteor_variant.sky_stone": "Sky Stone meteor",
 
   "block.buildingbridges.cockroach_ootheca": "Cockroach Ootheca",
   "block.buildingbridges.firefly_tall_grass": "Firefly Tall Grass",
@@ -198,5 +200,22 @@
   "subtitles.buildingbridges.nat.giraffe.sleep.settle": "Giraffe folds down",
   "subtitles.buildingbridges.nat.giraffe.sleep.breath": "Giraffe breathes softly",
   "subtitles.buildingbridges.nat.giraffe.sleep.rare": "Giraffe hums in its sleep",
-  "subtitles.buildingbridges.nat.giraffe.sleep.wake": "Giraffe rises"
+  "subtitles.buildingbridges.nat.giraffe.sleep.wake": "Giraffe rises",
+  "buildingbridges.meteor_rites.incoming": "Something burns down through the sky toward the fallen star. Stand clear!",
+  "buildingbridges.meteor_rites.refuse.disabled": "Meteor rites are turned off in the Building Bridges meteors config.",
+  "buildingbridges.meteor_rites.refuse.no_onmm": "This rite needs Oh No, More Meteors!",
+  "buildingbridges.meteor_rites.refuse.variant_disabled": "That meteor variant is turned off in the Oh No, More Meteors! config.",
+  "buildingbridges.meteor_rites.refuse.end": "Meteors cannot reach the End.",
+  "buildingbridges.meteor_rites.refuse.region": "Meteors are not allowed to fall here.",
+  "buildingbridges.meteor_rites.refuse.seam": "The meteor mods do not answer: version mismatch. See the log.",
+  "buildingbridges.meteor_rites.refuse.no_ae2": "This rite needs Applied Energistics 2.",
+  "buildingbridges.meteor_rites.refuse.ae2_disabled": "The Sky Stone meteor is turned off in the Building Bridges meteors config.",
+  "buildingbridges.meteor_rites.refuse.dimension": "Sky Stone meteors cannot fall in this dimension.",
+  "buildingbridges.meteor_rites.refuse.site_blocks": "Applied Energistics 2 is missing the blocks of a meteorite site. See the log.",
+  "buildingbridges.meteor_rites.refuse.site_config": "The Oh My Meteors settings forbid meteor structures (meteor_structure, only_replace_air or meteor_griefing).",
+  "buildingbridges.meteor_rites.refuse.landing": "There is no dry, solid ground here for the meteor to land on.",
+  "buildingbridges.meteor_rites.dropped_near_well": "The star fell too close to the Starwell; the meteor turned aside.",
+  "buildingbridges.meteor_ward.lens_name": "Sky stone materials",
+  "buildingbridges.meteor_ward.tribute_chest": "The ward turned the meteor aside and left a tribute chest.",
+  "buildingbridges.meteor_ward.disabled": "Meteor ward hooks are switched off (meteorWard.enabled)."
 }

@@ -9,6 +9,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * same order of tests, vanilla blocks only). "Fall" blocks are dropped on top of the ground in a ring around the bowl;
  * "inset" blocks replace pitted surface blocks (the tables include sky stone chunks and air holes).
  *
+ * RETIRED 2026-11-21 (ruling R8): the site placer no longer lays rubble or pits, so nothing calls these methods. The class
+ * and its Table enum stay because the plan's Profile still names a table, and the config keys that fed it stay inert.
+ *
  * The table is chosen by the profile (MeteorsAe2SitePlacer.chooseProfile). Only DEFAULT exists today because the site
  * is biome-blind; a later biome-aware mode would add entries here and nothing else in the placer changes.
  */

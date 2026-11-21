@@ -4179,5 +4179,23 @@
       }
     ],
     "subtitle": "subtitles.buildingbridges.nat.giraffe.sleep.wake"
+  },
+  "distant.sky_stone.far": {
+    "sounds": [
+      {
+        "name": "buildingbridges:distant/sky_stone_far",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.distant.sky_stone"
+  },
+  "distant.sky_stone.very_far": {
+    "sounds": [
+      {
+        "name": "buildingbridges:distant/sky_stone_very_far",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.buildingbridges.distant.sky_stone"
   }
 }

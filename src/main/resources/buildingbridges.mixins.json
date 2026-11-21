@@ -175,7 +175,10 @@
     "compat.VBSulfurCavesOverworldMixin",
     "compat.VBSulfurCavesTerraBlenderMixin",
     "compat.AnnihilationPlaneSkyDustMixin",
-    "compat.MeteorProjectileAe2VariantMixin"
+    "compat.MeteorProjectileAe2VariantMixin",
+    "compat.MeteorProjectileSkyStoneTrickleMixin",
+    "compat.MeteorProjectileRiteImpactMixin",
+    "compat.MeteorProjectileWardImpactMixin"
   ],
   "client": [
     "client.VanillaBackportBundledTabsMixin",

@@ -86,6 +86,18 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
     private static final String METEOR_AE2_VARIANT_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.compat.MeteorProjectileAe2VariantMixin";
 
+    /** Sky stone trickle in plain Oh My Meteors craters: a second, never-cancelling hook on the same method. Needs BOTH mods. */
+    private static final String METEOR_SKY_STONE_TRICKLE_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.MeteorProjectileSkyStoneTrickleMixin";
+
+    /** Remnant Stars meteor rites: keeps a paid plain / ONMM variant rite meteor from a plain fallback. Needs Oh My Meteors and Remnant Stars, NOT AE2. */
+    private static final String METEOR_RITE_IMPACT_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.MeteorProjectileRiteImpactMixin";
+
+    /** Sky Ward impact backstop (priority 900, before Oh No, More Meteors). Needs Oh My Meteors and Remnant Stars, NOT AE2. */
+    private static final String METEOR_WARD_IMPACT_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.MeteorProjectileWardImpactMixin";
+
     private static final String CORPSE_SMALL_ENTITY_COLLISION_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.common.CorpseSmallEntityCollisionMixin";
     private static final String SHIBA_ARMOR_MIXIN =
@@ -816,11 +828,23 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
             return EarlyModCheck.isModLoadedEarlySafe("ae2")
                 && EarlyModCheck.isModLoadedEarlySafe("ohmymeteors");
         }
-        if (METEOR_AE2_VARIANT_MIXIN.equals(mixinClassName)) {
+        if (METEOR_AE2_VARIANT_MIXIN.equals(mixinClassName) || METEOR_SKY_STONE_TRICKLE_MIXIN.equals(mixinClassName)) {
             // Targets Oh My Meteors' MeteorProjectileEntity by name. The variant needs AE2's blocks too, so
             // both mods must be present. The ae2VariantEnabled switch and the omm_variant claim are read at
             // run time inside the handler, not here, because config is not loaded this early.
             return EarlyModCheck.isModLoadedEarlySafe("ae2")
+                && EarlyModCheck.isModLoadedEarlySafe("ohmymeteors");
+        }
+        if (METEOR_WARD_IMPACT_MIXIN.equals(mixinClassName)) {
+            // Targets Oh My Meteors' MeteorProjectileEntity by name; the ward itself lives in Remnant Stars. The
+            // meteorWard.enabled switch and the Remnant Stars SkyWardApi are checked at run time inside the handler.
+            return EarlyModCheck.isModLoadedEarlySafe(REMNANTSTARS_MODID)
+                && EarlyModCheck.isModLoadedEarlySafe("ohmymeteors");
+        }
+        if (METEOR_RITE_IMPACT_MIXIN.equals(mixinClassName)) {
+            // Targets Oh My Meteors' MeteorProjectileEntity by name. The rites need Remnant Stars and Oh My Meteors
+            // only (the same gate as MeteorRitesGate); AE2 is not needed for plain and ONMM variant rites.
+            return EarlyModCheck.isModLoadedEarlySafe(REMNANTSTARS_MODID)
                 && EarlyModCheck.isModLoadedEarlySafe("ohmymeteors");
         }
         // LSO_CONFIG_PATCH_MIXIN, LSO_WORLD_UTIL_MIXIN and LSO_CONFIG_VALIDATOR_MIXIN join

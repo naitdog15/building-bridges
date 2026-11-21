@@ -22,7 +22,7 @@ import software.bernie.geckolib.model.GeoModel;
  * The result is the {@code buildingbridges:animations/entity/cac/<mob>_sleep.animation.json} file for
  * ADULTS of the five mobs; for BABIES of the five mobs it is
  * {@code buildingbridges:animations/entity/cac/baby_<mob>_sleep.animation.json}, but only while that file is baked
- * and the client config {@code babyClips} is on (see {@link CacSleepAnimations#fallbacksFor}: an unbaked last
+ * and the client config {@code babyClips} is on and Added Sugar's Tiny Takeover pack is registered (see {@link CacSleepAnimations#fallbacksFor}: an unbaked last
  * fallback would make GeckoLib throw); every other CAC mob gets the empty array, which is what the original
  * returns. CAC clips are still found first, so nothing CAC plays can change; the
  * {@code bb_sleep_} names never collide with a CAC clip.

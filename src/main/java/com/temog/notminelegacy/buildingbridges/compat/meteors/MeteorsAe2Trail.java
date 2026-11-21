@@ -39,6 +39,8 @@ import java.util.Set;
  * during a shower. Nothing here loads chunks or touches OMM classes; the tag is read through the marker class.
  *
  * Honest limit: this cannot change OMM's model, flames or sky glow. It is an accent on top of OMM's own trail.
+ * It is the fallback look only: when Oh No, More Meteors! is loaded and accepted our look (MeteorsSkyStoneLook),
+ * the accent stays off and ONMM draws the trail. MeteorsAe2ImpactFx still runs either way.
  */
 @Mod.EventBusSubscriber(modid = BuildingBridges.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class MeteorsAe2Trail {
@@ -49,8 +51,8 @@ public final class MeteorsAe2Trail {
     /** Most trail particle deliveries per level tick, counted per recipient (one particle sent to 3 players costs 3). */
     private static final int BUDGET_PER_TICK = 200;
 
-    private static final DustParticleOptions VIOLET = new DustParticleOptions(new Vector3f(0.48f, 0.30f, 0.85f), 1.25f);
-    private static final DustParticleOptions BLUE = new DustParticleOptions(new Vector3f(0.55f, 0.83f, 0.95f), 1.0f);
+    private static final DustParticleOptions VIOLET = new DustParticleOptions(new Vector3f(0.48f, 0.36f, 0.88f), 1.25f);
+    private static final DustParticleOptions BLUE = new DustParticleOptions(new Vector3f(0.38f, 0.86f, 0.90f), 1.0f);
 
     private static final ResourceLocation SKY_STONE = new ResourceLocation("ae2", "sky_stone_block");
 
@@ -64,8 +66,9 @@ public final class MeteorsAe2Trail {
     private MeteorsAe2Trail() {}
 
     private static boolean trailActive() {
+        // The accent is only the fallback look: off while Oh No, More Meteors! shows the real Sky Stone look.
         return MeteorsCompatModule.isActive() && MeteorsCompatConfig.ae2VariantEnabled()
-                && MeteorsCompatConfig.ae2VariantTrailEnabled();
+                && MeteorsCompatConfig.ae2VariantTrailEnabled() && !MeteorsSkyStoneLook.foreignLive();
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

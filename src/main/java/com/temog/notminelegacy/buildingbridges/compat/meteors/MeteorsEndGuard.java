@@ -32,6 +32,15 @@ public final class MeteorsEndGuard {
     private MeteorsEndGuard() {}
 
     /**
+     * True when a meteor joining this level would be cancelled by the guard. Dimension TYPE first (cheapest),
+     * then the compat module and config. Shared with the meteor rites so a rite refuses up front in the End.
+     */
+    public static boolean wouldBlock(Level level) {
+        return THE_END.equals(level.dimensionTypeId().location())
+                && MeteorsCompatModule.isActive() && MeteorsCompatConfig.endGuardEnabled();
+    }
+
+    /**
      * LOWEST priority so any other mod that already cancelled the join is respected; we only ever add a cancel.
      * The cheap checks (client side, entity type, dimension type) run first because this event fires for every
      * entity; the config and mod list are only consulted for an actual meteor in the End.
@@ -47,10 +56,7 @@ public final class MeteorsEndGuard {
             if (!METEOR_PROJECTILE.equals(ForgeRegistries.ENTITY_TYPES.getKey(entity.getType()))) {
                 return;
             }
-            if (!THE_END.equals(level.dimensionTypeId().location())) {
-                return;
-            }
-            if (!MeteorsCompatModule.isActive() || !MeteorsCompatConfig.endGuardEnabled()) {
+            if (!wouldBlock(level)) {
                 return;
             }
             event.setCanceled(true);

@@ -17,7 +17,7 @@ public record MeteorsCompatModule(String id, List<String> requiredMods, String d
 
     /** Version the compat was built and checked against. "15.4" accepts 15.4.11 but not 15.40. */
     public static final String PINNED_AE2 = "15.4";
-    public static final String PINNED_OMM = "1.5.0";
+    public static final String PINNED_OMM = "1.5-1.6";
 
     private static boolean versionsChecked;
 
@@ -57,6 +57,11 @@ public record MeteorsCompatModule(String id, List<String> requiredMods, String d
         return "buildingbridges/" + clientPackFolder;
     }
 
+    /** Oh My Meteors 1.5.x or 1.6.x (1.6.0 is what the rites, the ONMM look hooks and Gate G are verified on). */
+    public static boolean ommMatches(String actual) {
+        return versionMatches("1.5", actual) || versionMatches("1.6", actual);
+    }
+
     /** Exact match, or pinned followed by '.', '-' or '+' ("15.4" accepts "15.4.11", not "15.40"). Same rule as the Dunes modules. */
     public static boolean versionMatches(String pinned, String actual) {
         if (actual == null) {
@@ -94,7 +99,7 @@ public record MeteorsCompatModule(String id, List<String> requiredMods, String d
             String omm = versionOf("ohmymeteors");
             MeteorsStatus.ae2Version = ae2;
             MeteorsStatus.ommVersion = omm;
-            boolean ok = versionMatches(PINNED_AE2, ae2) && versionMatches(PINNED_OMM, omm);
+            boolean ok = versionMatches(PINNED_AE2, ae2) && ommMatches(omm);
             MeteorsStatus.versionOk = ok;
             if (!ok && !MeteorsCompatConfig.ignoreVersionPin()) {
                 LOGGER.warn("[BuildingBridges] Meteors compat was built for Applied Energistics 2 {} and Oh My Meteors {}, "

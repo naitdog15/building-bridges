@@ -32,10 +32,11 @@ import java.util.concurrent.ConcurrentHashMap;
  *
  * <p><b>Texture lookup.</b> From the mob's CURRENT base texture
  * {@code crittersandcompanions:textures/entity/<name>.png} (CAC's model returns {@code baby_<mob>[_n].png}
- * for a baby, so babies work with no extra code) the overlay is
+ * for a baby) the overlay is
  * {@code buildingbridges:textures/entity/cac/sleep/<name>_eyes_closed.png}, e.g. {@code baby_ferret_1.png}
  * gives {@code baby_ferret_1_eyes_closed.png}. Baby overlay files ship for ferret (both variants), otter, red panda
- * and shima enaga; the snail has none. A baby whose overlay file is missing silently gets no eyelids.
+ * and shima enaga; the snail has none. Baby overlays are drawn only while Added Sugar's Tiny Takeover baby pack is
+ * registered (they are authored for its rigs). A baby whose overlay file is missing silently gets no eyelids.
  *
  * <p><b>Red panda.</b> An ADULT red panda swaps to CAC's native {@code red_panda_sleeping.png} while its
  * sleeping flag is set; a texture whose name ends in {@code _sleeping} already has closed eyes and is never
@@ -154,6 +155,10 @@ public class CacSleepEyesLayer<T extends Entity & GeoAnimatable> extends GeoRend
                     && CacSleepClientCache.isAsleep(animatable);
         }
         if (!SleepAnimationClientConfig.animEnabled() || !SleepAnimationClientConfig.closedEyes()) return false;
+        // Baby eyelids are authored for Added Sugar's Tiny Takeover baby rigs (CAC's own baby UVs differ), so a baby
+        // only gets them while that pack is registered.
+        if (animatable instanceof LivingEntity baby && baby.isBaby()
+                && !com.temog.notminelegacy.buildingbridges.compat.AddedSugarBabyPacks.isRegistered("cac_tiny_takeover")) return false;
         if (CacSleepClientCache.isAsleep(animatable)) return true;
         // CAC's own sleeping flag (tamed owner-bed sleep). Read through LivingEntity#isSleeping, which the CAC
         // entity overrides: a by-name reflection lookup would miss the obfuscated name in a production jar.

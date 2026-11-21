@@ -47,7 +47,7 @@ import java.util.concurrent.ConcurrentHashMap;
  *
  * <p><b>Babies.</b> A baby plays BB clips only when the client config {@code babyClips} is on AND its own
  * file {@code buildingbridges:animations/entity/cac/baby_<mob>_sleep.animation.json} is baked AND the Tiny Takeover
- * baby pack ({@code CacTinyTakeoverOverridesPack}) is registered, because the clips are authored for its baby rigs
+ * baby pack ({@code noaddedsugar/cac_tiny_takeover}, from Added Sugar) is registered, because the clips are authored for its baby rigs
  * (otherwise babies keep CAC's own clip, exactly as before).
  * The clip names are the same as the adult ones ({@code bb_sleep_<variant>_enter|loop|exit}); the variant is
  * the configured/auto one if the baby file holds all three of its clips, else the first variant of the mob's
@@ -727,10 +727,10 @@ public final class CacSleepAnimations {
             String mob = mobKey(e);
             if (mob == null) return NO_FALLBACKS;
             if (e instanceof AgeableMob am && am.isBaby()) {
-                // The baby sleep clips are authored for the Tiny Takeover baby rigs; without that pack the old
+                // The baby sleep clips are authored for Added Sugar's Tiny Takeover baby rigs; without that pack the old
                 // CAC baby rigs (different pivots, no body_2 on some) would show them wrongly posed.
                 if (!SleepAnimationClientConfig.babyClips()
-                        || !com.temog.notminelegacy.buildingbridges.CacTinyTakeoverOverridesPack.isRegistered()
+                        || !com.temog.notminelegacy.buildingbridges.compat.AddedSugarBabyPacks.isRegistered("cac_tiny_takeover")
                         || bakedSleepFile(mob, true) == null) return NO_FALLBACKS;
                 return BABY_FALLBACKS.computeIfAbsent(mob, k -> new ResourceLocation[] {sleepFile(k, true)});
             }

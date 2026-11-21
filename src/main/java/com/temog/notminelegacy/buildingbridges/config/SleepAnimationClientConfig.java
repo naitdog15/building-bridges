@@ -59,8 +59,8 @@ public final class SleepAnimationClientConfig {
 
     static {
         BUILDER.comment("Sleep animations of Critters and Companions mobs (CLIENT preferences, not synced).",
-                "Adults use these always. Babies use them when the Tiny Takeover baby models are active (see babyClips);",
-                "otherwise they keep CAC's own pose.").push("sleep").push("animation");
+                "Adults use these always. Babies use them while Added Sugar is installed and its Tiny Takeover baby pack is active (see babyClips);",
+                "otherwise they keep CAC's own pose (vanilla CAC baby behaviour).").push("sleep").push("animation");
 
         ANIM_ENABLED = BUILDER
                 .comment("Master switch for the custom sleep animations. false = mobs keep their normal pose",
@@ -91,15 +91,16 @@ public final class SleepAnimationClientConfig {
         CLOSED_EYES = BUILDER
                 .comment("Draws the eyelid overlay (closed eyes) while a mob is asleep. Only applies where an overlay",
                         "texture exists (adult ferret, otter and shima enaga, and the babies of ferret, otter, red panda",
-                        "and shima enaga; the adult red panda uses CAC's own sleeping texture and the snail has none);",
+                        "and shima enaga; baby overlays need Added Sugar's Tiny Takeover baby pack; the adult red panda uses",
+                        "CAC's own sleeping texture and the snail has none);",
                         "it has no effect where no overlay file exists.",
                         "Also needs animEnabled. true = default.")
                 .define("closedEyes", true);
 
         BABY_CLIPS = BUILDER
                 .comment("Let sleeping BABY mobs play the Building Bridges sleep clips (ferret, otter, red panda, shima",
-                        "enaga, snail; authored for the Tiny Takeover baby models). Only takes effect while those baby",
-                        "models are active and a baby sleep file exists (baby_<mob>_sleep); otherwise babies keep CAC's",
+                        "enaga, snail; authored for the Tiny Takeover baby models). Only takes effect while Added Sugar is",
+                        "installed and its Tiny Takeover baby pack is active and a baby sleep file exists (baby_<mob>_sleep); otherwise babies keep CAC's",
                         "own animation whatever this is set to. Also needs animEnabled. true = default.")
                 .define("babyClips", true);
 

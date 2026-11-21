@@ -65,6 +65,8 @@ public final class MeteorsOmmReflection {
     private static volatile Method detonateSimpleMethod;
     private static volatile Method regionMethod;
     private static volatile Field explodedField;
+    /** OMM's public double field "accelerationPower" (declared by OMM itself, so its name is not remapped). */
+    private static volatile Field accelerationField;
     private static volatile Field configField;
     private static volatile Field sectionField;
 
@@ -149,6 +151,7 @@ public final class MeteorsOmmReflection {
             sb.append(", isSilenced ").append(mark(isSilencedMethod));
             sb.append(", setSize ").append(mark(setSizeMethod));
             sb.append(", exploded field ").append(mark(explodedField));
+            sb.append(", accelerationPower ").append(mark(accelerationField));
             sb.append(", CONFIG ").append(mark(configField)).append(")");
             List<String> p = problems;
             if (!p.isEmpty()) {
@@ -226,6 +229,19 @@ public final class MeteorsOmmReflection {
         }
         if (exploded == null) p.add("optional: boolean field 'exploded' not found (a later hit on the same meteor is not blocked; the entity is discarded anyway)");
 
+        Field accel = null;
+        try {
+            Field f = cls.getField("accelerationPower");
+            if (f.getType() == double.class && !java.lang.reflect.Modifier.isStatic(f.getModifiers())) {
+                accel = f;
+            }
+        } catch (NoSuchFieldException ignored) {
+            // reported below
+        } catch (Throwable t) {
+            warnOnce("accel", "Could not open the Oh My Meteors 'accelerationPower' field", t);
+        }
+        if (accel == null) p.add("optional: double field 'accelerationPower' not found (the Sky Stone fall speed cannot be tuned)");
+
         Method region = null;
         Class<?> utils = loadClass(UTILS_CLASS, omm);
         if (utils == null) {
@@ -269,6 +285,7 @@ public final class MeteorsOmmReflection {
         isSilencedMethod = silenced;
         setSizeMethod = setSize;
         explodedField = exploded;
+        accelerationField = accel;
         regionMethod = region;
         configField = config;
         sectionField = null;
@@ -385,6 +402,29 @@ public final class MeteorsOmmReflection {
             return true;
         } catch (Throwable t) {
             LOGGER.warn("[BuildingBridges] OMM detonateSimple({}) threw; continuing with the site", extraPower, unwrap(t));
+            return false;
+        }
+    }
+
+    /** OMM's fall acceleration (normally 0.1), or -1 when the field cannot be read. */
+    public static double getAcceleration(Entity e) {
+        try {
+            if (e == null || !ensure(e) || accelerationField == null) return -1.0;
+            return accelerationField.getDouble(e);
+        } catch (Throwable t) {
+            warnOnce("getAccel", "OMM accelerationPower could not be read", unwrap(t));
+            return -1.0;
+        }
+    }
+
+    /** Sets OMM's fall acceleration. False when the field is missing or the write failed. */
+    public static boolean setAcceleration(Entity e, double value) {
+        try {
+            if (e == null || !ensure(e) || accelerationField == null) return false;
+            accelerationField.setDouble(e, value);
+            return true;
+        } catch (Throwable t) {
+            warnOnce("setAccel", "OMM accelerationPower could not be written", unwrap(t));
             return false;
         }
     }

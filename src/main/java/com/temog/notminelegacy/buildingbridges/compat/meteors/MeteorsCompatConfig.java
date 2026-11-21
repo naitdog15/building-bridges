@@ -57,7 +57,7 @@ public final class MeteorsCompatConfig {
                 "Also remove the stripped trades from Fluix Researchers that already exist in a world "
                         + "(for example old villagers or cured zombie villagers). false only affects newly generated trades."));
         KEYS.put("ignoreVersionPin", new Key("false",
-                "The compat expects Applied Energistics 2 15.4.x and Oh My Meteors 1.5.0. For now a different version only logs "
+                "The compat expects Applied Energistics 2 15.4.x and Oh My Meteors 1.5.x or 1.6.x. For now a different version only logs "
                         + "a warning; this key is reserved for a stricter mode later. true silences the warning."));
         KEYS.put("endGuardEnabled", new Key("true",
                 "Cancel Oh My Meteors meteors that try to spawn in the End."));
@@ -65,13 +65,31 @@ public final class MeteorsCompatConfig {
                 "Stop the AE2 Annihilation Plane from generating sky dust by itself at build height, "
                         + "so sky dust stays tied to meteor impacts."));
 
+        // ---- Meteor rites (Remnant Stars rituals that call a meteor down) ----
+        KEYS.put("meteorRites.enabled", new Key("true",
+                "Master switch for the Remnant Stars meteor rites. false = the rites refuse to start (no offerings are taken)."));
+        KEYS.put("meteorRites.size", new Key("8",
+                "Size of the meteor a rite calls down (1 to 16). Oh No, More Meteors! variants apply their own size multipliers on top."));
+        KEYS.put("meteorRites.delayTicks", new Key("60",
+                "Ticks between the answer-star being caught or fading and the meteor spawning (0 to 1200, 20 ticks = 1 second)."));
+        KEYS.put("meteorRites.height", new Key("60",
+                "How many blocks above the landing point the meteor spawns (16 to 256). It falls straight down onto the point."));
+
+        // ---- Meteor ward (Remnant Stars Sky Ward ritual: meteors that would land in the ward are turned into a tribute chest) ----
+        KEYS.put("meteorWard.enabled", new Key("true",
+                "Master switch for the Sky Ward meteor hooks. false = meteors are never vetoed by a Remnant Stars Sky Ward (the ritual itself stays in Remnant Stars)."));
+        KEYS.put("meteorWard.chestYieldPercent", new Key("50",
+                "Percent (0 to 100) of a blocked meteor's yield that is put into the tribute chest. 0 = an empty chest."));
+        KEYS.put("meteorWard.sweepTicks", new Key("20",
+                "Ticks between sweeps of the meteors already in flight for ones heading into a ward (1 to 200, 20 ticks = 1 second)."));
+
         // ---- AE2 meteor variant (small procedural AE2-style landing site on a share of Oh My Meteors) ----
         KEYS.put("ae2VariantEnabled", new Key("true",
                 "Master switch for the AE2 meteor variant (roll, landing hook, trail). "
                         + "false = every meteor behaves like plain Oh My Meteors."));
-        KEYS.put("ae2VariantChancePercent", new Key("5.0",
-                "Percent of eligible falling meteors that become AE2 meteors (0 to 100). 0 disables rolling. "
-                        + "The existing ae2_impact_a/b structure impacts are separate and come on top."));
+        KEYS.put("ae2VariantChancePercent", new Key("12.0",
+                "Percent of eligible falling meteors that become Sky Stone (AE2) meteors (0 to 100). 0 disables rolling. "
+                        + "Oh No, More Meteors! rolls its own variants first, so the effective share is a little lower."));
         KEYS.put("ae2VariantAllowedDimensions", new Key("minecraft:overworld",
                 "Comma-separated dimension ids (the level key, not the dimension type) where meteors may become AE2 meteors."));
         KEYS.put("ae2VariantMinSize", new Key("2",
@@ -117,6 +135,15 @@ public final class MeteorsCompatConfig {
                 "Ticks between trail emissions (1 to 10); particle counts scale with it."));
         KEYS.put("ae2VariantImpactFxEnabled", new Key("true",
                 "Mineral particle burst and crystal sound at the impact."));
+        KEYS.put("ae2VariantSizeMult", new Key("1.15",
+                "Size multiplier applied once to a Sky Stone meteor when it is claimed (0.25 to 4.0), like the Oh No, More Meteors! variants."));
+        KEYS.put("ae2VariantSpeedMult", new Key("0.8",
+                "Fall speed multiplier of a Sky Stone meteor (0.25 to 4.0). Multiplies how much speed it gains every tick."));
+        KEYS.put("skyStoneTrickleChancePercent", new Key("8",
+                "Percent of stone, cobblestone, coal ore, tuff and granite-type blocks in a PLAIN Oh My Meteors crater that turn into "
+                        + "sky stone (0 to 100). 0 turns the trickle off. Variant craters of Oh No, More Meteors! use their own chance."));
+        KEYS.put("configRevision", new Key("2",
+                "Internal marker, do not edit. Revision 2 raised ae2VariantChancePercent from the old default 5.0 to 12.0 (once)."));
     }
 
     /** Keys that already logged a bad-value warning, so a per-meteor accessor cannot spam the log. */
@@ -170,6 +197,37 @@ public final class MeteorsCompatConfig {
         return flag("endGuardEnabled");
     }
 
+    // ---- Meteor rites ----
+
+    public static boolean meteorRitesEnabled() {
+        return flag("meteorRites.enabled");
+    }
+
+    public static int meteorRitesSize() {
+        return integer("meteorRites.size", 8, 1, 16);
+    }
+
+    public static int meteorRitesDelayTicks() {
+        return integer("meteorRites.delayTicks", 60, 0, 1200);
+    }
+
+    public static int meteorRitesHeight() {
+        return integer("meteorRites.height", 60, 16, 256);
+    }
+
+    public static boolean meteorWardEnabled() {
+        return flag("meteorWard.enabled");
+    }
+
+    /** Percent of the yield that goes into the chest, clamped to 0 to 100. */
+    public static int meteorWardChestYieldPercent() {
+        return integer("meteorWard.chestYieldPercent", 50, 0, 100);
+    }
+
+    public static int meteorWardSweepTicks() {
+        return integer("meteorWard.sweepTicks", 20, 1, 200);
+    }
+
     /** Stop the Annihilation Plane from making sky dust. */
     public static boolean blockPlaneSkyDust() {
         return flag("blockPlaneSkyDust");
@@ -182,9 +240,24 @@ public final class MeteorsCompatConfig {
         return flag("ae2VariantEnabled");
     }
 
-    /** Percent of eligible meteors that roll as AE2 meteors. Default 5.0, range 0..100. */
+    /** Percent of eligible meteors that roll as AE2 meteors. Default 12.0, range 0..100. */
     public static double ae2VariantChancePercent() {
-        return number("ae2VariantChancePercent", 5.0, 0.0, 100.0);
+        return number("ae2VariantChancePercent", 12.0, 0.0, 100.0);
+    }
+
+    /** Size multiplier applied once at claim. Default 1.15, range 0.25..4.0. */
+    public static double ae2VariantSizeMult() {
+        return number("ae2VariantSizeMult", 1.15, 0.25, 4.0);
+    }
+
+    /** Fall speed multiplier on OMM's acceleration. Default 0.8, range 0.25..4.0. */
+    public static double ae2VariantSpeedMult() {
+        return number("ae2VariantSpeedMult", 0.8, 0.25, 4.0);
+    }
+
+    /** Percent of target blocks in a plain OMM crater swapped for sky stone. Default 8, range 0..100. */
+    public static double skyStoneTrickleChancePercent() {
+        return number("skyStoneTrickleChancePercent", 8.0, 0.0, 100.0);
     }
 
     /**
@@ -438,6 +511,7 @@ public final class MeteorsCompatConfig {
                 try (InputStream in = Files.newInputStream(file)) {
                     p.load(in);
                 }
+                upgradeChanceDefault(file, p);
             }
             backfill(file, p, existed);
         } catch (IOException | RuntimeException e) {
@@ -446,6 +520,41 @@ public final class MeteorsCompatConfig {
         }
         props = p;
         return p;
+    }
+
+    /**
+     * One-time upgrade for files written before configRevision existed: a saved ae2VariantChancePercent of exactly 5.0
+     * (the old default) becomes 12.0, in memory and in the file line. Any other value is the player's choice and stays.
+     * The configRevision marker is added afterwards by {@link #backfill}, so this never runs twice.
+     */
+    private static void upgradeChanceDefault(Path file, Properties loaded) {
+        try {
+            if (loaded.getProperty("configRevision") != null) {
+                return;
+            }
+            String v = loaded.getProperty("ae2VariantChancePercent");
+            if (v == null) {
+                return;
+            }
+            double d;
+            try {
+                d = Double.parseDouble(v.trim());
+            } catch (NumberFormatException e) {
+                return;
+            }
+            if (d != 5.0) {
+                return;
+            }
+            loaded.setProperty("ae2VariantChancePercent", "12.0");
+            String text = Files.readString(file, StandardCharsets.UTF_8);
+            String changed = text.replaceFirst("(?m)^(\\s*ae2VariantChancePercent\\s*[=:]\\s*)[^\\r\\n]*", "$1" + "12.0");
+            if (!changed.equals(text)) {
+                Files.writeString(file, changed, StandardCharsets.UTF_8);
+            }
+            LOGGER.info("[BuildingBridges] ae2VariantChancePercent was the old default 5.0; raised to 12.0 (one-time upgrade)");
+        } catch (IOException | RuntimeException e) {
+            LOGGER.warn("[BuildingBridges] Could not apply the one-time ae2VariantChancePercent upgrade to {}", FILE_NAME, e);
+        }
     }
 
     /**

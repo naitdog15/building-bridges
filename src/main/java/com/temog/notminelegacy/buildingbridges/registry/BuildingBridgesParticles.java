@@ -98,6 +98,22 @@ public final class BuildingBridgesParticles {
                         }
                     });
 
+    /**
+     * The Sky Stone (AE2) meteor look, shown by Oh No, More Meteors! through its foreign variant look hook
+     * (see compat/meteors/MeteorsSkyStoneLook). Plain SimpleParticleTypes; the client providers are in
+     * BuildingBridgesClientEvents, the frames are sky_stone_&lt;kind&gt;_0..3 under textures/particle.
+     */
+    public static final RegistryObject<SimpleParticleType> SKY_STONE_FLAME = PARTICLES.register(
+        "sky_stone_flame", () -> new SimpleParticleType(false));
+    public static final RegistryObject<SimpleParticleType> SKY_STONE_SMOKE = PARTICLES.register(
+        "sky_stone_smoke", () -> new SimpleParticleType(false));
+    public static final RegistryObject<SimpleParticleType> SKY_STONE_FLASH = PARTICLES.register(
+        "sky_stone_flash", () -> new SimpleParticleType(false));
+    public static final RegistryObject<SimpleParticleType> SKY_STONE_SPARK = PARTICLES.register(
+        "sky_stone_spark", () -> new SimpleParticleType(false));
+    public static final RegistryObject<SimpleParticleType> SKY_STONE_BURST = PARTICLES.register(
+        "sky_stone_burst", () -> new SimpleParticleType(false));
+
     public static void register(IEventBus bus) {
         PARTICLES.register(bus);
     }

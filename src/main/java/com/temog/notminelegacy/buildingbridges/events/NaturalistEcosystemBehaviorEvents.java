@@ -12,6 +12,7 @@ import com.starfish_studios.naturalist.common.entity.Lizard;
 import com.starfish_studios.naturalist.common.entity.Snail;
 import com.starfish_studios.naturalist.common.entity.Zebra;
 import com.starfish_studios.naturalist.core.registry.NaturalistSoundEvents;
+import com.temog.notminelegacy.buildingbridges.compat.capybara.CapybaraSnoutBridge;
 import com.temog.notminelegacy.buildingbridges.ecosystem.goal.EcosystemDefensiveKickGoal;
 import com.temog.notminelegacy.buildingbridges.ecosystem.goal.EcosystemFearAvoidGoal;
 import com.temog.notminelegacy.buildingbridges.ecosystem.goal.EcosystemNonDestructiveForageGoal;
@@ -127,6 +128,10 @@ public final class NaturalistEcosystemBehaviorEvents {
                 duck.goalSelector.addGoal(5, new EcosystemNonDestructiveForageGoal(
                         duck, 1.0D, 12, 3, 2.0D, SoundEvents.GENERIC_EAT, null));
             }
+            // Ducklings perch on a capybara's snout now and then (capybara_uam's own goal; its size gate keeps adult
+            // ducks off). Priority 3 so it can take over from Added Sugar's DucklingTrainGoal (4), which otherwise runs
+            // whenever an adult duck is near; the perch goal's own rare roll keeps the train the normal case.
+            CapybaraSnoutBridge.addPerchGoal(duck, 3);
 
         } else if (entity instanceof Bird bird) {
             // Kept as its own branch (NOT merged into NaturalistPredationEvents' Bird branch):

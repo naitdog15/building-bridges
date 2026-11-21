@@ -84,7 +84,7 @@ side="BOTH"
 [[dependencies.buildingbridges]]
 modId="noaddedsugar"
 mandatory=false
-versionRange="[1.0.0,)"
+versionRange="[1.2.0,)"
 ordering="NONE"
 side="BOTH"
 
@@ -392,6 +392,14 @@ mandatory=false
 versionRange="[0,)"
 ordering="AFTER"
 side="CLIENT"
+
+# Oh No, More Meteors! — optional: the meteor rites use it for the cindrite/rimerite/veyrite variants.
+[[dependencies.buildingbridges]]
+modId="ohnomoremeteors"
+mandatory=false
+versionRange="[0,)"
+ordering="NONE"
+side="BOTH"
 
 [[mixins]]
 config="buildingbridges.mixins.json"
