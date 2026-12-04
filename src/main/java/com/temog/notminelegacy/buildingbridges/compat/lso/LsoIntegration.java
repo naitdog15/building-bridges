@@ -1,7 +1,9 @@
 package com.temog.notminelegacy.buildingbridges.compat.lso;
 
 import com.mojang.logging.LogUtils;
+import com.temog.notminelegacy.buildingbridges.compat.dunes.lso.DunesHeatwaveModifier;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.DeferredRegister;
 import org.slf4j.Logger;
 import sfiomn.legendarysurvivaloverhaul.api.temperature.ModifierBase;
@@ -72,6 +74,12 @@ public final class LsoIntegration {
      * {@link DeferredRegister} in this module (see {@code registry.BuildingBridgesParticles}).
      */
     public static void registerModifiers(IEventBus modEventBus) {
+        // Double-sided rule: LSO (the caller's gate) AND The Dunes. Entries must be added BEFORE
+        // MODIFIERS.register(bus) below. The supplier is lazy, so DunesHeatwaveModifier is only
+        // classloaded at the registry event, and only when this line ran (thedunes present).
+        if (ModList.get().isLoaded("thedunes")) {
+            MODIFIERS.register("dunes_heatwave", DunesHeatwaveModifier::new);
+        }
         MODIFIERS.register(modEventBus);
     }
 
