@@ -193,6 +193,30 @@ public class BuildingBridges {
         // config/quark/). When a new feature bridges the same mods as an existing file, add it as
         // a new [section] inside that file rather than creating another.
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                com.temog.notminelegacy.buildingbridges.config.EnlightendOreDropsConfig.SPEC,
+                "buildingbridges/enlightend-ore-drops.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                com.temog.notminelegacy.buildingbridges.config.EndDragonFightConfig.SPEC,
+                "buildingbridges/endergetic-&-true-ending-dragon-fight.toml");
+        // Create Nuclear x Enlightend radiation merge: config and event handlers exist only with both mods.
+        if (com.temog.notminelegacy.buildingbridges.compat.nuclear.NuclearBridge.modsPresent()) {
+            ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                    com.temog.notminelegacy.buildingbridges.config.NuclearBridgeConfig.SPEC,
+                    "buildingbridges/create-nuclear-&-enlightend-radiation.toml");
+            MinecraftForge.EVENT_BUS.register(
+                    com.temog.notminelegacy.buildingbridges.compat.nuclear.NuclearBridgeEvents.class);
+        }
+        // Create Nuclear x Oh No, More Meteors! weave: its own config and events exist with those two mods (no Enlightend needed).
+        if (com.temog.notminelegacy.buildingbridges.compat.nuclear.weave.WeaveGate.modsPresent()) {
+            ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                    com.temog.notminelegacy.buildingbridges.config.NuclearWeaveConfig.SPEC,
+                    "buildingbridges/create-nuclear-&-onmm-weave.toml");
+            MinecraftForge.EVENT_BUS.register(
+                    com.temog.notminelegacy.buildingbridges.compat.nuclear.weave.WeaveEvents.class);
+            // Tells ONMM to drop its own Veyrite Poison floor when the weave's fallout replaces it.
+            modEventBus.addListener(com.temog.notminelegacy.buildingbridges.compat.nuclear.weave.VeyriteFallout::sendExposureImc);
+        }
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
                 BearConfig.SPEC, "buildingbridges/alex-mobs-&-naturalist-bears.toml");
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
                 ShibaArmorConfig.SPEC, "buildingbridges/quark-&-vanilla-backport-shiba-armor.toml");
@@ -236,6 +260,12 @@ public class BuildingBridges {
         // generated-effect-swirls.toml. See buildingbridges-lso-bridge.md.
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
                 LsoBridgeConfig.SPEC, "buildingbridges/legendarysurvivaloverhaul-advisories.toml");
+        // Shared thermal index hub: spec and wiring exist only with Legendary Survival Lite and Not Mine Legacy both loaded.
+        if (com.temog.notminelegacy.buildingbridges.compat.thermalindex.ThermalIndexHub.present()) {
+            ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                    com.temog.notminelegacy.buildingbridges.config.ThermalIndexConfig.SPEC,
+                    "buildingbridges/legendary-survival-lite-&-not-mine-legacy-thermal-index.toml");
+        }
         // Nekoma's Fixed companion bridges. Registered unconditionally like every spec above —
         // Forge requires specs to be declared during construction, and a TOML appearing with the
         // companion absent is the established behaviour here. None of the three has a cross-field
@@ -646,10 +676,20 @@ public class BuildingBridges {
             // access needed, but initialised from the same lifecycle point as the other
             // compat bridges for consistency.
             ParticleEffectsBridge.init();
+            if (com.temog.notminelegacy.buildingbridges.compat.nuclear.NuclearBridge.modsPresent()) {
+                com.temog.notminelegacy.buildingbridges.compat.nuclear.NuclearBridge.setup();
+            }
+            // The weave sets up after the merge so the merge's state is known to it.
+            if (com.temog.notminelegacy.buildingbridges.compat.nuclear.weave.WeaveGate.modsPresent()) {
+                com.temog.notminelegacy.buildingbridges.compat.nuclear.weave.WeaveGate.setup();
+            }
             // Legendary Survival Overhaul (LSO) fallback bridge — presence detection + startup
             // advisories only, no gameplay behavior. Same lifecycle point as the other compat
             // bridges above; internally a no-op when legendarysurvivaloverhaul isn't loaded.
             LsoBridge.init();
+            if (com.temog.notminelegacy.buildingbridges.compat.thermalindex.ThermalIndexHub.present()) {
+                com.temog.notminelegacy.buildingbridges.compat.thermalindex.ThermalIndexHub.setup();
+            }
             // LsoIntegration owns everything that needs a real LSO class reference (see its
             // javadoc). Gated HERE at the call site, not internally — the whole point is that
             // LsoIntegration must never be classloaded when LSO is absent.

@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "enlightened_end:block/cerulean_bush_top"
+  },
+  "render_type": "translucent"
+}

@@ -1,0 +1,6 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "ohnomoremeteors:meteoric_alloy_block", "required": false }
+  ]
+}

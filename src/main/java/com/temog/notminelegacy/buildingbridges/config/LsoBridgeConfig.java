@@ -16,7 +16,7 @@ import net.minecraftforge.common.ForgeConfigSpec;
  * {@link com.temog.notminelegacy.buildingbridges.compat.lso.LsoIntegration} and
  * {@code buildingbridges-lso-bridge.md} for the full picture. Sections: {@code advisories}
  * (presence-detection warnings, WS-A), {@code sereneseasons} (coverage audit, WS-B),
- * {@code performance} (temperature-scan mitigations, WS-C), {@code client} (low-hydration blur
+ * {@code client} (low-hydration blur
  * under shader packs, WS-D), {@code gamerules} (vanilla-gamerule overwrite opt-out, WS-D),
  * {@code lsoconfig} (repairs to LSO's OWN config declarations — read at mixin time through
  * {@link com.temog.notminelegacy.buildingbridges.compat.lso.LsoEarlyConfig}, NOT through this spec;
@@ -32,11 +32,6 @@ public final class LsoBridgeConfig {
 
     // --- sereneseasons ---
     public static final ForgeConfigSpec.BooleanValue SS_COVERAGE_AUDIT;
-
-    // --- performance ---
-    public static final ForgeConfigSpec.BooleanValue PERF_BLOCK_SCAN_CACHE;
-    public static final ForgeConfigSpec.BooleanValue PERF_BLOCK_SCAN_PRE_REJECT;
-    public static final ForgeConfigSpec.BooleanValue PERF_TICK_STAGGERING;
 
     // --- client ---
     public static final ForgeConfigSpec.BooleanValue CLIENT_LOW_HYDRATION_BLUR_WITH_SHADERS;
@@ -85,43 +80,6 @@ public final class LsoBridgeConfig {
                         "biomes silently fall back to a uniform \"default season\"). Log-only, no gameplay change.",
                         "Requires a server start or /reload to re-evaluate — not rebaked on a bare config-file edit.")
                 .define("coverageAudit", true);
-
-        BUILDER.pop();
-
-        BUILDER.comment("Performance mitigations for LSO's temperature scan (WS-C).",
-                "Behaviour-preserving by construction — see buildingbridges-lso-bridge.md / BRIDGE_PLAN.md for the reasoning.")
-                .push("performance");
-
-        // Common config is NOT rebaked on file reload — toggling this needs a restart. The
-        // cache itself is also invalidated on datapack reload (a separate, always-on code
-        // path), independent of this toggle.
-        PERF_BLOCK_SCAN_CACHE = BUILDER
-                .comment("Cache per-Block temperature data (identity-keyed) instead of re-resolving a",
-                        "ResourceLocation registry key on every BFS-visited block. Invalidated on datapack",
-                        "reload. Requires a restart to take effect.")
-                .define("blockScanCache", true);
-
-        // Requires a restart to take effect (read once to decide whether the pre-rejection
-        // branch is compiled into the scan path).
-        PERF_BLOCK_SCAN_PRE_REJECT = BUILDER
-                .comment("Cheaply reject the whole block-influence BFS scan up front when nothing in range",
-                        "can possibly contribute (no temperature-bearing block in the candidate area).",
-                        "OFF BY DEFAULT and opt-in: LSO's own BFS reuses one cumulative offset vector across",
-                        "its nested direction loops, so when a spread point's origin direction skips half of",
-                        "an axis pair the residue does not cancel and a single step can land several blocks",
-                        "away on one axis while being charged for one. The scan's true reach is therefore not",
-                        "bounded by the influence distance, and no cheap area test can prove a source is absent.",
-                        "Enabling this trades a small chance of missing a real heat/cold source for the saved scan.",
-                        "Requires a restart to take effect.")
-                .define("blockScanPreReject", false);
-
-        // Requires a restart to take effect (the per-player offset is derived once).
-        PERF_TICK_STAGGERING = BUILDER
-                .comment("Stagger TemperatureCapability#tickUpdate's expensive branch across players",
-                        "(deterministic per-player offset) instead of every player landing it on the same",
-                        "absolute tick. Behaviour-neutral in aggregate — smooths the spike, changes no result.",
-                        "Requires a restart to take effect.")
-                .define("tickStaggering", true);
 
         BUILDER.pop();
 

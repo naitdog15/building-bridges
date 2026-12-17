@@ -217,5 +217,6 @@
   "buildingbridges.meteor_rites.dropped_near_well": "The star fell too close to the Starwell; the meteor turned aside.",
   "buildingbridges.meteor_ward.lens_name": "Sky stone materials",
   "buildingbridges.meteor_ward.tribute_chest": "The ward turned the meteor aside and left a tribute chest.",
-  "buildingbridges.meteor_ward.disabled": "Meteor ward hooks are switched off (meteorWard.enabled)."
+  "buildingbridges.meteor_ward.disabled": "Meteor ward hooks are switched off (meteorWard.enabled).",
+  "reputation_action.buildingbridges.slay_invoker": "Slew an Invoker"
 }

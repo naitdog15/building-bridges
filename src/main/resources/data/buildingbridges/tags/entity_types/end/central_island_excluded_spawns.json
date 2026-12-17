@@ -1,0 +1,6 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "unusualend:undead_enderling", "required": false}
+  ]
+}

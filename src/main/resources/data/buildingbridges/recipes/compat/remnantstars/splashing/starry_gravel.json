@@ -1,0 +1,34 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "remnantstars"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "create"
+        }
+      ],
+      "recipe": {
+        "type": "create:splashing",
+        "ingredients": [
+          {
+            "item": "remnantstars:starry_gravel"
+          }
+        ],
+        "results": [
+          {
+            "item": "remnantstars:starglass_grit"
+          },
+          {
+            "item": "remnantstars:star_dust",
+            "chance": 0.25
+          }
+        ]
+      }
+    }
+  ]
+}

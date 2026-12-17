@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#buildingbridges:nitrate_ore_twilight",
+  "features": "buildingbridges:nitrate_ore_twilight",
+  "step": "underground_ores"
+}

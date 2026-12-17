@@ -1,0 +1,18 @@
+# Retired duplicate items: hidden from creative tabs, the creative search tab and JEI. Items stay registered.
+# One registry id per line. '#' starts a comment. Unknown ids (mod not installed) are ignored.
+# Source of truth: round3/viewer-hide/retired-items.txt (copied unchanged below).
+create:copper_nugget
+createaddition:electrum_block
+createaddition:electrum_ingot
+createaddition:electrum_nugget
+createnuclear:steel_block
+createnuclear:steel_ingot
+createnuclear:steel_nugget
+powergrid:zinc_sheet
+seadwellers:aquamarine_crystal
+tconstruct:copper_nugget
+tconstruct:knightmetal_block
+tconstruct:knightmetal_cluster
+tconstruct:knightmetal_ingot
+tconstruct:knightmetal_shard
+# Round 5 (2026-12-11, owner Q10): Ruby and Sapphire are planned Dunes gems with no item yet, so no ids are added here. Add their ids when the items exist.

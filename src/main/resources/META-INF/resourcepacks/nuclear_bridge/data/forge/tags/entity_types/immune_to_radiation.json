@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "createnuclear:irradiated_cat", "required": false },
+    { "id": "createnuclear:irradiated_chicken", "required": false },
+    { "id": "createnuclear:irradiated_cow", "required": false },
+    { "id": "createnuclear:irradiated_wolf", "required": false }
+  ]
+}

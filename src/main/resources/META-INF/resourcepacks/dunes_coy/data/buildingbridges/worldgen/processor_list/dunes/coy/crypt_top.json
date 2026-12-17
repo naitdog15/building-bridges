@@ -64,7 +64,7 @@
         },
         {
           "input": "minecraft:grass_block",
-          "output": "thedunes:deep_dune_stone",
+          "output": "thedunes:dune_basalt",
           "chance": 0.5,
           "biomes": [
             "thedunes:wind_carved_highlands"
@@ -72,7 +72,7 @@
         },
         {
           "input": "minecraft:dirt",
-          "output": "thedunes:deep_dune_stone",
+          "output": "thedunes:dune_basalt",
           "chance": 0.5,
           "biomes": [
             "thedunes:wind_carved_highlands"
@@ -188,7 +188,7 @@
         },
         {
           "input": "minecraft:deepslate",
-          "output": "thedunes:deep_dune_stone"
+          "output": "thedunes:dune_basalt"
         },
         {
           "input": "minecraft:magma_block",

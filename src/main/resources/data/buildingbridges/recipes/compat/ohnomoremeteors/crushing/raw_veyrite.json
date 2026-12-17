@@ -1,0 +1,85 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "ohnomoremeteors"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "create"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "createnuclear"
+        }
+      ],
+      "recipe": {
+        "type": "create:crushing",
+        "ingredients": [
+          {
+            "item": "ohnomoremeteors:raw_veyrite"
+          }
+        ],
+        "results": [
+          {
+            "item": "ohnomoremeteors:veyrite_nugget",
+            "count": 9
+          },
+          {
+            "item": "ohnomoremeteors:veyrite_nugget",
+            "count": 3,
+            "chance": 0.5
+          },
+          {
+            "item": "minecraft:glowstone_dust",
+            "chance": 0.15
+          },
+          {
+            "item": "createnuclear:uranium_powder",
+            "chance": 0.1
+          }
+        ],
+        "processingTime": 250
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "ohnomoremeteors"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "create"
+        }
+      ],
+      "recipe": {
+        "type": "create:crushing",
+        "ingredients": [
+          {
+            "item": "ohnomoremeteors:raw_veyrite"
+          }
+        ],
+        "results": [
+          {
+            "item": "ohnomoremeteors:veyrite_nugget",
+            "count": 9
+          },
+          {
+            "item": "ohnomoremeteors:veyrite_nugget",
+            "count": 3,
+            "chance": 0.5
+          },
+          {
+            "item": "minecraft:glowstone_dust",
+            "chance": 0.15
+          }
+        ],
+        "processingTime": 250
+      }
+    }
+  ]
+}

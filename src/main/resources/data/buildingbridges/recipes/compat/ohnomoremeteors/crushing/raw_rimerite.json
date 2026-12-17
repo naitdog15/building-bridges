@@ -1,0 +1,41 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "ohnomoremeteors"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "create"
+        }
+      ],
+      "recipe": {
+        "type": "create:crushing",
+        "ingredients": [
+          {
+            "item": "ohnomoremeteors:raw_rimerite"
+          }
+        ],
+        "results": [
+          {
+            "item": "ohnomoremeteors:rimerite_nugget",
+            "count": 9
+          },
+          {
+            "item": "ohnomoremeteors:rimerite_nugget",
+            "count": 3,
+            "chance": 0.5
+          },
+          {
+            "item": "minecraft:snowball",
+            "chance": 0.2
+          }
+        ],
+        "processingTime": 250
+      }
+    }
+  ]
+}

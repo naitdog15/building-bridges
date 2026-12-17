@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "#enlightened_end:depleted_irradium", "required": false },
+    { "id": "enlightened_end:malachite_block", "required": false },
+    { "id": "enlightened_end:malachite_bricks", "required": false },
+    { "id": "enlightened_end:cracked_malachite_bricks", "required": false },
+    { "id": "enlightened_end:malachite_tiles", "required": false },
+    { "id": "enlightened_end:cracked_malachite_tiles", "required": false },
+    { "id": "enlightened_end:polished_malachite", "required": false },
+    { "id": "enlightened_end:chiseled_malachite", "required": false }
+  ]
+}

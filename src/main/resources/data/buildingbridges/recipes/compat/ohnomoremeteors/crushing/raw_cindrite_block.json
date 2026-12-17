@@ -1,0 +1,46 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "ohnomoremeteors"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "create"
+        }
+      ],
+      "recipe": {
+        "type": "create:crushing",
+        "ingredients": [
+          {
+            "item": "ohnomoremeteors:raw_cindrite_block"
+          }
+        ],
+        "results": [
+          {
+            "item": "ohnomoremeteors:cindrite_nugget",
+            "count": 64
+          },
+          {
+            "item": "ohnomoremeteors:cindrite_nugget",
+            "count": 17
+          },
+          {
+            "item": "ohnomoremeteors:cindrite_nugget",
+            "count": 27,
+            "chance": 0.5
+          },
+          {
+            "item": "minecraft:coal",
+            "count": 9,
+            "chance": 0.2
+          }
+        ],
+        "processingTime": 250
+      }
+    }
+  ]
+}

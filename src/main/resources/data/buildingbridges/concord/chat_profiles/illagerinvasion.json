@@ -1,0 +1,28 @@
+{
+  "match": {
+    "entities": [
+      "illagerinvasion:alchemist",
+      "illagerinvasion:archivist",
+      "illagerinvasion:basher",
+      "illagerinvasion:firecaller",
+      "illagerinvasion:inquisitor",
+      "illagerinvasion:invoker",
+      "illagerinvasion:marauder",
+      "illagerinvasion:necromancer",
+      "illagerinvasion:provoker",
+      "illagerinvasion:sorcerer"
+    ]
+  },
+  "partners": "same_faction",
+  "interval": 40,
+  "chance": 0.15,
+  "range": 3.0,
+  "scan_radius": 8.0,
+  "pause": [120, 200],
+  "cooldown": [600, 1200],
+  "bubble": true,
+  "sound": "ambient",
+  "particles": "none",
+  "greet_player": { "range": 4.0, "cooldown": 400, "lines_by_tier": { "hostile": "concord.chat.hostile", "neutral": "concord.chat.hostile", "friendly": "concord.chat.hostile" } },
+  "allow_hostile_idle": true
+}

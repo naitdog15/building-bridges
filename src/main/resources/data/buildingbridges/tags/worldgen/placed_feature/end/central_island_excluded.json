@@ -1,0 +1,45 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "enlightened_end:ooze_pocket",
+      "required": false
+    },
+    {
+      "id": "enlightened_end:ooze_pocket_underground",
+      "required": false
+    },
+    {
+      "id": "enlightened_end:irradium_ore",
+      "required": false
+    },
+    {
+      "id": "enlightened_end:malachite_ore",
+      "required": false
+    },
+    {
+      "id": "enlightened_end:adamantite_node",
+      "required": false
+    },
+    {
+      "id": "unusualend:infested_endstone",
+      "required": false
+    },
+    {
+      "id": "unusualend:warped_patchs",
+      "required": false
+    },
+    {
+      "id": "unusualend:ruins_feature",
+      "required": false
+    },
+    {
+      "id": "enlightened_end:palerock",
+      "required": false
+    },
+    {
+      "id": "unusualend:end_sprouts",
+      "required": false
+    }
+  ]
+}

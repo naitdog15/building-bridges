@@ -1,0 +1,15 @@
+{
+  "match": { "entities": ["takesapillage:archer", "takesapillage:skirmisher", "takesapillage:legioner"] },
+  "partners": "same_faction",
+  "interval": 40,
+  "chance": 0.15,
+  "range": 3.0,
+  "scan_radius": 8.0,
+  "pause": [120, 200],
+  "cooldown": [600, 1200],
+  "bubble": true,
+  "sound": "ambient",
+  "particles": "none",
+  "greet_player": { "range": 4.0, "cooldown": 400, "lines_by_tier": { "hostile": "concord.chat.hostile", "neutral": "concord.chat.hostile", "friendly": "concord.chat.hostile" } },
+  "allow_hostile_idle": true
+}

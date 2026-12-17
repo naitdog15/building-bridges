@@ -1,0 +1,20 @@
+[
+  {
+    "properties": {
+      "frost": "1"
+    },
+    "temperature": -1.5
+  },
+  {
+    "properties": {
+      "frost": "2"
+    },
+    "temperature": -3.0
+  },
+  {
+    "properties": {
+      "frost": "3"
+    },
+    "temperature": -4.5
+  }
+]

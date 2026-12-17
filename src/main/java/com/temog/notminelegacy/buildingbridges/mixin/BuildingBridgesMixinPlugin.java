@@ -477,20 +477,10 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
             "com.temog.notminelegacy.buildingbridges.mixin.compat.DeepAetherReachLootMixin";
     private static final String LSO_SERENE_SEASONS_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoSereneSeasonsMixin";
-    private static final String LSO_BLOCK_MODIFIER_MIXIN =
-            "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoBlockModifierMixin";
-    private static final String LSO_SPREAD_POINT_MIXIN =
-            "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoSpreadPointMixin";
-    private static final String LSO_TEMPERATURE_CAPABILITY_MIXIN =
-            "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoTemperatureCapabilityMixin";
-    private static final String LSO_TEMPERATURE_BLOCK_LISTENER_MIXIN =
-            "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoTemperatureBlockListenerMixin";
     private static final String LSO_GAMERULE_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoGameruleMixin";
     private static final String LSO_CONFIG_PATCH_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoConfigPatchMixin";
-    private static final String LSO_WORLD_UTIL_MIXIN =
-            "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoWorldUtilMixin";
     private static final String LSO_CONFIG_VALIDATOR_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.compat.lso.LsoConfigValidatorMixin";
     private static final String LSO_RENDER_BLUR_OVERLAY_MIXIN =
@@ -847,22 +837,16 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
             return EarlyModCheck.isModLoadedEarlySafe(REMNANTSTARS_MODID)
                 && EarlyModCheck.isModLoadedEarlySafe("ohmymeteors");
         }
-        // LSO_CONFIG_PATCH_MIXIN, LSO_WORLD_UTIL_MIXIN and LSO_CONFIG_VALIDATOR_MIXIN join
-        // LSO_BLOCK_MODIFIER_MIXIN, LSO_SPREAD_POINT_MIXIN, LSO_TEMPERATURE_BLOCK_LISTENER_MIXIN,
-        // LSO_TEMPERATURE_CAPABILITY_MIXIN and LSO_GAMERULE_MIXIN on the recorded, deliberate
+        // LSO_CONFIG_PATCH_MIXIN and LSO_CONFIG_VALIDATOR_MIXIN join
+        // LSO_GAMERULE_MIXIN on the recorded, deliberate
         // exception list to the double-sided init rule: they gate on LSO presence + the 2.4.6 pin
-        // ONLY. All three patch LSO against ITSELF (its own duplicated config key, its own shipped
-        // defaults, its own shared static memo, its own over-strict id validators), so there is no
+        // ONLY. Both patch LSO against ITSELF (its own duplicated config key, its own shipped
+        // defaults, its own over-strict id validators), so there is no
         // second modid to gate on and inventing one would be theatre. See
         // buildingbridges-lso-bridge.md.
         if (LSO_SERENE_SEASONS_MIXIN.equals(mixinClassName)
-                || LSO_BLOCK_MODIFIER_MIXIN.equals(mixinClassName)
-                || LSO_SPREAD_POINT_MIXIN.equals(mixinClassName)
-                || LSO_TEMPERATURE_CAPABILITY_MIXIN.equals(mixinClassName)
-                || LSO_TEMPERATURE_BLOCK_LISTENER_MIXIN.equals(mixinClassName)
                 || LSO_GAMERULE_MIXIN.equals(mixinClassName)
                 || LSO_CONFIG_PATCH_MIXIN.equals(mixinClassName)
-                || LSO_WORLD_UTIL_MIXIN.equals(mixinClassName)
                 || LSO_CONFIG_VALIDATOR_MIXIN.equals(mixinClassName)
                 || LSO_RENDER_BLUR_OVERLAY_MIXIN.equals(mixinClassName)) {
             if (!EarlyModCheck.isModLoadedEarlySafe(LSO_MODID)

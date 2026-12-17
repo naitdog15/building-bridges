@@ -23,7 +23,7 @@ import net.minecraft.world.effect.MobEffect;
  */
 public final class BuildingBridgesNetwork {
 
-    private static final String VERSION = "6";
+    private static final String VERSION = "7";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(BuildingBridges.MODID, "sync"),
             () -> VERSION,
@@ -62,6 +62,12 @@ public final class BuildingBridgesNetwork {
                 .decoder(CacSleepStatePacket::decode)
                 .encoder(CacSleepStatePacket::encode)
                 .consumerMainThread(CacSleepStatePacket::handle)
+                .add();
+
+        CHANNEL.messageBuilder(NuclearStatePacket.class, 5, NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(NuclearStatePacket::decode)
+                .encoder(NuclearStatePacket::encode)
+                .consumerMainThread(NuclearStatePacket::handle)
                 .add();
 
     }

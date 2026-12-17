@@ -1,0 +1,43 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tidalaccord"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "seadwellers"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "create"
+        }
+      ],
+      "recipe": {
+        "type": "create:splashing",
+        "ingredients": [
+          {
+            "item": "tidalaccord:aquamarine_crystal"
+          }
+        ],
+        "results": [
+          {
+            "item": "seadwellers:aquamarine",
+            "count": 2
+          },
+          {
+            "item": "seadwellers:aquamarine",
+            "chance": 0.5
+          },
+          {
+            "item": "minecraft:prismarine_crystals",
+            "chance": 0.25
+          }
+        ]
+      }
+    }
+  ]
+}

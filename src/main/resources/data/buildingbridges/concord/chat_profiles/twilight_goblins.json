@@ -1,0 +1,23 @@
+{
+  "match": {
+    "entities": [
+      "twilightforest:redcap",
+      "twilightforest:redcap_sapper",
+      "twilightforest:kobold",
+      "twilightforest:lower_goblin_knight",
+      "twilightforest:upper_goblin_knight",
+      "twilightforest:blockchain_goblin"
+    ]
+  },
+  "partners": "same_faction",
+  "interval": 40,
+  "chance": 0.15,
+  "range": 3.0,
+  "scan_radius": 8.0,
+  "pause": [120, 200],
+  "cooldown": [600, 1200],
+  "bubble": true,
+  "sound": "ambient",
+  "particles": "none",
+  "allow_hostile_idle": true
+}

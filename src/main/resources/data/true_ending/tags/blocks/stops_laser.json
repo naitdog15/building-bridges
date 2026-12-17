@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "endergetic:crystal_holder", "required": false },
+    { "id": "endergetic:mystical_obsidian", "required": false },
+    { "id": "endergetic:mystical_obsidian_wall", "required": false },
+    { "id": "endergetic:mystical_obsidian_rune", "required": false },
+    { "id": "endergetic:mystical_obsidian_activation_rune", "required": false },
+    { "id": "endergetic:activated_mystical_obsidian_activation_rune", "required": false },
+    { "id": "endergetic:acidian_lantern", "required": false }
+  ]
+}

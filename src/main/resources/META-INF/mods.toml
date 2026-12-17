@@ -48,6 +48,55 @@ versionRange="[1.0.0a,)"
 ordering="NONE"
 side="BOTH"
 
+# The End bridge's Blueprint End biome slice-order fix (buildingbridges-end.mixins.json, .blueprint. mixin) applies only when Blueprint is present; the Endergetic/True Ending parts and the End biome modifier data do not depend on it.
+# Optional. Verified against 7.1.3. Keep the range at [0,): FML enforces it whenever Blueprint is present, and a narrower pin would take down the whole mod.
+[[dependencies.buildingbridges]]
+modId="blueprint"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+# End bridge: the Endergetic arena and True Ending parts are gated at runtime (EarlyModCheck / ModList.isLoaded).
+# ordering="AFTER" on endergetic, enlightened_end and unusualend makes BB's own data and resource overrides
+# (sounds.json, tag fixes, model stubs; see LICENSING.md) load after theirs, so they win. Never pin a version: keep [0,).
+[[dependencies.buildingbridges]]
+modId="endergetic"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="enlightened_end"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="unusualend"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+# Create Nuclear x Enlightend radiation merge (compat/nuclear, buildingbridges-nuclear.mixins.json): runs only when
+# createnuclear and enlightened_end are both loaded. AFTER so BB's setup finds Create Nuclear's radiation registry ready.
+[[dependencies.buildingbridges]]
+modId="createnuclear"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.buildingbridges]]
+modId="mr_limesplatus_ending"
+mandatory=false
+versionRange="[0,)"
+ordering="NONE"
+side="BOTH"
+
 # DungeonNowLoading Great Bottle bridge (reflection + exact-ABI mixins, active only after BuildingBridges init).
 [[dependencies.buildingbridges]]
 modId="dungeonnowloading"
@@ -393,13 +442,29 @@ versionRange="[0,)"
 ordering="AFTER"
 side="CLIENT"
 
-# Oh No, More Meteors! — optional: the meteor rites use it for the cindrite/rimerite/veyrite variants.
+# Oh No, More Meteors! — optional: the meteor rites use it for the cindrite/rimerite/veyrite variants, and the Create Nuclear x
+# ONMM weave (compat/nuclear/weave) runs when it and createnuclear are both loaded. AFTER so ONMM's events and its Veyrite exposure
+# IMC receiver exist before BB's setup.
 [[dependencies.buildingbridges]]
 modId="ohnomoremeteors"
 mandatory=false
 versionRange="[0,)"
-ordering="NONE"
+ordering="AFTER"
 side="BOTH"
 
 [[mixins]]
 config="buildingbridges.mixins.json"
+
+[[mixins]]
+config="buildingbridges-end.mixins.json"
+
+[[mixins]]
+config="buildingbridges-nuclear.mixins.json"
+
+# Optional: Concord chat/reputation bridges (compat/concord).
+[[dependencies.buildingbridges]]
+modId="nml_concord"
+mandatory=false
+versionRange="[1.0.0,)"
+ordering="AFTER"
+side="BOTH"

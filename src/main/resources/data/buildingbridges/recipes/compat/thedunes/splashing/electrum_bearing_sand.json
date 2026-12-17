@@ -1,0 +1,37 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        { "type": "forge:mod_loaded", "modid": "thedunes" },
+        { "type": "forge:mod_loaded", "modid": "create" },
+        { "type": "forge:mod_loaded", "modid": "createnuclear" }
+      ],
+      "recipe": {
+        "type": "create:splashing",
+        "ingredients": [ { "item": "thedunes:electrum_bearing_sand" } ],
+        "results": [
+          { "item": "thedunes:electrum_nugget", "count": 2 },
+          { "item": "thedunes:electrum_nugget", "chance": 0.5 },
+          { "item": "thedunes:silver_nugget", "chance": 0.25 },
+          { "item": "createnuclear:thorium_nugget", "chance": 0.05 }
+        ]
+      }
+    },
+    {
+      "conditions": [
+        { "type": "forge:mod_loaded", "modid": "thedunes" },
+        { "type": "forge:mod_loaded", "modid": "create" }
+      ],
+      "recipe": {
+        "type": "create:splashing",
+        "ingredients": [ { "item": "thedunes:electrum_bearing_sand" } ],
+        "results": [
+          { "item": "thedunes:electrum_nugget", "count": 2 },
+          { "item": "thedunes:electrum_nugget", "chance": 0.5 },
+          { "item": "thedunes:silver_nugget", "chance": 0.25 }
+        ]
+      }
+    }
+  ]
+}

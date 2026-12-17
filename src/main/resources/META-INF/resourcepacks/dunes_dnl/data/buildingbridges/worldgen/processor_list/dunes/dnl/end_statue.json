@@ -414,7 +414,7 @@
         },
         {
           "input": "minecraft:andesite",
-          "output": "thedunes:exposed_dune_stone"
+          "output": "thedunes:dune_basalt"
         },
         {
           "input": "minecraft:polished_andesite",

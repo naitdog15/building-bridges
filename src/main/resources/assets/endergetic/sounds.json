@@ -1,0 +1,54 @@
+{
+  "block.eetle_egg.step": {
+    "replace": true,
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      {
+        "name": "endergetic:block/eetle_egg_place_1",
+        "volume": 0.4,
+        "pitch": 0.8
+      },
+      {
+        "name": "endergetic:block/eetle_egg_place_2",
+        "volume": 0.4,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "block.eetle_egg.hit": {
+    "replace": true,
+    "subtitle": "subtitles.block.generic.hit",
+    "sounds": [
+      {
+        "name": "endergetic:block/eetle_egg_place_2",
+        "volume": 0.5,
+        "pitch": 0.9
+      },
+      {
+        "name": "endergetic:block/eetle_egg_place_3",
+        "volume": 0.5,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "block.eetle_egg.fall": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "endergetic:block/eetle_egg_place_3",
+        "volume": 0.5,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.eetle.leetle_transform": {
+    "replace": true,
+    "subtitle": "subtitles.endergetic.eetle.leetle_transform",
+    "sounds": [
+      {
+        "name": "endergetic:entity/eetle/leetle_hurt_2",
+        "pitch": 0.8
+      }
+    ]
+  }
+}

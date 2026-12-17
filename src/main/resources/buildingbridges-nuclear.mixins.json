@@ -1,0 +1,25 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "refmap": "buildingbridges.refmap.json",
+  "package": "com.temog.notminelegacy.buildingbridges.mixin.nuclear",
+  "plugin": "com.temog.notminelegacy.buildingbridges.mixin.nuclear.NuclearBridgeMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "DepletedIrradiumProcedureMixin",
+    "GlowgourdSliceProcedureMixin",
+    "NuclearBombProcedureMixin",
+    "RadiationCapabilityMixin",
+    "RadiationDoseTickMixin",
+    "RadiationEmissionProcedureMixin",
+    "RadioactiveItemsProcedureMixin",
+    "weave.InventoryHashCarryMixin",
+    "weave.RadiationCarryMixin",
+    "weave.ReactorControllerStateMixin",
+    "weave.ReactorWeaveHeatMixin"
+  ],
+  "client": [
+    "client.RadiationOverlayMixin"
+  ],
+  "injectors": { "defaultRequire": 0 }
+}

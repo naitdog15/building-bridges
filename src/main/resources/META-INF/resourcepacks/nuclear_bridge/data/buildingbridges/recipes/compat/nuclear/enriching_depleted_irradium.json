@@ -1,0 +1,9 @@
+{
+  "type": "createnuclear:enriched",
+  "ingredients": [
+    { "item": "enlightened_end:depleted_irradium_bar" }
+  ],
+  "results": [
+    { "item": "enlightened_end:irradium_bar", "chance": 0.5 }
+  ]
+}

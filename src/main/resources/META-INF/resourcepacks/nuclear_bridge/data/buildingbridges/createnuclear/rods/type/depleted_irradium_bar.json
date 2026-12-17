@@ -1,0 +1,8 @@
+{
+  "type": "COOLER",
+  "item": "enlightened_end:depleted_irradium_bar",
+  "baseRodHeat": -16,
+  "proximityRodHeat": -0.125,
+  "rodTimer": 3600,
+  "ratio": 1
+}

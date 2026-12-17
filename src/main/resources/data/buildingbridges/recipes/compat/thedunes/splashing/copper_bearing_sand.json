@@ -1,0 +1,40 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "thedunes"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "create"
+        }
+      ],
+      "recipe": {
+        "type": "create:splashing",
+        "ingredients": [
+          {
+            "item": "thedunes:copper_bearing_sand"
+          }
+        ],
+        "results": [
+          {
+            "item": "create:copper_nugget",
+            "count": 9
+          },
+          {
+            "item": "create:copper_nugget",
+            "count": 3,
+            "chance": 0.5
+          },
+          {
+            "item": "create:zinc_nugget",
+            "chance": 0.25
+          }
+        ]
+      }
+    }
+  ]
+}

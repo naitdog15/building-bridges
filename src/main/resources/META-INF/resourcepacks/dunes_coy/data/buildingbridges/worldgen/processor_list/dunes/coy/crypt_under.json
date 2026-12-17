@@ -36,7 +36,7 @@
         },
         {
           "input": "minecraft:deepslate",
-          "output": "thedunes:deep_dune_stone"
+          "output": "thedunes:dune_basalt"
         },
         {
           "input": "minecraft:magma_block",

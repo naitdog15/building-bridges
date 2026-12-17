@@ -1,0 +1,21 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "refmap": "buildingbridges.refmap.json",
+  "package": "com.temog.notminelegacy.buildingbridges.mixin.endbridge",
+  "plugin": "com.temog.notminelegacy.buildingbridges.mixin.endbridge.EndBridgeMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "priority": 500,
+  "mixins": [
+    "blueprint.ModdedBiomeSlicesManagerMixin",
+    "endergetic.EnderFirePlacementMixin",
+    "endergetic.EnderFireSurvivalMixin",
+    "endergetic.GatewayFeatureMixin",
+    "endergetic.SpikeFeatureCapMixin",
+    "trueending.ServerFunctionManagerMixin"
+  ],
+  "client": [
+    "endergetic.EndCrystalRendererAccessor"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

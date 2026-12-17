@@ -2,6 +2,7 @@ package com.temog.notminelegacy.buildingbridges.compat.lso;
 
 import com.mojang.logging.LogUtils;
 import com.temog.notminelegacy.buildingbridges.compat.dunes.lso.DunesHeatwaveModifier;
+import com.temog.notminelegacy.buildingbridges.compat.nuclear.lso.IrradiumFurnaceModifier;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.DeferredRegister;
@@ -80,6 +81,10 @@ public final class LsoIntegration {
         if (ModList.get().isLoaded("thedunes")) {
             MODIFIERS.register("dunes_heatwave", DunesHeatwaveModifier::new);
         }
+        // Double-sided rule: LSO AND Enlightend (Irradium Furnace). Same lazy-supplier reasoning as above.
+        if (ModList.get().isLoaded("enlightened_end")) {
+            MODIFIERS.register("irradium_furnace", IrradiumFurnaceModifier::new);
+        }
         MODIFIERS.register(modEventBus);
     }
 
@@ -91,6 +96,10 @@ public final class LsoIntegration {
     public static void init() {
         if (initialized) return;
         initialized = true;
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new LsoFreezingBridge());
+        if (ModList.get().isLoaded("createnuclear")) {
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new LsoNitrogenBridge());
+        }
 
         LOGGER.debug("[BuildingBridges] LSO integration wired — temperature modifier registry ({}) hooked, no modifiers registered yet", TemperatureModifierRegistry.MODIFIERS_RESOURCE);
     }

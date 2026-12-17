@@ -1,0 +1,7 @@
+{
+  "block.enlightened_end.nuclear_furnace": "Irradium Furnace",
+  "gui.enlightened_end.nuclear_furnace_screen.label_nuclear_furnace": "Irradium",
+  "block.enlightened_end.nuclear_bomb": "Irradium Bomb",
+  "entity.enlightened_end.activated_nuclear_bomb": "Irradium Bomb",
+  "advancements.ihavebecomedeath.descr": "Light an Irradium Bomb made using Irradium and other various materials"
+}

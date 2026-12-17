@@ -15,6 +15,8 @@ plugins {
 mixin {
     add sourceSets.main, 'buildingbridges.refmap.json'
     config 'buildingbridges.mixins.json'
+    config 'buildingbridges-end.mixins.json'
+    config 'buildingbridges-nuclear.mixins.json'
 }
 
 dependencies {
@@ -83,9 +85,11 @@ minecraft {
             property 'mixin.env.remapRefMap', 'true'
             property 'mixin.env.refMapRemappingFile', file('build/createSrgToMcp/output.srg').absolutePath
 
-            // This repo ships exactly one mixin config. A config that is registered in mods.toml but
+            // This repo ships two mixin configs (main + the isolated End bridge). A config that is registered in mods.toml but
             // NOT here silently never loads in dev (no error, no crash, no log line).
             arg '-mixin.config=buildingbridges.mixins.json'
+            arg '-mixin.config=buildingbridges-end.mixins.json'
+            arg '-mixin.config=buildingbridges-nuclear.mixins.json'
 
             mods {
                 "${mod_id}" {
@@ -172,11 +176,12 @@ dependencies {
     // ForgeGradle.
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
-    // MixinExtras — bundled with Forge 47.4 at runtime, but needed at compile time for
-    // @ModifyReturnValue etc. NO jarJar wiring: the shipped module jars never bundled it (the
-    // monorepo's jarJar tasks were all disabled), and Forge provides it. Adding jarJar here would
-    // change packaging away from the golden reference for no runtime gain.
-    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.3.5"))
+    // MixinExtras — Forge 47.x does NOT ship it, so BB bundles it through jarJar. Forge's jarJar
+    // resolver picks the highest version offered by any mod, so other mods' copies still win when newer.
+    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.4.1"))
+    implementation(jarJar("io.github.llamalad7:mixinextras-forge:0.4.1")) {
+        jarJar.ranged(it, "[0.4.1,)")
+    }
 
     // Mixin annotation processor — generates the refmap (buildingbridges.refmap.json) at compile
     // time from the org.spongepowered.mixin plugin configured above.
@@ -196,6 +201,9 @@ dependencies {
     // fixed in remnant-stars' runClient smoke test 2026-09-11. Staged as a runtime/compat dependency only.
     compileOnly fg.deobf(files('run/mods_raw/Platform-forge-1.20.1-1.4.1.jar'))
     compileOnly fg.deobf(files('run/mods_raw/alexsmobs-1.22.9.jar'))
+    // Create Nuclear's heat calculator (RodType, ReactorFluidType) is the weave's mixin target and appears in the
+    // handler signatures of ReactorWeaveHeatMixin. Compile-only, never jarJar'd; the mixin plugin gates it on the mod.
+    compileOnly fg.deobf(files('run/mods_raw/createnuclear-1.20.1-2.0.2-forge.jar'))
     compileOnly fg.deobf(files('run/mods_raw/citadel-2.6.3-1.20.1.jar'))
     compileOnly fg.deobf(files('run/mods_raw/naturalist-5.0pre4+forge-1.20.1.jar'))
     // Naturalist embeds midnightlib-1.4.2-forge.jar (META-INF/jars/) as a JarInJar dependency, and
@@ -227,6 +235,9 @@ dependencies {
     // required dependency.
     def lsoReferenceJar = files('reference/legendarysurvivaloverhaul-1.20.1-2.4.6.jar')
     compileOnly fg.deobf(lsoReferenceJar)
+    // LSO Lite's public thermal index API (IndexCandidates, ThermalIndex, ThermalIndexProvider), for the compat/thermalindex hub.
+    // Same rule as above: the hub is only classloaded behind a ModList gate. Gitignored copy under reference/.
+    compileOnly files('reference/legendarysurvivallite-1.0.0.jar')
     // Dev-only opt-in so the bridge can actually be exercised against LSO without
     // redistributing it: .\gradlew.bat runClient --offline -PwithLso=true
     // ForgeGradle cannot remap a bare files(...) dependency ("Cannot deobfuscate dependency of type
@@ -242,6 +253,7 @@ dependencies {
     // deterministic coordinate local.runmods:<modid>:1.0.0 by syncStagedRunModsRepo() below, so
     // the FILENAME in run/mods_raw is load-bearing: it must be exactly <modid>-1.0.0.jar.
     compileOnly fg.deobf('local.runmods:notminelegacy:1.0.0')
+    compileOnly fg.deobf('local.runmods:nml_concord:1.0.0')
     compileOnly fg.deobf('local.runmods:whatremains:1.0.0')
     compileOnly fg.deobf('local.runmods:noaddedsugar:1.0.0')
     compileOnly fg.deobf('local.runmods:overdueoverhauls:1.0.0')
@@ -470,8 +482,20 @@ tasks.named('processResources', ProcessResources).configure {
     }
 }
 
-// Single-mod repo: the DEFAULT jar (and its reobfJar) is the shipping artifact. No moduleJarSpecs,
-// no per-module jar tasks. Manifest attributes mirror what the monorepo's module jar task wrote.
+// The jarJar output (with bundled MixinExtras) is the shipping artifact; the plain jar is 'slim'.
+jarJar.enable()
+tasks.named('jar', Jar).configure { archiveClassifier = 'slim' }
+tasks.named('jarJar', Jar).configure {
+    archiveClassifier = ''
+    manifest.from(tasks.named('jar', Jar).get().manifest)
+}
+reobf {
+    jarJar {}
+}
+tasks.named('jarJar').configure { finalizedBy 'reobfJarJar' }
+tasks.named('build') { dependsOn tasks.named('jarJar') }
+
+// Single-mod repo: no moduleJarSpecs, no per-module jar tasks. Manifest attributes mirror what the monorepo's module jar task wrote.
 tasks.named('jar', Jar).configure {
     manifest {
         attributes([
@@ -482,7 +506,7 @@ tasks.named('jar', Jar).configure {
             'Implementation-Version'  : project.version,
             'Implementation-Vendor'   : mod_authors,
             'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
-            'MixinConfigs'            : 'buildingbridges.mixins.json'
+            'MixinConfigs'            : 'buildingbridges.mixins.json,buildingbridges-end.mixins.json,buildingbridges-nuclear.mixins.json'
         ])
     }
 }
@@ -499,10 +523,10 @@ tasks.withType(JavaCompile).configureEach {
 // Dev-env auto-publish — copies the built jar into ../../_dev-env/mods when the workspace dev
 // environment exists; safe no-op otherwise.
 def devEnvModsDir = project.file('../../_dev-env/mods')
-def devEnvJar = tasks.named('jar', Jar).flatMap { it.archiveFile }
+def devEnvJar = tasks.named('jarJar', Jar).flatMap { it.archiveFile }
 tasks.register('publishToDevEnv') {
-    dependsOn tasks.named('jar')
-    mustRunAfter tasks.named('reobfJar')
+    dependsOn tasks.named('jarJar')
+    mustRunAfter tasks.named('reobfJarJar')
     onlyIf { devEnvModsDir.isDirectory() }
     doLast {
         copy { from devEnvJar; into devEnvModsDir }

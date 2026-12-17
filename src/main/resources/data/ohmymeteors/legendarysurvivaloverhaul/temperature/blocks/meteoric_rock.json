@@ -1,0 +1,14 @@
+[
+  {
+    "properties": {
+      "rock_temperature": "hot"
+    },
+    "temperature": 4.0
+  },
+  {
+    "properties": {
+      "rock_temperature": "mid"
+    },
+    "temperature": 2.0
+  }
+]

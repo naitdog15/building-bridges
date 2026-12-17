@@ -70,6 +70,9 @@ public final class BuildingBridgesJeiPlugin implements IModPlugin {
             }
         }
 
+        // Retired duplicate items listed in config/buildingbridges/retired-items.txt.
+        toHide.addAll(com.temog.notminelegacy.buildingbridges.compat.retired.RetiredItemHider.hiddenStacks());
+
         if (!toHide.isEmpty()) {
             jeiRuntime.getIngredientManager().removeIngredientsAtRuntime(
                     VanillaTypes.ITEM_STACK, toHide);

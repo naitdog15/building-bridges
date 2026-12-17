@@ -1,0 +1,8 @@
+{
+  "type": "FUEL",
+  "item": "enlightened_end:irradium_bar",
+  "baseRodHeat": 32,
+  "proximityRodHeat": 16.0,
+  "rodTimer": 3600,
+  "ratio": 1
+}

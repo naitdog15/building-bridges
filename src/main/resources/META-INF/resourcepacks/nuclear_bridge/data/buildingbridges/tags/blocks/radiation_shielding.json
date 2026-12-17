@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "createnuclear:lead_block", "required": false },
+    { "id": "createnuclear:reinforced_glass", "required": false },
+    { "id": "createnuclear:reactor_casing", "required": false }
+  ]
+}

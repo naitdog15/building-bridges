@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "blueprint:boat", "required": false },
+    { "id": "blueprint:chest_boat", "required": false },
+    { "id": "overdueoverhauls:rideable_minecart", "required": false },
+    { "id": "overdueoverhauls:blast_furnace_minecart", "required": false },
+    { "id": "overdueoverhauls:chest_minecart", "required": false },
+    { "id": "overdueoverhauls:hopper_minecart", "required": false },
+    { "id": "overdueoverhauls:tnt_minecart", "required": false },
+    { "id": "overdueoverhauls:command_block_minecart", "required": false },
+    { "id": "overdueoverhauls:spawner_minecart", "required": false },
+    { "id": "overdueoverhauls:furnace_minecart", "required": false }
+  ]
+}

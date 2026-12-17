@@ -1,0 +1,6 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "enlightened_end:depleted_irradium_bar", "required": false }
+  ]
+}

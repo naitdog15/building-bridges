@@ -1,0 +1,39 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "remnantstars"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "create"
+        }
+      ],
+      "recipe": {
+        "type": "create:crushing",
+        "ingredients": [
+          {
+            "item": "remnantstars:azurite"
+          }
+        ],
+        "results": [
+          {
+            "item": "remnantstars:azurite_dust"
+          },
+          {
+            "item": "remnantstars:azurite_dust",
+            "chance": 0.3
+          },
+          {
+            "item": "create:copper_nugget",
+            "chance": 0.15
+          }
+        ],
+        "processingTime": 250
+      }
+    }
+  ]
+}

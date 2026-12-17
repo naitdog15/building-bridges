@@ -83,7 +83,7 @@
         },
         {
           "input": "minecraft:cobbled_deepslate",
-          "output": "thedunes:deep_dune_stone"
+          "output": "thedunes:dune_basalt"
         },
         {
           "input": "minecraft:stone_bricks",

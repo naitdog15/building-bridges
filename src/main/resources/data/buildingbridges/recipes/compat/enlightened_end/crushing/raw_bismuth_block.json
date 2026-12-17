@@ -1,0 +1,51 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "enlightened_end"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "create"
+        }
+      ],
+      "recipe": {
+        "type": "create:crushing",
+        "ingredients": [
+          {
+            "item": "enlightened_end:raw_bismuth_block"
+          }
+        ],
+        "results": [
+          {
+            "item": "enlightened_end:bismuth_nugget",
+            "count": 64
+          },
+          {
+            "item": "enlightened_end:bismuth_nugget",
+            "count": 17
+          },
+          {
+            "item": "enlightened_end:bismuth_nugget",
+            "count": 27,
+            "chance": 0.5
+          },
+          {
+            "item": "create:copper_nugget",
+            "count": 9,
+            "chance": 0.25
+          },
+          {
+            "item": "enlightened_end:stardust",
+            "count": 9,
+            "chance": 0.2
+          }
+        ],
+        "processingTime": 250
+      }
+    }
+  ]
+}
