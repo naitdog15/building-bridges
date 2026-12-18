@@ -9,9 +9,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Untagged Mobs opens its startup warning menu on every login while its world variable {@code guicloseforever} is
- * still 0 (it only turns 1 when the player presses the menu's "close forever" button). This skips that login handler
- * when {@code suppressStartupScreen} is on, so the menu never opens and the rest of the mod is untouched.
+ * Untagged Mobs opens two menus from login handlers: the startup warning (every login while its world variable
+ * {@code guicloseforever} is still 0, which only turns 1 when its "close forever" button is pressed) and the
+ * "Untagged Mobs Modifiers" menu (gore, bleeding). This skips both login handlers when {@code suppressStartupScreen}
+ * is on, so neither menu opens and the rest of the mod is untouched.
  *
  * <p>{@code remap = false}: the target is a third-party class with no obfuscation mapping. {@code require = 0} so a
  * different Untagged Mobs build without this handler only logs a miss instead of stopping the game. Applied only when
@@ -19,7 +20,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * compile classpath, so the annotation processor cannot resolve the target.
  */
 @Pseudo
-@Mixin(targets = "untagged_mobs.procedures.OpenStartupWarningGuiProcedure")
+@Mixin(targets = {
+        "untagged_mobs.procedures.OpenStartupWarningGuiProcedure",
+        "untagged_mobs.procedures.OpenModifierMenuProcedure"
+})
 public abstract class UntaggedMobsStartupScreenMixin {
     @Inject(method = "onPlayerLoggedIn", remap = false, at = @At("HEAD"), cancellable = true, require = 0)
     private static void buildingbridges$skipStartupScreen(PlayerEvent.PlayerLoggedInEvent event, CallbackInfo ci) {

@@ -25,10 +25,11 @@ public final class QuietStartConfig {
     public static final ForgeConfigSpec.IntValue DIMENSION_WINDOW_TICKS;
 
     static {
-        BUILDER.comment("Untagged Mobs opens a startup warning menu every time a player joins a world, until the",
-                "player presses its \"close forever\" button.").push("untagged_mobs");
+        BUILDER.comment("Untagged Mobs opens two menus whenever a player joins a world: a startup warning (until the player",
+                "presses its \"close forever\" button) and its Modifiers menu (gore, bleeding).").push("untagged_mobs");
         SUPPRESS_UNTAGGED_MOBS_SCREEN = BUILDER
-                .comment("Never open the Untagged Mobs startup menu. Nothing else of the mod changes.")
+                .comment("Never open either Untagged Mobs menu on login. The Modifiers menu can still be reached the way the mod",
+                        "provides, and nothing else of the mod changes.")
                 .define("suppressStartupScreen", true);
         BUILDER.pop();
 
