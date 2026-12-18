@@ -52,6 +52,10 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
     private static final String WHATREMAINS_MODID    = "whatremains";
     private static final String DNL_MODID            = "dungeonnowloading";
     private static final String DNL_SUPPORTED_VERSION = "2.2";
+    /** Untagged Mobs' login startup menu: only worth applying when that mod is present. */
+    private static final String UNTAGGED_MOBS_MODID = "untagged_mobs";
+    private static final String UNTAGGED_MOBS_STARTUP_SCREEN_MIXIN =
+            "com.temog.notminelegacy.buildingbridges.mixin.compat.UntaggedMobsStartupScreenMixin";
     private static final String DNL_GREAT_BOTTLE_ITEM_MIXIN =
             "com.temog.notminelegacy.buildingbridges.mixin.compat.dnl.DnlGreatBottleItemMixin";
     private static final String DNL_GREAT_BOTTLE_ENTITY_MIXIN =
@@ -515,6 +519,9 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
                 || mixinClassName.startsWith("com.temog.notminelegacy.buildingbridges.mixin.common.Critter")
                 || mixinClassName.startsWith("com.temog.notminelegacy.buildingbridges.mixin.client.Critter")) {
             return EarlyModCheck.isModLoadedEarlySafe("crittersandcompanions");
+        }
+        if (UNTAGGED_MOBS_STARTUP_SCREEN_MIXIN.equals(mixinClassName)) {
+            return EarlyModCheck.isModLoadedEarlySafe(UNTAGGED_MOBS_MODID);
         }
         if (DNL_GREAT_BOTTLE_ITEM_MIXIN.equals(mixinClassName)
                 || DNL_GREAT_BOTTLE_ENTITY_MIXIN.equals(mixinClassName)) {

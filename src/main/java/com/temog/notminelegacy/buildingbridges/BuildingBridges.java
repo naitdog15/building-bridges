@@ -198,6 +198,14 @@ public class BuildingBridges {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
                 com.temog.notminelegacy.buildingbridges.config.EndDragonFightConfig.SPEC,
                 "buildingbridges/endergetic-&-true-ending-dragon-fight.toml");
+        // Call of Yucatan x The Dunes: Ancient Gold becomes Ancient Electrum (the pack is only mounted when this is on).
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                com.temog.notminelegacy.buildingbridges.config.AncientElectrumConfig.SPEC,
+                "buildingbridges/call-of-yucatan-&-the-dunes-ancient-electrum.toml");
+        // Quiet start: Untagged Mobs' startup menu and the starter books from Aether, Alex's Mobs and Tinkers' Construct.
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                com.temog.notminelegacy.buildingbridges.config.QuietStartConfig.SPEC,
+                "buildingbridges/aether-&-alex-mobs-&-tinkers-construct-&-untagged-mobs-quiet-start.toml");
         // Create Nuclear x Enlightend radiation merge: config and event handlers exist only with both mods.
         if (com.temog.notminelegacy.buildingbridges.compat.nuclear.NuclearBridge.modsPresent()) {
             ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,

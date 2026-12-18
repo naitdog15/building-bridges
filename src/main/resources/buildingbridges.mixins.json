@@ -26,6 +26,7 @@
     "common.StructureTemplatePlaceMixin",
     "common.DunesTempleSpaceGuardMixin",
     "common.FrogTongueAimDataMixin",
+    "compat.UntaggedMobsStartupScreenMixin",
     "compat.dnl.DnlGreatBottleItemMixin",
     "compat.dnl.DnlGreatBottleEntityMixin",
     "compat.ElderGuardianGiantSquidMixin",
