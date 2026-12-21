@@ -352,6 +352,10 @@ public class BuildingBridges {
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT,
                 com.temog.notminelegacy.buildingbridges.config.HeartPreviewConfig.SPEC,
                 "buildingbridges/heart-preview-client.toml");
+        // CLIENT: Mediumcore-faced heart icons, one toggle per mod that draws hearts (default on); not synced.
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT,
+                com.temog.notminelegacy.buildingbridges.config.MediumcoreHeartIconConfig.SPEC,
+                "buildingbridges/mediumcore-heart-icons-client.toml");
         // In-game config menu: registers the per-bridge master switch specs that the catalog parts declare
         // (config/buildingbridges/toggles/<bridge>.toml). Registration only; no value is read here.
         com.temog.notminelegacy.buildingbridges.configui.ConfigUiBootstrap.onModConstruct(modEventBus);

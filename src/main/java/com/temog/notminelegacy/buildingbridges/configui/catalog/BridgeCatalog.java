@@ -103,7 +103,7 @@ public final class BridgeCatalog {
     public static synchronized List<BridgeCatalogPart> parts() {
         if(parts==null) {
             List<BridgeCatalogPart> out=new ArrayList<>();
-            for(int i=0;i<=26;i++) {
+            for(int i=0;i<=27;i++) {
                 String name=String.format(Locale.ROOT,"com.temog.notminelegacy.buildingbridges.configui.catalog.CatalogPart%02d",i);
                 try {
                     out.add((BridgeCatalogPart)Class.forName(name).getConstructor().newInstance());

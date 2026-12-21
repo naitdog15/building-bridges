@@ -501,6 +501,15 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.contains(".client.hearticons.")) {
+            boolean mediumcore = EarlyModCheck.isModLoadedEarlySafe("mediumcore");
+            if (mixinClassName.endsWith(".HeartSkinMantleMixin")) return mediumcore && EarlyModCheck.isModLoadedEarlySafe("mantle");
+            if (mixinClassName.endsWith(".HeartSkinBleedingMixin")) return mediumcore && EarlyModCheck.isModLoadedEarlySafe("mixedblessings");
+            if (mixinClassName.endsWith(".HeartSkinDunesMixin")) return mediumcore && EarlyModCheck.isModLoadedEarlySafe("thedunes");
+            if (mixinClassName.endsWith(".HeartSkinAetherMixin")) return mediumcore && EarlyModCheck.isModLoadedEarlySafe("aether");
+            if (mixinClassName.endsWith(".HeartSkinBrokenMixin")) return mediumcore && EarlyModCheck.isModLoadedEarlySafe("legendarysurvivaloverhaul");
+            return mediumcore;
+        }
         if (mixinClassName.equals("com.temog.notminelegacy.buildingbridges.mixin.compat.IchorloggedWallShapeMixin")) {
             String owner = targetClassName.startsWith("dev.hexnowloading.") ? DNL_MODID : "supplementaries";
             return EarlyModCheck.isModLoadedEarlySafe(owner)

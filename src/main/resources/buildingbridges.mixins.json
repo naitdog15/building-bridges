@@ -181,6 +181,13 @@
     "compat.MeteorProjectileWardImpactMixin"
   ],
   "client": [
+    "client.hearticons.HeartSkinVanillaMixin",
+    "client.hearticons.HeartSkinMantleMixin",
+    "client.hearticons.HeartSkinBleedingMixin",
+    "client.hearticons.HeartSkinDunesMixin",
+    "client.hearticons.HeartSkinAetherMixin",
+    "client.hearticons.HeartSkinBrokenMixin",
+    "client.hearticons.HeartSkinMediumcoreOverlayMixin",
     "client.VanillaBackportBundledTabsMixin",
     "client.CowRendererMixin",
     "client.PigRendererMixin",

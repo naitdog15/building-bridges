@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.temog.notminelegacy.buildingbridges.BuildingBridges;
 import com.temog.notminelegacy.buildingbridges.compat.mediumcore.MediumcoreHeartRules;
 import com.temog.notminelegacy.buildingbridges.config.HeartPreviewConfig;
+import com.temog.notminelegacy.buildingbridges.config.MediumcoreHeartIconConfig;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -41,6 +42,8 @@ public final class MediumcoreHeartPreviewOverlay {
 
     private static final ResourceLocation ICONS = new ResourceLocation("textures/gui/icons.png");
     private static final ResourceLocation MEDIUMCORE_HEARTS = new ResourceLocation("mediumcore", "textures/gui/mediumcore_hearts.png");
+
+    private static final ResourceLocation TEMP_HEARTS = new ResourceLocation(BuildingBridges.MODID, "textures/gui/mediumcore/temp_hearts.png");
 
     private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
     private static String lastDiag = "";
@@ -116,6 +119,14 @@ public final class MediumcoreHeartPreviewOverlay {
 
     /** One temporary heart: gold-tinted container outline plus the golden heart sprite (full or half). */
     private static void drawTemp(GuiGraphics g, int x, int y, boolean half, float alpha) {
+        if (MediumcoreHeartIconConfig.on(MediumcoreHeartIconConfig.TEMPORARY) && MediumcoreHeartSkins.active()
+                && Minecraft.getInstance().getResourceManager().getResource(TEMP_HEARTS).isPresent()) {
+            int v = Minecraft.getInstance().level != null && Minecraft.getInstance().level.getLevelData().isHardcore() ? 9 : 0;
+            g.setColor(1.0F, 1.0F, 1.0F, alpha);
+            g.blit(TEMP_HEARTS, x, y, 0.0F, v, 9, 9, 36, 18);
+            g.blit(TEMP_HEARTS, x, y, half ? 18.0F : 9.0F, v, 9, 9, 36, 18);
+            return;
+        }
         g.setColor(1.0F, 0.82F, 0.25F, alpha);
         g.blit(ICONS, x, y, 16, 0, 9, 9);
         g.setColor(1.0F, 1.0F, 1.0F, alpha);
