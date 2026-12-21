@@ -98,7 +98,8 @@ public abstract class NaturalistVultureBeakGuardMixin extends PathfinderMob {
      */
     @Override
     public boolean canHoldItem(ItemStack stack) {
-        if (NaturalistVultureBeakFood.isMarkedBeakFood(this.getMainHandItem())) {
+        if (com.temog.notminelegacy.buildingbridges.config.VultureConfig.bridgeEnabled()
+                && NaturalistVultureBeakFood.isMarkedBeakFood(this.getMainHandItem())) {
             return false;
         }
         return FOOD_ITEMS.test(stack) && !FOOD_ITEMS.test(this.getMainHandItem());

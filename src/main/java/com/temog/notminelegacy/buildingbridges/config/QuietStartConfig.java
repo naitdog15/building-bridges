@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.config;
 
+import com.temog.notminelegacy.buildingbridges.configui.BridgeFlags;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 import java.util.List;
@@ -18,6 +19,7 @@ public final class QuietStartConfig {
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
 
+    public static final ForgeConfigSpec.BooleanValue ENABLED;
     public static final ForgeConfigSpec.BooleanValue SUPPRESS_UNTAGGED_MOBS_SCREEN;
     public static final ForgeConfigSpec.BooleanValue REMOVE_STARTING_BOOKS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> STARTING_BOOK_ITEMS;
@@ -25,6 +27,14 @@ public final class QuietStartConfig {
     public static final ForgeConfigSpec.IntValue DIMENSION_WINDOW_TICKS;
 
     static {
+        BUILDER.comment("Whole-bridge switch for the quiet start.").push("master");
+        ENABLED = BUILDER
+                .comment("Master switch for the whole bridge. When off, the Untagged Mobs menus open as the mod intends and",
+                        "starter books are no longer taken back, whatever the sections below say. Your other settings are kept.",
+                        "Takes effect from the next login.")
+                .define("enabled", true);
+        BUILDER.pop();
+
         BUILDER.comment("Untagged Mobs opens two menus whenever a player joins a world: a startup warning (until the player",
                 "presses its \"close forever\" button) and its Modifiers menu (gore, bleeding).").push("untagged_mobs");
         SUPPRESS_UNTAGGED_MOBS_SCREEN = BUILDER
@@ -65,5 +75,20 @@ public final class QuietStartConfig {
                 .defineInRange("dimensionWindowTicks", 100, 20, 2400);
         BUILDER.pop();
         SPEC = BUILDER.build();
+    }
+
+    /** Whole-bridge switch. Fail-open (true) while the config is not loaded. */
+    public static boolean bridgeEnabled() {
+        return BridgeFlags.isOn(SPEC, ENABLED);
+    }
+
+    /** Untagged Mobs menus are suppressed: bridge master AND the feature toggle. */
+    public static boolean suppressScreenActive() {
+        return bridgeEnabled() && SUPPRESS_UNTAGGED_MOBS_SCREEN.get();
+    }
+
+    /** Starter books are removed: bridge master AND the feature toggle. */
+    public static boolean removeBooksActive() {
+        return bridgeEnabled() && REMOVE_STARTING_BOOKS.get();
     }
 }

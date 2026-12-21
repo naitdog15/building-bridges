@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.config;
 
+import com.temog.notminelegacy.buildingbridges.configui.BridgeFlags;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
@@ -18,6 +19,9 @@ public final class FireflyConfig {
 
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
+    public static final String FILE = "buildingbridges/naturalist-&-twilight-forest-&-particular-fireflies.toml";
+
+    public static final ForgeConfigSpec.BooleanValue MASTER_ENABLED;
 
     public static final ForgeConfigSpec.BooleanValue SEEDER_ENABLED;
     public static final ForgeConfigSpec.IntValue SEEDER_DWELL_TICKS;
@@ -37,6 +41,14 @@ public final class FireflyConfig {
     public static final ForgeConfigSpec.DoubleValue NIGHT_HIDE_CHANCE;
 
     static {
+        BUILDER.comment("Master switch for the whole firefly bridge.").push("master");
+        MASTER_ENABLED = BUILDER
+                .comment("Master switch for the whole bridge. When off, the goop seeder and habitat goal, the particle trail,",
+                        "glow goop placement, firefly bush ejection and the night hide roll all stop, and the Twilight Forest",
+                        "goo block lights as in Twilight Forest alone. Sub-settings are kept. Applies live.")
+                .define("enabled", true);
+        BUILDER.pop();
+
         BUILDER.comment("Naturalist + Twilight Forest + Particular firefly bridge.").push("fireflies");
 
         BUILDER.comment("Server-side: Naturalist firefly entities deposit Glow Goop blocks on nearby surfaces.")
@@ -128,5 +140,15 @@ public final class FireflyConfig {
 
         BUILDER.pop();
         SPEC = BUILDER.build();
+    }
+
+    /** True while the firefly bridge is switched on. Fail-open: true until the config has loaded. Never read at construction. */
+    public static boolean bridgeEnabled() {
+        return BridgeFlags.isOn(SPEC, MASTER_ENABLED);
+    }
+
+    /** Same, for code that runs on the client: reads the server's value on a dedicated or LAN server, the local file otherwise. */
+    public static boolean bridgeEnabledMirrored() {
+        return BridgeFlags.isOnMirrored(FILE, SPEC, MASTER_ENABLED);
     }
 }

@@ -40,7 +40,8 @@ public abstract class LsoGameruleMixin {
             remap = false,
             require = 1)
     private static void buildingbridges$optOutOfNaturalRegenerationOverwrite(LevelEvent.Load event, CallbackInfo ci) {
-        if (LsoBridgeConfig.GAMERULE_MANAGE_NATURAL_REGENERATION.get()) {
+        // Bridge master off: LSO runs unmodified, exactly as if this mixin were absent.
+        if (!LsoBridgeConfig.bridgeEnabled() || LsoBridgeConfig.GAMERULE_MANAGE_NATURAL_REGENERATION.get()) {
             return;
         }
         ci.cancel();

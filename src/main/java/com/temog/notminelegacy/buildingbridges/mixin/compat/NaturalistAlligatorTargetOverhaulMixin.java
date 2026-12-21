@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.NaturalistAlligatorToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.starfish_studios.naturalist.common.entity.Alligator;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.AlligatorPlayerHuntGoal;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.AlligatorTamedMonsterDefenseGoal;
@@ -41,9 +43,10 @@ public abstract class NaturalistAlligatorTargetOverhaulMixin {
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void bb$overhaulTargets(CallbackInfo ci) {
         if (!(((Object) this) instanceof Alligator self)) return;
-        self.targetSelector.removeAllGoals(NaturalistAlligatorTargetOverhaulMixin::bb$isNativePlayerHuntGoal);
-        self.targetSelector.addGoal(2, new AlligatorPlayerHuntGoal(self));
-        self.targetSelector.addGoal(4, new AlligatorTamedMonsterDefenseGoal(self));
+        // Keep the native player-hunt goal alive for when the bridge is switched off.
+        SwitchedGoal.replaceNative(self.targetSelector, NaturalistAlligatorTargetOverhaulMixin::bb$isNativePlayerHuntGoal, NaturalistAlligatorToggle::on);
+        self.targetSelector.addGoal(2, SwitchedGoal.on(NaturalistAlligatorToggle::on, new AlligatorPlayerHuntGoal(self)));
+        self.targetSelector.addGoal(4, SwitchedGoal.on(NaturalistAlligatorToggle::on, new AlligatorTamedMonsterDefenseGoal(self)));
     }
 
     private static boolean bb$isNativePlayerHuntGoal(Goal goal) {

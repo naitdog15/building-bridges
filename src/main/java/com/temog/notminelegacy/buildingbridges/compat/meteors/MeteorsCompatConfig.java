@@ -40,7 +40,7 @@ public final class MeteorsCompatConfig {
 
     static {
         KEYS.put("enabled", new Key("true",
-                "Master switch for the whole AE2 x Oh My Meteors compat (packs and Java hooks). false turns it all off."));
+                "Master switch for the whole AE2 x Oh My Meteors compat (packs, Java hooks, meteor rites and the meteor ward). false turns it all off."));
         KEYS.put("stripFluixResearcherTrades", new Key("true",
                 "Master switch for removing the Fluix Researcher's sky stone, press and meteorite compass trades, "
                         + "so those items only come from Oh My Meteors impacts. false keeps every Fluix Researcher trade; "
@@ -157,6 +157,14 @@ public final class MeteorsCompatConfig {
 
     private MeteorsCompatConfig() {}
 
+    /**
+     * Drops the cached properties so the next read reloads the file. Called by the config UI after it rewrites
+     * the file; the next read re-runs the one-time upgrade and backfill, which are no-ops on a current file.
+     */
+    public static synchronized void invalidate() {
+        props = null;
+    }
+
     /** Master switch for the whole module (packs and Java hooks). */
     public static boolean isEnabled() {
         return flag("enabled");
@@ -194,13 +202,13 @@ public final class MeteorsCompatConfig {
 
     /** Cancel OMM meteors in the End. */
     public static boolean endGuardEnabled() {
-        return flag("endGuardEnabled");
+        return flag("enabled") && flag("endGuardEnabled");
     }
 
     // ---- Meteor rites ----
 
     public static boolean meteorRitesEnabled() {
-        return flag("meteorRites.enabled");
+        return flag("enabled") && flag("meteorRites.enabled");
     }
 
     public static int meteorRitesSize() {
@@ -216,7 +224,7 @@ public final class MeteorsCompatConfig {
     }
 
     public static boolean meteorWardEnabled() {
-        return flag("meteorWard.enabled");
+        return flag("enabled") && flag("meteorWard.enabled");
     }
 
     /** Percent of the yield that goes into the chest, clamped to 0 to 100. */
@@ -230,14 +238,14 @@ public final class MeteorsCompatConfig {
 
     /** Stop the Annihilation Plane from making sky dust. */
     public static boolean blockPlaneSkyDust() {
-        return flag("blockPlaneSkyDust");
+        return flag("enabled") && flag("blockPlaneSkyDust");
     }
 
     // ------------------------------------------------------------------ AE2 meteor variant
 
     /** Master switch for the AE2 meteor variant. Default true. */
     public static boolean ae2VariantEnabled() {
-        return flag("ae2VariantEnabled");
+        return flag("enabled") && flag("ae2VariantEnabled");
     }
 
     /** Percent of eligible meteors that roll as AE2 meteors. Default 12.0, range 0..100. */

@@ -1,0 +1,25 @@
+{
+ "mod": "call_of_yucutan",
+ "sets": [
+  {
+   "set": "call_of_yucutan:jades",
+   "lean": "cool",
+   "class": "themed",
+   "group": "lso_shipped",
+   "replace": true,
+   "protection": 3.0,
+   "pieces": {
+    "call_of_yucutan:jades_helmet": 0.5,
+    "call_of_yucutan:jades_chestplate": 1.0,
+    "call_of_yucutan:jades_leggings": 1.0,
+    "call_of_yucutan:jades_boots": 0.5
+   },
+   "items": [
+    "call_of_yucutan:jades_helmet",
+    "call_of_yucutan:jades_chestplate",
+    "call_of_yucutan:jades_leggings",
+    "call_of_yucutan:jades_boots"
+   ]
+  }
+ ]
+}

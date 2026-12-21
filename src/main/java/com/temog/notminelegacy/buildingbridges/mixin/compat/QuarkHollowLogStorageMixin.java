@@ -3,6 +3,7 @@ package com.temog.notminelegacy.buildingbridges.mixin.compat;
 import com.temog.notminelegacy.buildingbridges.block.entity.QuarkHollowLogStorageBlockEntity;
 import com.temog.notminelegacy.buildingbridges.compat.quark.QuarkHollowLogStorage;
 import com.temog.notminelegacy.buildingbridges.config.NekomasQuarkConfig;
+import com.temog.notminelegacy.buildingbridges.config.toggle.QuarkHollowLogStorageToggle;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -121,7 +122,9 @@ public abstract class QuarkHollowLogStorageMixin extends Block implements Entity
         boolean vertical = state.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y;
         BlockState storedBefore = storage.getStoredState();
 
-        if (stack.getItem() instanceof BlockItem blockItem) {
+        // Master switch off: nothing can be placed into the log (stock Quark behaviour). Retrieval with
+        // shears below is never gated, so already-stored items can never be trapped.
+        if (stack.getItem() instanceof BlockItem blockItem && QuarkHollowLogStorageToggle.onShared()) {
             Block plant = blockItem.getBlock();
             BlockState plantState = plant.defaultBlockState();
 

@@ -49,7 +49,7 @@ public final class NekomasWildfireDropLoot {
 
     @SubscribeEvent
     public static void onLootTableLoad(LootTableLoadEvent event) {
-        if (!NekomasTrialsConfig.ENABLE_BREEZE_ROD.get()) return;
+        if (!NekomasTrialsConfig.breezeRodActive()) return;
         if (!event.getName().equals(WILDFIRE_ENTITY_TABLE)) return;
 
         // Resolved fresh on every fire -- never cached, per the standing cross-mod-lookup rule.

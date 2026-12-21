@@ -58,6 +58,8 @@ public final class GeneratedSwirlConfig {
     private static final GeneratedSwirlConfig DEFAULTS =
             new GeneratedSwirlConfig(true, Set.of(), true);
 
+    private static volatile GeneratedSwirlConfig cached;
+
     private final boolean enabled;
     private final Set<String> denylist;
     private final boolean generateTextures;
@@ -70,7 +72,26 @@ public final class GeneratedSwirlConfig {
 
     /** Returns the process-wide immutable snapshot, loading it on first use. */
     public static GeneratedSwirlConfig get() {
-        return Holder.INSTANCE;
+        GeneratedSwirlConfig current = cached;
+        if (current == null) {
+            synchronized (GeneratedSwirlConfig.class) {
+                current = cached;
+                if (current == null) {
+                    current = load();
+                    cached = current;
+                }
+            }
+        }
+        return current;
+    }
+
+    /**
+     * Drops the cached snapshot so the next {@link #get()} re-reads the file. Called after the in-game
+     * config screen rewrites the file. Consumers that cached derived data (the covered-effect set, the
+     * mounted resource pack) still need a restart to pick the new values up.
+     */
+    public static synchronized void invalidate() {
+        cached = null;
     }
 
     public boolean enabled() {
@@ -164,7 +185,4 @@ public final class GeneratedSwirlConfig {
         return Set.copyOf(normalized);
     }
 
-    private static final class Holder {
-        private static final GeneratedSwirlConfig INSTANCE = load();
-    }
 }

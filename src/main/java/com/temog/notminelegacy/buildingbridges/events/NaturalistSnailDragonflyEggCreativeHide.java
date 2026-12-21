@@ -1,6 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.events;
 
 import com.temog.notminelegacy.buildingbridges.BuildingBridges;
+import com.temog.notminelegacy.buildingbridges.config.CrittersBridgeConfig;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
@@ -29,7 +30,8 @@ public final class NaturalistSnailDragonflyEggCreativeHide {
 
     public static boolean active() {
         ModList ml = ModList.get();
-        return ml != null && ml.isLoaded("naturalist") && ml.isLoaded("crittersandcompanions");
+        return ml != null && ml.isLoaded("naturalist") && ml.isLoaded("crittersandcompanions")
+                && CrittersBridgeConfig.bridgeEnabledMirrored();
     }
 
     @SubscribeEvent

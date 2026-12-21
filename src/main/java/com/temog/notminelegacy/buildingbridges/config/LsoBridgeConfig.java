@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.config;
 
+import com.temog.notminelegacy.buildingbridges.configui.BridgeFlags;
+
 import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
@@ -23,10 +25,17 @@ import net.minecraftforge.common.ForgeConfigSpec;
  * see that section's comment).
  */
 public final class LsoBridgeConfig {
+    /** Config file name, exactly as registered in {@code BuildingBridges}. */
+    public static final String FILE = "buildingbridges/legendarysurvivaloverhaul-advisories.toml";
+
     private LsoBridgeConfig() {}
 
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
+
+    // --- master ---
+    // Also read at mixin time by LsoEarlyConfig (same file, NightConfig), never through .get() there.
+    public static final ForgeConfigSpec.BooleanValue MASTER_ENABLED;
 
     public static final ForgeConfigSpec.BooleanValue ADVISORIES_ENABLED;
 
@@ -53,6 +62,19 @@ public final class LsoBridgeConfig {
     public static final ForgeConfigSpec.BooleanValue LSOCONFIG_RELAX_IDENTIFIER_VALIDATORS;
 
     static {
+        BUILDER.comment("Master switch for the whole Legendary Survival Overhaul bridge.")
+                .push("master");
+
+        MASTER_ENABLED = BUILDER
+                .comment("Master switch for the whole bridge. When off, none of this bridge's repairs or logging run:",
+                        "the four lsoconfig repairs are skipped (read early from this file, so they apply at the next",
+                        "launch), LSO writes the naturalRegeneration gamerule as it ships, LSO's low-hydration blur is",
+                        "allowed under shader packs, and the startup advisories and Serene Seasons audit stay quiet.",
+                        "Requires a restart to take effect. All other settings are kept.")
+                .define("enabled", true);
+
+        BUILDER.pop();
+
         BUILDER.comment("Legendary Survival Overhaul (LSO) bridge — the modpack's PRIMARY LSO vehicle.",
                 "This section: startup advisories only — logging, no gameplay behavior.")
                 .push("advisories");
@@ -178,5 +200,18 @@ public final class LsoBridgeConfig {
 
         BUILDER.pop();
         SPEC = BUILDER.build();
+    }
+
+    /**
+     * True while the bridge master is on. Fail-open before the config has loaded. Server and common
+     * code only; the four lsoconfig repairs read the master through LsoEarlyConfig instead.
+     */
+    public static boolean bridgeEnabled() {
+        return BridgeFlags.isOn(SPEC, MASTER_ENABLED);
+    }
+
+    /** Client-physical form of {@link #bridgeEnabled()}: resolves through the server value mirror. */
+    public static boolean bridgeEnabledMirrored() {
+        return BridgeFlags.isOnMirrored(FILE, SPEC, MASTER_ENABLED);
     }
 }

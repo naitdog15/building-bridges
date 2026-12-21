@@ -35,6 +35,7 @@ public final class NaturalistBearStandoffEvents {
         if (event.getEntity().level().isClientSide()) return;
         if (!(event.getEntity() instanceof Bear victim)) return;
         if (!(victim instanceof IBearTameCompanion tame)) return;
+        if (!tame.buildingbridges$participating()) return;
 
         // Apply the floor-at-2HP cap for the ENTIRE fight plus the post-standoff window.
         //

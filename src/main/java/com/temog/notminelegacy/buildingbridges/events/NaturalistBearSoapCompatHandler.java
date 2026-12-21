@@ -112,9 +112,11 @@ public final class NaturalistBearSoapCompatHandler {
 
     @SubscribeEvent
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
+        if (!com.temog.notminelegacy.buildingbridges.config.toggle.SoapCompatToggle.onShared()) return;
         if (!isActive()) return;
         if (!(event.getTarget() instanceof LivingEntity target) || !bearClass.isInstance(target)) return;
         if (!(target instanceof IBearTameCompanion tame)) return;
+        if (!tame.buildingbridges$participating()) return;
 
         // Only act if the bear actually has something to clean.
         boolean hasHoney   = tame.buildingbridges$isHoneyed();

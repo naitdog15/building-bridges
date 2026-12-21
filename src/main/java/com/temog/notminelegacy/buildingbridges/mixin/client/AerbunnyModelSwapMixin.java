@@ -3,6 +3,7 @@ package com.temog.notminelegacy.buildingbridges.mixin.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.temog.notminelegacy.buildingbridges.client.BuildingBridgesClientEvents;
 import com.temog.notminelegacy.buildingbridges.compat.aether.BetterAerbunnyModel;
+import com.temog.notminelegacy.buildingbridges.config.toggle.AerbunnyOverhaulToggle;
 import com.temog.notminelegacy.noaddedsugar.config.NoAddedSugarConfig;
 
 import net.minecraft.client.Minecraft;
@@ -54,6 +55,7 @@ public abstract class AerbunnyModelSwapMixin {
         // Babies are handled by AerbunnyBabyModelSwapMixin in NAS (priority 400, fires first).
         if (entity.isBaby()) return;
         if (!buildingbridges$isAerbunny(entity)) return;
+        if (!AerbunnyOverhaulToggle.onShared()) return;
         BetterAerbunnyModel model = buildingbridges$resolveModel();
         if (model == null) return;
 

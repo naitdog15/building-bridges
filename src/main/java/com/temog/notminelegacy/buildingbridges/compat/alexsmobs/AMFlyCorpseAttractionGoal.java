@@ -2,6 +2,7 @@ package com.temog.notminelegacy.buildingbridges.compat.alexsmobs;
 
 import com.github.alexthe666.alexsmobs.entity.EntityFly;
 import com.mojang.logging.LogUtils;
+import com.temog.notminelegacy.buildingbridges.config.FlyConfig;
 import com.temog.notminelegacy.whatremains.WhatRemainsConfig;
 import com.temog.notminelegacy.whatremains.entity.CorpseEntity;
 import com.temog.notminelegacy.whatremains.entity.DecayStage;
@@ -154,6 +155,9 @@ public class AMFlyCorpseAttractionGoal extends Goal {
 
     @Override
     public boolean canUse() {
+        if (!FlyConfig.bridgeEnabled()) {
+            return false;
+        }
         if (retargetCooldown-- > 0) {
             return isValidTarget(corpse);
         }
@@ -174,6 +178,9 @@ public class AMFlyCorpseAttractionGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
+        if (!FlyConfig.bridgeEnabled()) {
+            return false;
+        }
         return isValidTarget(corpse);
     }
 
@@ -187,6 +194,9 @@ public class AMFlyCorpseAttractionGoal extends Goal {
         // unland() must run BEFORE any corpse-nulling below — it needs the live reference to
         // decrement that corpse's landed-fly count if this fly was actually landed on it.
         unland();
+        if (!FlyConfig.bridgeEnabled()) {
+            fly.getNavigation().stop();
+        }
         // Round 16 — only discard the target when it's actually gone bad, not on every stop().
         // stop() also fires when AMFlyCorpseFleeGoal (priority -1, strictly above this goal's 0)
         // PREEMPTS this goal mid-approach/mid-hover — which vanilla's GoalSelector does the instant

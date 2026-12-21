@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.compat.alexsmobs;
 
+import com.temog.notminelegacy.buildingbridges.config.CockroachConfig;
+
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
@@ -63,6 +65,9 @@ public class CockroachThreatAvoidGoal<T extends LivingEntity> extends AvoidEntit
 
     @Override
     public boolean canUse() {
+        if (!CockroachConfig.bridgeEnabled()) {
+            return false;
+        }
         long now = this.mob.level().getGameTime();
         if (this.nextScanGameTime == Long.MIN_VALUE) {
             // First call ever for this goal instance: stagger the very first eligible tick by
@@ -84,5 +89,10 @@ public class CockroachThreatAvoidGoal<T extends LivingEntity> extends AvoidEntit
             return false;
         }
         return super.canUse();
+    }
+
+    @Override
+    public boolean canContinueToUse() {
+        return CockroachConfig.bridgeEnabled() && super.canContinueToUse();
     }
 }

@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.compat.nuclear;
 
+import com.temog.notminelegacy.buildingbridges.configui.BridgeLatches;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -111,13 +113,18 @@ public final class NuclearBridge {
         return active() && creativeImmune;
     }
 
+    /** Latch id shared with the config UI catalog: what this launch actually did with the master switch. */
+    private static final String LATCH_ID = "create-nuclear-enlightend-radiation";
+
     /** Common setup, on the main thread. Call only when both mods are loaded. */
     public static void setup() {
         if (!NuclearBridgeConfig.ENABLED.get()) {
             LOGGER.info("Create Nuclear x Enlightend radiation merge is switched off in the config");
+            BridgeLatches.record(LATCH_ID, false);
             return;
         }
         if (!CreateNuclearHooks.init()) {
+            BridgeLatches.record(LATCH_ID, false);
             return;
         }
         boolean registered = CreateNuclearHooks.registerItemTag(itemTag("low_radioactive"), NuclearBridgeConfig.ITEM_LOW.get());
@@ -126,6 +133,7 @@ public final class NuclearBridge {
         registered &= CreateNuclearHooks.registerItemTag(itemTag("extreme_radioactive"), NuclearBridgeConfig.ITEM_EXTREME.get());
         if (!registered) {
             LOGGER.warn("Carried irradium could not be registered with Create Nuclear; nuclear bridge off");
+            BridgeLatches.record(LATCH_ID, false);
             return;
         }
 
@@ -137,6 +145,7 @@ public final class NuclearBridge {
         }
         creativeImmune = NuclearBridgeConfig.CREATIVE_IMMUNE.get();
         hooksReady = true;
+        BridgeLatches.record(LATCH_ID, true);
         LOGGER.info("Create Nuclear x Enlightend radiation merge ready");
     }
 

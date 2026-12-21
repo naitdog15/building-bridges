@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.NaturalistAlligatorToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.starfish_studios.naturalist.common.entity.Alligator;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.AlligatorNestRaiderPreemptGoal;
 import net.minecraft.world.entity.Mob;
@@ -33,6 +35,6 @@ public abstract class NaturalistAlligatorNestRaiderMixin {
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void buildingbridges$addNestRaiderPreempt(CallbackInfo ci) {
         if (!(((Object) this) instanceof Alligator self)) return;
-        self.targetSelector.addGoal(0, new AlligatorNestRaiderPreemptGoal(self));
+        self.targetSelector.addGoal(0, SwitchedGoal.on(NaturalistAlligatorToggle::on, new AlligatorNestRaiderPreemptGoal(self)));
     }
 }

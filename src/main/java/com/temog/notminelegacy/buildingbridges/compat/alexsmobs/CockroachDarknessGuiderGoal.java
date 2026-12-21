@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.compat.alexsmobs;
 
+import com.temog.notminelegacy.buildingbridges.config.CockroachConfig;
 import com.github.alexthe666.alexsmobs.entity.EntityCockroach;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -247,6 +248,9 @@ public class CockroachDarknessGuiderGoal extends Goal {
 
     @Override
     public boolean canUse() {
+        if (!CockroachConfig.bridgeEnabled()) {
+            return false;
+        }
         if (!(this.roach.level() instanceof ServerLevel level)) {
             return false;
         }
@@ -340,6 +344,9 @@ public class CockroachDarknessGuiderGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
+        if (!CockroachConfig.bridgeEnabled()) {
+            return false;
+        }
         if (this.giveUp) {
             return false;
         }

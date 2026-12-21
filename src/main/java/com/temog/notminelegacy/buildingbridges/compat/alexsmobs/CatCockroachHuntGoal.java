@@ -102,6 +102,9 @@ public class CatCockroachHuntGoal extends Goal {
 
     @Override
     public boolean canUse() {
+        if (!CockroachConfig.bridgeEnabled()) {
+            return false;
+        }
         if (this.cat.level().isClientSide || !CockroachConfig.CAT_HUNT_ENABLED.get()) {
             return false;
         }
@@ -199,6 +202,9 @@ public class CatCockroachHuntGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
+        if (!CockroachConfig.bridgeEnabled()) {
+            return false;
+        }
         if (this.giveUp || this.sessionTicks > CockroachConfig.CAT_HUNT_MAX_SESSION_TICKS.get()) {
             return false;
         }

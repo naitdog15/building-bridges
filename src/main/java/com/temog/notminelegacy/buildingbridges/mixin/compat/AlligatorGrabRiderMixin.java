@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.NaturalistAlligatorToggle;
 import com.starfish_studios.naturalist.common.entity.Alligator;
 import com.temog.notminelegacy.buildingbridges.compat.GripEjectionSupport;
 import com.temog.notminelegacy.buildingbridges.compat.GripSeatSafety;
@@ -53,6 +54,7 @@ public abstract class AlligatorGrabRiderMixin {
     )
     private void bb$jawOffsetSeat(Entity passenger, Entity.MoveFunction moveFunc, CallbackInfo ci) {
         if (!(((Object) this) instanceof Alligator alligator)) return;
+        if (!NaturalistAlligatorToggle.on()) return;
         if (!alligator.hasPassenger(passenger)) return;
 
         if (!alligator.getPassengers().isEmpty()) {

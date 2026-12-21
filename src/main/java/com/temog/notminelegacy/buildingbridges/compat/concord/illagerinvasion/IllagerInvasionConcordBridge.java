@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.compat.concord.illagerinvasion;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.ConcordBridgesToggle;
 import com.temog.notminelegacy.concord.ConcordConfig;
 import com.temog.notminelegacy.concord.ConcordReputation;
 import com.temog.notminelegacy.concord.ConcordService;
@@ -146,7 +147,7 @@ final class IllagerInvasionConcordBridge {
     /** The victim's id when it is one of ours and reputation applies here, otherwise null. */
     @Nullable
     private static ResourceLocation memberId(LivingEntity victim) {
-        if (!ConcordConfig.isVanillaHooksEnabled() || victim.level().isClientSide()) {
+        if (!ConcordBridgesToggle.on() || !ConcordConfig.isVanillaHooksEnabled() || victim.level().isClientSide()) {
             return null;
         }
         ResourceLocation typeId = ForgeRegistries.ENTITY_TYPES.getKey(victim.getType());

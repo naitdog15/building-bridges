@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmMegafaunaToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityElephant;
 import com.github.alexthe666.citadel.animation.IAnimatedEntity;
 import com.temog.notminelegacy.buildingbridges.client.VariantSoundRegistry;
@@ -124,6 +126,8 @@ public abstract class AMElephantBridgeMixin extends TamableAnimal implements IEl
     // ── Sleep: synced flag (client closed-eye texture swap) + server-only lock/countdown state ──
     @Unique private static EntityDataAccessor<Boolean> BB_IS_SLEEPING;
     @Unique private int bb$wakeLockTicks = 0;
+    // True once the master switch was seen off, so the cleanup runs exactly once per switch-off.
+    @Unique private boolean bb$bridgeWasOff = false;
     @Unique private boolean bb$sleepPosLocked = false;
     @Unique private double bb$sleepLockX;
     @Unique private double bb$sleepLockZ;
@@ -170,20 +174,20 @@ public abstract class AMElephantBridgeMixin extends TamableAnimal implements IEl
     @Inject(method = {"registerGoals", "m_8099_"}, remap = false, at = @At("TAIL"))
     private void bb$addBridgeGoals(CallbackInfo ci) {
         EntityElephant self = (EntityElephant) (Object) this;
-        this.goalSelector.addGoal(5, new AMElephantEcosystemForageGoal(self));
+        this.goalSelector.addGoal(5, SwitchedGoal.on(AmMegafaunaToggle::on, new AMElephantEcosystemForageGoal(self)));
         // Water drinking at priority 8: below tempt/forage/follow/caravan (4–7), above idle
         // wander (9). AM's own AvoidEntityGoal<Bee> shares 8 but is registered first, so
         // fleeing bees still wins its tie; the drink goal is registered before the move goal
         // so that once the shore hand-off happens, drinking claims the MOVE flag at the tie.
-        this.goalSelector.addGoal(8, new AMElephantDrinkWaterGoal(self));
-        this.goalSelector.addGoal(8, new AMElephantMoveToWaterGoal(self));
+        this.goalSelector.addGoal(8, SwitchedGoal.on(AmMegafaunaToggle::on, new AMElephantDrinkWaterGoal(self)));
+        this.goalSelector.addGoal(8, SwitchedGoal.on(AmMegafaunaToggle::on, new AMElephantMoveToWaterGoal(self)));
         // Young defense: calf-side shelter at priority 3 — same slot rhino used, ties with
         // BreedGoal (never fires for babies) and yields to native PanicGoal (priority 2), so a
         // calf that's actually been hurt still full-panics; a calf that's merely spotted a
         // threat shelters behind the nearest adult instead. Adult-side charge lives in the
         // target selector so it never fights the movement goals above for the MOVE flag.
-        this.goalSelector.addGoal(3, new AMElephantCalfShelterGoal(self));
-        this.targetSelector.addGoal(5, new AMElephantCalfDefenseGoal(self));
+        this.goalSelector.addGoal(3, SwitchedGoal.on(AmMegafaunaToggle::on, new AMElephantCalfShelterGoal(self)));
+        this.targetSelector.addGoal(5, SwitchedGoal.on(AmMegafaunaToggle::on, new AMElephantCalfDefenseGoal(self)));
         // Sleep at priority 3 too: higher precedence than tempt(4)/forage(5)/follow(6)/
         // caravan(7)/drink(8)/wander(9) so none of those casually steal the MOVE flag mid-doze,
         // but still below native combat/panic (2) and yields to native BreedGoal(3) on the rare
@@ -194,7 +198,7 @@ public abstract class AMElephantBridgeMixin extends TamableAnimal implements IEl
         // guard against a threatened calf staying pinned asleep is AMElephantSleepGoal itself
         // yielding (its own young_threats disturbance check, see that class's javadoc), which
         // frees the MOVE/LOOK/JUMP flags for shelter to claim on the very next tick.
-        this.goalSelector.addGoal(3, new AMElephantSleepGoal(self));
+        this.goalSelector.addGoal(3, SwitchedGoal.on(AmMegafaunaToggle::on, new AMElephantSleepGoal(self)));
     }
 
     // ================================================================
@@ -207,6 +211,23 @@ public abstract class AMElephantBridgeMixin extends TamableAnimal implements IEl
     @Inject(method = {"tick", "m_8119_"}, remap = false, at = @At("TAIL"))
     private void bb$tickWallowAndThirst(CallbackInfo ci) {
         if (this.level().isClientSide()) return;
+
+        // Master switch off: clear the bridge's visible state once (sleep pose, mud coat and sink, drinking)
+        // and leave AM's own behaviour alone. Saved data is kept, so switching back on resumes cleanly.
+        if (!AmMegafaunaToggle.on()) {
+            if (!bb$bridgeWasOff) {
+                bb$bridgeWasOff = true;
+                bb$sleepPosLocked = false;
+                bb$drinking = false;
+                bb$stompReflexTicks = 0;
+                this.entityData.set(BB_IS_SLEEPING, false);
+                this.entityData.set(BB_STUCK_IN_MUD, false);
+                buildingbridges$setDirtyTicks(0);
+            }
+            if (bb$wakeLockTicks > 0) bb$wakeLockTicks--;
+            return;
+        }
+        bb$bridgeWasOff = false;
 
         if (this.entityData.get(BB_IS_SLEEPING)) {
             bb$holdSleepPose();

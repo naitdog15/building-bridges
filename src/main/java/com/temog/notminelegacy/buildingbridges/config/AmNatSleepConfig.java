@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.config;
 
+import com.temog.notminelegacy.buildingbridges.configui.BridgeFlags;
 import com.temog.notminelegacy.buildingbridges.ecosystem.sleep.NativeSleepCatalog;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.ForgeConfigSpec;
@@ -31,8 +32,17 @@ public final class AmNatSleepConfig {
 
     private AmNatSleepConfig() {}
 
+    /** Config file name under {@code config/}; the catalog store id is {@code spec:} plus this. */
+    public static final String FILE = "buildingbridges/alex-mobs-&-naturalist-sleep.toml";
+
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
+
+    /**
+     * [master] master switch of the whole sleep bridge; see {@link #bridgeEnabled()}. Every accessor below that gates
+     * a behaviour is ANDed with it, so false restores the other mods' original behaviour.
+     */
+    public static final ForgeConfigSpec.BooleanValue MASTER_ENABLED;
 
     /** [sleep] make Naturalist bear/lion/snake sleep windows repeat every day (dayTime % 24000). */
     public static final ForgeConfigSpec.BooleanValue FIX_NATURALIST_SLEEP_WINDOWS;
@@ -76,10 +86,26 @@ public final class AmNatSleepConfig {
 
     private record DisabledCache(List<?> source, Set<String> ids) {}
 
+    /**
+     * Master switch of the whole bridge, read at the moment of use (never at construction); true when not loaded yet.
+     * Server-side callers use this local read.
+     */
+    public static boolean bridgeEnabled() {
+        return BridgeFlags.isOn(SPEC, MASTER_ENABLED);
+    }
+
+    /**
+     * Same switch for code that also runs on a client (mixins on {@code aiStep}, {@code canSleep}, the body helper):
+     * the local value in single player and on the server, the server's mirrored value on a remote client.
+     */
+    public static boolean bridgeEnabledMirrored() {
+        return BridgeFlags.isOnMirrored(FILE, SPEC, MASTER_ENABLED);
+    }
+
     /** BB sleep cycles of the Naturalist deer / lizard and AM raccoon / tasmanian devil are on; true when not loaded yet. */
     public static boolean sleepCyclesEnabled() {
         try {
-            return SLEEP_CYCLES_ENABLED.get();
+            return bridgeEnabled() && SLEEP_CYCLES_ENABLED.get();
         } catch (Throwable t) {
             return true;
         }
@@ -121,16 +147,16 @@ public final class AmNatSleepConfig {
     /** Fix on by default; true when not loaded yet. */
     public static boolean fixNaturalistSleepWindows() {
         try {
-            return FIX_NATURALIST_SLEEP_WINDOWS.get();
+            return bridgeEnabledMirrored() && FIX_NATURALIST_SLEEP_WINDOWS.get();
         } catch (Throwable t) {
             return true;
         }
     }
 
-    /** Cachalot whales may enter their sleeping state at all; true when not loaded yet. */
+    /** Cachalot whales may enter their sleeping state at all; true when not loaded yet or the bridge is off (AM's own rule). */
     public static boolean cachalotCanSleep() {
         try {
-            return CACHALOT_CAN_SLEEP.get();
+            return !bridgeEnabledMirrored() || CACHALOT_CAN_SLEEP.get();
         } catch (Throwable t) {
             return true;
         }
@@ -139,7 +165,7 @@ public final class AmNatSleepConfig {
     /** A sleeping cachalot holds its depth and stays level instead of sinking; true when not loaded yet. */
     public static boolean cachalotSleepFloatsInPlace() {
         try {
-            return CACHALOT_SLEEP_FLOATS_IN_PLACE.get();
+            return bridgeEnabledMirrored() && CACHALOT_SLEEP_FLOATS_IN_PLACE.get();
         } catch (Throwable t) {
             return true;
         }
@@ -148,7 +174,7 @@ public final class AmNatSleepConfig {
     /** A BB-sleeping orca holds its depth, still and level (cachalot ruling); true when not loaded yet. */
     public static boolean orcaSleepFloatsInPlace() {
         try {
-            return ORCA_SLEEP_FLOATS_IN_PLACE.get();
+            return bridgeEnabledMirrored() && ORCA_SLEEP_FLOATS_IN_PLACE.get();
         } catch (Throwable t) {
             return true;
         }
@@ -156,7 +182,9 @@ public final class AmNatSleepConfig {
 
     /**
      * Sleeping mobs hold the facing they fell asleep with (both the Building Bridges sleep-goal sleepers, CAC included,
-     * and the observed native sleepers); true when not loaded yet.
+     * and the observed native sleepers); true when not loaded yet. Deliberately NOT ANDed with the bridge master: this
+     * accessor is also the gate of the shared facing lock for the Critters and Companions sleepers. The AM/Nat sites
+     * (NativeSleepObserver, the sleep goal, the body-helper prime mixin) check the master themselves.
      */
     public static boolean holdFacingWhileAsleep() {
         try {
@@ -168,7 +196,7 @@ public final class AmNatSleepConfig {
 
     public static boolean soundEnabled() {
         try {
-            return SLEEP_SOUND_ENABLED.get();
+            return bridgeEnabled() && SLEEP_SOUND_ENABLED.get();
         } catch (Throwable t) {
             return true;
         }
@@ -212,7 +240,7 @@ public final class AmNatSleepConfig {
 
     public static boolean soundPlaySettle() {
         try {
-            return SLEEP_SOUND_PLAY_SETTLE.get();
+            return bridgeEnabled() && SLEEP_SOUND_PLAY_SETTLE.get();
         } catch (Throwable t) {
             return true;
         }
@@ -220,7 +248,7 @@ public final class AmNatSleepConfig {
 
     public static boolean soundPlayWake() {
         try {
-            return SLEEP_SOUND_PLAY_WAKE.get();
+            return bridgeEnabled() && SLEEP_SOUND_PLAY_WAKE.get();
         } catch (Throwable t) {
             return true;
         }
@@ -229,7 +257,7 @@ public final class AmNatSleepConfig {
     /** Silence the mob's own ambient sound while it is natively asleep. Default true. */
     public static boolean muteNativeAmbientWhileAsleep() {
         try {
-            return SLEEP_SOUND_MUTE_NATIVE_AMBIENT.get();
+            return bridgeEnabled() && SLEEP_SOUND_MUTE_NATIVE_AMBIENT.get();
         } catch (Throwable t) {
             return true;
         }
@@ -283,6 +311,17 @@ public final class AmNatSleepConfig {
     }
 
     static {
+        BUILDER.comment("Master switch for the Alex's Mobs and Naturalist sleep bridge.").push("master");
+        MASTER_ENABLED = BUILDER
+                .comment("Master switch for the whole bridge. When off, the Building Bridges sleep cycles (deer, lizard,",
+                        "raccoon, tasmanian devil and the other mobs it puts to sleep) stop and those mobs wake up, all sleep",
+                        "sounds stop, the native-sleeper ambient mute and facing lock end, and the Naturalist sleep-window fix,",
+                        "the cachalot and orca float-in-place and the cachalot sleep rule go back to the other mods' own",
+                        "behaviour. Takes effect at once. Mobs that sleep on their own keep doing so. Sub-settings are kept and",
+                        "apply again when switched back on.")
+                .define("enabled", true);
+        BUILDER.pop();
+
         BUILDER.comment("Sleep of Alex's Mobs and Naturalist mobs. Two kinds:",
                 "1) Mobs that already sleep on their own (Naturalist lion, snake, coral snake, rattlesnake; Alex's Mobs",
                 "tiger, snow leopard, jerboa, bunfungus, potoo, cachalot whale). Their own mod decides when they sleep,",

@@ -1,6 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.compat.quark;
 
 import com.temog.notminelegacy.remnantstars.core.item.MagicBoomerangItem;
+import com.temog.notminelegacy.buildingbridges.config.toggle.QuarkPickarangFeelToggle;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -116,6 +117,8 @@ public final class QuarkPickarangChargeEvents {
      */
     @SubscribeEvent
     public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
+        // Master switch off: leave Quark's own instant throw untouched.
+        if (!QuarkPickarangFeelToggle.onShared()) return;
         ItemStack stack = event.getItemStack();
         if (!(stack.getItem() instanceof PickarangItem)) return;
 
@@ -131,6 +134,7 @@ public final class QuarkPickarangChargeEvents {
      */
     @SubscribeEvent
     public static void onStopUsingItem(LivingEntityUseItemEvent.Stop event) {
+        if (!QuarkPickarangFeelToggle.onShared()) return;
         if (!(event.getEntity() instanceof Player player)) return;
 
         ItemStack stack = event.getItem();

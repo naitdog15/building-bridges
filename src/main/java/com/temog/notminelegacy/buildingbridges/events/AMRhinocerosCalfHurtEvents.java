@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.events;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmMegafaunaToggle;
 import com.github.alexthe666.alexsmobs.entity.EntityRhinoceros;
 import com.mojang.logging.LogUtils;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.IRhinocerosBridge;
@@ -54,6 +55,7 @@ public final class AMRhinocerosCalfHurtEvents {
     public static void onRhinoHurt(LivingHurtEvent event) {
         if (!(event.getEntity() instanceof EntityRhinoceros rhino)) return;
         if (rhino.level().isClientSide()) return;
+        if (!AmMegafaunaToggle.on()) return;
         // wakeAndTarget below casts to IRhinocerosBridge (this rhino, and every same-type parent
         // found further down) — checked once here, since the mixin that provides it applies (or
         // doesn't) per-class, not per-instance.

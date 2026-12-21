@@ -15,6 +15,9 @@ import net.minecraftforge.fml.ModList;
 public final class EndDragonFightConfig {
     private EndDragonFightConfig() {}
 
+    /** Config file name, exactly as registered by the mod (used by the config UI mirror key). */
+    public static final String FILE = "buildingbridges/endergetic-&-true-ending-dragon-fight.toml";
+
     public enum ArenaLook {
         /** The Endergetic Expansion's fountain, spike caps, crystals, gateways and fight manager. */
         ENDERGETIC,

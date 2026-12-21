@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import sfiomn.legendarysurvivaloverhaul.LegendarySurvivalOverhaul;
 import sfiomn.legendarysurvivaloverhaul.common.integration.sereneseasons.SereneSeasonsModifier;
 
 /**
@@ -44,7 +45,7 @@ public abstract class LsoSereneSeasonsMixin {
 
     @Inject(method = "getWorldInfluence", at = @At("HEAD"), cancellable = true, remap = false)
     private void buildingbridges$suspendedFastPath(Player player, Level level, BlockPos pos, CallbackInfoReturnable<Float> cir) {
-        if (SereneSeasonsBreaker.isSuppressed(level)) {
+        if (SereneSeasonsBreaker.isActive() && SereneSeasonsBreaker.isSuppressed(level)) {
             cir.setReturnValue(0.0f);
         }
     }
@@ -54,6 +55,9 @@ public abstract class LsoSereneSeasonsMixin {
                     target = "Lsfiomn/legendarysurvivaloverhaul/common/integration/sereneseasons/SereneSeasonsModifier;getUncaughtWorldInfluence(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)F"),
             remap = false)
     private float buildingbridges$guardedProbe(SereneSeasonsModifier self, Level level, BlockPos pos) {
+        if (!SereneSeasonsBreaker.isActive()) {
+            return self.getUncaughtWorldInfluence(level, pos);
+        }
         float memoised = SereneSeasonsBreaker.memoised(level, pos);
         if (!Float.isNaN(memoised)) {
             return memoised;
@@ -78,5 +82,9 @@ public abstract class LsoSereneSeasonsMixin {
             remap = false)
     private void buildingbridges$keepSereneSeasonsLoaded(boolean value) {
         // Swallowing the write IS the fix (anchor 3) — the flag stays true whatever LSO decides.
+        // With the master switch off, upstream behaviour: perform the write.
+        if (!SereneSeasonsBreaker.isActive()) {
+            LegendarySurvivalOverhaul.sereneSeasonsLoaded = value;
+        }
     }
 }

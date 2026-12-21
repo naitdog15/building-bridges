@@ -27,7 +27,7 @@ import java.util.List;
  * {@code @Nullable} static hook installed at registration time from the Alex's-Mobs-gated block
  * in {@code BuildingBridges}, so that {@code NaturalistVultureCorpseGoal} — which must classload
  * fine with Naturalist installed and Alex's Mobs ABSENT — never touched an AM import. The
- * adversarial review (Sol) found that whole apparatus unnecessary: {@link IAMFlyLandable} is
+ * adversarial review found that whole apparatus unnecessary: {@link IAMFlyLandable} is
  * <b>not</b> an Alex's Mobs type. It is a BuildingBridges-owned interface whose entire runtime
  * signature is vanilla {@link Entity}, so referencing it classloads nothing from Alex's Mobs at
  * all. That collapses this feature down to CLAUDE.md's inter-module switchboard preference #1
@@ -90,7 +90,7 @@ public final class VultureLandingScatter {
         if (level.isClientSide) {
             return;
         }
-        if (!FlyConfig.VULTURE_LANDING_SCATTER_ENABLED.get()) {
+        if (!FlyConfig.bridgeEnabled() || !FlyConfig.VULTURE_LANDING_SCATTER_ENABLED.get()) {
             return;
         }
 

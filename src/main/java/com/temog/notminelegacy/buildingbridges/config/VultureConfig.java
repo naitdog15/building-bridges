@@ -1,6 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.config;
 
 import com.mojang.logging.LogUtils;
+import com.temog.notminelegacy.buildingbridges.configui.BridgeFlags;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
@@ -46,6 +47,14 @@ public final class VultureConfig {
 
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
+
+    /**
+     * Whole-bridge master switch (config UI). When false, every BB vulture goal declines to start
+     * and stops at its next check, so vultures fall back to native Alex's Mobs / Naturalist
+     * behaviour. Distinct from {@link #ENABLE_CORPSE_FEEDING}, which gates only the feeding attempt.
+     * Read through {@link #bridgeEnabled()} at use time (never at construction).
+     */
+    public static final ForgeConfigSpec.BooleanValue MASTER_ENABLED;
 
     // ── Circling ──────────────────────────────────────────────────────────────
     // Governs how a vulture acquires a target (a dying player, then that player's corpse once
@@ -348,6 +357,14 @@ public final class VultureConfig {
     // ── Static initialiser ────────────────────────────────────────────────────
 
     static {
+        BUILDER.comment("Master switch for the Vulture Corpse AI bridge.").push("master");
+        MASTER_ENABLED = BUILDER
+                .comment("Master switch for the whole bridge. When off, the bridge's vulture goals",
+                        "(circling, landing, feeding, flushing, beak-food eating) stop and vultures",
+                        "behave as in the base mods. Takes effect live; your other settings are kept.")
+                .define("enabled", true);
+        BUILDER.pop();
+
         BUILDER.comment("Alex's Mobs Soul Vulture + Naturalist Vulture corpse-AI bridge settings.")
                 .push("vulture");
 
@@ -585,6 +602,14 @@ public final class VultureConfig {
 
         BUILDER.pop(); // vulture
         SPEC = BUILDER.build();
+    }
+
+    /**
+     * Gate for every BB vulture goal ({@code canUse}/{@code canContinueToUse}). Fail-open: true
+     * while the spec is not loaded or on any read error, so ON behaviour is unchanged.
+     */
+    public static boolean bridgeEnabled() {
+        return BridgeFlags.isOn(SPEC, MASTER_ENABLED);
     }
 
     // ── Config invariants (plan section 5) ───────────────────────────────────

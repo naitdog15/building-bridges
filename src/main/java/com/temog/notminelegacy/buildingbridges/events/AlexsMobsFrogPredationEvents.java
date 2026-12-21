@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.events;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmNatPredationToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.FrogFlyHuntGoal;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.frog.Frog;
@@ -31,8 +33,8 @@ public final class AlexsMobsFrogPredationEvents {
 
         // Guard against double-registration (e.g. dimension travel).
         if (frog.goalSelector.getAvailableGoals().stream()
-                .anyMatch(g -> g.getGoal() instanceof FrogFlyHuntGoal)) return;
+                .anyMatch(g -> SwitchedGoal.unwrap(g.getGoal()) instanceof FrogFlyHuntGoal)) return;
 
-        frog.goalSelector.addGoal(1, new FrogFlyHuntGoal(frog));
+        frog.goalSelector.addGoal(1, SwitchedGoal.on(AmNatPredationToggle::on, new FrogFlyHuntGoal(frog)));
     }
 }

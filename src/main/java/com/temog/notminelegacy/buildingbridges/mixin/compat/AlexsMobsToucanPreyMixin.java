@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmNatPredationToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityToucan;
 import com.starfish_studios.naturalist.common.entity.Butterfly;
 import com.starfish_studios.naturalist.common.entity.Caterpillar;
@@ -23,9 +25,9 @@ public abstract class AlexsMobsToucanPreyMixin {
     private void buildingbridges$addNaturalistPrey(CallbackInfo ci) {
         if (!(((Object) this) instanceof EntityToucan self)) return;
         if (self.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)) {
-            self.goalSelector.addGoal(5, new MeleeAttackGoal(self, 1.0D, false));
+            self.goalSelector.addGoal(5, SwitchedGoal.on(AmNatPredationToggle::on, new MeleeAttackGoal(self, 1.0D, false)));
         }
-        self.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(self, Caterpillar.class, 5, true, false, null));
-        self.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(self, Butterfly.class, 5, true, false, null));
+        self.targetSelector.addGoal(4, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Caterpillar.class, 5, true, false, null)));
+        self.targetSelector.addGoal(5, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Butterfly.class, 5, true, false, null)));
     }
 }

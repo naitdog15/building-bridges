@@ -2,6 +2,8 @@ package com.temog.notminelegacy.buildingbridges.compat.quark;
 
 import com.mojang.logging.LogUtils;
 import com.temog.notminelegacy.remnantstars.core.registry.RemnantStarsSounds;
+import com.temog.notminelegacy.buildingbridges.configui.BridgeLatches;
+import com.temog.notminelegacy.buildingbridges.config.toggle.QuarkPickarangFeelToggle;
 
 import net.minecraft.sounds.SoundEvents;
 import net.minecraftforge.fml.ModList;
@@ -56,6 +58,14 @@ public final class QuarkPickarangSoundBridge {
         }
         if (!ModList.get().isLoaded("remnantstars")) {
             LOGGER.debug("[BuildingBridges] Quark present but remnantstars absent — Pickarang sound bridge skipped");
+            return;
+        }
+
+        // Boot-time, put-only override map: the switch is sampled once here, so a change needs a restart.
+        boolean active = QuarkPickarangFeelToggle.on();
+        BridgeLatches.record("quark-pickarang-feel", active);
+        if (!active) {
+            LOGGER.debug("[BuildingBridges] Quark Pickarang feel switched off - sound override not registered");
             return;
         }
 

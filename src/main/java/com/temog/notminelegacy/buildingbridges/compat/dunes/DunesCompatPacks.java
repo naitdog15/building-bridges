@@ -2,6 +2,7 @@ package com.temog.notminelegacy.buildingbridges.compat.dunes;
 
 import com.mojang.logging.LogUtils;
 import com.temog.notminelegacy.buildingbridges.BuildingBridges;
+import com.temog.notminelegacy.buildingbridges.configui.BridgeLatches;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.Pack;
@@ -47,6 +48,8 @@ public final class DunesCompatPacks {
 
     @SubscribeEvent
     public static void onAddPackFinders(AddPackFindersEvent event) {
+        // Latch point: pack mounting happens once per boot, so the master is "active" for this JVM only if on now.
+        BridgeLatches.record("dunes-compat", DunesCompatConfig.masterEnabled());
         if (event.getPackType() == PackType.CLIENT_RESOURCES) {
             mountClientPacks(event);
             return;

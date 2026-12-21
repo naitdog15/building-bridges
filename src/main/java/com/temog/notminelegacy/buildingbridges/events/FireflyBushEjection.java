@@ -103,7 +103,7 @@ public final class FireflyBushEjection {
      * tall_grass, or dead_bush) — bee-hive style: the bush was a container.
      */
     public static void tryNightEjectFromBlock(ServerLevel level, BlockPos pos, RandomSource random) {
-        if (!FireflyBridgeCompat.canUseNaturalistFireflies() || !FireflyConfig.NIGHT_EJECTION_ENABLED.get()) {
+        if (!FireflyBridgeCompat.canUseNaturalistFireflies() || !FireflyConfig.bridgeEnabled() || !FireflyConfig.NIGHT_EJECTION_ENABLED.get()) {
             return;
         }
         if (level.isDay()) {

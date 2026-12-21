@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.NaturalistAlligatorToggle;
 import com.starfish_studios.naturalist.common.entity.Alligator;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.IAlligatorCombat;
 import net.minecraft.sounds.SoundEvents;
@@ -54,6 +55,7 @@ public abstract class AlligatorGrabAttackMixin {
     @Inject(method = "doHurtTarget", at = @At("HEAD"), cancellable = true)
     private void bb$grabOrStun(Entity target, CallbackInfoReturnable<Boolean> cir) {
         if (!(((Object) this) instanceof Alligator alligator)) return;
+        if (!NaturalistAlligatorToggle.on()) return;
         if (!(target instanceof LivingEntity livingTarget)) return;
 
         IAlligatorCombat combat = (IAlligatorCombat) alligator;

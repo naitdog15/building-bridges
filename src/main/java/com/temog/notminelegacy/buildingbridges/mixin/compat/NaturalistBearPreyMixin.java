@@ -56,14 +56,19 @@ public abstract class NaturalistBearPreyMixin {
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void buildingbridges$addPreyTargets(CallbackInfo ci) {
         if (!(((Object) this) instanceof Bear bear)) return;
+        // Same switch the taming mixin latches at registerGoals; off installs no prey/threat targeting.
+        if (!com.temog.notminelegacy.buildingbridges.config.BearConfig.bridgeEnabled()) return;
         PathfinderMob self = bear;
         IBearTameCompanion tame = (IBearTameCompanion) bear;
 
         // randomInterval=10 → ~10-tick average scan cadence, same as NaturalistBearFoodRaidTargetGoal.
-        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(
-            self, LivingEntity.class, 10, true, false,
-            makeWildPreyPredicate(self, tame)
-        ));
+        // am-nat-predation master switch (config menu): live, the goal simply never starts while it is off.
+        self.targetSelector.addGoal(3, com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal.on(
+            com.temog.notminelegacy.buildingbridges.config.toggle.AmNatPredationToggle::on,
+            new NearestAttackableTargetGoal<>(
+                self, LivingEntity.class, 10, true, false,
+                makeWildPreyPredicate(self, tame)
+            )));
 
         // Threat goal uses a custom TargetGoal subclass so temper (4-5 only) is checked BEFORE
         // any entity scan — spares the scan entirely for temper 1-3 bears. Deliberately
@@ -71,7 +76,9 @@ public abstract class NaturalistBearPreyMixin {
         // not in spec "neutral" (see NaturalistBearThreatTargetGoal's own javadoc). The
         // "threats" list itself is consumed by NaturalistBearArmedRaiderReactGoal instead
         // (temper 1-3 axe-wielding-illager reaction).
-        self.targetSelector.addGoal(2, new NaturalistBearThreatTargetGoal(self));
+        self.targetSelector.addGoal(2, com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal.on(
+            com.temog.notminelegacy.buildingbridges.config.toggle.AmNatPredationToggle::on,
+            new NaturalistBearThreatTargetGoal(self)));
     }
 
     // ------------------------------------------------------------------ //

@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.compat.nekomasfixed;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.NekomasBundleDyesToggle;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -35,6 +37,11 @@ public final class NekomasBundleBridge {
 
     /** A Nekoma bundle (a {@code nekomasfixed:*_bundle} item in {@code #minecraft:bundles}). */
     public static boolean isNekomasBundle(Item item) {
+        return NekomasBundleDyesToggle.on() && identifiesAsNekomasBundle(item);
+    }
+
+    /** Registry identification only, with no toggle gate. */
+    private static boolean identifiesAsNekomasBundle(Item item) {
         ResourceLocation key = ForgeRegistries.ITEMS.getKey(item);
         return key != null
                 && NEKOMAS_NAMESPACE.equals(key.getNamespace())
@@ -58,6 +65,9 @@ public final class NekomasBundleBridge {
      * or null to let Vanilla Backport's own result stand.
      */
     public static ItemStack assemble(CraftingContainer container) {
+        if (!NekomasBundleDyesToggle.on()) {
+            return null;
+        }
         ItemStack bundle = ItemStack.EMPTY;
         DyeItem dye = null;
         for (int slot = 0; slot < container.getContainerSize(); slot++) {
@@ -88,8 +98,11 @@ public final class NekomasBundleBridge {
     /** The four Nekoma bundles, for appending to Vanilla Backport's bundle creative tab. */
     public static List<ItemStack> creativeBundles() {
         List<ItemStack> out = new ArrayList<>();
+        if (!NekomasBundleDyesToggle.onShared()) {
+            return out;
+        }
         for (Item item : ForgeRegistries.ITEMS) {
-            if (isNekomasBundle(item)) {
+            if (identifiesAsNekomasBundle(item)) {
                 out.add(new ItemStack(item));
             }
         }

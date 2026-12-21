@@ -1,5 +1,8 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmMegafaunaToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.NaturalistAlligatorToggle;
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.temog.notminelegacy.buildingbridges.compat.CrocodilianGripSupport;
 import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -34,6 +37,10 @@ public abstract class CrocodilianGripStealMixin {
     )
     private void bb$blockGripSteal(Entity vehicle, boolean force, CallbackInfoReturnable<Boolean> cir) {
         if (!CrocodilianGripSupport.isCrocodilian(vehicle)) return;
+        // Per-species master switch: the Naturalist alligator follows its own bridge, the Alex's Mobs crocodile
+        // follows the megafauna bridge. Off lets the native grab behave exactly as without Building Bridges.
+        boolean alligator = "naturalist".equals(BuiltInRegistries.ENTITY_TYPE.getKey(vehicle.getType()).getNamespace());
+        if (!(alligator ? NaturalistAlligatorToggle.on() : AmMegafaunaToggle.on())) return;
 
         Entity self = (Entity) (Object) this;
         Entity currentVehicle = self.getVehicle();

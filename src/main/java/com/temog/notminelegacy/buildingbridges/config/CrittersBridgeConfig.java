@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.config;
 
+import com.temog.notminelegacy.buildingbridges.configui.BridgeFlags;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.ForgeConfigSpec;
 
@@ -20,8 +21,19 @@ public final class CrittersBridgeConfig {
 
     private CrittersBridgeConfig() {}
 
+    /** The file this spec is registered under (BuildingBridges registerConfig, CatalogPart23, the client value mirror). */
+    public static final String FILE = "buildingbridges/critters-and-companions-&-naturalist-snails-dragonflies.toml";
+
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
+
+    /**
+     * Whole-bridge master switch (config UI). When false the bridge does nothing: no spawn supersession (applied at the next
+     * world load), no conversion of Naturalist snails/dragonflies, no snail bucket, colours, egg laying, dragonfly fear
+     * avoidance, Critters and Companions sleep cycles or sounds, no Naturalist-style audio, no Gary name rule, and the
+     * Naturalist spawn eggs show again. Read at use time through {@link #bridgeEnabled()} (never at construction).
+     */
+    public static final ForgeConfigSpec.BooleanValue MASTER_ENABLED;
 
     /** Wild CAC dragonflies flee from the entities their ecosystem spec lists as fears. */
     public static final ForgeConfigSpec.BooleanValue FLYING_FEAR_AVOID;
@@ -48,13 +60,23 @@ public final class CrittersBridgeConfig {
      */
     public static final ForgeConfigSpec.BooleanValue SNAIL_COLOURS;
 
+    /** True unless the whole-bridge master switch is off. Fail-open until the config has loaded. Server and common code. */
+    public static boolean bridgeEnabled() {
+        return BridgeFlags.isOn(SPEC, MASTER_ENABLED);
+    }
+
+    /** Client-physical form of {@link #bridgeEnabled()}: resolves through the server value mirror (spawn eggs, audio, Gary rule). */
+    public static boolean bridgeEnabledMirrored() {
+        return BridgeFlags.isOnMirrored(FILE, SPEC, MASTER_ENABLED);
+    }
+
     /**
      * Runtime-safe read of {@link #SNAIL_COLOURS}: defaults to true when the config is not loaded
-     * yet. Server-side use only; client rendering must not depend on it.
+     * yet. Server-side use only; client rendering must not depend on it. False while the master is off.
      */
     public static boolean snailColoursEnabled() {
         try {
-            return SNAIL_COLOURS.get();
+            return bridgeEnabled() && SNAIL_COLOURS.get();
         } catch (Throwable t) {
             return true;
         }
@@ -67,10 +89,10 @@ public final class CrittersBridgeConfig {
      */
     public static final ForgeConfigSpec.BooleanValue DRAGONFLY_COLOURS;
 
-    /** Runtime-safe read of {@link #DRAGONFLY_COLOURS}: true when the config is not loaded yet. */
+    /** Runtime-safe read of {@link #DRAGONFLY_COLOURS}: true when the config is not loaded yet. False while the master is off. */
     public static boolean dragonflyColoursEnabled() {
         try {
-            return DRAGONFLY_COLOURS.get();
+            return bridgeEnabled() && DRAGONFLY_COLOURS.get();
         } catch (Throwable t) {
             return true;
         }
@@ -175,10 +197,10 @@ public final class CrittersBridgeConfig {
 
     private record DisabledCache(List<?> source, Set<String> ids) {}
 
-    /** Runtime-safe read of {@link #SLEEP_ENABLED}: true when the config is not loaded yet. */
+    /** Runtime-safe read of {@link #SLEEP_ENABLED}: true when the config is not loaded yet. False while the master is off. */
     public static boolean sleepEnabled() {
         try {
-            return SLEEP_ENABLED.get();
+            return bridgeEnabled() && SLEEP_ENABLED.get();
         } catch (Throwable t) {
             return true;
         }
@@ -226,10 +248,10 @@ public final class CrittersBridgeConfig {
         return ids;
     }
 
-    /** [sleep.sound] enabled: true when not loaded yet. */
+    /** [sleep.sound] enabled: true when not loaded yet. False while the master is off. */
     public static boolean soundEnabled() {
         try {
-            return SLEEP_SOUND_ENABLED.get();
+            return bridgeEnabled() && SLEEP_SOUND_ENABLED.get();
         } catch (Throwable t) {
             return true;
         }
@@ -303,10 +325,10 @@ public final class CrittersBridgeConfig {
         }
     }
 
-    /** Silence the mob's own ambient sound while it sleeps. Default true. */
+    /** Silence the mob's own ambient sound while it sleeps. Default true. False while the master is off (native ambient stays). */
     public static boolean soundMuteNativeAmbient() {
         try {
-            return SLEEP_SOUND_MUTE_NATIVE_AMBIENT.get();
+            return bridgeEnabled() && SLEEP_SOUND_MUTE_NATIVE_AMBIENT.get();
         } catch (Throwable t) {
             return true;
         }
@@ -349,6 +371,15 @@ public final class CrittersBridgeConfig {
     }
 
     static {
+        BUILDER.comment("Master switch for the Critters and Companions x Naturalist bridge.").push("master");
+        MASTER_ENABLED = BUILDER
+                .comment("Master switch for the whole bridge. When off, nothing of this bridge acts: Naturalist snails and",
+                        "dragonflies are no longer converted or superseded in spawns, and the snail bucket, colours, egg",
+                        "laying, dragonfly fear avoidance, Critters and Companions sleep cycles and sounds, the Naturalist",
+                        "audio and the Gary name rule stop. Everything except the natural spawn lists takes effect live;",
+                        "spawn lists are read when the world loads. Your other settings are kept. true = default.")
+                .define("enabled", true);
+        BUILDER.pop();
         BUILDER.comment("Dragonfly behaviour added by Building Bridges.").push("dragonfly");
 
         FLYING_FEAR_AVOID = BUILDER

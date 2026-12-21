@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmMegafaunaToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityCaiman;
 import com.github.alexthe666.alexsmobs.entity.ai.CaimanAIMelee;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.AMCaimanPlainBiteGoal;
@@ -24,7 +26,7 @@ public abstract class AMCaimanPlainBiteMixin {
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void bb$replaceMelee(CallbackInfo ci) {
         if (!(((Object) this) instanceof EntityCaiman self)) return;
-        self.goalSelector.removeAllGoals(goal -> goal instanceof CaimanAIMelee);
-        self.goalSelector.addGoal(2, new AMCaimanPlainBiteGoal(self));
+        SwitchedGoal.replaceNative(self.goalSelector, goal -> goal instanceof CaimanAIMelee, AmMegafaunaToggle::on);
+        self.goalSelector.addGoal(2, SwitchedGoal.on(AmMegafaunaToggle::on, new AMCaimanPlainBiteGoal(self)));
     }
 }

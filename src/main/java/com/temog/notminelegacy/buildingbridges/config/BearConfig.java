@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.config;
 
+import com.temog.notminelegacy.buildingbridges.configui.BridgeFlags;
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.fml.ModList;
 
@@ -19,6 +20,14 @@ public final class BearConfig {
 
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
+
+    // ── Master switch ─────────────────────────────────────────────────────────
+
+    /**
+     * Master switch for the whole bear bridge. Read per entity at bear construction (see
+     * {@link #bridgeEnabled()}) and at den generation time, never at mod construction.
+     */
+    public static final ForgeConfigSpec.BooleanValue MASTER_ENABLED;
 
     // ── Top-level ─────────────────────────────────────────────────────────────
 
@@ -297,6 +306,15 @@ public final class BearConfig {
     // ── Static initialiser ────────────────────────────────────────────────────
 
     static {
+        BUILDER.comment("Master switch for the bear bridge.").push("master");
+        MASTER_ENABLED = BUILDER
+                .comment("Master switch for the whole bridge. When off, bears created or loaded afterwards behave as plain",
+                        "Naturalist bears (no BuildingBridges goals, taming, temper or riding) and no new bear dens generate.",
+                        "Bears already in loaded chunks keep their current behaviour until they unload; dens already generated",
+                        "stay in the world. Sub-settings are kept and apply again when switched back on.")
+                .define("enabled", true);
+        BUILDER.pop();
+
         BUILDER.comment("Naturalist Bear settings added by BuildingBridges.").push("bear");
 
         ALLOW_ADULT_TAMING = BUILDER
@@ -707,5 +725,13 @@ public final class BearConfig {
 
         BUILDER.pop(); // bear
         SPEC = BUILDER.build();
+    }
+
+    /**
+     * True while the bear bridge is switched on. Fail-open: true until the config has loaded.
+     * Bears latch this once at construction ({@code registerGoals}); den generation reads it at use time.
+     */
+    public static boolean bridgeEnabled() {
+        return BridgeFlags.isOn(SPEC, MASTER_ENABLED);
     }
 }

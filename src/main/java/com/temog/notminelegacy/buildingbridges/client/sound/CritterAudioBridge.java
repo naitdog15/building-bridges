@@ -120,10 +120,10 @@ public final class CritterAudioBridge {
         return bothLoaded && failures < MAX_FAILURES;
     }
 
-    /** Runtime-safe CLIENT config read; false while the config is not loaded. */
+    /** Runtime-safe CLIENT config read; false while the config is not loaded. Also false while the bridge master is off (mirrored from the server). */
     static boolean master() {
         try {
-            return CrittersBridgeConfig.CRITTER_AUDIO_BRIDGE.get();
+            return CrittersBridgeConfig.bridgeEnabledMirrored() && CrittersBridgeConfig.CRITTER_AUDIO_BRIDGE.get();
         } catch (Throwable t) {
             return false;
         }

@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.events;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmMegafaunaToggle;
 import com.github.alexthe666.alexsmobs.entity.EntityRhinoceros;
 import com.mojang.logging.LogUtils;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.IRhinocerosBridge;
@@ -62,6 +63,8 @@ public final class AMRhinocerosTargetGuardEvents {
     public static void onChangeTarget(LivingChangeTargetEvent event) {
         LivingEntity newTarget = event.getNewTarget();
         if (newTarget == null) return;   // clearing a target is never vetoed
+
+        if (!AmMegafaunaToggle.on()) return;
 
         LivingEntity hunter = event.getEntity();
 

@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmMegafaunaToggle;
 import com.github.alexthe666.alexsmobs.entity.EntityCaiman;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.TamableAnimal;
@@ -38,7 +39,7 @@ public abstract class AMCaimanBellowMoveFixMixin extends TamableAnimal {
 
     @Inject(method = "shouldStopMoving", at = @At("RETURN"), cancellable = true, remap = false)
     private void buildingbridges$stopMovingWhileBellowing(CallbackInfoReturnable<Boolean> cir) {
-        if (!cir.getReturnValueZ() && ((EntityCaiman) (Object) this).isBellowing()) {
+        if (AmMegafaunaToggle.on() && !cir.getReturnValueZ() && ((EntityCaiman) (Object) this).isBellowing()) {
             cir.setReturnValue(true);
         }
     }

@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.config;
 
+import com.temog.notminelegacy.buildingbridges.configui.BridgeFlags;
+
 import net.minecraftforge.common.ForgeConfigSpec;
 
 import java.util.List;
@@ -41,6 +43,7 @@ public final class SpawnFrameworkConfig {
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
 
+    public static final ForgeConfigSpec.BooleanValue ENABLED;
     public static final ForgeConfigSpec.BooleanValue RUNTIME_GUARD_ENABLED;
     public static final ForgeConfigSpec.BooleanValue STARTUP_REPORT;
     public static final ForgeConfigSpec.BooleanValue WARN_ON_DECLARATIVE_DRIFT;
@@ -48,6 +51,14 @@ public final class SpawnFrameworkConfig {
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> DISABLED_FEATURES;
 
     static {
+        BUILDER.comment("Whole-bridge switch for the universal spawn framework.").push("master");
+        ENABLED = BUILDER
+                .comment("Master switch for the whole bridge. When off, no spawn spec is loaded: the runtime guard",
+                        "stays disarmed and no declarative spawn edit is registered. Takes effect on the next datapack",
+                        "reload (runtime guard) or world reload (biome spawn edits already baked into the world).")
+                .define("enabled", true);
+        BUILDER.pop();
+
         BUILDER.comment("BuildingBridges universal spawn framework settings (SPEC section 3.8.1).",
                 "Mod-agnostic -- these apply regardless of which optional mods are loaded.")
                 .push("spawn_framework");
@@ -83,5 +94,10 @@ public final class SpawnFrameworkConfig {
 
         BUILDER.pop();
         SPEC = BUILDER.build();
+    }
+
+    /** True when the whole bridge is on. Fail-open before the config has loaded. */
+    public static boolean bridgeEnabled() {
+        return BridgeFlags.isOn(SPEC, ENABLED);
     }
 }

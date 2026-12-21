@@ -59,6 +59,7 @@ public final class NaturalistBearHurtEvents {
             warnMixinMissing();
             return;
         }
+        if (!tame.buildingbridges$participating()) return; // bridge off for this bear
         tame.buildingbridges$setWakeLock(WAKE_LOCK_TICKS); // any hit wakes a sleeping bear
 
         // Cub struck — rouse every nearby adult bear. Which one attacks is left to the cub-protection goals.
@@ -66,7 +67,10 @@ public final class NaturalistBearHurtEvents {
             bear.level().getEntitiesOfClass(Bear.class,
                 bear.getBoundingBox().inflate(PARENT_ALERT_RADIUS),
                 other -> other != bear && !other.isBaby() && other.isAlive()
-            ).forEach(adult -> ((IBearTameCompanion) adult).buildingbridges$setWakeLock(WAKE_LOCK_TICKS));
+            ).forEach(adult -> {
+                IBearTameCompanion t = (IBearTameCompanion) adult;
+                if (t.buildingbridges$participating()) t.buildingbridges$setWakeLock(WAKE_LOCK_TICKS);
+            });
             return;
         }
 

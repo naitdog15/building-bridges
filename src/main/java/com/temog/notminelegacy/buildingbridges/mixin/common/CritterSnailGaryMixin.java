@@ -1,6 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.common;
 
 import net.minecraft.ChatFormatting;
+import com.temog.notminelegacy.buildingbridges.config.CrittersBridgeConfig;
 import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -31,6 +32,8 @@ public abstract class CritterSnailGaryMixin {
             cir.setReturnValue(false);
             return;
         }
+        // Master off: leave CAC's own exact-name "gary" check alone. Mirrored, because the texture is chosen on the client.
+        if (!CrittersBridgeConfig.bridgeEnabledMirrored()) return;
         String name = ChatFormatting.stripFormatting(self.getCustomName().getString());
         cir.setReturnValue(name != null && name.toLowerCase(java.util.Locale.ROOT).contains("gary"));
     }

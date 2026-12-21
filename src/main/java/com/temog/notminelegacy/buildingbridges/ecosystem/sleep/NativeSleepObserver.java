@@ -178,6 +178,10 @@ public final class NativeSleepObserver {
         if (!(living instanceof Mob mob) || !isWatched(mob.getType()) || mob.level().isClientSide()) {
             return;
         }
+        if (!AmNatSleepConfig.bridgeEnabled()) {
+            releaseAllWhileOff(); // master off: no sounds, no facing lock, nothing tracked (a no-op once drained)
+            return;
+        }
         try {
             tickMob(mob);
         } catch (Throwable ignored) {
@@ -287,6 +291,34 @@ public final class NativeSleepObserver {
     /** Silent or tame-guarded mobs make no sleep sounds (the per-mob / master switches live in the player). */
     private static boolean soundsAllowed(Mob mob) {
         return !mob.isSilent() && !EcosystemTameGuard.mustNotAct(mob);
+    }
+
+    /**
+     * Bridge master switched off: silently end every running native sleep sound, free every facing lock and forget the
+     * trackers, once. A mob still asleep when the master comes back is picked up as "first seen already asleep" (no
+     * settle sound). Server thread only, like {@link #TRACKERS}.
+     */
+    private static void releaseAllWhileOff() {
+        if (TRACKERS.isEmpty()) {
+            return;
+        }
+        try {
+            for (Map.Entry<Mob, Tracker> e : TRACKERS.entrySet()) {
+                Mob m = e.getKey();
+                Tracker tr = e.getValue();
+                if (m == null || tr == null) {
+                    continue;
+                }
+                if (tr.confirmedAsleep) {
+                    SleepSoundPlayer.stopNative(m, tr.sound, false);
+                }
+                SleepFacingLock.release(m);
+            }
+        } catch (Throwable ignored) {
+            // never break an entity tick over a switch-off cleanup
+        } finally {
+            TRACKERS.clear();
+        }
     }
 
     private static void onLeaveLevel(EntityLeaveLevelEvent event) {

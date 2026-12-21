@@ -48,6 +48,10 @@ public abstract class EnderWatcherStardustBridgeMixin implements IStardustSelect
     @Override
     @Nullable
     public BlockPos getStardustSelection() {
+        // Master switch (config menu): off = the Watcher feeds nothing into the Stardust network.
+        if (!com.temog.notminelegacy.buildingbridges.config.toggle.EnderWatcherStardustToggle.on()) {
+            return null;
+        }
         EnderWatcherBlockEntity self = (EnderWatcherBlockEntity) (Object) this;
         Level level = self.getLevel();
         if (level == null) {

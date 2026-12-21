@@ -43,7 +43,7 @@ public final class NaturalistBearCubDeathEvents {
             cub.getBoundingBox().inflate(24.0, 8.0, 24.0),
             bear -> !bear.isBaby() && bear != cub
         ).forEach(bear -> {
-            if (bear instanceof IBearTameCompanion tame) {
+            if (bear instanceof IBearTameCompanion tame && tame.buildingbridges$participating()) {
                 tame.buildingbridges$lockTemper();
             }
         });
@@ -60,7 +60,7 @@ public final class NaturalistBearCubDeathEvents {
             cub.getBoundingBox().inflate(24.0, 8.0, 24.0),
             bear -> !bear.isBaby() && bear != cub
         ).forEach(bear -> {
-            if (bear instanceof IBearTameCompanion tame) {
+            if (bear instanceof IBearTameCompanion tame && tame.buildingbridges$participating()) {
                 tame.buildingbridges$lockTemper();
             }
         });
@@ -73,9 +73,9 @@ public final class NaturalistBearCubDeathEvents {
 
         // Both parents rise to temper 5 (Protective) on birth of a cub.
         // Not locked — they can be calmed with honey once the cub moves away.
-        if (event.getParentA() instanceof IBearTameCompanion tameA)
+        if (event.getParentA() instanceof IBearTameCompanion tameA && tameA.buildingbridges$participating())
             tameA.buildingbridges$setCubProtective();
-        if (event.getParentB() instanceof IBearTameCompanion tameB)
+        if (event.getParentB() instanceof IBearTameCompanion tameB && tameB.buildingbridges$participating())
             tameB.buildingbridges$setCubProtective();
     }
 }

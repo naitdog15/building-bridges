@@ -184,6 +184,9 @@ public class CockroachWallClimbGoal extends Goal {
 
     @Override
     public boolean canUse() {
+        if (!CockroachConfig.bridgeEnabled()) {
+            return false;
+        }
         if (!CockroachConfig.CLIMB_ENABLED.get()) {
             return false;
         }
@@ -225,6 +228,9 @@ public class CockroachWallClimbGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
+        if (!CockroachConfig.bridgeEnabled()) {
+            return false;
+        }
         if (this.phase == Phase.DONE) {
             return false;
         }

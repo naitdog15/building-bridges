@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmNatPredationToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityPotoo;
 import com.starfish_studios.naturalist.common.entity.Firefly;
 import com.temog.notminelegacy.buildingbridges.events.NaturalistPredationEvents;
@@ -23,11 +25,11 @@ public abstract class AlexsMobsPotooPreyMixin {
     private void buildingbridges$addNaturalistPrey(CallbackInfo ci) {
         if (!(((Object) this) instanceof EntityPotoo self)) return;
         // AIMelee already registered on Potoo — just add targets
-        self.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(self, Firefly.class, 5, true, false, null));
+        self.targetSelector.addGoal(2, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Firefly.class, 5, true, false, null)));
         if (ModList.get().isLoaded("alexsmobs")) {
             Class<? extends LivingEntity> fly = NaturalistPredationEvents.getAmFlyClass();
             if (fly != null) {
-                self.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(self, fly, 5, true, false, null));
+                self.targetSelector.addGoal(2, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, fly, 5, true, false, null)));
             }
         }
     }

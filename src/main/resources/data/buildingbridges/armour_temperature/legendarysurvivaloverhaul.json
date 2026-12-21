@@ -1,0 +1,29 @@
+{
+ "mod": "legendarysurvivaloverhaul",
+ "sets": [
+  {
+   "set": "legendarysurvivaloverhaul:snow",
+   "lean": "warm",
+   "class": "themed",
+   "group": "lso_shipped",
+   "items": [
+    "legendarysurvivaloverhaul:snow_helmet",
+    "legendarysurvivaloverhaul:snow_chestplate",
+    "legendarysurvivaloverhaul:snow_leggings",
+    "legendarysurvivaloverhaul:snow_boots"
+   ]
+  },
+  {
+   "set": "legendarysurvivaloverhaul:desert",
+   "lean": "cool",
+   "class": "themed",
+   "group": "lso_shipped",
+   "items": [
+    "legendarysurvivaloverhaul:desert_helmet",
+    "legendarysurvivaloverhaul:desert_chestplate",
+    "legendarysurvivaloverhaul:desert_leggings",
+    "legendarysurvivaloverhaul:desert_boots"
+   ]
+  }
+ ]
+}

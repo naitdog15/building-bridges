@@ -2,6 +2,10 @@ package com.temog.notminelegacy.buildingbridges.compat.deepaether;
 
 import com.aetherteam.aether.item.accessories.gloves.GlovesItem;
 
+import com.temog.notminelegacy.buildingbridges.config.ReachMergeConfig;
+import com.temog.notminelegacy.buildingbridges.configui.BridgeFlags;
+import com.temog.notminelegacy.buildingbridges.configui.BridgeLatches;
+
 import net.minecraft.world.item.Item;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -40,6 +44,11 @@ public final class ReachMergeBridge {
     }
 
     private static void onInterModEnqueue(InterModEnqueueEvent event) {
+        // Master off (fail-open until the spec has loaded): send nothing, so Overdue Overhauls keeps
+        // its own glove targeting. Latched for this launch; changing it needs a restart.
+        boolean sent = BridgeFlags.isOn(ReachMergeConfig.SPEC, ReachMergeConfig.ENABLED);
+        BridgeLatches.record("deep-aether-overdue-overhauls-reach", sent);
+        if (!sent) return;
         Predicate<Item> aetherGloves = item -> item instanceof GlovesItem;
         InterModComms.sendTo(ReachMergeGate.OO_MODID, IMC_EXTRA_TARGET, () -> aetherGloves);
         InterModComms.sendTo(ReachMergeGate.OO_MODID, IMC_EXCLUSIVE_ENCHANT,

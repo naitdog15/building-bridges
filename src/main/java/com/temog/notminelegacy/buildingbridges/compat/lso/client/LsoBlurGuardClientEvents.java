@@ -3,6 +3,7 @@ package com.temog.notminelegacy.buildingbridges.compat.lso.client;
 import com.temog.notminelegacy.buildingbridges.BuildingBridges;
 import com.temog.notminelegacy.buildingbridges.compat.lso.LsoBridge;
 import com.temog.notminelegacy.buildingbridges.config.LsoBridgeConfig;
+import com.temog.notminelegacy.buildingbridges.configui.BridgeFlags;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -52,8 +53,13 @@ public final class LsoBlurGuardClientEvents {
     private static boolean blurAllowedWithShaders() {
         // A config read before the spec is loaded throws; the spec's own default (suppress) is the
         // right answer in that window anyway.
+        // Bridge master off: LSO's own behaviour, so its blur is allowed under shaders.
+        if (!LsoBridgeConfig.bridgeEnabledMirrored()) {
+            return true;
+        }
         return LsoBridgeConfig.SPEC.isLoaded()
-            && LsoBridgeConfig.CLIENT_LOW_HYDRATION_BLUR_WITH_SHADERS.get();
+            && BridgeFlags.isOnMirrored(LsoBridgeConfig.FILE, LsoBridgeConfig.SPEC,
+                    LsoBridgeConfig.CLIENT_LOW_HYDRATION_BLUR_WITH_SHADERS);
     }
 
     /**

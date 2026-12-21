@@ -23,7 +23,7 @@ import net.minecraft.world.effect.MobEffect;
  */
 public final class BuildingBridgesNetwork {
 
-    private static final String VERSION = "7";
+    private static final String VERSION = "8";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(BuildingBridges.MODID, "sync"),
             () -> VERSION,
@@ -69,6 +69,8 @@ public final class BuildingBridgesNetwork {
                 .encoder(NuclearStatePacket::encode)
                 .consumerMainThread(NuclearStatePacket::handle)
                 .add();
+
+        com.temog.notminelegacy.buildingbridges.configui.net.ConfigUiNetwork.register(CHANNEL);
 
     }
 

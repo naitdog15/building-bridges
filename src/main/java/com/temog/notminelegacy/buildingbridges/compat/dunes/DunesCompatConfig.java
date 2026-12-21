@@ -26,6 +26,9 @@ public final class DunesCompatConfig {
     public static boolean isEnabled(String id) {
         try {
             Properties p = load();
+            if (!masterOn(p)) {
+                return false;
+            }
             String v = p.getProperty(id + ".enabled");
             if (v == null) {
                 return true;
@@ -40,6 +43,29 @@ public final class DunesCompatConfig {
             LOGGER.warn("[BuildingBridges] Dunes compat config check failed for '{}', leaving enabled", id, e);
             return true;
         }
+    }
+
+    /**
+     * Whole-bridge master switch (top-level {@code enabled} key, shared with {@link DunesRemapConfig}).
+     * Missing or invalid = true, so existing files behave exactly as before.
+     */
+    static boolean masterOn(Properties p) {
+        String v = p.getProperty("enabled");
+        return v == null || !v.trim().equalsIgnoreCase("false");
+    }
+
+    /** True unless the top-level {@code enabled} key is false. Fail-open. */
+    public static boolean masterEnabled() {
+        try {
+            return masterOn(load());
+        } catch (RuntimeException e) {
+            return true;
+        }
+    }
+
+    /** Drops the cached file so the next read sees an edit made by the config UI. */
+    public static synchronized void invalidate() {
+        props = null;
     }
 
     private static synchronized Properties load() {

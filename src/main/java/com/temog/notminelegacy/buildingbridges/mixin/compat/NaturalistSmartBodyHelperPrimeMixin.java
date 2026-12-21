@@ -61,7 +61,7 @@ public abstract class NaturalistSmartBodyHelperPrimeMixin {
         }
         this.bb$historyPrimed = true; // decided once: a later prime would hide real movement for 10 ticks
         if (this.entity == null || this.histPosX == null || this.histPosZ == null
-                || !AmNatSleepConfig.holdFacingWhileAsleep()) {
+                || !AmNatSleepConfig.bridgeEnabledMirrored() || !AmNatSleepConfig.holdFacingWhileAsleep()) {
             return;
         }
         Arrays.fill(this.histPosX, this.entity.getX());

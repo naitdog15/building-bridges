@@ -2,6 +2,8 @@ package com.temog.notminelegacy.buildingbridges.config;
 
 import com.mojang.logging.LogUtils;
 
+import com.temog.notminelegacy.buildingbridges.configui.BridgeFlags;
+
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
 
@@ -57,6 +59,16 @@ public final class FlyConfig {
 
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
+
+    // ── Whole-bridge master switch (config UI) ───────────────────────────────
+
+    /**
+     * Whole-bridge master switch, edited from the in-game config menu. When false the bridge does
+     * nothing: no flies are spawned near corpses, the vulture-landing scatter never fires, and the
+     * corpse attraction and flee goals never run. Read at use time through {@link #bridgeEnabled()}.
+     * The per-feature keys below are never written by it, so turning it back on restores them.
+     */
+    public static final ForgeConfigSpec.BooleanValue MASTER_ENABLED;
 
     // ── Master gate ───────────────────────────────────────────────────────────
 
@@ -229,6 +241,15 @@ public final class FlyConfig {
     // ── Static initialiser ────────────────────────────────────────────────────
 
     static {
+        BUILDER.comment("Whole-bridge master switch.").push("master");
+        MASTER_ENABLED = BUILDER
+                .comment("Master switch for the whole bridge. When off, no corpse flies spawn, a landing",
+                        "vulture no longer scatters them, and flies stop being drawn to or fleeing from",
+                        "corpses (they act like stock Alex's Mobs flies). Takes effect immediately.",
+                        "true = default.")
+                .define("enabled", true);
+        BUILDER.pop();
+
         BUILDER.comment("Alex's Mobs corpse-fly + whatremains corpse-fly bridge settings (LB-06).")
                 .push("fly");
 
@@ -387,6 +408,11 @@ public final class FlyConfig {
 
         BUILDER.pop(); // fly
         SPEC = BUILDER.build();
+    }
+
+    /** True unless the whole-bridge master switch is off. Fail-open until the config has loaded. */
+    public static boolean bridgeEnabled() {
+        return BridgeFlags.isOn(SPEC, MASTER_ENABLED);
     }
 
     // ── Config invariants ─────────────────────────────────────────────────────

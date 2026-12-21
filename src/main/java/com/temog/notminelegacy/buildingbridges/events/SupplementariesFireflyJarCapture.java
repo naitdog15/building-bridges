@@ -55,7 +55,7 @@ public final class SupplementariesFireflyJarCapture {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
-        if (!FireflyBridgeCompat.canUseSupplementariesFireflyJarCapture()) {
+        if (!FireflyBridgeCompat.canUseSupplementariesFireflyJarCapture() || !com.temog.notminelegacy.buildingbridges.config.toggle.BottleJarSuppressionToggle.onShared()) {
             return;
         }
 
@@ -142,7 +142,7 @@ public final class SupplementariesFireflyJarCapture {
 
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent event) {
-        if (!FireflyBridgeCompat.canUseSupplementariesFireflyJarCapture()) {
+        if (!FireflyBridgeCompat.canUseSupplementariesFireflyJarCapture() || !com.temog.notminelegacy.buildingbridges.config.toggle.BottleJarSuppressionToggle.onShared()) {
             return;
         }
         if (!(event.getLevel() instanceof ServerLevel level)) {
@@ -196,7 +196,7 @@ public final class SupplementariesFireflyJarCapture {
     }
 
     private static void tryReleaseFireflyJar(PlayerInteractEvent event, BlockHitResult hitResult) {
-        if (!FireflyBridgeCompat.canUseSupplementariesFireflyJarCapture()) {
+        if (!FireflyBridgeCompat.canUseSupplementariesFireflyJarCapture() || !com.temog.notminelegacy.buildingbridges.config.toggle.BottleJarSuppressionToggle.onShared()) {
             return;
         }
 

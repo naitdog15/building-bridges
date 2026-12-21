@@ -1,6 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.compat.capybara;
 
 import com.mojang.logging.LogUtils;
+import com.temog.notminelegacy.buildingbridges.config.toggle.CapybaraSnoutPerchToggle;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraftforge.fml.ModList;
@@ -40,6 +41,7 @@ public final class CapybaraSnoutBridge {
 
     /** Adds the snout perch goal to {@code mob} at {@code priority}, once. No-op when capybara_uam is absent. */
     public static void addPerchGoal(Mob mob, int priority) {
+        if (!CapybaraSnoutPerchToggle.on()) return;
         if (!resolve()) return;
         if (mob.goalSelector.getAvailableGoals().stream()
                 .anyMatch(g -> g.getGoal().getClass().getName().equals(GOAL_CLASS))) {

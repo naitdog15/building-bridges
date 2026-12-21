@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmMegafaunaToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityCaiman;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.AMCaimanNestDefenseGoal;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.AMCaimanReturnToNestGoal;
@@ -25,7 +27,7 @@ public abstract class AMCaimanNestDefenseMixin {
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void buildingbridges$addNestDefense(CallbackInfo ci) {
         if (!(((Object) this) instanceof EntityCaiman self)) return;
-        self.goalSelector.addGoal(9, new AMCaimanReturnToNestGoal(self));
-        self.targetSelector.addGoal(4, new AMCaimanNestDefenseGoal(self));
+        self.goalSelector.addGoal(9, SwitchedGoal.on(AmMegafaunaToggle::on, new AMCaimanReturnToNestGoal(self)));
+        self.targetSelector.addGoal(4, SwitchedGoal.on(AmMegafaunaToggle::on, new AMCaimanNestDefenseGoal(self)));
     }
 }

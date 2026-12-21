@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmNatPredationToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityAnaconda;
 import com.starfish_studios.naturalist.common.entity.Boar;
 import com.starfish_studios.naturalist.common.entity.Deer;
@@ -23,8 +25,8 @@ public abstract class AlexsMobsAnacondaPreyMixin {
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void buildingbridges$addNaturalistPrey(CallbackInfo ci) {
         if (!(((Object) this) instanceof EntityAnaconda self)) return;
-        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Deer.class, 5, true, false, null));
-        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Boar.class, 5, true, false, null));
-        self.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(self, Duck.class, 5, true, false, null));
+        self.targetSelector.addGoal(3, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Deer.class, 5, true, false, null)));
+        self.targetSelector.addGoal(3, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Boar.class, 5, true, false, null)));
+        self.targetSelector.addGoal(4, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Duck.class, 5, true, false, null)));
     }
 }

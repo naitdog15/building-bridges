@@ -1,0 +1,59 @@
+{
+ "mod": "deep_aether",
+ "sets": [
+  {
+   "set": "deep_aether:skyjade",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 3.0,
+   "pieces": {
+    "deep_aether:skyjade_helmet": 0.5,
+    "deep_aether:skyjade_chestplate": 1.0,
+    "deep_aether:skyjade_leggings": 1.0,
+    "deep_aether:skyjade_boots": 0.5
+   },
+   "items": [
+    "deep_aether:skyjade_helmet",
+    "deep_aether:skyjade_chestplate",
+    "deep_aether:skyjade_leggings",
+    "deep_aether:skyjade_boots"
+   ]
+  },
+  {
+   "set": "deep_aether:stormforged",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 3.0,
+   "pieces": {
+    "deep_aether:stormforged_helmet": 0.5,
+    "deep_aether:stormforged_chestplate": 1.0,
+    "deep_aether:stormforged_leggings": 1.0,
+    "deep_aether:stormforged_boots": 0.5
+   },
+   "items": [
+    "deep_aether:stormforged_helmet",
+    "deep_aether:stormforged_chestplate",
+    "deep_aether:stormforged_leggings",
+    "deep_aether:stormforged_boots"
+   ]
+  },
+  {
+   "set": "deep_aether:stratus",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 2.0,
+   "pieces": {
+    "deep_aether:stratus_helmet": 0.5,
+    "deep_aether:stratus_chestplate": 0.5,
+    "deep_aether:stratus_leggings": 0.5,
+    "deep_aether:stratus_boots": 0.5
+   },
+   "items": [
+    "deep_aether:stratus_helmet",
+    "deep_aether:stratus_chestplate",
+    "deep_aether:stratus_leggings",
+    "deep_aether:stratus_boots"
+   ]
+  }
+ ]
+}

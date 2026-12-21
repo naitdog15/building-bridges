@@ -26,6 +26,9 @@ public final class AlexsMobsSoapCompatHandler {
 
     @SubscribeEvent
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
+        if (!com.temog.notminelegacy.buildingbridges.config.toggle.SoapCompatToggle.onShared()) {
+            return;
+        }
         if (!(event.getTarget() instanceof LivingEntity target)) {
             return;
         }
@@ -104,6 +107,9 @@ public final class AlexsMobsSoapCompatHandler {
 
     @SubscribeEvent
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        if (!com.temog.notminelegacy.buildingbridges.config.toggle.SoapCompatToggle.onShared()) {
+            return;
+        }
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
         BlockState state = level.getBlockState(pos);

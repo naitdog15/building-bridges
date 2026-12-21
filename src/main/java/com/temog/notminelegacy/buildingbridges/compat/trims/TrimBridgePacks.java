@@ -2,6 +2,7 @@ package com.temog.notminelegacy.buildingbridges.compat.trims;
 
 import com.mojang.logging.LogUtils;
 import com.temog.notminelegacy.buildingbridges.BuildingBridges;
+import com.temog.notminelegacy.buildingbridges.configui.BridgeLatches;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.PathPackResources;
@@ -83,6 +84,8 @@ public final class TrimBridgePacks {
         if (type != PackType.CLIENT_RESOURCES && type != PackType.SERVER_DATA) {
             return;
         }
+        // Latch point: pack mounting happens once per boot, so the master is "active" for this JVM only if on now.
+        BridgeLatches.record("armor-trims", TrimBridgeConfig.masterEnabled());
         for (TrimPack pack : PACKS) {
             if (pack.type() != type) {
                 continue;

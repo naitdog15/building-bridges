@@ -30,6 +30,7 @@ public final class BuzzierBugBottleSuppression {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onEntityInteractSpecific(PlayerInteractEvent.EntityInteractSpecific event) {
+        if (!com.temog.notminelegacy.buildingbridges.config.toggle.BottleJarSuppressionToggle.onShared()) return;
         if (!FireflyBridgeCompat.isSupplementariesLoaded()) return;
         if (!FireflyBridgeCompat.isBuzzierBeesLoaded()) return;
 

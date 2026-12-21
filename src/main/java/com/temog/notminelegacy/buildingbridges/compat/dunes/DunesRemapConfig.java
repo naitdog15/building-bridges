@@ -38,6 +38,11 @@ public final class DunesRemapConfig {
     private DunesRemapConfig() {}
 
     public static boolean enabled() {
+        try {
+            if (!DunesCompatConfig.masterOn(load())) return false;
+        } catch (RuntimeException e) {
+            LOGGER.warn("[BuildingBridges] remap master read failed, leaving enabled", e);
+        }
         String v = get("spawner_remap.enabled").trim();
         if (v.equalsIgnoreCase("true")) return true;
         if (v.equalsIgnoreCase("false")) return false;
@@ -104,6 +109,11 @@ public final class DunesRemapConfig {
             if (d[0].equals(key)) return d[1];
         }
         return "";
+    }
+
+    /** Drops the cached file so the next read sees an edit made by the config UI. */
+    public static synchronized void invalidate() {
+        props = null;
     }
 
     private static synchronized Properties load() {

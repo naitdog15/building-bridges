@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmMegafaunaToggle;
 import com.github.alexthe666.alexsmobs.entity.EntityElephant;
 import com.github.alexthe666.alexsmobs.entity.ai.ElephantAIFollowCaravan;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.IElephantBridge;
@@ -42,14 +43,14 @@ public abstract class AMElephantCaravanMixin {
     // Confirmed via javap against run/mods_raw/alexsmobs-*.jar.
     @Inject(method = {"canUse", "m_8036_"}, remap = false, at = @At("HEAD"), cancellable = true)
     private void bb$yieldToDrinkOnUse(CallbackInfoReturnable<Boolean> cir) {
-        if (((IElephantBridge) this.elephant).buildingbridges$hasDrinkIntent()) {
+        if (AmMegafaunaToggle.on() && ((IElephantBridge) this.elephant).buildingbridges$hasDrinkIntent()) {
             cir.setReturnValue(false);
         }
     }
 
     @Inject(method = {"canContinueToUse", "m_8045_"}, remap = false, at = @At("HEAD"), cancellable = true)
     private void bb$yieldToDrinkOnContinue(CallbackInfoReturnable<Boolean> cir) {
-        if (((IElephantBridge) this.elephant).buildingbridges$hasDrinkIntent()) {
+        if (AmMegafaunaToggle.on() && ((IElephantBridge) this.elephant).buildingbridges$hasDrinkIntent()) {
             cir.setReturnValue(false);
         }
     }

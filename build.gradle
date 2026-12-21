@@ -235,6 +235,9 @@ dependencies {
     // required dependency.
     def lsoReferenceJar = files('reference/legendarysurvivaloverhaul-1.20.1-2.4.6.jar')
     compileOnly fg.deobf(lsoReferenceJar)
+    // Tinkers' Construct and Mantle: compile-only for the Tinkers temperature bridge (compat/lso/tinkers). Never bundled; the bridge is gated on the mods at runtime.
+    compileOnly fg.deobf(files('run/mods_raw/Mantle-1.20.1-1.11.117.jar'))
+    compileOnly fg.deobf(files('run/mods_raw/TConstruct-1.20.1-3.12.1.231.jar'))
     // LSO Lite's public thermal index API (IndexCandidates, ThermalIndex, ThermalIndexProvider), for the compat/thermalindex hub.
     // Same rule as above: the hub is only classloaded behind a ModList gate. Gitignored copy under reference/.
     compileOnly files('reference/legendarysurvivallite-1.0.0.jar')

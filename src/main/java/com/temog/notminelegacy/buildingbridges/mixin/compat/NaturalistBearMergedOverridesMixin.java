@@ -76,6 +76,9 @@ public abstract class NaturalistBearMergedOverridesMixin extends Animal {
     @Shadow protected abstract boolean isEating();
     @Shadow public abstract void setSleeping(boolean sleeping);
     @Shadow protected abstract void setSitting(boolean sitting);
+    // readyForShearing()/shear(SoundSource) are NOT shadowed: they are vanilla Shearable methods, so a
+    // @Shadow with remap=false cannot find them under their SRG names in the production jar. They are
+    // reached through the vanilla interface below, which is reobfuscated normally.
 
     protected NaturalistBearMergedOverridesMixin(EntityType<? extends Animal> entityType, Level level) {
         super(entityType, level);
@@ -91,6 +94,17 @@ public abstract class NaturalistBearMergedOverridesMixin extends Animal {
     @Override
     protected void pickUpItem(ItemEntity item) {
         ItemStack stack = item.getItem();
+        if (!((IBearTameCompanion) (Object) this).buildingbridges$participating()) {
+            // Bridge off for this bear: Naturalist's own pickup, without our item blocks.
+            if (this.getMainHandItem().isEmpty() && FOOD_ITEMS.test(stack) && !this.isBaby()) {
+                this.onItemPickup(item);
+                this.setItemSlot(EquipmentSlot.MAINHAND, stack);
+                this.handDropChances[EquipmentSlot.MAINHAND.getIndex()] = 2.0F;
+                this.take(item, stack.getCount());
+                item.discard();
+            }
+            return;
+        }
         // Our own food/honey/berry items are handled directly by DevourHoneyGoal/GroundFoodGoal
         // (they shrink the ItemEntity stack + set MAINHAND explicitly and never call
         // pickUpItem), so native pickup of them must be blocked — Minecraft's native item-pickup
@@ -129,6 +143,19 @@ public abstract class NaturalistBearMergedOverridesMixin extends Animal {
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         IBearTameCompanion tame = (IBearTameCompanion) (Object) this;
         ItemStack item = player.getItemInHand(hand);
+
+        if (!tame.buildingbridges$participating()) {
+            // Bridge off for this bear: Naturalist's own shear branch, then Animal's default.
+            net.minecraft.world.entity.Shearable nativeShear = (net.minecraft.world.entity.Shearable) (Object) this;
+            if (item.is(Tags.Items.SHEARS) && nativeShear.readyForShearing()) {
+                if (!this.isSleeping()) this.setLastHurtByMob(player);
+                nativeShear.shear(net.minecraft.sounds.SoundSource.PLAYERS);
+                this.gameEvent(net.minecraft.world.level.gameevent.GameEvent.SHEAR, player);
+                if (!this.level().isClientSide()) item.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
+                return InteractionResult.sidedSuccess(this.level().isClientSide());
+            }
+            return super.mobInteract(player, hand);
+        }
 
         // Eating bears are entirely non-interactive — they're focused on food.
         if (this.isEating()) {
@@ -236,6 +263,7 @@ public abstract class NaturalistBearMergedOverridesMixin extends Animal {
     @Override
     public void setInLove(Player player) {
         IBearTameCompanion tame = (IBearTameCompanion) (Object) this;
+        if (!tame.buildingbridges$participating()) { super.setInLove(player); return; }
         if (this.isBaby() || tame.buildingbridges$getTemper() > 2) return;
         super.setInLove(player);
     }
@@ -243,6 +271,7 @@ public abstract class NaturalistBearMergedOverridesMixin extends Animal {
     @Override
     protected boolean canAddPassenger(Entity passenger) {
         IBearTameCompanion tame = (IBearTameCompanion) (Object) this;
+        if (!tame.buildingbridges$participating()) return super.canAddPassenger(passenger);
         return this.getPassengers().isEmpty()
             && passenger instanceof Player player
             && tame.buildingbridges$isTame()
@@ -260,6 +289,7 @@ public abstract class NaturalistBearMergedOverridesMixin extends Animal {
     @Override
     public LivingEntity getControllingPassenger() {
         IBearTameCompanion tame = (IBearTameCompanion) (Object) this;
+        if (!tame.buildingbridges$participating()) return null;
         Entity rider = this.getFirstPassenger();
         if (rider instanceof Player player && tame.buildingbridges$isTame()) {
             // Temper 1: full WASD control at all times.
@@ -280,6 +310,10 @@ public abstract class NaturalistBearMergedOverridesMixin extends Animal {
     // override, the bear's own AI zza/xxa (always 0 while ridden) are used instead.
     @Override
     public void travel(Vec3 travelVector) {
+        if (!((IBearTameCompanion) (Object) this).buildingbridges$participating()) {
+            super.travel(travelVector);
+            return;
+        }
         LivingEntity passenger = this.getControllingPassenger();
         if (this.isVehicle() && passenger != null) {
             this.setYRot(passenger.getYRot());
@@ -309,6 +343,7 @@ public abstract class NaturalistBearMergedOverridesMixin extends Animal {
     // @Override merge — Bear inherits getMaxAirSupply() from Entity and doesn't declare its own.
     @Override
     public int getMaxAirSupply() {
+        if (!((IBearTameCompanion) (Object) this).buildingbridges$participating()) return super.getMaxAirSupply();
         return 600;
     }
 
@@ -325,6 +360,7 @@ public abstract class NaturalistBearMergedOverridesMixin extends Animal {
     @Override
     public boolean doHurtTarget(Entity target) {
         IBearTameCompanion tame = (IBearTameCompanion) (Object) this;
+        if (!tame.buildingbridges$participating()) return super.doHurtTarget(target);
         if (tame.buildingbridges$isTame() && target instanceof Player player) {
             java.util.UUID ownerUUID = tame.buildingbridges$getOwnerUUID();
             if (ownerUUID != null

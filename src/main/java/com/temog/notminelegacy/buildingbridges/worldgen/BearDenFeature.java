@@ -125,6 +125,8 @@ public class BearDenFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
+        // Bear bridge master switch, read at generation time. Dens already generated stay.
+        if (!BearConfig.bridgeEnabled()) return false;
         WorldGenLevel level = ctx.level();
         BlockPos origin = ctx.origin();
         // Gate worldgen on the SAME biome config the runtime spawn path uses, so denSpawnBiomes is
@@ -182,6 +184,7 @@ public class BearDenFeature extends Feature<NoneFeatureConfiguration> {
      */
     public static BlockPos tryFindAndPlaceDen(LevelAccessor level, BlockPos centre,
                                               RandomSource random, int existingAdults) {
+        if (!BearConfig.bridgeEnabled()) return null;
         ensurePalette();
         boolean runtime = level instanceof ServerLevel;
         // Worldgen does ONLY the origin attempt — wider offsets risk carving outside the writable

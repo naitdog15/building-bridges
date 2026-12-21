@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmNatPredationToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityCaiman;
 import com.starfish_studios.naturalist.common.entity.Duck;
 import com.starfish_studios.naturalist.common.entity.Tortoise;
@@ -22,11 +24,11 @@ public abstract class AlexsMobsCaimanPreyMixin {
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void buildingbridges$addNaturalistPrey(CallbackInfo ci) {
         if (!(((Object) this) instanceof EntityCaiman self)) return;
-        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Duck.class, 5, true, false,
-            target -> !self.isOrderedToSit()));
-        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Chicken.class, 5, true, false,
-            target -> !self.isOrderedToSit()));
-        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Tortoise.class, 5, true, false,
-            target -> !self.isOrderedToSit() && !(target instanceof TamableAnimal t && t.isTame())));
+        self.targetSelector.addGoal(3, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Duck.class, 5, true, false,
+            target -> !self.isOrderedToSit())));
+        self.targetSelector.addGoal(3, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Chicken.class, 5, true, false,
+            target -> !self.isOrderedToSit())));
+        self.targetSelector.addGoal(3, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Tortoise.class, 5, true, false,
+            target -> !self.isOrderedToSit() && !(target instanceof TamableAnimal t && t.isTame()))));
     }
 }

@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.compat.nuclear.lso;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.LsoTemperatureModifiersToggle;
 import com.temog.notminelegacy.buildingbridges.compat.nuclear.weave.ActiveRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -31,6 +32,7 @@ public final class IrradiumFurnaceModifier extends ModifierBase {
 
     @Override
     public float getWorldInfluence(@Nullable Player player, Level level, BlockPos pos) {
+        if (!LsoTemperatureModifiersToggle.on()) return 0.0F;
         if (!(level instanceof ServerLevel server)) {
             return 0.0F;
         }

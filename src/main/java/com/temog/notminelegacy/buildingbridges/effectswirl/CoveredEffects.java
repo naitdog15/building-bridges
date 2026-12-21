@@ -2,6 +2,7 @@ package com.temog.notminelegacy.buildingbridges.effectswirl;
 
 import com.mojang.logging.LogUtils;
 import com.temog.notminelegacy.buildingbridges.compat.particleeffects.ParticleEffectsBridge;
+import com.temog.notminelegacy.buildingbridges.configui.BridgeLatches;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
@@ -178,6 +179,9 @@ public final class CoveredEffects {
         }
 
         GeneratedSwirlConfig config = GeneratedSwirlConfig.get();
+        // This snapshot is built once per JVM, so the master is latched here: the settings screen can then
+        // show "active until restart" after the switch is turned off.
+        BridgeLatches.record("generated-effect-swirls", config.enabled());
         Set<ResourceLocation> eligible = new HashSet<>();
         Set<ResourceLocation> covered = new HashSet<>();
 

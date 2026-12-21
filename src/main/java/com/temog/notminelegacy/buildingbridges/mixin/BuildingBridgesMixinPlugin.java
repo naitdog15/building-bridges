@@ -529,6 +529,9 @@ public class BuildingBridgesMixinPlugin implements IMixinConfigPlugin {
                     && EarlyModCheck.isModLoadedEarlySafe(WHATREMAINS_MODID)
                     && buildingbridges$isSupportedDnlVersion();
         }
+        if (mixinClassName.endsWith(".compat.TconIslandSkyHeightMixin")) {
+            return EarlyModCheck.isModLoadedEarlySafe("tconstruct") && EarlyModCheck.isModLoadedEarlySafe("aether");
+        }
         if (mixinClassName.endsWith(".compat.VBSulfurCavesOverworldMixin")) {
             return EarlyModCheck.isModLoadedEarlySafe("vanillabackport")
                     && EarlyModCheck.isModLoadedEarlySafe("thedunes");

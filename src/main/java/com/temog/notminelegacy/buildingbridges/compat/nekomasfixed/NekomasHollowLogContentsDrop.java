@@ -79,7 +79,7 @@ public final class NekomasHollowLogContentsDrop {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onBreak(BlockEvent.BreakEvent event) {
-        if (!NekomasQuarkConfig.DROP_STORED_CONTENTS_ON_BREAK.get()) {
+        if (!NekomasQuarkConfig.dropStoredContentsOnBreak()) {
             return;
         }
 

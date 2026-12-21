@@ -114,6 +114,10 @@ public abstract class NaturalistForestDasherPotionMixin {
         if (durationAmplifier == null) {
             return;
         }
+        // Master switch (config menu): off = Naturalist's own Speed+Weakness pair, no override.
+        if (!com.temog.notminelegacy.buildingbridges.config.toggle.ForestDasherToggle.onShared()) {
+            return;
+        }
         MobEffect heightenedSenses = ForgeRegistries.MOB_EFFECTS.getValue(HEIGHTENED_SENSES_ID);
         if (heightenedSenses == null) {
             // MixedBlessings absent (or renamed its effect id) — fall through to vanilla's own

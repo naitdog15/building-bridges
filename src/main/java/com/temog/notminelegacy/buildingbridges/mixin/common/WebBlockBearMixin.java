@@ -27,6 +27,7 @@ public class WebBlockBearMixin {
     private void buildingbridges$bearCobweb(BlockState state, Level level, BlockPos pos,
                                             Entity entity, CallbackInfo ci) {
         if (!(entity instanceof IBearTameCompanion bear)) return;
+        if (!bear.buildingbridges$participating()) return; // bridge off for this bear: vanilla cobweb
 
         // Gentler than vanilla's (0.25, 0.05, 0.25). speedPercent/100 is the horizontal multiplier;
         // vertical is half of that so bears still sink/climb a little slower than they walk.

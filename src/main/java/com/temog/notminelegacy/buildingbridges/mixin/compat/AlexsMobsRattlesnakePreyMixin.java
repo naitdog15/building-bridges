@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmNatPredationToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityRattlesnake;
 import com.starfish_studios.naturalist.common.entity.Bird;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.AlexsMobsPreyClassHelper;
@@ -21,10 +23,10 @@ public abstract class AlexsMobsRattlesnakePreyMixin {
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void buildingbridges$addNaturalistPrey(CallbackInfo ci) {
         if (!(((Object) this) instanceof EntityRattlesnake self)) return;
-        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Bird.class, 5, true, false, null));
+        self.targetSelector.addGoal(3, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Bird.class, 5, true, false, null)));
         Class<? extends LivingEntity> jerboa = AlexsMobsPreyClassHelper.getJerboaClass();
         if (jerboa != null) {
-            self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, jerboa, 5, true, false, null));
+            self.targetSelector.addGoal(3, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, jerboa, 5, true, false, null)));
         }
     }
 }

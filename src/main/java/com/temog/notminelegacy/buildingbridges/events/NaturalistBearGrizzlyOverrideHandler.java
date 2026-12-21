@@ -66,6 +66,8 @@ public final class NaturalistBearGrizzlyOverrideHandler {
 
     @SubscribeEvent
     public static void onBearDeath(LivingDropsEvent event) {
+        if (event.getEntity() instanceof com.temog.notminelegacy.buildingbridges.compat.naturalist.IBearTameCompanion pb
+                && !pb.buildingbridges$participating()) return; // bridge was off when this bear was created
         if (!BearConfig.OVERRIDE_GRIZZLY_WITH_BROWN.get()) return;
         if (!BearConfig.ENABLE_OVERRIDDEN_DROPS.get()) return;
         if (!ModList.get().isLoaded("alexsmobs")) return;
@@ -104,6 +106,7 @@ public final class NaturalistBearGrizzlyOverrideHandler {
      */
     @SubscribeEvent
     public static void onFurDrop(LivingDropsEvent event) {
+        if (!BearConfig.bridgeEnabled()) return;
         if (!BearConfig.OVERRIDE_GRIZZLY_WITH_BROWN.get()) return;
         if (!BearConfig.ENABLE_OVERRIDDEN_DROPS.get()) return;
         if (!ModList.get().isLoaded("alexsmobs")) return;
@@ -124,6 +127,7 @@ public final class NaturalistBearGrizzlyOverrideHandler {
 
     @SubscribeEvent
     public static void onBearDustToss(ItemTossEvent event) {
+        if (!BearConfig.bridgeEnabled()) return;
         if (!BearConfig.OVERRIDE_GRIZZLY_WITH_BROWN.get()) return;
         if (!BearConfig.ENABLE_BEAR_DUST_RITUAL.get()) return;
         if (!ModList.get().isLoaded("alexsmobs")) return;

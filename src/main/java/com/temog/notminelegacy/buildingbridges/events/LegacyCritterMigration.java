@@ -237,6 +237,8 @@ public final class LegacyCritterMigration {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onEntityJoin(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide()) return;
+        // Master off: touch nothing (no origin stamp, no queue entry, no tick cost). Mobs already queued are dropped by isEnabled().
+        if (!CrittersBridgeConfig.bridgeEnabled()) return;
         Entity entity = event.getEntity();
         if (!isLegacy(entity)) return;
         CompoundTag data = entity.getPersistentData();
@@ -258,6 +260,7 @@ public final class LegacyCritterMigration {
     }
 
     private static boolean isEnabled(boolean fromDisk) {
+        if (!CrittersBridgeConfig.bridgeEnabled()) return false;
         return fromDisk ? CrittersBridgeConfig.CONVERT_LEGACY_FROM_DISK.get()
                 : CrittersBridgeConfig.CONVERT_NEWLY_CREATED.get();
     }

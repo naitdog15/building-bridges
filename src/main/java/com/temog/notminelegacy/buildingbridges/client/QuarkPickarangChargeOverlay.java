@@ -1,6 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.client;
 
 import com.temog.notminelegacy.remnantstars.core.item.MagicBoomerangItem;
+import com.temog.notminelegacy.buildingbridges.config.toggle.QuarkPickarangFeelToggle;
 
 import org.violetmoon.quark.content.tools.item.PickarangItem;
 
@@ -36,6 +37,10 @@ public final class QuarkPickarangChargeOverlay {
     }
 
     private static void renderPickarangCharge(GuiGraphics guiGraphics, int screenWidth, int screenHeight) {
+        if (!QuarkPickarangFeelToggle.onShared()) {
+            return;
+        }
+
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
 

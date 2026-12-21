@@ -1,0 +1,23 @@
+{
+ "mod": "seadwellers",
+ "sets": [
+  {
+   "set": "seadwellers:depth",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 3.0,
+   "pieces": {
+    "seadwellers:depth_helmet": 0.5,
+    "seadwellers:depth_chestplate": 1.0,
+    "seadwellers:depth_leggings": 1.0,
+    "seadwellers:depth_boots": 0.5
+   },
+   "items": [
+    "seadwellers:depth_helmet",
+    "seadwellers:depth_chestplate",
+    "seadwellers:depth_leggings",
+    "seadwellers:depth_boots"
+   ]
+  }
+ ]
+}

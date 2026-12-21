@@ -86,6 +86,8 @@ public final class LsoIntegration {
             MODIFIERS.register("irradium_furnace", IrradiumFurnaceModifier::new);
         }
         MODIFIERS.register(modEventBus);
+        // Armour Temperature bridge: protection (LSO item-attribute registry) and target shift (LSO dynamic-modifier registry).
+        com.temog.notminelegacy.buildingbridges.compat.lso.armour.impl.ArmourLsoWiring.register(modEventBus);
     }
 
     /**
@@ -97,6 +99,7 @@ public final class LsoIntegration {
         if (initialized) return;
         initialized = true;
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new LsoFreezingBridge());
+        com.temog.notminelegacy.buildingbridges.compat.lso.armour.impl.ArmourLsoWiring.init();
         if (ModList.get().isLoaded("createnuclear")) {
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new LsoNitrogenBridge());
         }

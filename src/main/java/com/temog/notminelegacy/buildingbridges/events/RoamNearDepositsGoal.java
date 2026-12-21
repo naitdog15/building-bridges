@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.events;
 
+import com.temog.notminelegacy.buildingbridges.config.FireflyConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -44,7 +45,7 @@ public class RoamNearDepositsGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (habitatRadius <= 0.0D) {
+        if (!FireflyConfig.bridgeEnabled() || habitatRadius <= 0.0D) {
             return false;
         }
         BlockPos nearest = NaturalistFireflyGoopSeeder.findNearestDeposit(
@@ -63,7 +64,7 @@ public class RoamNearDepositsGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        if (target == null) {
+        if (!FireflyConfig.bridgeEnabled() || target == null) {
             return false;
         }
         if (--recheckCooldown <= 0) {

@@ -1,0 +1,101 @@
+{
+ "mod": "minecraft",
+ "sets": [
+  {
+   "set": "minecraft:chainmail",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 2.0,
+   "pieces": {
+    "minecraft:chainmail_helmet": 0.5,
+    "minecraft:chainmail_chestplate": 0.5,
+    "minecraft:chainmail_leggings": 0.5,
+    "minecraft:chainmail_boots": 0.5
+   },
+   "items": [
+    "minecraft:chainmail_helmet",
+    "minecraft:chainmail_chestplate",
+    "minecraft:chainmail_leggings",
+    "minecraft:chainmail_boots"
+   ]
+  },
+  {
+   "set": "minecraft:copper",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 3.0,
+   "pieces": {
+    "minecraft:copper_helmet": 0.5,
+    "minecraft:copper_chestplate": 1.0,
+    "minecraft:copper_leggings": 1.0,
+    "minecraft:copper_boots": 0.5
+   },
+   "items": [
+    "minecraft:copper_helmet",
+    "minecraft:copper_chestplate",
+    "minecraft:copper_leggings",
+    "minecraft:copper_boots"
+   ]
+  },
+  {
+   "set": "minecraft:leather",
+   "lean": "warm",
+   "class": "themed",
+   "group": "lso_shipped",
+   "items": [
+    "minecraft:leather_helmet",
+    "minecraft:leather_chestplate",
+    "minecraft:leather_leggings",
+    "minecraft:leather_boots"
+   ]
+  },
+  {
+   "set": "minecraft:golden",
+   "lean": "warm",
+   "class": "themed",
+   "group": "lso_shipped",
+   "items": [
+    "minecraft:golden_helmet",
+    "minecraft:golden_chestplate",
+    "minecraft:golden_leggings",
+    "minecraft:golden_boots"
+   ]
+  },
+  {
+   "set": "minecraft:netherite",
+   "lean": "warm",
+   "class": "themed",
+   "group": "lso_shipped",
+   "items": [
+    "minecraft:netherite_helmet",
+    "minecraft:netherite_chestplate",
+    "minecraft:netherite_leggings",
+    "minecraft:netherite_boots"
+   ]
+  },
+  {
+   "set": "minecraft:iron",
+   "lean": "cool",
+   "class": "metal",
+   "group": "vanilla_metals",
+   "items": [
+    "minecraft:iron_helmet",
+    "minecraft:iron_chestplate",
+    "minecraft:iron_leggings",
+    "minecraft:iron_boots"
+   ]
+  },
+  {
+   "set": "minecraft:diamond",
+   "lean": "cool",
+   "class": "metal",
+   "group": "vanilla_metals",
+   "items": [
+    "minecraft:diamond_helmet",
+    "minecraft:diamond_chestplate",
+    "minecraft:diamond_leggings",
+    "minecraft:diamond_boots"
+   ]
+  }
+ ]
+}

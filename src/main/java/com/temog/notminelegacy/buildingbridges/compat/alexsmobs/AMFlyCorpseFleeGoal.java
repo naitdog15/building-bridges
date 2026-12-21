@@ -1,6 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.compat.alexsmobs;
 
 import com.github.alexthe666.alexsmobs.entity.EntityFly;
+import com.temog.notminelegacy.buildingbridges.config.FlyConfig;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.LivingEntity;
@@ -307,6 +308,9 @@ public class AMFlyCorpseFleeGoal extends Goal {
 
     @Override
     public boolean canUse() {
+        if (!FlyConfig.bridgeEnabled()) {
+            return false;
+        }
         // Round 5 fix (Hole A, see class javadoc): the corpse-engagement check now runs BEFORE
         // the panic request is ever read, let alone consumed. A vulture-landing scatter sprays a
         // panic request at every fly in a radius regardless of corpse engagement, so a non-engaged
@@ -346,6 +350,9 @@ public class AMFlyCorpseFleeGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
+        if (!FlyConfig.bridgeEnabled()) {
+            return false;
+        }
         if (fleeFrom == null || !fleeFrom.isAlive()) {
             return false;
         }
@@ -422,6 +429,9 @@ public class AMFlyCorpseFleeGoal extends Goal {
 
     @Override
     public void stop() {
+        if (!FlyConfig.bridgeEnabled()) {
+            fly.getNavigation().stop();
+        }
         fleeFrom = null;
         stillTicks = 0;
         // Round 5 residual fix (part (c), see class javadoc): a threat cache left valid across the

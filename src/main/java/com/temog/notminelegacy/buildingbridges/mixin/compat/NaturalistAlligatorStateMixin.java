@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.NaturalistAlligatorToggle;
 import com.starfish_studios.naturalist.common.entity.Alligator;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.INaturalistAlligatorBridge;
 import net.minecraft.nbt.CompoundTag;
@@ -83,7 +84,7 @@ public abstract class NaturalistAlligatorStateMixin extends Animal implements IN
 
     @Override
     public boolean buildingbridges$isTame() {
-        return this.entityData.get(BB_TAME);
+        return NaturalistAlligatorToggle.onMirrored() && this.entityData.get(BB_TAME);
     }
 
     @Override
@@ -103,7 +104,7 @@ public abstract class NaturalistAlligatorStateMixin extends Animal implements IN
 
     @Override
     public boolean buildingbridges$isOrderedToSit() {
-        return this.entityData.get(BB_SITTING);
+        return NaturalistAlligatorToggle.onMirrored() && this.entityData.get(BB_SITTING);
     }
 
     @Override

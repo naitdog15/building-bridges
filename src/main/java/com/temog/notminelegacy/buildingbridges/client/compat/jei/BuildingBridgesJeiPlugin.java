@@ -46,7 +46,8 @@ public final class BuildingBridgesJeiPlugin implements IModPlugin {
         }
 
         // Hide Buzzier Bees' mob bottles — all three replaced by Supplementaries jars.
-        if (FireflyBridgeCompat.isSupplementariesLoaded() && FireflyBridgeCompat.isBuzzierBeesLoaded()) {
+        if (com.temog.notminelegacy.buildingbridges.config.toggle.BottleJarSuppressionToggle.onShared()
+                && FireflyBridgeCompat.isSupplementariesLoaded() && FireflyBridgeCompat.isBuzzierBeesLoaded()) {
             for (ResourceLocation bottleId : BUZZIER_BOTTLE_IDS) {
                 Item bottle = ForgeRegistries.ITEMS.getValue(bottleId);
                 if (bottle != null) toHide.add(new ItemStack(bottle));

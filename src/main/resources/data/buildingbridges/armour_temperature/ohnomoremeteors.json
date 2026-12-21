@@ -1,0 +1,59 @@
+{
+ "mod": "ohnomoremeteors",
+ "sets": [
+  {
+   "set": "ohnomoremeteors:cindrite",
+   "lean": "warm",
+   "class": "themed",
+   "protection": 6.0,
+   "pieces": {
+    "ohnomoremeteors:cindrite_helmet": 1.5,
+    "ohnomoremeteors:cindrite_chestplate": 2.5,
+    "ohnomoremeteors:cindrite_leggings": 1.5,
+    "ohnomoremeteors:cindrite_boots": 0.5
+   },
+   "items": [
+    "ohnomoremeteors:cindrite_helmet",
+    "ohnomoremeteors:cindrite_chestplate",
+    "ohnomoremeteors:cindrite_leggings",
+    "ohnomoremeteors:cindrite_boots"
+   ]
+  },
+  {
+   "set": "ohnomoremeteors:meteoric",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 3.0,
+   "pieces": {
+    "ohnomoremeteors:meteoric_helmet": 0.5,
+    "ohnomoremeteors:meteoric_chestplate": 1.0,
+    "ohnomoremeteors:meteoric_leggings": 1.0,
+    "ohnomoremeteors:meteoric_boots": 0.5
+   },
+   "items": [
+    "ohnomoremeteors:meteoric_helmet",
+    "ohnomoremeteors:meteoric_chestplate",
+    "ohnomoremeteors:meteoric_leggings",
+    "ohnomoremeteors:meteoric_boots"
+   ]
+  },
+  {
+   "set": "ohnomoremeteors:rimerite",
+   "lean": "cool",
+   "class": "themed",
+   "protection": 5.0,
+   "pieces": {
+    "ohnomoremeteors:rimerite_helmet": 1.0,
+    "ohnomoremeteors:rimerite_chestplate": 2.0,
+    "ohnomoremeteors:rimerite_leggings": 1.5,
+    "ohnomoremeteors:rimerite_boots": 0.5
+   },
+   "items": [
+    "ohnomoremeteors:rimerite_helmet",
+    "ohnomoremeteors:rimerite_chestplate",
+    "ohnomoremeteors:rimerite_leggings",
+    "ohnomoremeteors:rimerite_boots"
+   ]
+  }
+ ]
+}

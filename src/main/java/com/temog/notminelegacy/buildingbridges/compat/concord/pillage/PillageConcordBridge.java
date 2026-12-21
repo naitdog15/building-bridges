@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.compat.concord.pillage;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.ConcordBridgesToggle;
 import com.temog.notminelegacy.concord.ConcordConfig;
 import com.temog.notminelegacy.concord.ConcordReputation;
 import com.temog.notminelegacy.concord.ConcordService;
@@ -115,7 +116,7 @@ final class PillageConcordBridge {
     /** The player to charge, or null when this blow is not ours to record. */
     @Nullable
     private static ServerPlayer attacker(LivingEntity victim, DamageSource source) {
-        if (!ConcordConfig.isVanillaHooksEnabled() || victim.level().isClientSide()) {
+        if (!ConcordBridgesToggle.on() || !ConcordConfig.isVanillaHooksEnabled() || victim.level().isClientSide()) {
             return null;
         }
         if (!(source.getEntity() instanceof ServerPlayer player)) {

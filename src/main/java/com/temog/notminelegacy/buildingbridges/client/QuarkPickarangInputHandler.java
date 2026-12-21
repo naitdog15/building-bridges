@@ -2,6 +2,8 @@ package com.temog.notminelegacy.buildingbridges.client;
 
 import org.lwjgl.glfw.GLFW;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.QuarkPickarangFeelToggle;
+
 import org.violetmoon.quark.content.tools.item.PickarangItem;
 
 import net.minecraft.client.Minecraft;
@@ -32,6 +34,11 @@ public final class QuarkPickarangInputHandler {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onMouseInput(InputEvent.MouseButton.Pre event) {
+        // Master switch off: no charge, so nothing to cancel (client reads the server's mirrored value).
+        if (!QuarkPickarangFeelToggle.onShared()) {
+            return;
+        }
+
         // Only handle left mouse button press
         if (event.getButton() != GLFW.GLFW_MOUSE_BUTTON_LEFT || event.getAction() != GLFW.GLFW_PRESS) {
             return;

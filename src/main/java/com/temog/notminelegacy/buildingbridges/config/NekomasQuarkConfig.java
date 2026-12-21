@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.config;
 
+import com.temog.notminelegacy.buildingbridges.configui.BridgeFlags;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
@@ -46,6 +47,12 @@ public final class NekomasQuarkConfig {
 
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
+
+    /**
+     * Master switch for the whole bridge. ANDed into every gate in this class and its callers, read fresh at
+     * each use (never at mod construction). Sub-settings are never written by it, so switching back on restores them.
+     */
+    public static final ForgeConfigSpec.BooleanValue MASTER_ENABLED;
 
     /**
      * Master toggle for {@code NekomasHollowLogCrawlMixin}'s {@code canCrawl} implementation.
@@ -127,13 +134,64 @@ public final class NekomasQuarkConfig {
      */
     public static final ForgeConfigSpec.BooleanValue TERMITE_NETHER_STEMS;
 
+    /** Registered file name; also the mirror key prefix. */
+    public static final String FILE = "buildingbridges/nekomas-fixed-&-quark-hollow-logs.toml";
+
+    /**
+     * Value as the server has it: local on the server and in singleplayer, the server's mirror on a remote client.
+     * Used for every key that client-side code (movement, interaction, creative tab) reads.
+     */
+    private static boolean serverSide(ForgeConfigSpec.BooleanValue value) {
+        return BridgeFlags.isOnMirrored(FILE, SPEC, value);
+    }
+
+    /** True while the bridge master switch is on. Fail-open: true until the config has loaded. */
+    public static boolean bridgeEnabled() {
+        return serverSide(MASTER_ENABLED);
+    }
+
+    /** Master AND {@code hollow_logs.enableCrawl}; read fresh per crawl check. */
+    public static boolean crawlEnabled() {
+        return bridgeEnabled() && serverSide(ENABLE_CRAWL);
+    }
+
+    /** Master AND {@code hollow_log_fixes.enableVerticalLadderClimb}; read fresh per climb check. */
+    public static boolean verticalLadderClimbEnabled() {
+        return bridgeEnabled() && serverSide(ENABLE_VERTICAL_LADDER_CLIMB);
+    }
+
+    /** Master AND {@code hollow_log_fixes.dropStoredContentsOnBreak}; read fresh per break. */
+    public static boolean dropStoredContentsOnBreak() {
+        return bridgeEnabled() && DROP_STORED_CONTENTS_ON_BREAK.get();
+    }
+
+    /** Master AND {@code fixMangroveTermiteMapping}. */
+    public static boolean mangroveTermiteMappingEnabled() {
+        return bridgeEnabled() && FIX_MANGROVE_TERMITE_MAPPING.get();
+    }
+
+    /** Master AND {@code termitePaleOak}. */
+    public static boolean termitePaleOakEnabled() {
+        return bridgeEnabled() && TERMITE_PALE_OAK.get();
+    }
+
+    /** Master AND {@code termiteNetherStems}. */
+    public static boolean termiteNetherStemsEnabled() {
+        return bridgeEnabled() && TERMITE_NETHER_STEMS.get();
+    }
+
+    /** Master AND {@code termiteQuarkWoods}. */
+    public static boolean termiteQuarkWoodsEnabled() {
+        return bridgeEnabled() && TERMITE_QUARK_WOODS.get();
+    }
+
     /**
      * Whether Quark's ten vanilla-wood hollow logs should be hidden from the creative tabs and JEI,
      * with the master toggle taken into account. Every call site goes through this rather than
      * repeating the AND, and both values are read fresh here -- nothing is cached.
      */
     public static boolean hideQuarkHollowLogs() {
-        return UNIFY_HOLLOW_LOGS.get() && HIDE_QUARK_HOLLOW_LOGS_FROM_CREATIVE.get();
+        return bridgeEnabled() && serverSide(UNIFY_HOLLOW_LOGS) && serverSide(HIDE_QUARK_HOLLOW_LOGS_FROM_CREATIVE);
     }
 
     /**
@@ -143,7 +201,7 @@ public final class NekomasQuarkConfig {
      * the next chunk generated and to nothing already on disk.
      */
     public static boolean swapQuarkHollowWorldgen() {
-        return UNIFY_HOLLOW_LOGS.get() && SWAP_QUARK_HOLLOW_WORLDGEN.get();
+        return bridgeEnabled() && UNIFY_HOLLOW_LOGS.get() && SWAP_QUARK_HOLLOW_WORLDGEN.get();
     }
 
     /**
@@ -153,10 +211,21 @@ public final class NekomasQuarkConfig {
      * rendering and light, and the sealed vertical bore are all unaffected by it.
      */
     public static boolean nfDesignForQuarkHollowLogs() {
-        return UNIFY_HOLLOW_LOGS.get() && NF_DESIGN_FOR_QUARK_HOLLOW_LOGS.get();
+        return bridgeEnabled() && serverSide(UNIFY_HOLLOW_LOGS) && serverSide(NF_DESIGN_FOR_QUARK_HOLLOW_LOGS);
     }
 
     static {
+        BUILDER.comment("Master switch for the Nekoma's Fixed hollow-log bridges.").push("master");
+        MASTER_ENABLED = BUILDER
+                .comment("Master switch for the whole bridge. When off, every behaviour below stops and Nekoma's Fixed and",
+                        "Quark behave as they would without it: Nekoma's Fixed logs cannot be crawled or climbed, termites use",
+                        "Nekoma's Fixed's own wood table, broken logs void their contents, Quark's own hollow logs come back to",
+                        "the creative tabs and worldgen and can no longer take stored blocks. Sub-settings are kept and apply",
+                        "again when switched back on. Takes effect immediately; the creative tab listing updates on the next",
+                        "resource reload (F3+T) and chunks already generated keep their logs.")
+                .define("enabled", true);
+        BUILDER.pop();
+
         BUILDER.comment("Nekoma's Fixed hollow-log bridges.",
                         "[hollow_logs] and [hollow_log_unify] need BOTH Nekoma's Fixed and Quark --",
                         "with either absent every key in them is inert and Quark's hollow logs are",

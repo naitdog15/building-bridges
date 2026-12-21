@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.CockroachConfig;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.player.Player;
@@ -29,7 +30,7 @@ public abstract class AlexsMobsCockroachPlayerAvoidMixin {
 
     @Inject(method = {"canUse", "m_8036_"}, remap = false, at = @At("RETURN"), cancellable = true)
     private void buildingbridges$ignoreCrouchingPlayers(CallbackInfoReturnable<Boolean> cir) {
-        if (!cir.getReturnValueZ()) {
+        if (!cir.getReturnValueZ() || !CockroachConfig.bridgeEnabled()) {
             return;
         }
         LivingEntity toAvoid = ((AvoidEntityGoal<?>) (Object) this).toAvoid;

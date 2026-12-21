@@ -57,6 +57,14 @@ versionRange="[0,)"
 ordering="AFTER"
 side="BOTH"
 
+# Mediumcore: the heart restore overrides Mediumcore's restores_max_health item tag (replace=true), so Building Bridges' data must load after Mediumcore's.
+[[dependencies.buildingbridges]]
+modId="mediumcore"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
 # End bridge: the Endergetic arena and True Ending parts are gated at runtime (EarlyModCheck / ModList.isLoaded).
 # ordering="AFTER" on endergetic, enlightened_end and unusualend makes BB's own data and resource overrides
 # (sounds.json, tag fixes, model stubs; see LICENSING.md) load after theirs, so they win. Never pin a version: keep [0,).

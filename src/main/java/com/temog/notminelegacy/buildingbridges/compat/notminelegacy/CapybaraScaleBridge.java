@@ -57,7 +57,7 @@ public final class CapybaraScaleBridge {
         if (!event.isMounting() || event.getLevel().isClientSide()
                 || !(event.getEntityMounting() instanceof Mob rider)
                 || !CAPYBARA_CLASS.equals(event.getEntityBeingMounted().getClass().getName())
-                || !NmlScaleConfig.CAPYBARA_USE_SCALE.get()) {
+                || !NmlScaleConfig.capybaraUsesScale()) {
             return;
         }
 

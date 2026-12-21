@@ -125,7 +125,7 @@ public final class MeteorWardEvents {
 
     private static void pending(ServerLevel level) {
         MeteorWardData data = MeteorWardData.get(level.getServer());
-        if (data.jobs.isEmpty()) {
+        if (data.jobs.isEmpty() || !MeteorsCompatConfig.isEnabled()) {
             return;
         }
         String dim = level.dimension().location().toString();

@@ -1,6 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.common;
 
 import com.temog.notminelegacy.buildingbridges.client.VariantSoundRegistry;
+import com.temog.notminelegacy.buildingbridges.config.toggle.AerbunnyOverhaulToggle;
 import com.temog.notminelegacy.noaddedsugar.config.NoAddedSugarConfig;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
@@ -33,6 +34,7 @@ public abstract class AerbunnyAmbientSoundMixin {
     private void buildingbridges$aerbunnyAmbient(CallbackInfoReturnable<SoundEvent> cir) {
         if (!NoAddedSugarConfig.AERBUNNY_ENHANCEMENTS_ENABLED.get()) return;
         if (!buildingbridges$isAerbunny()) return;
+        if (!AerbunnyOverhaulToggle.onShared()) return;
         Mob self = (Mob)(Object)this;
         cir.setReturnValue(self.isBaby()
                 ? VariantSoundRegistry.AERBUNNY_BABY_AMBIENT.get()

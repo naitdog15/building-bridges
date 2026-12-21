@@ -57,7 +57,15 @@ public final class EndCrystalTextureRestore {
             if (!ModList.get().isLoaded("endergetic")) {
                 return;
             }
-            RenderType type = EndDragonFightConfig.vanillaArena()
+            // The arena look is a server-side COMMON setting: on a remote server use the mirrored value,
+            // otherwise (title screen, singleplayer, LAN host) the effective local value.
+            Object arena = com.temog.notminelegacy.buildingbridges.configui.BridgeFlags.mirrored(
+                    new com.temog.notminelegacy.buildingbridges.configui.model.KeyRef(
+                            com.temog.notminelegacy.buildingbridges.configui.store.ForgeSpecStore.idFor(EndDragonFightConfig.FILE),
+                            java.util.List.of("dragon_fight", "arena")),
+                    () -> EndDragonFightConfig.vanillaArena() ? "VANILLA" : "ENDERGETIC",
+                    "ENDERGETIC");
+            RenderType type = "VANILLA".equals(String.valueOf(arena))
                     ? RenderType.entityCutoutNoCull(new ResourceLocation("textures/entity/end_crystal/end_crystal.png"))
                     : endergeticType;
             if (type == null) {

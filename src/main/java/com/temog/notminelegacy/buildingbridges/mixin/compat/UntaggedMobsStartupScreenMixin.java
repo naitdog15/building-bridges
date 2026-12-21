@@ -29,7 +29,7 @@ public abstract class UntaggedMobsStartupScreenMixin {
     private static void buildingbridges$skipStartupScreen(PlayerEvent.PlayerLoggedInEvent event, CallbackInfo ci) {
         boolean suppress;
         try {
-            suppress = QuietStartConfig.SUPPRESS_UNTAGGED_MOBS_SCREEN.get();
+            suppress = QuietStartConfig.suppressScreenActive();
         } catch (IllegalStateException configNotLoaded) {
             suppress = true;
         }

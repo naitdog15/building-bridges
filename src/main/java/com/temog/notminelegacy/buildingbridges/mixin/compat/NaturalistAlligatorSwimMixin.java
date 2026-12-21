@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.NaturalistAlligatorToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.starfish_studios.naturalist.common.entity.Alligator;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.AlligatorBaskGoal;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.AlligatorSwimMoveControl;
@@ -69,6 +71,8 @@ public abstract class NaturalistAlligatorSwimMixin extends LivingEntity implemen
     }
 
     @Unique private boolean bb$moveControlReady = false;
+    // The move control Naturalist installed, kept so switching the bridge off can put it back.
+    @Unique private MoveControl bb$origMoveControl;
     @Unique private float bb$swimProgress = 0f;
     @Unique private boolean bb$basking = false;
     @Unique private int bb$baskingTimer = 0;
@@ -84,7 +88,21 @@ public abstract class NaturalistAlligatorSwimMixin extends LivingEntity implemen
     @Inject(method = "aiStep", at = @At("TAIL"))
     private void bb$swimTick(CallbackInfo ci) {
         if (!(((Object) this) instanceof Alligator)) return;
+        // Master switch off (server-mirrored on the client too, so swim animation state also stops): hand the original
+        // move control back, stop the bask/swim bookkeeping and leave Naturalist's own movement in charge.
+        if (!NaturalistAlligatorToggle.onMirrored()) {
+            if (bb$moveControlReady) {
+                if (bb$origMoveControl != null) this.moveControl = bb$origMoveControl;
+                bb$moveControlReady = false;
+                bb$basking = false;
+                bb$baskingTimer = 0;
+                bb$swimProgress = 0f;
+                bb$swimTimer = -1000;
+            }
+            return;
+        }
         if (!bb$moveControlReady) {
+            bb$origMoveControl = this.moveControl;
             this.moveControl = new AlligatorSwimMoveControl((Alligator) (Object) this);
             bb$moveControlReady = true;
         }
@@ -128,8 +146,10 @@ public abstract class NaturalistAlligatorSwimMixin extends LivingEntity implemen
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void bb$addBaskGoal(CallbackInfo ci) {
         if (!(((Object) this) instanceof Alligator self)) return;
-        this.goalSelector.removeAllGoals(goal -> goal instanceof FloatGoal);
-        this.goalSelector.addGoal(6, new AlligatorBaskGoal(self));
+        // Keep the native FloatGoal alive for when the bridge is switched off (it is only right with the
+        // original move control, which the swim tick above restores at the same moment).
+        SwitchedGoal.replaceNative(this.goalSelector, goal -> goal instanceof FloatGoal, NaturalistAlligatorToggle::on);
+        this.goalSelector.addGoal(6, SwitchedGoal.on(NaturalistAlligatorToggle::on, new AlligatorBaskGoal(self)));
     }
 
     // ================================================================

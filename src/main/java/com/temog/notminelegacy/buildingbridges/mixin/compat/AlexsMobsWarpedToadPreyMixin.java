@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmNatPredationToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityWarpedToad;
 import com.starfish_studios.naturalist.common.entity.Butterfly;
 import com.starfish_studios.naturalist.common.entity.Firefly;
@@ -24,15 +26,15 @@ public abstract class AlexsMobsWarpedToadPreyMixin {
     private void buildingbridges$addNaturalistPrey(CallbackInfo ci) {
         if (!(((Object) this) instanceof EntityWarpedToad self)) return;
         // TongueAttack fires on whatever target is set — just add the target goals
-        self.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(self, Firefly.class, 5, true, false,
-            target -> !self.isOrderedToSit()));
-        self.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(self, Butterfly.class, 5, true, false,
-            target -> !self.isOrderedToSit()));
+        self.targetSelector.addGoal(1, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Firefly.class, 5, true, false,
+            target -> !self.isOrderedToSit())));
+        self.targetSelector.addGoal(2, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Butterfly.class, 5, true, false,
+            target -> !self.isOrderedToSit())));
         if (ModList.get().isLoaded("alexsmobs")) {
             Class<? extends LivingEntity> flyClass = NaturalistPredationEvents.getAmFlyClass();
             if (flyClass != null) {
-                self.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(self, flyClass, 5, true, false,
-                    target -> !self.isOrderedToSit()));
+                self.targetSelector.addGoal(1, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, flyClass, 5, true, false,
+                    target -> !self.isOrderedToSit())));
             }
         }
     }

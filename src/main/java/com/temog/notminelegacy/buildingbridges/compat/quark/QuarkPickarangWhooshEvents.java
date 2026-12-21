@@ -1,6 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.compat.quark;
 
 import com.temog.notminelegacy.remnantstars.core.registry.RemnantStarsSounds;
+import com.temog.notminelegacy.buildingbridges.config.toggle.QuarkPickarangFeelToggle;
 
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -73,6 +74,7 @@ public final class QuarkPickarangWhooshEvents {
     @SubscribeEvent
     public static void onEntityJoinLevel(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide()) return;
+        if (!QuarkPickarangFeelToggle.on()) return;
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         if (!(event.getEntity() instanceof AbstractPickarang<?> pickarang)) return;
 
@@ -112,6 +114,8 @@ public final class QuarkPickarangWhooshEvents {
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
+        // Master switch off: stop whooshing. Leave/unload handlers keep pruning the tracking maps.
+        if (!QuarkPickarangFeelToggle.on()) return;
 
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server == null) return;

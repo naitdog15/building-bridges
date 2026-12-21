@@ -68,7 +68,7 @@ public final class GlowGoopDepositPlacement {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
-        if (!isActive() || !FireflyConfig.PLACEMENT_ENABLED.get()) {
+        if (!isActive() || !FireflyConfig.bridgeEnabledMirrored() || !FireflyConfig.PLACEMENT_ENABLED.get()) {
             return;
         }
 

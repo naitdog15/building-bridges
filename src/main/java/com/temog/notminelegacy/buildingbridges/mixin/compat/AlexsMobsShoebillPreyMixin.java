@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmNatPredationToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityCatfish;
 import com.github.alexthe666.alexsmobs.entity.EntityShoebill;
 import com.starfish_studios.naturalist.common.entity.Bass;
@@ -21,13 +23,13 @@ public abstract class AlexsMobsShoebillPreyMixin {
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void buildingbridges$addNaturalistPrey(CallbackInfo ci) {
         if (!(((Object) this) instanceof EntityShoebill self)) return;
-        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Duck.class, 5, true, false, null));
-        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Bass.class, 5, true, false, null));
+        self.targetSelector.addGoal(3, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Duck.class, 5, true, false, null)));
+        self.targetSelector.addGoal(3, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Bass.class, 5, true, false, null)));
         // alexsmobs:catfish is the canonical entity (naturalist:catfish is collision-suppressed
         // and never spawns naturally — see data/buildingbridges/collision/catfish.json), so this
         // must target AM's EntityCatfish, not Naturalist's. Capped to size == 0 (small only) —
         // a wading bird's catch, per catfish_small.json's fears list.
-        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, EntityCatfish.class, 5, true, false,
-            target -> target instanceof EntityCatfish catfish && catfish.getCatfishSize() == 0));
+        self.targetSelector.addGoal(3, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, EntityCatfish.class, 5, true, false,
+            target -> target instanceof EntityCatfish catfish && catfish.getCatfishSize() == 0)));
     }
 }

@@ -128,7 +128,7 @@ public class NaturalistVultureBeakFeedGoal extends Goal {
     }
 
     private boolean canRun() {
-        return vulture.isAlive() && !vulture.isRemoved() && !vulture.level().isClientSide;
+        return VultureConfig.bridgeEnabled() && vulture.isAlive() && !vulture.isRemoved() && !vulture.level().isClientSide;
     }
 
     /**

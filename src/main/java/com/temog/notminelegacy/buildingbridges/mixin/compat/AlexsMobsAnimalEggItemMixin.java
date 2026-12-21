@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.CockroachConfig;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachOothecaHelper;
 
 import net.minecraft.sounds.SoundEvents;
@@ -36,6 +37,9 @@ public abstract class AlexsMobsAnimalEggItemMixin {
     @Inject(method = {"use", "m_7203_"}, remap = false, at = @At("HEAD"), cancellable = true)
     private void buildingbridges$throwCockroachOothecaItemEntity(Level level, Player player, InteractionHand hand,
             CallbackInfoReturnable<InteractionResultHolder<ItemStack>> cir) {
+        if (!CockroachConfig.bridgeEnabled()) {
+            return;
+        }
         ItemStack stack = player.getItemInHand(hand);
         if (!CockroachOothecaHelper.isAlexsMobsOotheca(stack)) {
             return;

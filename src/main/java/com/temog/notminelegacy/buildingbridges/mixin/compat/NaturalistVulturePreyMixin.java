@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmNatPredationToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.starfish_studios.naturalist.common.entity.Vulture;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemLoader;
 import com.temog.notminelegacy.buildingbridges.ecosystem.EcosystemSpec;
@@ -49,7 +51,7 @@ public abstract class NaturalistVulturePreyMixin {
         // documents 16 in vulture.json (matching live behaviour), and this goal makes it LIVE
         // data by overriding getFollowDistance() to read the spec — the same pattern as
         // EcosystemThreatTargetGoal. The reroll interval stays the original literal 5.
-        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(
+        self.targetSelector.addGoal(3, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(
             self, Animal.class, 5, true, false,
             target -> {
                 if (EcosystemTameGuard.isProtectedPet(target)) return false;
@@ -77,6 +79,6 @@ public abstract class NaturalistVulturePreyMixin {
                 EcosystemSpec spec = EcosystemLoader.get(VULTURE_ID);
                 return (spec != null && spec.woundedPrey != null) ? spec.woundedPrey.range : 16.0D;
             }
-        });
+        }));
     }
 }

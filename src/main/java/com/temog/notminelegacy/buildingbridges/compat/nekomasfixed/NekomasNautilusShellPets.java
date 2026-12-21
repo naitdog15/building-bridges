@@ -142,7 +142,7 @@ public final class NekomasNautilusShellPets {
 
         // With Not Mine Legacy loaded, "size" means how big the mob LOOKS (its hitbox times the
         // render/hitbox ratio), not its raw hitbox, which is all Nekoma's Fixed can see.
-        boolean visualSize = NmlScaleConfig.SHELL_USE_SCALE.get() && NmlScaleView.scaleProviderLoaded();
+        boolean visualSize = NmlScaleConfig.shellUsesScale() && NmlScaleView.scaleProviderLoaded();
 
         Mob nautilusPick = nautilusPick(level, player, Vec3.atCenterOf(pos));
         boolean nautilusRefused = nautilusPick != null && visualSize && !visuallyFits(nautilusPick);

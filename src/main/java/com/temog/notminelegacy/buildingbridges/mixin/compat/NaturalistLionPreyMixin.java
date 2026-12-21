@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmNatPredationToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.starfish_studios.naturalist.common.entity.Boar;
 import com.starfish_studios.naturalist.common.entity.Deer;
 import com.starfish_studios.naturalist.common.entity.Giraffe;
@@ -40,13 +42,13 @@ public abstract class NaturalistLionPreyMixin {
         // Ties with Naturalist's own lion_hostiles night-hunt goal (also priority 2) — acceptable,
         // matching the same "situational cub-safety tier" AMRhinocerosCalfDefenseGoal sits at
         // relative to that species' always-active threat goal.
-        self.targetSelector.addGoal(2, new NaturalistLionCubDefenseGoal(self));
-        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Deer.class, 5, true, false, entity -> !self.isBaby()));
-        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Zebra.class, 5, true, false, entity -> !self.isBaby()));
-        self.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(self, Boar.class, 5, true, false, entity -> !self.isBaby()));
-        self.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(self, Moose.class, 5, true, false, entity -> !self.isBaby()));
-        self.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(self, Giraffe.class, 5, true, false, entity -> !self.isBaby()));
-        self.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(self, Rabbit.class, 5, true, false, entity -> !self.isBaby()));
+        self.targetSelector.addGoal(2, SwitchedGoal.on(AmNatPredationToggle::on, new NaturalistLionCubDefenseGoal(self)));
+        self.targetSelector.addGoal(3, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Deer.class, 5, true, false, entity -> !self.isBaby())));
+        self.targetSelector.addGoal(3, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Zebra.class, 5, true, false, entity -> !self.isBaby())));
+        self.targetSelector.addGoal(4, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Boar.class, 5, true, false, entity -> !self.isBaby())));
+        self.targetSelector.addGoal(4, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Moose.class, 5, true, false, entity -> !self.isBaby())));
+        self.targetSelector.addGoal(4, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Giraffe.class, 5, true, false, entity -> !self.isBaby())));
+        self.targetSelector.addGoal(5, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Rabbit.class, 5, true, false, entity -> !self.isBaby())));
         if (ModList.get().isLoaded("alexsmobs")) {
             buildingbridges$addAmPrey(self);
         }
@@ -57,11 +59,11 @@ public abstract class NaturalistLionPreyMixin {
             @SuppressWarnings("unchecked")
             Class<? extends LivingEntity> gazelleClass = (Class<? extends LivingEntity>)
                 Class.forName("com.github.alexthe666.alexsmobs.entity.EntityGazelle");
-            self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, gazelleClass, 5, true, false, entity -> !self.isBaby()));
+            self.targetSelector.addGoal(3, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, gazelleClass, 5, true, false, entity -> !self.isBaby())));
         } catch (ClassNotFoundException ignored) {}
         Class<? extends LivingEntity> amMoose = AlexsMobsPreyClassHelper.getMooseClass();
         if (amMoose != null) {
-            self.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(self, amMoose, 5, true, false, entity -> !self.isBaby()));
+            self.targetSelector.addGoal(4, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, amMoose, 5, true, false, entity -> !self.isBaby())));
         }
     }
 }

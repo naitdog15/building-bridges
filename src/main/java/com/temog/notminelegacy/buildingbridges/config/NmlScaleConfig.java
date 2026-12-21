@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.config;
 
+import com.temog.notminelegacy.buildingbridges.configui.BridgeFlags;
+
 import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
@@ -16,6 +18,9 @@ public final class NmlScaleConfig {
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
 
+    /** Master switch for the whole bridge (both crossovers). Default true. */
+    public static final ForgeConfigSpec.BooleanValue MASTER;
+
     /**
      * Nautilus Shell judges a mob by how big it LOOKS (hitbox times render/hitbox ratio) instead of by
      * its raw hitbox: a render-shrunk animal fits, a render-enlarged one is refused. Needs Nekoma's
@@ -30,6 +35,14 @@ public final class NmlScaleConfig {
     public static final ForgeConfigSpec.BooleanValue CAPYBARA_USE_SCALE;
 
     static {
+        BUILDER.comment("Master switch for the whole scale-crossover bridge.").push("master");
+        MASTER = BUILDER
+                .comment("Master switch for the whole bridge. When off, Nautilus Shell and Capybara go back to",
+                        "judging mobs by raw hitbox, exactly as Nekoma's Fixed and capybara_uam ship.",
+                        "Applies immediately; the two switches below keep their values.")
+                .define("enabled", true);
+        BUILDER.pop();
+
         BUILDER.comment("Not Mine Legacy entity-scale crossovers (the /scale command).",
                         "Each key needs Not Mine Legacy AND the mod it names; inert otherwise.",
                         "A hitbox-scaled mob needs no help (its real hitbox moved); these only add",
@@ -50,5 +63,20 @@ public final class NmlScaleConfig {
         BUILDER.pop();
 
         SPEC = BUILDER.build();
+    }
+
+    /** True when the bridge master is on (fail-open until the spec has loaded). */
+    public static boolean bridgeEnabled() {
+        return BridgeFlags.isOn(SPEC, MASTER);
+    }
+
+    /** Shell crossover effective value: master AND its own switch. Read at use time only. */
+    public static boolean shellUsesScale() {
+        return bridgeEnabled() && SHELL_USE_SCALE.get();
+    }
+
+    /** Capybara crossover effective value: master AND its own switch. Read at use time only. */
+    public static boolean capybaraUsesScale() {
+        return bridgeEnabled() && CAPYBARA_USE_SCALE.get();
     }
 }

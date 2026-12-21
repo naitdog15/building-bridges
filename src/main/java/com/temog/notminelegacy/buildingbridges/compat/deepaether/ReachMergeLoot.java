@@ -1,6 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.compat.deepaether;
 
 import com.temog.notminelegacy.buildingbridges.config.ReachMergeConfig;
+import com.temog.notminelegacy.buildingbridges.configui.BridgeFlags;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -20,6 +21,8 @@ public final class ReachMergeLoot {
     private ReachMergeLoot() {}
 
     public static Enchantment swapGlovesReach(Enchantment rolled) {
+        // Master off (fail-open until the spec has loaded) keeps Deep Aether's own roll.
+        if (!BridgeFlags.isOn(ReachMergeConfig.SPEC, ReachMergeConfig.ENABLED)) return rolled;
         if (!ReachMergeConfig.REPLACE_LOOT_BOOKS.get()) return rolled;
 
         ResourceLocation id = ForgeRegistries.ENCHANTMENTS.getKey(rolled);

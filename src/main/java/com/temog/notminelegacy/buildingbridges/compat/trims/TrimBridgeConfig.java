@@ -65,6 +65,10 @@ public final class TrimBridgeConfig {
         boolean def = DEFAULTS.getOrDefault(id, true);
         try {
             Properties p = load();
+            String m = p.getProperty("enabled");
+            if (m != null && m.trim().equalsIgnoreCase("false")) {
+                return false;
+            }
             String v = p.getProperty(id + ".enabled");
             if (v == null) {
                 return def;
@@ -79,6 +83,21 @@ public final class TrimBridgeConfig {
             LOGGER.warn("[BuildingBridges] Armor-trim config check failed for '{}', using default {}", id, def, e);
             return def;
         }
+    }
+
+    /** True unless the top-level {@code enabled} key is false. Fail-open. */
+    public static boolean masterEnabled() {
+        try {
+            String m = load().getProperty("enabled");
+            return m == null || !m.trim().equalsIgnoreCase("false");
+        } catch (RuntimeException e) {
+            return true;
+        }
+    }
+
+    /** Drops the cached file so the next read sees an edit made by the config UI. */
+    public static synchronized void invalidate() {
+        props = null;
     }
 
     private static synchronized Properties load() {

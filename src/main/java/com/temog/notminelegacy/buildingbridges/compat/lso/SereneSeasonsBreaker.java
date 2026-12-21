@@ -2,6 +2,7 @@ package com.temog.notminelegacy.buildingbridges.compat.lso;
 
 import com.mojang.logging.LogUtils;
 import com.temog.notminelegacy.buildingbridges.BuildingBridges;
+import com.temog.notminelegacy.buildingbridges.config.toggle.LsoSereneSeasonsBreakerToggle;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.level.LevelEvent;
@@ -56,6 +57,22 @@ public final class SereneSeasonsBreaker {
     private static final Map<Level, LevelState> STATE = Collections.synchronizedMap(new WeakHashMap<>());
 
     private SereneSeasonsBreaker() {}
+
+    /**
+     * Master switch. While off the mixin falls back to LSO's own behaviour; the per-level state is
+     * dropped so re-enabling never honours a stale suspension or memo.
+     */
+    public static boolean isActive() {
+        if (LsoSereneSeasonsBreakerToggle.on()) {
+            return true;
+        }
+        synchronized (STATE) {
+            if (!STATE.isEmpty()) {
+                STATE.clear();
+            }
+        }
+        return false;
+    }
 
     private static final class LevelState {
         int consecutiveFailures;

@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.QuarkPickarangFeelToggle;
 import org.violetmoon.quark.content.tools.item.PickarangItem;
 
 import net.minecraft.world.item.Item;
@@ -41,12 +42,14 @@ public abstract class QuarkPickarangChargeMixin {
     @Inject(method = "getUseAnimation", at = @At("HEAD"), cancellable = true)
     private void temog$pickarangUseAnimation(ItemStack stack, CallbackInfoReturnable<UseAnim> cir) {
         if (!((Object) this instanceof PickarangItem)) return;
+        if (!QuarkPickarangFeelToggle.onShared()) return;
         cir.setReturnValue(UseAnim.SPEAR);
     }
 
     @Inject(method = "getUseDuration", at = @At("HEAD"), cancellable = true)
     private void temog$pickarangUseDuration(ItemStack stack, CallbackInfoReturnable<Integer> cir) {
         if (!((Object) this instanceof PickarangItem)) return;
+        if (!QuarkPickarangFeelToggle.onShared()) return;
         cir.setReturnValue(72000);
     }
 }

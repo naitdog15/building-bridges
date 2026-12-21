@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.NaturalistAlligatorToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.starfish_studios.naturalist.common.entity.Alligator;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.AlligatorOwnerDefenseGoal;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.AlligatorReturnToNestGoal;
@@ -76,9 +78,9 @@ public abstract class NaturalistAlligatorBridgeMixin extends LivingEntity {
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void bb$addTamingGoals(CallbackInfo ci) {
         if (!(((Object) this) instanceof Alligator self)) return;
-        this.goalSelector.addGoal(0, new AlligatorSitGoal(self));
-        this.goalSelector.addGoal(5, new AlligatorReturnToNestGoal(self));
-        this.targetSelector.addGoal(0, new AlligatorOwnerDefenseGoal(self));
+        this.goalSelector.addGoal(0, SwitchedGoal.on(NaturalistAlligatorToggle::on, new AlligatorSitGoal(self)));
+        this.goalSelector.addGoal(5, SwitchedGoal.on(NaturalistAlligatorToggle::on, new AlligatorReturnToNestGoal(self)));
+        this.targetSelector.addGoal(0, SwitchedGoal.on(NaturalistAlligatorToggle::on, new AlligatorOwnerDefenseGoal(self)));
     }
 
     // ================================================================

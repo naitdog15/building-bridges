@@ -84,7 +84,7 @@ public final class CritterSnailBucketBridge {
         Player player = event.getEntity();
         ItemStack held = player.getItemInHand(event.getHand());
         if (!held.is(Items.BUCKET)) return;
-        if (!CrittersBridgeConfig.BUCKET_CRITTER_SNAIL.get()) return;
+        if (!CrittersBridgeConfig.bridgeEnabled() || !CrittersBridgeConfig.BUCKET_CRITTER_SNAIL.get()) return;
         if (EcosystemTameGuard.isProtectedPet(snail)
                 || (snail instanceof TamableAnimal t && t.isTame())
                 || snail.isBaby() || snail.isVehicle() || snail.isPassenger()

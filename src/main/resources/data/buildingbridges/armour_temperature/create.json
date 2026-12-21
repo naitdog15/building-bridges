@@ -1,0 +1,51 @@
+{
+ "mod": "create",
+ "sets": [
+  {
+   "set": "create:cardboard",
+   "lean": "warm",
+   "class": "themed",
+   "protection": 2.0,
+   "pieces": {
+    "create:cardboard_helmet": 0.5,
+    "create:cardboard_chestplate": 0.5,
+    "create:cardboard_leggings": 0.5,
+    "create:cardboard_boots": 0.5
+   },
+   "items": [
+    "create:cardboard_helmet",
+    "create:cardboard_chestplate",
+    "create:cardboard_leggings",
+    "create:cardboard_boots"
+   ]
+  },
+  {
+   "set": "create:copper_diving",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 1.5,
+   "pieces": {
+    "create:copper_diving_helmet": 1.0,
+    "create:copper_diving_boots": 0.5
+   },
+   "items": [
+    "create:copper_diving_helmet",
+    "create:copper_diving_boots"
+   ]
+  },
+  {
+   "set": "create:netherite_diving",
+   "lean": "warm",
+   "class": "themed",
+   "protection": 2.5,
+   "pieces": {
+    "create:netherite_diving_helmet": 1.0,
+    "create:netherite_diving_boots": 1.5
+   },
+   "items": [
+    "create:netherite_diving_helmet",
+    "create:netherite_diving_boots"
+   ]
+  }
+ ]
+}

@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmMegafaunaToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityRhinoceros;
 import com.github.alexthe666.citadel.animation.IAnimatedEntity;
 import com.mojang.logging.LogUtils;
@@ -108,6 +110,8 @@ public abstract class AMRhinocerosBridgeMixin extends Animal implements IRhinoce
     // siesta — the "reset sleep cycle" behaviour. Owned entirely by this tick inject + the
     // bridge setter; nothing else decrements it.
     @Unique private int     bb$wakeLockTicks  = 0;
+    // True once the master switch was seen off, so the wake-up cleanup runs exactly once per switch-off.
+    @Unique private boolean bb$bridgeWasOff   = false;
 
     // ── Target pursuit watchdog + grudge memory ───────────────────────────────
     // Fixes the "infinite chase" bug: a target set by ANY path (native AM hurt-by-target,
@@ -225,35 +229,36 @@ public abstract class AMRhinocerosBridgeMixin extends Animal implements IRhinoce
         // it never reaches). Our own melee goal below chases with moveToLivingEntity — the call
         // proven to move this navigator — and deals its own damage. AM's redundant tick-melee
         // damage is separately neutralised (see bb$cancelNativePotionAttack / bb$cancelNativeLaunch).
-        this.goalSelector.removeAllGoals(goal -> goal instanceof MeleeAttackGoal);
-        this.goalSelector.addGoal(1, new AMRhinocerosMeleeAttackGoal(self, 1.4D));
+        // Keep the removed native melee goal alive, active only while the bridge is switched off.
+        SwitchedGoal.replaceNative(this.goalSelector, goal -> goal instanceof MeleeAttackGoal, AmMegafaunaToggle::on);
+        this.goalSelector.addGoal(1, SwitchedGoal.on(AmMegafaunaToggle::on, new AMRhinocerosMeleeAttackGoal(self, 1.4D)));
         // Charge goals — priority 2, BELOW our melee (1) so melee owns close range and only the
         // charge's own runway (target beyond melee reach) belongs to us. Same ordering Naturalist's
         // own rhino uses (melee 1, prepare/charge 2/3).
-        this.goalSelector.addGoal(2, new AMRhinocerosPrepareChargeGoal(self));
-        this.goalSelector.addGoal(2, new AMRhinocerosChargeGoal(self, 2.0));
+        this.goalSelector.addGoal(2, SwitchedGoal.on(AmMegafaunaToggle::on, new AMRhinocerosPrepareChargeGoal(self)));
+        this.goalSelector.addGoal(2, SwitchedGoal.on(AmMegafaunaToggle::on, new AMRhinocerosChargeGoal(self, 2.0)));
         // Calf self-preservation — priority 3 (baby-only): when a young-threat predator is near, a
         // calf keeps its parent between itself and the danger (or flees if it has no guardian). Sits
         // below AM's AnimalAIPanicBaby (2) so a hurt calf still panics outright, above follow/wander.
-        this.goalSelector.addGoal(3, new AMRhinocerosCalfShelterGoal(self));
+        this.goalSelector.addGoal(3, SwitchedGoal.on(AmMegafaunaToggle::on, new AMRhinocerosCalfShelterGoal(self)));
         // Return home — priority 4 (adult-only): once a rhino has no fight, walk back to its home
         // anchor (own calf, else herd-mate) if it has strayed. Below melee (1) and the charge (2), so
         // it never interrupts combat; ties with AM's TemptGoal (4, added first → tempt wins, so a fed
         // rhino still follows the player) and preempts our sleep (5) + AM's wander (6). Pairs with the
         // HOME_LEASH pursuit cap below to stop a protective mother charging off and abandoning her calf.
-        this.goalSelector.addGoal(4, new AMRhinocerosReturnHomeGoal(self));
+        this.goalSelector.addGoal(4, SwitchedGoal.on(AmMegafaunaToggle::on, new AMRhinocerosReturnHomeGoal(self)));
         // Targeting goals — priority 2 (threat: apex predators always) / 3 (calf defense: situational).
-        this.targetSelector.addGoal(2, new AMRhinocerosThreatGoal(self));
-        this.targetSelector.addGoal(3, new AMRhinocerosCalfDefenseGoal(self));
+        this.targetSelector.addGoal(2, SwitchedGoal.on(AmMegafaunaToggle::on, new AMRhinocerosThreatGoal(self)));
+        this.targetSelector.addGoal(3, SwitchedGoal.on(AmMegafaunaToggle::on, new AMRhinocerosCalfDefenseGoal(self)));
         // Herd mutual defense — priority 5 (lowest urgency: only fills in when nothing else, native
         // or ours, already gave this rhino a target). 7-block radius, adults only. See its own
         // javadoc; it reuses the same pursuit watchdog as every other target-acquisition path.
-        this.targetSelector.addGoal(5, new AMRhinocerosHerdAssistGoal(self));
+        this.targetSelector.addGoal(5, SwitchedGoal.on(AmMegafaunaToggle::on, new AMRhinocerosHerdAssistGoal(self)));
         // Midday siesta (adapted from Naturalist's Lion sleep). Priority 5 beats idle wander
         // (AM's AnimalAIWanderRanged is 6) but yields to tempt/breed/panic/combat (0–4), and
         // its canSleep() requires no target, so any threat/charge preempts it — a rhino wakes
         // to charge. Nat's rhino has NO sleep of its own; this mirrors the Lion's SleepGoal.
-        this.goalSelector.addGoal(5, new AMRhinocerosSleepGoal(self));
+        this.goalSelector.addGoal(5, SwitchedGoal.on(AmMegafaunaToggle::on, new AMRhinocerosSleepGoal(self)));
     }
 
     // ================================================================
@@ -277,6 +282,24 @@ public abstract class AMRhinocerosBridgeMixin extends Animal implements IRhinoce
     @Inject(method = {"tick", "m_8119_"}, remap = false, at = @At("TAIL"))
     private void bb$tickCountdowns(CallbackInfo ci) {
         if (this.level().isClientSide()) return;
+
+        // Master switch off: wake and calm the animal once (the synched sleep/stun/charge flags drive the
+        // client poses), then leave AM's own behaviour alone. Saved data (home, target memory) is kept.
+        if (!AmMegafaunaToggle.on()) {
+            if (!bb$bridgeWasOff) {
+                bb$bridgeWasOff = true;
+                bb$stunnedTick = 0;
+                bb$lyingLocked = false;
+                this.entityData.set(BB_IS_STUNNED, false);
+                this.entityData.set(BB_IS_SLEEPING, false);
+                this.entityData.set(BB_SLEEP_STANDING, false);
+                this.entityData.set(BB_IS_PREPARING, false);
+                this.entityData.set(BB_IS_CHARGING, false);
+            }
+            if (bb$wakeLockTicks > 0) bb$wakeLockTicks--;
+            return;
+        }
+        bb$bridgeWasOff = false;
 
         if (bb$wakeLockTicks > 0) {
             bb$wakeLockTicks--;
@@ -574,7 +597,7 @@ public abstract class AMRhinocerosBridgeMixin extends Animal implements IRhinoce
     private void bb$cancelNativePotionAttack(net.minecraft.world.entity.LivingEntity target, float dmg, CallbackInfo ci) {
         // Our goals own melee/charge damage (+ the horn potion via their own applyHornPotion) — kill
         // AM's redundant tick-melee damage so it never double-hits or hits from its own broken range.
-        if (!this.level().isClientSide()) {
+        if (AmMegafaunaToggle.on() && !this.level().isClientSide()) {
             ci.cancel();
         }
     }
@@ -584,7 +607,7 @@ public abstract class AMRhinocerosBridgeMixin extends Animal implements IRhinoce
     private void bb$cancelNativeLaunch(Entity victim, float angle, float scale, CallbackInfo ci) {
         // launch() is only ever called by AM's tick-melee (which we've replaced), so suppress it
         // outright — its perpendicular SLASH fling has no place now that our goals do the knockback.
-        if (!this.level().isClientSide()) {
+        if (AmMegafaunaToggle.on() && !this.level().isClientSide()) {
             ci.cancel();
         }
     }

@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmNatPredationToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityTiger;
 import com.starfish_studios.naturalist.common.entity.Boar;
 import com.starfish_studios.naturalist.common.entity.Deer;
@@ -30,33 +32,33 @@ public abstract class AlexsMobsTigerPreyMixin {
         // (see the pitfall-1 write-up on EcosystemYoungThreatTargetGoal's targetSelector siblings
         // — equal priority can never interrupt a RUNNING goal, only a strictly lower number can).
         // Ties with AM's native AngerGoal (2, provoked retaliation) benignly — different triggers.
-        self.targetSelector.addGoal(2, new EcosystemYoungThreatTargetGoal(self, 24, 20.0D));
-        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Deer.class, 5, true, false, null) {
+        self.targetSelector.addGoal(2, SwitchedGoal.on(AmNatPredationToggle::on, new EcosystemYoungThreatTargetGoal(self, 24, 20.0D)));
+        self.targetSelector.addGoal(3, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Deer.class, 5, true, false, null) {
             @Override
             public boolean canUse() {
                 return !self.isBaby() && super.canUse();
             }
-        });
-        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Moose.class, 5, true, false, null) {
+        }));
+        self.targetSelector.addGoal(3, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Moose.class, 5, true, false, null) {
             @Override
             public boolean canUse() {
                 return !self.isBaby() && super.canUse();
             }
-        });
-        self.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(self, Boar.class, 5, true, false, null) {
+        }));
+        self.targetSelector.addGoal(4, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Boar.class, 5, true, false, null) {
             @Override
             public boolean canUse() {
                 return !self.isBaby() && super.canUse();
             }
-        });
+        }));
         Class<? extends LivingEntity> amMoose = AlexsMobsPreyClassHelper.getMooseClass();
         if (amMoose != null) {
-            self.targetSelector.addGoal(3, new NearestAttackableTargetGoal(self, amMoose, 5, true, false, null) {
+            self.targetSelector.addGoal(3, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal(self, amMoose, 5, true, false, null) {
                 @Override
                 public boolean canUse() {
                     return !self.isBaby() && super.canUse();
                 }
-            });
+            }));
         }
     }
 }

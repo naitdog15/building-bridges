@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.events;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmMegafaunaToggle;
 import com.github.alexthe666.alexsmobs.entity.EntityRhinoceros;
 import com.mojang.logging.LogUtils;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.IRhinocerosBridge;
@@ -51,6 +52,7 @@ public final class AMRhinocerosChargeEvents {
     @SubscribeEvent
     public static void onKnockback(LivingKnockBackEvent event) {
         if (!(event.getEntity() instanceof EntityRhinoceros rhino)) return;
+        if (!AmMegafaunaToggle.on()) return;
         if (!(rhino instanceof IRhinocerosBridge bridge)) {
             warnMixinMissing();
             return;

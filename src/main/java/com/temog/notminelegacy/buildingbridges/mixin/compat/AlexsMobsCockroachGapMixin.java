@@ -347,6 +347,12 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
 
     @Inject(method = "<init>", at = @At("TAIL"), remap = false)
     private void buildingbridges$refreshSmallCockroachSize(EntityType<?> entityType, Level level, CallbackInfo ci) {
+        // Bridge master off at creation: leave Alex's Mobs' own goals untouched (nothing removed,
+        // nothing added). The hitbox override is structural and still applies, so refresh it.
+        if (!CockroachConfig.bridgeEnabled()) {
+            this.refreshDimensions();
+            return;
+        }
         // Native centipede avoidance sits at 4, below BreedGoal(2) — a running goal can only be
         // preempted by a strictly lower number, so a roach walking to its mate ignored a closing
         // centipede. Re-register it at 1 beside PanicGoal. Matched by exact class + priority: the
@@ -362,11 +368,32 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
             this.goalSelector.removeGoal(nativeCentipedeAvoid.getGoal());
             this.goalSelector.addGoal(1, new AvoidEntityGoal<>(this, EntityCentipedeHead.class, 16.0F, 1.3D, 1.0D));
         }
-        this.goalSelector.addGoal(0, new AvoidEntityGoal<>(this, Spider.class, 10.0F, 1.35D, 1.55D));
+        // Both avoids are gated on the bridge master at use time, so turning it off stops them.
+        this.goalSelector.addGoal(0, new AvoidEntityGoal<>(this, Spider.class, 10.0F, 1.35D, 1.55D) {
+            @Override
+            public boolean canUse() {
+                return CockroachConfig.bridgeEnabled() && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return CockroachConfig.bridgeEnabled() && super.canContinueToUse();
+            }
+        });
         this.goalSelector.addGoal(0, new AvoidEntityGoal<>(this, Player.class,
                 CockroachPheromoneHelper::hasBugPheromones,
                 8.0F, 1.45D, 1.65D,
-                entity -> entity instanceof Player player && !player.isCreative() && !player.isSpectator()));
+                entity -> entity instanceof Player player && !player.isCreative() && !player.isSpectator()) {
+            @Override
+            public boolean canUse() {
+                return CockroachConfig.bridgeEnabled() && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return CockroachConfig.bridgeEnabled() && super.canContinueToUse();
+            }
+        });
         // Native AnimalAIFleeLight is registered at this same priority 5 by EntityCockroach's own
         // registerGoals(), which the Mob constructor runs via the super(...) call above — strictly
         // before this TAIL inject runs. GoalSelector.availableGoals is a plain LinkedHashSet
@@ -410,7 +437,8 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
     private void buildingbridges$seekSafeOothecaSite(CallbackInfo ci) {
         if (this.level().isClientSide || this.buildingbridges$burrowBlock != null || this.buildingbridges$isHeldBySpider()
                 || !this.isAlive() || this.isBaby()
-                || this.timeUntilNextEgg > BUILDINGBRIDGES_EGG_READY_HOLD_TICKS) {
+                || this.timeUntilNextEgg > BUILDINGBRIDGES_EGG_READY_HOLD_TICKS
+                || !CockroachConfig.bridgeEnabled()) {
             return;
         }
         // H2 (cockroach-behaviours plan §4.5): no eggs on walls or mid-air — the ootheca window
@@ -625,6 +653,19 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
 
     @Inject(method = {"tick", "m_8119_"}, remap = false, at = @At("HEAD"), cancellable = true)
     private void buildingbridges$tickContainerCampOnly(CallbackInfo ci) {
+        if (this.buildingbridges$containerCampBlock == null && this.buildingbridges$burrowBlock == null) {
+            return;
+        }
+        // Bridge master off: release the roach instead of cancelling its tick, otherwise a camper
+        // stays invisible, AI-less and non-solid forever. Not cancelled, so it moves on this tick.
+        if (!CockroachConfig.bridgeEnabled()) {
+            if (this.buildingbridges$containerCampBlock != null) {
+                this.buildingbridges$exitContainerCamp(false, false);
+            } else {
+                this.buildingbridges$ejectFromBurrow(false);
+            }
+            return;
+        }
         if (this.buildingbridges$containerCampBlock == null) {
             return;
         }
@@ -644,6 +685,10 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
     @WrapOperation(method = {"tick", "m_8119_"}, remap = false, at = @At(value = "INVOKE",
             target = "Lcom/github/alexthe666/alexsmobs/entity/EntityCockroach;spawnAtLocation(Lnet/minecraft/world/level/ItemLike;)Lnet/minecraft/world/entity/item/ItemEntity;", remap = true))
     private ItemEntity buildingbridges$gateOothecaDrop(EntityCockroach roach, ItemLike item, Operation<ItemEntity> original) {
+        // Bridge master off: Alex's Mobs drops its own egg item as it does without the bridge.
+        if (!CockroachConfig.bridgeEnabled()) {
+            return original.call(roach, item);
+        }
         if (this.level() instanceof ServerLevel serverLevel
                 && CockroachOothecaHelper.tryLayOothecaAt(serverLevel, this.blockPosition())) {
             return null;
@@ -674,7 +719,8 @@ public abstract class AlexsMobsCockroachGapMixin extends Animal
 
     @Inject(method = {"tick", "m_8119_"}, remap = false, at = @At("RETURN"))
     private void buildingbridges$assistHorizontalGapPassage(CallbackInfo ci) {
-        if (this.level().isClientSide || this.buildingbridges$isHeldBySpider() || !this.isAlive()) {
+        if (this.level().isClientSide || this.buildingbridges$isHeldBySpider() || !this.isAlive()
+                || !CockroachConfig.bridgeEnabled()) {
             return;
         }
         if (this.buildingbridges$shouldUseVanillaCockroachLogic()) {

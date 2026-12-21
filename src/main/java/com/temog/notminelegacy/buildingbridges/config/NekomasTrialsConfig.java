@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.config;
 
+import com.temog.notminelegacy.buildingbridges.configui.BridgeFlags;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
@@ -28,6 +29,10 @@ public final class NekomasTrialsConfig {
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public  static final ForgeConfigSpec SPEC;
 
+    // ── master ──────────────────────────────────────────────────────────────
+
+    public static final ForgeConfigSpec.BooleanValue ENABLED;
+
     // ── wildfire_arena (BR-02) ──────────────────────────────────────────────
 
     public static final ForgeConfigSpec.BooleanValue ENABLE_TRIAL_KEY_REWARDS;
@@ -41,6 +46,14 @@ public final class NekomasTrialsConfig {
     public static final ForgeConfigSpec.DoubleValue BREEZE_ROD_LOOTING_BOOST;
 
     static {
+        BUILDER.comment("Whole-bridge switch for the Wildfire arena rewards and the Wildfire drops.").push("master");
+        ENABLED = BUILDER
+                .comment("Master switch for the whole bridge. When off, the Wildfire arena gets no trial keys and the",
+                         "Wildfire gets no breeze rod drop, whatever the sections below say. Your other settings are kept.",
+                         "Takes effect the next time loot tables load (world load or /reload).")
+                .define("enabled", true);
+        BUILDER.pop();
+
         // Nekoma's Fixed fortress Wildfire arena x New Trials bridge. No-op in every section
         // below when either nekomasfixed or ntrials is absent.
         BUILDER.comment("BR-02: fills NF's fortress trial-spawner reward tables, which ship empty",
@@ -88,5 +101,20 @@ public final class NekomasTrialsConfig {
         BUILDER.pop();
 
         SPEC = BUILDER.build();
+    }
+
+    /** Whole-bridge switch. Fail-open (true) while the config is not loaded. */
+    public static boolean bridgeEnabled() {
+        return BridgeFlags.isOn(SPEC, ENABLED);
+    }
+
+    /** Arena key rewards: bridge master AND the arena section toggle. */
+    public static boolean trialKeyRewardsActive() {
+        return bridgeEnabled() && ENABLE_TRIAL_KEY_REWARDS.get();
+    }
+
+    /** Breeze rod drop: bridge master AND the drops section toggle. */
+    public static boolean breezeRodActive() {
+        return bridgeEnabled() && ENABLE_BREEZE_ROD.get();
     }
 }

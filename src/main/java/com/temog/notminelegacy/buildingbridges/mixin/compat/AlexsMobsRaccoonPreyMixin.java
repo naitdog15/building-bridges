@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmNatPredationToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityRaccoon;
 import com.starfish_studios.naturalist.common.entity.Butterfly;
 import com.starfish_studios.naturalist.common.entity.Caterpillar;
@@ -27,17 +29,17 @@ public abstract class AlexsMobsRaccoonPreyMixin {
     private void buildingbridges$addNaturalistPrey(CallbackInfo ci) {
         if (!(((Object) this) instanceof EntityRaccoon self)) return;
         if (self.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)) {
-            self.goalSelector.addGoal(4, new MeleeAttackGoal(self, 1.0D, false));
+            self.goalSelector.addGoal(4, SwitchedGoal.on(AmNatPredationToggle::on, new MeleeAttackGoal(self, 1.0D, false)));
         }
-        self.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(self, Caterpillar.class, 5, true, false,
-            target -> !self.isOrderedToSit()));
-        self.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(self, Firefly.class, 5, true, false,
-            target -> !self.isOrderedToSit()));
-        self.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(self, Butterfly.class, 5, true, false,
-            target -> !self.isOrderedToSit()));
-        self.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(self, Snail.class, 5, true, false,
-            target -> !self.isOrderedToSit()));
-        if (CritterPrey.cacLoaded()) self.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(self, Mob.class, 5, true, false,
-            e -> CritterPrey.isCritterSnail(e) && !EcosystemTameGuard.isProtectedPet(e) && !self.isOrderedToSit()));
+        self.targetSelector.addGoal(5, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Caterpillar.class, 5, true, false,
+            target -> !self.isOrderedToSit())));
+        self.targetSelector.addGoal(5, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Firefly.class, 5, true, false,
+            target -> !self.isOrderedToSit())));
+        self.targetSelector.addGoal(5, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Butterfly.class, 5, true, false,
+            target -> !self.isOrderedToSit())));
+        self.targetSelector.addGoal(5, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Snail.class, 5, true, false,
+            target -> !self.isOrderedToSit())));
+        if (CritterPrey.cacLoaded()) self.targetSelector.addGoal(5, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Mob.class, 5, true, false,
+            e -> CritterPrey.isCritterSnail(e) && !EcosystemTameGuard.isProtectedPet(e) && !self.isOrderedToSit())));
     }
 }

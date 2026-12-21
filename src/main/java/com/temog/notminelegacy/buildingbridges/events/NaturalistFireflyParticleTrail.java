@@ -54,7 +54,7 @@ public final class NaturalistFireflyParticleTrail {
 
     @SubscribeEvent
     public static void onLivingTick(LivingEvent.LivingTickEvent event) {
-        if (!isActive() || !FireflyConfig.TRAIL_ENABLED.get()) {
+        if (!isActive() || !FireflyConfig.bridgeEnabledMirrored() || !FireflyConfig.TRAIL_ENABLED.get()) {
             return;
         }
         LivingEntity entity = event.getEntity();

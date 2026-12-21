@@ -170,6 +170,11 @@ public final class CockroachContainerReserve {
 
         for (int i = reserve.size() - 1; i >= 0; i--) {
             CompoundTag entry = reserve.getCompound(i);
+            if (!CockroachConfig.bridgeEnabled()) {
+                // Bridge master off: release without consuming food or queueing an ootheca.
+                entry.putBoolean(QUEUE_OOTHECA_AFTER_RELEASE_KEY, false);
+                entry.putBoolean(RELEASE_NEXT_TICK_KEY, true);
+            }
             if (entry.getBoolean(RELEASE_NEXT_TICK_KEY)) {
                 if (heavyActions >= MAX_HEAVY_ACTIONS_PER_TICK) {
                     continue;

@@ -99,16 +99,16 @@ public abstract class NekomasHollowLogTypeMappingMixin {
 
     private static boolean buildingbridges$isRowEnabled(ResourceLocation baseId) {
         if (MANGROVE_LOG_ID.equals(baseId)) {
-            return NekomasQuarkConfig.FIX_MANGROVE_TERMITE_MAPPING.get();
+            return NekomasQuarkConfig.mangroveTermiteMappingEnabled();
         }
         if (PALE_OAK_LOG_ID.equals(baseId)) {
-            return NekomasQuarkConfig.TERMITE_PALE_OAK.get();
+            return NekomasQuarkConfig.termitePaleOakEnabled();
         }
         if (CRIMSON_STEM_ID.equals(baseId) || WARPED_STEM_ID.equals(baseId)) {
-            return NekomasQuarkConfig.TERMITE_NETHER_STEMS.get();
+            return NekomasQuarkConfig.termiteNetherStemsEnabled();
         }
         // The three quark: rows share one toggle -- see the class javadoc for why this stays inside
         // the nekomasfixed-only gate set even though its effect needs Quark loaded to resolve.
-        return NekomasQuarkConfig.TERMITE_QUARK_WOODS.get();
+        return NekomasQuarkConfig.termiteQuarkWoodsEnabled();
     }
 }

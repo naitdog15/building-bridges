@@ -54,6 +54,8 @@ public final class RetiredItemHider {
 
     /** Items to hide. Never null, safe to call from the JEI plugin thread. */
     public static Set<Item> hiddenItems() {
+        // Master switch off: hide nothing. Checked before the cache so the cached set is never poisoned.
+        if (!com.temog.notminelegacy.buildingbridges.config.toggle.RetiredItemHiderToggle.on()) return Set.of();
         Set<Item> local = hidden;
         if (local == null) {
             synchronized (RetiredItemHider.class) {

@@ -59,7 +59,7 @@ public final class NekomasTrialRewardLoot {
 
     @SubscribeEvent
     public static void onLootTableLoad(LootTableLoadEvent event) {
-        if (!NekomasTrialsConfig.ENABLE_TRIAL_KEY_REWARDS.get()) return;
+        if (!NekomasTrialsConfig.trialKeyRewardsActive()) return;
 
         ResourceLocation name = event.getName();
         if (name.equals(WILDFIRE_SPAWNER_TABLE)) {

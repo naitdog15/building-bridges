@@ -15,6 +15,7 @@ import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.server.ServerLifecycleHooks;
+import com.temog.notminelegacy.buildingbridges.config.toggle.QuarkPickarangFeelToggle;
 
 import org.violetmoon.quark.content.tools.entity.rang.AbstractPickarang;
 
@@ -89,12 +90,14 @@ public final class QuarkPickarangFlightEvents {
      */
     public static void seedThrow(int entityId, float initialFloatStrength, Vec3 curveDir,
             boolean wellCharged, boolean aimedAtFloor) {
+        if (!QuarkPickarangFeelToggle.on()) return;
         FLIGHT_STATE.put(entityId, new FlightState(initialFloatStrength, curveDir, wellCharged, aimedAtFloor));
     }
 
     @SubscribeEvent
     public static void onEntityJoinLevel(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide()) return;
+        if (!QuarkPickarangFeelToggle.on()) return;
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         if (!(event.getEntity() instanceof AbstractPickarang<?> pickarang)) return;
 
@@ -134,6 +137,8 @@ public final class QuarkPickarangFlightEvents {
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
+        // Master switch off: no velocity edits, Quark's own flight applies. Leave/unload handlers keep pruning.
+        if (!QuarkPickarangFeelToggle.on()) return;
 
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server == null) return;

@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.NaturalistAlligatorToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.starfish_studios.naturalist.common.entity.Alligator;
 import com.temog.notminelegacy.buildingbridges.compat.CrocodilianFleeGoal;
 import com.temog.notminelegacy.buildingbridges.compat.GripEjectionSupport;
@@ -85,6 +87,8 @@ public abstract class NaturalistAlligatorCombatMixin extends LivingEntity implem
     @Unique private CrocodilianFleeGoal bb$fleeGoal;
     // -1 means "no active grip session." See GripEjectionSupport for the full session semantics.
     @Unique private float bb$gripStartHealth = -1F;
+    // True once the master switch was seen off, so the cleanup runs exactly once per switch-off.
+    @Unique private boolean bb$bridgeWasOff = false;
 
     @Shadow public GoalSelector goalSelector;
 
@@ -120,13 +124,34 @@ public abstract class NaturalistAlligatorCombatMixin extends LivingEntity implem
     private void bb$addFleeGoal(CallbackInfo ci) {
         if (!(((Object) this) instanceof Alligator self)) return;
         bb$fleeGoal = new CrocodilianFleeGoal(self);
-        this.goalSelector.addGoal(0, bb$fleeGoal);
-        this.goalSelector.addGoal(0, new GripHoldGoal(self));
+        this.goalSelector.addGoal(0, SwitchedGoal.on(NaturalistAlligatorToggle::on, bb$fleeGoal));
+        this.goalSelector.addGoal(0, SwitchedGoal.on(NaturalistAlligatorToggle::on, new GripHoldGoal(self)));
     }
 
     @Inject(method = "aiStep", at = @At("TAIL"))
     private void bb$combatTick(CallbackInfo ci) {
         if (!(((Object) this) instanceof Alligator self)) return;
+
+        // Master switch off (server side): release any grip and clear stun/flee once, then leave Naturalist's
+        // own combat alone. Taming data is kept so switching back on resumes cleanly.
+        if (!self.level().isClientSide() && !NaturalistAlligatorToggle.on()) {
+            if (!bb$bridgeWasOff) {
+                bb$bridgeWasOff = true;
+                for (Entity passenger : List.copyOf(self.getPassengers())) {
+                    passenger.stopRiding();
+                }
+                if (this.entityData.get(BB_STUN_TICKS) != 0) {
+                    this.entityData.set(BB_STUN_TICKS, 0);
+                }
+                bb$deathRollTick = 0;
+                bb$gripStartHealth = -1F;
+                if (bb$fleeGoal != null) {
+                    bb$fleeGoal.cancel();
+                }
+            }
+            return;
+        }
+        bb$bridgeWasOff = false;
 
         if (!self.level().isClientSide()) {
             if (self.getPassengers().isEmpty()) {

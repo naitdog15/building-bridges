@@ -116,6 +116,9 @@ public class CockroachFlightWanderGoal extends Goal {
 
     @Override
     public boolean canUse() {
+        if (!CockroachConfig.bridgeEnabled()) {
+            return false;
+        }
         if (!CockroachConfig.FLIGHT_ENABLED.get() || this.roach.isBaby()) {
             return false;
         }
@@ -156,6 +159,9 @@ public class CockroachFlightWanderGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
+        if (!CockroachConfig.bridgeEnabled()) {
+            return false;
+        }
         // shouldContinueAlt deliberately never re-checks onGround() (see its own javadoc), so
         // TAKEOFF's mid-air ticks need no special case here. It also carries the user light rule's
         // release half — a roach that flies into a lit-up cell (own position, any phase) returns

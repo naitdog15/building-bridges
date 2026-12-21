@@ -172,6 +172,9 @@ public final class CockroachSpiderEventHandler {
 
     @SubscribeEvent
     public static void onOothecaItemSpawn(EntityJoinLevelEvent event) {
+        if (!CockroachConfig.bridgeEnabled()) {
+            return;
+        }
         if (!(event.getLevel() instanceof ServerLevel level)
                 || !(event.getEntity() instanceof ItemEntity itemEntity)
                 || !CockroachOothecaHelper.isAlexsMobsOotheca(itemEntity.getItem())) {
@@ -310,7 +313,7 @@ public final class CockroachSpiderEventHandler {
     }
 
     /**
-     * Fix 2 secondary leak (2026-08-03 cross-model recheck, Sol's note): {@link #PENDING_CHUNK_SCANS}
+     * Fix 2 secondary leak (2026-08-03 cross-model recheck): {@link #PENDING_CHUNK_SCANS}
      * is static and keyed by {@code ResourceKey<Level>}, but {@link #onServerTick} only ever drains
      * keys still present in {@code event.getServer().getAllLevels()}. A dimension dynamically
      * unregistered at runtime (or the server shutting down, which posts this same event for every
@@ -442,6 +445,9 @@ public final class CockroachSpiderEventHandler {
      *  egg-ready instead and walks off to lay at a safe site. */
     @SubscribeEvent
     public static void onCockroachBred(BabyEntitySpawnEvent event) {
+        if (!CockroachConfig.bridgeEnabled()) {
+            return;
+        }
         if (!(event.getParentA() instanceof CockroachBreedingState breeder)
                 || !(event.getParentA() instanceof Animal parentA)
                 || !(event.getParentB() instanceof Animal parentB)

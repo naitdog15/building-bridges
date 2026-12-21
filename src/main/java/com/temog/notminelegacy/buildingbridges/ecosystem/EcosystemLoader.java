@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.ecosystem;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.EcosystemEngineToggle;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -95,6 +96,7 @@ public class EcosystemLoader extends SimpleJsonResourceReloadListener {
     /** Returns the spec for the given entity type, or {@code null} if none is loaded. */
     @Nullable
     public static EcosystemSpec get(ResourceLocation entityTypeId) {
+        if (!EcosystemEngineToggle.on()) return null;
         return SPECS.get(entityTypeId);
     }
 

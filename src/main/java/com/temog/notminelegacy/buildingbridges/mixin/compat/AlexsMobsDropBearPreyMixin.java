@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmNatPredationToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityDropBear;
 import com.starfish_studios.naturalist.common.entity.Deer;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.AlexsMobsPreyClassHelper;
@@ -23,11 +25,11 @@ public abstract class AlexsMobsDropBearPreyMixin {
     private void buildingbridges$addNaturalistPrey(CallbackInfo ci) {
         if (!(((Object) this) instanceof EntityDropBear self)) return;
         // AIDropMelee already registered on DropBear — just add targets
-        self.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(self, Deer.class, 5, true, false, null));
+        self.targetSelector.addGoal(2, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Deer.class, 5, true, false, null)));
         Class<? extends LivingEntity> kangaroo = AlexsMobsPreyClassHelper.getKangarooClass();
         if (kangaroo != null) {
-            self.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(self, kangaroo, 5, true, false,
-                target -> !(target instanceof TamableAnimal t && t.isTame())));
+            self.targetSelector.addGoal(2, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, kangaroo, 5, true, false,
+                target -> !(target instanceof TamableAnimal t && t.isTame()))));
         }
     }
 }

@@ -48,7 +48,7 @@ public final class StartingBookGate {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || !QuietStartConfig.REMOVE_STARTING_BOOKS.get()) return;
+        if (!(event.getEntity() instanceof ServerPlayer player) || !QuietStartConfig.removeBooksActive()) return;
         State state = new State();
         STATES.put(player.getUUID(), state);
         boolean neverPlayed = player.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)) == 0;
@@ -62,7 +62,7 @@ public final class StartingBookGate {
 
     @SubscribeEvent
     public static void onDimensionChange(PlayerEvent.PlayerChangedDimensionEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || !QuietStartConfig.REMOVE_STARTING_BOOKS.get()) return;
+        if (!(event.getEntity() instanceof ServerPlayer player) || !QuietStartConfig.removeBooksActive()) return;
         State state = STATES.computeIfAbsent(player.getUUID(), id -> new State());
         // Keep the last sample from before the change: the gift may already be in the inventory by now.
         state.windowEnd = player.level().getGameTime() + QuietStartConfig.DIMENSION_WINDOW_TICKS.get();
@@ -82,11 +82,11 @@ public final class StartingBookGate {
         boolean windowOpen = now <= state.windowEnd;
         if (!windowOpen) {
             if (now % SAMPLE_INTERVAL == 0) {
-                state.baseline = QuietStartConfig.REMOVE_STARTING_BOOKS.get() ? count(player, listed()) : new HashMap<>();
+                state.baseline = QuietStartConfig.removeBooksActive() ? count(player, listed()) : new HashMap<>();
             }
             return;
         }
-        if (now % SCAN_INTERVAL != 0 || !QuietStartConfig.REMOVE_STARTING_BOOKS.get()) return;
+        if (now % SCAN_INTERVAL != 0 || !QuietStartConfig.removeBooksActive()) return;
         Set<Item> items = listed();
         if (items.isEmpty()) return;
         Map<Item, Integer> current = count(player, items);

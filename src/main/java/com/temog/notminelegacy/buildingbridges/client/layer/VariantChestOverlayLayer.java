@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.temog.notminelegacy.buildingbridges.client.VariantChestClientCache;
 import com.temog.notminelegacy.buildingbridges.compat.chestvariants.CapybaraChestBridge;
 import com.temog.notminelegacy.buildingbridges.compat.chestvariants.ChestVariantBridge;
+import com.temog.notminelegacy.buildingbridges.config.toggle.ChestVariantsToggle;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -52,7 +53,7 @@ public class VariantChestOverlayLayer<T extends LivingEntity, M extends EntityMo
     public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, T entity,
                        float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks,
                        float netHeadYaw, float headPitch) {
-        if (entity.isInvisible()) return;
+        if (entity.isInvisible() || !ChestVariantsToggle.onShared()) return;
         String key = VariantChestClientCache.get(entity.getId());
         if (key == null) return;
         ChestVariantBridge.Entry entry = ChestVariantBridge.byKey(key);

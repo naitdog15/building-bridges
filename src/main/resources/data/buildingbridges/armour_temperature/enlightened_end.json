@@ -1,0 +1,23 @@
+{
+ "mod": "enlightened_end",
+ "sets": [
+  {
+   "set": "enlightened_end:adamantite_armor",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 3.0,
+   "pieces": {
+    "enlightened_end:adamantite_armor_helmet": 0.5,
+    "enlightened_end:adamantite_armor_chestplate": 1.0,
+    "enlightened_end:adamantite_armor_leggings": 1.0,
+    "enlightened_end:adamantite_armor_boots": 0.5
+   },
+   "items": [
+    "enlightened_end:adamantite_armor_helmet",
+    "enlightened_end:adamantite_armor_chestplate",
+    "enlightened_end:adamantite_armor_leggings",
+    "enlightened_end:adamantite_armor_boots"
+   ]
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.NaturalistAlligatorToggle;
 import com.starfish_studios.naturalist.common.entity.Alligator;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.IAlligatorCombat;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.IAlligatorSwimAnim;
@@ -43,6 +44,7 @@ public abstract class AlligatorLivingEntityMixin {
     private void bb$stunImmobile(CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValueZ()) return;
         if (!(((Object) this) instanceof Alligator alligator)) return;
+        if (!NaturalistAlligatorToggle.on()) return;
         if (((IAlligatorCombat) alligator).buildingbridges$getStunTicks() > 0) {
             cir.setReturnValue(true);
         }
@@ -51,6 +53,7 @@ public abstract class AlligatorLivingEntityMixin {
     @ModifyVariable(method = "hurt", at = @At("HEAD"), argsOnly = true, ordinal = 0)
     private float bb$onHurt(float amount, DamageSource source) {
         if (!(((Object) this) instanceof Alligator alligator)) return amount;
+        if (!NaturalistAlligatorToggle.on()) return amount;
 
         IAlligatorSwimAnim anim = (IAlligatorSwimAnim) alligator;
         if (anim.buildingbridges$isBasking()) {

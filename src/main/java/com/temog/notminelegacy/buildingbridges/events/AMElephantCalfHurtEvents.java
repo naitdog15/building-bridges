@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.events;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmMegafaunaToggle;
 import com.github.alexthe666.alexsmobs.entity.EntityElephant;
 import com.mojang.logging.LogUtils;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.IElephantBridge;
@@ -66,6 +67,7 @@ public final class AMElephantCalfHurtEvents {
     public static void onElephantHurt(LivingHurtEvent event) {
         if (!(event.getEntity() instanceof EntityElephant elephant)) return;
         if (elephant.level().isClientSide()) return;
+        if (!AmMegafaunaToggle.on()) return;
         // Every cast below (this elephant, and every same-type guardian found further down) relies
         // on IElephantBridge — checked once here, since the mixin that provides it applies (or
         // doesn't) per-class, not per-instance.

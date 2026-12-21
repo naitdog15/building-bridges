@@ -122,7 +122,7 @@ public final class JarredFireflyWorldRenderer {
     }
 
     private static void emitJarParticle(Level level, BlockPos pos, Vec3 camera) {
-        if (!FireflyConfig.TRAIL_ENABLED.get() || !FireflyBridgeCompat.isParticularLoaded()) {
+        if (!FireflyConfig.bridgeEnabledMirrored() || !FireflyConfig.TRAIL_ENABLED.get() || !FireflyBridgeCompat.isParticularLoaded()) {
             return;
         }
         resolveParticle();

@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.compat.dunes.lso;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.LsoTemperatureModifiersToggle;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
@@ -29,6 +30,7 @@ public final class DunesHeatwaveModifier extends ModifierBase {
 
     @Override
     public float getWorldInfluence(@Nullable Player player, Level level, BlockPos pos) {
+        if (!LsoTemperatureModifiersToggle.on()) return 0.0F;
         if (!(level instanceof ServerLevel sl) || !"thedunes".equals(sl.dimension().location().getNamespace())) {
             return 0.0F;
         }

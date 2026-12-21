@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmMegafaunaToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityCrocodile;
 import com.temog.notminelegacy.buildingbridges.compat.CrocodilianFleeGoal;
 import com.temog.notminelegacy.buildingbridges.compat.GripEjectionSupport;
@@ -94,13 +96,15 @@ public abstract class AMCrocodileGripStateMixin extends TamableAnimal {
     @Inject(method = {"registerGoals()V", "m_8099_()V"}, remap = false, at = @At("TAIL"))
     private void bb$addFleeGoal(CallbackInfo ci) {
         bb$fleeGoal = new CrocodilianFleeGoal((EntityCrocodile) (Object) this);
-        this.goalSelector.addGoal(3, bb$fleeGoal);
+        this.goalSelector.addGoal(3, SwitchedGoal.on(AmMegafaunaToggle::on, bb$fleeGoal));
     }
 
     @Inject(method = {"tick()V", "m_8119_()V"}, remap = false, at = @At("TAIL"))
     private void bb$gripStateTick(CallbackInfo ci) {
         EntityCrocodile self = (EntityCrocodile) (Object) this;
         if (self.level().isClientSide()) return;
+        // Master switch off: leave the native grab alone (no top-up, ejection, or fear flee).
+        if (!AmMegafaunaToggle.on()) return;
 
         if (self.getPassengers().isEmpty()) {
             // No active grip — clear the session baseline so the next grab starts fresh.
@@ -162,7 +166,7 @@ public abstract class AMCrocodileGripStateMixin extends TamableAnimal {
         remap = false, at = @At("HEAD")
     )
     private void bb$cancelFleeOnHit(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
-        if (bb$fleeGoal == null || !bb$fleeGoal.isActive()) return;
+        if (!AmMegafaunaToggle.on() || bb$fleeGoal == null || !bb$fleeGoal.isActive()) return;
         Entity attacker = source.getEntity();
         if (attacker != null && attacker == bb$fleeGoal.getFleeFrom()) {
             bb$fleeGoal.cancel();
@@ -185,6 +189,7 @@ public abstract class AMCrocodileGripStateMixin extends TamableAnimal {
         cancellable = true
     )
     private void bb$safeSeatOrEject(Entity passenger, Entity.MoveFunction moveFunc, CallbackInfo ci) {
+        if (!AmMegafaunaToggle.on()) return;
         EntityCrocodile self = (EntityCrocodile) (Object) this;
         if (!self.hasPassenger(passenger)) return;
 

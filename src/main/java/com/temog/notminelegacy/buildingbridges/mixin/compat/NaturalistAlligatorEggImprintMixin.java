@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.NaturalistAlligatorToggle;
 import com.starfish_studios.naturalist.common.entity.Alligator;
 import com.starfish_studios.naturalist.core.registry.NaturalistRegistry;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.INaturalistAlligatorBridge;
@@ -53,6 +54,7 @@ public abstract class NaturalistAlligatorEggImprintMixin {
     private void bb$imprintOnHatch(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
         // Only the final crack (HATCH==2) can have hatched this call — anything below never
         // reaches removeBlock() in the vanilla-inherited randomTick body.
+        if (!NaturalistAlligatorToggle.on()) return;
         if (state.getValue(TurtleEggBlock.HATCH) != 2) return;
         // The 1-in-500 random gate can still fail even at HATCH==2 (a no-op crack-progression
         // call) — confirm the block is genuinely gone before treating this as a real hatch.

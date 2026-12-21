@@ -31,6 +31,7 @@ public final class NaturalistBearMountedAttackEvents {
         var vehicle = event.getEntity().getVehicle();
         if (!(vehicle instanceof com.starfish_studios.naturalist.common.entity.Bear)) return;
         if (!(vehicle instanceof IBearTameCompanion tame)) return;
+        if (!tame.buildingbridges$participating()) return;
         if (!tame.buildingbridges$isTame()) return;
         if (!tame.buildingbridges$isMountedAttackReady()) return;
 

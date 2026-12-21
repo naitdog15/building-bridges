@@ -42,6 +42,7 @@ public abstract class NaturalistBearHurtMixin {
     private void bb$stashCatchBeforeHurt(DamageSource src, float amount, CallbackInfoReturnable<Boolean> cir) {
         if (!(((Object) this) instanceof com.starfish_studios.naturalist.common.entity.Bear bear)) return;
         IBearTameCompanion tame = (IBearTameCompanion) bear;
+        if (!tame.buildingbridges$participating()) return;
         if (tame.buildingbridges$isFishHunting() && !bear.getMainHandItem().isEmpty()) {
             bb$spitGuard = bear.getMainHandItem();
             bear.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);

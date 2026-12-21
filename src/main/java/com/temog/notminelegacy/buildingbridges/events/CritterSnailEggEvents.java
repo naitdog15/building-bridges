@@ -83,10 +83,11 @@ public final class CritterSnailEggEvents {
         MinecraftForge.EVENT_BUS.register(CritterSnailEggEvents.class);
     }
 
-    /** True while the egg feature should run: toggle on, hatch conversion on, and Naturalist's egg block exists. */
+    /** True while the egg feature should run: bridge master on, toggle on, hatch conversion on, and Naturalist's egg block exists. */
     public static boolean isActive() {
         try {
-            return CrittersBridgeConfig.ENABLE_CAC_SNAIL_EGG_LAYING.get()
+            return CrittersBridgeConfig.bridgeEnabled()
+                    && CrittersBridgeConfig.ENABLE_CAC_SNAIL_EGG_LAYING.get()
                     && CrittersBridgeConfig.CONVERT_NEWLY_CREATED.get()
                     && eggBlock() != null;
         } catch (Throwable t) {

@@ -49,7 +49,7 @@ public final class NekomasHollowLogSupport {
      * negative here only means "not crawlable", never a crash.
      */
     public static boolean canCrawl(BlockState state, Direction direction) {
-        if (!NekomasQuarkConfig.ENABLE_CRAWL.get()) {
+        if (!NekomasQuarkConfig.crawlEnabled()) {
             return false;
         }
 
@@ -92,7 +92,7 @@ public final class NekomasHollowLogSupport {
         if (entity == null) {
             return false;
         }
-        if (!NekomasQuarkConfig.ENABLE_VERTICAL_LADDER_CLIMB.get()) {
+        if (!NekomasQuarkConfig.verticalLadderClimbEnabled()) {
             return false;
         }
 

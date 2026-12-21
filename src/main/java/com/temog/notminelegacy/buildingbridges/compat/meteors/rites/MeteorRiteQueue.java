@@ -324,6 +324,8 @@ public final class MeteorRiteQueue {
             return;
         }
         if (data.isEmpty()) return;
+        // Master off: keep pending deliveries untouched until it is turned back on.
+        if (!MeteorsCompatConfig.isEnabled()) return;
         long now = now(server);
         // A copy: spawning and completing change the map.
         List<MeteorRiteDelivery> list = new ArrayList<>(data.all());

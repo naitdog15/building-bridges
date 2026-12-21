@@ -371,6 +371,10 @@ public class AMCrowCorpseGoal extends Goal {
         // and yieldingToUnflaggedNativeGoal()'s own comment.
         if (yieldingToUnflaggedNativeGoal()) return false;
 
+        // Master switch is honoured in every phase, FLEE included, so disabling the bridge
+        // ends corpse-specific fleeing within a tick (stop() cancels the issued path).
+        if (!CrowConfig.ENABLE_CORPSE_THEFT.get()) return false;
+
         if (phase == Phase.FLEE) {
             // Deliberately NOT re-running acquisitionGatesPass() here -- by the time FLEE is
             // active the crow may already be holding the very item that would fail the
@@ -422,6 +426,9 @@ public class AMCrowCorpseGoal extends Goal {
 
     @Override
     public void stop() {
+        if (!CrowConfig.ENABLE_CORPSE_THEFT.get()) {
+            crow.getNavigation().stop();
+        }
         if (phase == Phase.FLEE) {
             // A flee episode has concluded -- either it reached fleeDestination / timed out on
             // its own (canContinueToUse()'s FLEE branch), or a strictly-higher-priority native

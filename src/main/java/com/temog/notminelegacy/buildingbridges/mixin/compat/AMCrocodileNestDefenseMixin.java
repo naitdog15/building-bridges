@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmMegafaunaToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityCrocodile;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.AMCrocodileNestDefenseGoal;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.AMCrocodileReturnToNestGoal;
@@ -25,7 +27,7 @@ public abstract class AMCrocodileNestDefenseMixin {
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void buildingbridges$addNestDefense(CallbackInfo ci) {
         if (!(((Object) this) instanceof EntityCrocodile self)) return;
-        self.goalSelector.addGoal(3, new AMCrocodileReturnToNestGoal(self));
-        self.targetSelector.addGoal(0, new AMCrocodileNestDefenseGoal(self));
+        self.goalSelector.addGoal(3, SwitchedGoal.on(AmMegafaunaToggle::on, new AMCrocodileReturnToNestGoal(self)));
+        self.targetSelector.addGoal(0, SwitchedGoal.on(AmMegafaunaToggle::on, new AMCrocodileNestDefenseGoal(self)));
     }
 }

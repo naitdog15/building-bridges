@@ -448,6 +448,9 @@ public class AMSoulVultureCorpseGoal extends Goal {
     }
 
     private boolean canVultureRun() {
+        if (!VultureConfig.bridgeEnabled()) {
+            return false;
+        }
         if (!vulture.isAlive() || vulture.isRemoved() || vulture.level().isClientSide) {
             return false;
         }

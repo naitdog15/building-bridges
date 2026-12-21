@@ -215,6 +215,8 @@ public final class WhatRemainsFlyCorpseEvents {
     }
 
     private static void trySpawnFlies(ServerLevel level, CorpseEntity corpse) {
+        // Config-UI whole-bridge master switch: off means no fly spawning at all.
+        if (!FlyConfig.bridgeEnabled()) return;
         // LB-06 master gate, checked first since it's the cheapest possible reject — when false,
         // no new flies spawn near a corpse and the vulture-landing scatter (handled elsewhere)
         // never fires either; flies already present near a corpse for unrelated reasons (a native

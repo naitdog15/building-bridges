@@ -1,0 +1,113 @@
+{
+ "mod": "aether",
+ "sets": [
+  {
+   "set": "aether:gravitite",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 3.0,
+   "pieces": {
+    "aether:gravitite_helmet": 0.5,
+    "aether:gravitite_chestplate": 1.0,
+    "aether:gravitite_leggings": 1.0,
+    "aether:gravitite_boots": 0.5
+   },
+   "items": [
+    "aether:gravitite_helmet",
+    "aether:gravitite_chestplate",
+    "aether:gravitite_leggings",
+    "aether:gravitite_boots"
+   ]
+  },
+  {
+   "set": "aether:neptune",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 3.0,
+   "pieces": {
+    "aether:neptune_helmet": 0.5,
+    "aether:neptune_chestplate": 1.0,
+    "aether:neptune_leggings": 1.0,
+    "aether:neptune_boots": 0.5
+   },
+   "items": [
+    "aether:neptune_helmet",
+    "aether:neptune_chestplate",
+    "aether:neptune_leggings",
+    "aether:neptune_boots"
+   ]
+  },
+  {
+   "set": "aether:valkyrie",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 3.0,
+   "pieces": {
+    "aether:valkyrie_helmet": 0.5,
+    "aether:valkyrie_chestplate": 1.0,
+    "aether:valkyrie_leggings": 1.0,
+    "aether:valkyrie_boots": 0.5
+   },
+   "items": [
+    "aether:valkyrie_helmet",
+    "aether:valkyrie_chestplate",
+    "aether:valkyrie_leggings",
+    "aether:valkyrie_boots"
+   ]
+  },
+  {
+   "set": "aether:zanite",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 3.0,
+   "pieces": {
+    "aether:zanite_helmet": 0.5,
+    "aether:zanite_chestplate": 1.0,
+    "aether:zanite_leggings": 1.0,
+    "aether:zanite_boots": 0.5
+   },
+   "items": [
+    "aether:zanite_helmet",
+    "aether:zanite_chestplate",
+    "aether:zanite_leggings",
+    "aether:zanite_boots"
+   ]
+  },
+  {
+   "set": "aether:obsidian",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 4.0,
+   "pieces": {
+    "aether:obsidian_helmet": 1.0,
+    "aether:obsidian_chestplate": 1.5,
+    "aether:obsidian_leggings": 1.0,
+    "aether:obsidian_boots": 0.5
+   },
+   "items": [
+    "aether:obsidian_helmet",
+    "aether:obsidian_chestplate",
+    "aether:obsidian_leggings",
+    "aether:obsidian_boots"
+   ]
+  },
+  {
+   "set": "aether:phoenix",
+   "lean": "warm",
+   "class": "themed",
+   "protection": 6.0,
+   "pieces": {
+    "aether:phoenix_helmet": 1.5,
+    "aether:phoenix_chestplate": 2.5,
+    "aether:phoenix_leggings": 1.5,
+    "aether:phoenix_boots": 0.5
+   },
+   "items": [
+    "aether:phoenix_helmet",
+    "aether:phoenix_chestplate",
+    "aether:phoenix_leggings",
+    "aether:phoenix_boots"
+   ]
+  }
+ ]
+}

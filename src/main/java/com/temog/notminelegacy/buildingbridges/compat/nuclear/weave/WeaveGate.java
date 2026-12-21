@@ -123,6 +123,15 @@ public final class WeaveGate {
 
     /** Common setup, on the main thread, after {@code NuclearBridge.setup()}. Call only when both mods are loaded. */
     public static void setup() {
+        try {
+            setupInner();
+        } finally {
+            // Config menu: the weave is latched here for the whole JVM, so record what is actually in effect.
+            com.temog.notminelegacy.buildingbridges.configui.BridgeLatches.record("create-nuclear-onmm-weave", active);
+        }
+    }
+
+    private static void setupInner() {
         if (!NuclearWeaveConfig.ENABLED.get()) {
             LOGGER.info("Create Nuclear x Oh No, More Meteors! weave is switched off in the config");
             return;

@@ -38,6 +38,11 @@ public final class AetherCertusConfig {
 
     private AetherCertusConfig() {}
 
+    /** Drops the cached properties so the next read reloads the file. Called by the config UI after it rewrites the file. */
+    public static synchronized void invalidate() {
+        props = null;
+    }
+
     /** True when ae2 and aether are both loaded and the kill switch has not been turned off. */
     public static boolean isEnabled() {
         ModList mods = ModList.get();

@@ -60,7 +60,7 @@ public class EcosystemFlyingFearAvoidGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (!CrittersBridgeConfig.FLYING_FEAR_AVOID.get() || EcosystemTameGuard.mustNotAct(mob)) {
+        if (!CrittersBridgeConfig.bridgeEnabled() || !CrittersBridgeConfig.FLYING_FEAR_AVOID.get() || EcosystemTameGuard.mustNotAct(mob)) {
             return false;
         }
         long now = mob.level().getGameTime();
@@ -130,7 +130,9 @@ public class EcosystemFlyingFearAvoidGoal extends Goal {
     @Override
     public boolean canContinueToUse() {
         return !EcosystemTameGuard.mustNotAct(mob)
+                && CrittersBridgeConfig.bridgeEnabled()
                 && CrittersBridgeConfig.FLYING_FEAR_AVOID.get()
+                && mobTypeId != null && EcosystemLoader.get(mobTypeId) != null
                 && !mob.getNavigation().isDone()
                 && mob.level().getGameTime() < runDeadline;
     }

@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmMegafaunaToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityKangaroo;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.AMKangarooJoeyDefenseGoal;
 import net.minecraft.world.entity.Mob;
@@ -33,6 +35,6 @@ public abstract class AMKangarooBridgeMixin {
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void bb$addJoeyDefenseGoal(CallbackInfo ci) {
         if (!(((Object) this) instanceof EntityKangaroo self)) return;
-        self.targetSelector.addGoal(4, new AMKangarooJoeyDefenseGoal(self));
+        self.targetSelector.addGoal(4, SwitchedGoal.on(AmMegafaunaToggle::on, new AMKangarooJoeyDefenseGoal(self)));
     }
 }

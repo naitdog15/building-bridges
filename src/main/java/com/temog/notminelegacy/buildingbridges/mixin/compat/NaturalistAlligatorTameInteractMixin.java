@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.NaturalistAlligatorToggle;
 import com.starfish_studios.naturalist.common.entity.Alligator;
 import com.starfish_studios.naturalist.core.registry.NaturalistTags;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.INaturalistAlligatorBridge;
@@ -30,6 +31,7 @@ public abstract class NaturalistAlligatorTameInteractMixin {
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
     private void bb$tameInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         if (!(((Object) this) instanceof Alligator alligator)) return;
+        if (!NaturalistAlligatorToggle.on()) return;
         INaturalistAlligatorBridge bridge = (INaturalistAlligatorBridge) alligator;
         if (!bridge.buildingbridges$isTame()) return;
         if (!bridge.buildingbridges$isTrustedPlayer(player)) return;

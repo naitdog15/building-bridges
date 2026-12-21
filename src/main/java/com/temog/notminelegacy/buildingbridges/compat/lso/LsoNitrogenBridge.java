@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.compat.lso;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.LsoFreezeNitrogenToggle;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.material.Fluid;
@@ -38,6 +39,7 @@ public final class LsoNitrogenBridge {
     @SubscribeEvent
     public void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
+        if (!LsoFreezeNitrogenToggle.on()) return;
         if (Config.Baked.vanillaFreezeEnabled || !Config.Baked.temperatureEnabled) return;
 
         if (!resolved) {

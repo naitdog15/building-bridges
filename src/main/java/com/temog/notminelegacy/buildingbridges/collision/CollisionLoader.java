@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.collision;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.CollisionRegistryToggle;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -80,11 +81,13 @@ public final class CollisionLoader extends SimpleJsonResourceReloadListener {
 
     @Nullable
     public static CollisionSpec getByCanonical(EntityType<?> type) {
+        if (!CollisionRegistryToggle.onMirrored()) return null;
         return CANONICAL_INDEX.get(type);
     }
 
     @Nullable
     public static CollisionSpec getBySuppressed(EntityType<?> type) {
+        if (!CollisionRegistryToggle.onMirrored()) return null;
         return SUPPRESSED_INDEX.get(type);
     }
 

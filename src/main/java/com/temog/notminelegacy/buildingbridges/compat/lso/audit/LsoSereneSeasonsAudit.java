@@ -136,7 +136,7 @@ public final class LsoSereneSeasonsAudit {
 
     private static void run(MinecraftServer server, String trigger) {
         if (!ModList.get().isLoaded(LSO_MODID) || !ModList.get().isLoaded(SERENE_SEASONS_MODID)) return;
-        if (!LsoBridgeConfig.SS_COVERAGE_AUDIT.get()) return;
+        if (!LsoBridgeConfig.bridgeEnabled() || !LsoBridgeConfig.SS_COVERAGE_AUDIT.get()) return;
 
         try {
             auditDimensions(server, trigger);

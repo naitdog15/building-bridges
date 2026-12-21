@@ -2,6 +2,7 @@ package com.temog.notminelegacy.buildingbridges.events;
 
 import com.temog.notminelegacy.buildingbridges.compat.chestvariants.CapybaraChestBridge;
 import com.temog.notminelegacy.buildingbridges.compat.chestvariants.ChestVariantBridge;
+import com.temog.notminelegacy.buildingbridges.config.toggle.ChestVariantsToggle;
 import com.temog.notminelegacy.buildingbridges.network.BuildingBridgesNetwork;
 import com.temog.notminelegacy.compat.DonkeyChestBridge;
 import net.minecraft.nbt.CompoundTag;
@@ -121,6 +122,7 @@ public final class VariantChestEvents {
      */
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void onChestedHorseInteract(PlayerInteractEvent.EntityInteractSpecific event) {
+        if (!ChestVariantsToggle.on()) return;
         if (event.getSide() != LogicalSide.SERVER) return;
         if (!(event.getTarget() instanceof AbstractChestedHorse horse) || !isRenderableChestedHorse(horse)) return;
         syncChestedHorse(horse);
@@ -159,6 +161,8 @@ public final class VariantChestEvents {
 
     @SubscribeEvent
     public static void onCapybaraInteract(PlayerInteractEvent.EntityInteract event) {
+        // Not gated on the master switch here: shear/swap cleanup must keep running while off so no
+        // stale variant key survives. Only new variant equips are gated (below).
         Entity target = event.getTarget();
         if (!CapybaraChestBridge.isCapybara(target)) return;
         LivingEntity capybara = (LivingEntity) target;
@@ -209,6 +213,7 @@ public final class VariantChestEvents {
             return; // otherwise the native equip/upgrade handles the vanilla chest
         }
 
+        if (!ChestVariantsToggle.on()) return; // master switch: no new variant equips while off
         ChestVariantBridge.Entry entry = ChestVariantBridge.entryFor(held);
         if (entry == null || capybara.isVehicle()) return;
 
@@ -316,6 +321,7 @@ public final class VariantChestEvents {
     /** Catch-up sync when a player starts tracking an entity with a stored variant. */
     @SubscribeEvent
     public static void onStartTracking(PlayerEvent.StartTracking event) {
+        if (!ChestVariantsToggle.on()) return;
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         Entity target = event.getTarget();
         String key = null;

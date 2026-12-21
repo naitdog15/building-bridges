@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.config;
 
+import com.temog.notminelegacy.buildingbridges.configui.BridgeFlags;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.ForgeConfigSpec;
 
@@ -19,6 +21,9 @@ public final class CockroachConfig {
 
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
+
+    /** Master switch for the whole cockroach bridge; see {@link #bridgeEnabled()}. */
+    public static final ForgeConfigSpec.BooleanValue MASTER_ENABLED;
 
     public static final ForgeConfigSpec.IntValue CONTAINER_FOOD_TICKS;
     public static final ForgeConfigSpec.IntValue CONTAINER_NO_FOOD_EXIT_TICKS;
@@ -87,6 +92,16 @@ public final class CockroachConfig {
     public static final ForgeConfigSpec.IntValue CLIMB_PERCH_MAX_TICKS;
 
     static {
+        BUILDER.comment("Master switch for the whole cockroach bridge.").push("master");
+        MASTER_ENABLED = BUILDER
+                .comment("Master switch for the whole bridge. When off, cockroaches act as Alex's Mobs makes them:",
+                        "no container camping, oothecae, bed hiding, threat avoidance, cat hunts, flying or wall climbing.",
+                        "Container, ootheca and bed trackers that already hold cockroaches keep draining so nothing is lost.",
+                        "Goals are installed when a cockroach is created, so cockroaches already loaded keep their",
+                        "replaced goals until they unload; they simply stop using them. All other settings are kept.")
+                .define("enabled", true);
+        BUILDER.pop();
+
         BUILDER.comment("Alex's Mobs cockroach integration settings.").push("cockroaches");
 
         CONTAINER_FOOD_TICKS = BUILDER
@@ -351,5 +366,13 @@ public final class CockroachConfig {
 
     public static double containerOothecaChance() {
         return Math.max(CONTAINER_OOTHECA_CHANCE.get(), TEMPORARY_CONTAINER_OOTHECA_CHANCE_FLOOR);
+    }
+
+    /**
+     * True while the bridge master is on. Fail-open: true before the config has loaded or if the
+     * read fails. Read at use time only, never at mod construction.
+     */
+    public static boolean bridgeEnabled() {
+        return BridgeFlags.isOn(SPEC, MASTER_ENABLED);
     }
 }

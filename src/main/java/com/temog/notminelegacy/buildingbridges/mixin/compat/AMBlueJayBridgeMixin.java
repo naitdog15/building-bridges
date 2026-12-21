@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmMegafaunaToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityBlueJay;
 import com.github.alexthe666.alexsmobs.misc.AMTagRegistry;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.AMBlueJayAvoidPlayerGoal;
@@ -159,10 +161,11 @@ public abstract class AMBlueJayBridgeMixin extends Animal implements GeoEntity, 
         this.entityData.define(buildingbridges$OWNER, Optional.empty());
     }
 
+    // Loading restores the tags into synced data; saving (below) writes them.
     @Inject(
         method = {
-            "addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V",
-            "m_7380_(Lnet/minecraft/nbt/CompoundTag;)V"
+            "readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V",
+            "m_7378_(Lnet/minecraft/nbt/CompoundTag;)V"
         },
         remap = false, at = @At("TAIL")
     )
@@ -176,8 +179,8 @@ public abstract class AMBlueJayBridgeMixin extends Animal implements GeoEntity, 
 
     @Inject(
         method = {
-            "readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V",
-            "m_7378_(Lnet/minecraft/nbt/CompoundTag;)V"
+            "addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V",
+            "m_7380_(Lnet/minecraft/nbt/CompoundTag;)V"
         },
         remap = false, at = @At("TAIL")
     )
@@ -220,16 +223,16 @@ public abstract class AMBlueJayBridgeMixin extends Animal implements GeoEntity, 
     @Inject(method = {"registerGoals()V", "m_8099_()V"}, remap = false, at = @At("TAIL"))
     private void buildingbridges$addGoals(CallbackInfo ci) {
         PathfinderMob self = (PathfinderMob) (Object) this;
-        this.goalSelector.addGoal(2, new AMBlueJaySitGoal(self));
-        this.goalSelector.addGoal(4, new AMBlueJayAvoidPlayerGoal(self));
-        this.goalSelector.addGoal(4, new AMBlueJaySplitGoal(self));
+        this.goalSelector.addGoal(2, SwitchedGoal.on(AmMegafaunaToggle::on, new AMBlueJaySitGoal(self)));
+        this.goalSelector.addGoal(4, SwitchedGoal.on(AmMegafaunaToggle::on, new AMBlueJayAvoidPlayerGoal(self)));
+        this.goalSelector.addGoal(4, SwitchedGoal.on(AmMegafaunaToggle::on, new AMBlueJaySplitGoal(self)));
         // blue_jay.json's fears (cat/ocelot/bald_eagle) had no consumer — AMBlueJayAvoidPlayerGoal
         // above only ever flees the Player, never the jay's own documented predators. Priority 1:
         // native goalSelector is 0 Float, 1 Breed, 2 BlueJayAIMelee — strictly below the native
         // melee goal(2) so a fighting jay can still be interrupted by a real predator closing in;
         // ties harmlessly with native Breed(1). Constructor tuning mirrors AMCatfishBridgeMixin's
         // AvoidEntityGoal (the reference consumer for EcosystemSpec#fears).
-        this.goalSelector.addGoal(1, new EcosystemFearAvoidGoal(self, 10.0D, 1.1D, 1.4D));
+        this.goalSelector.addGoal(1, SwitchedGoal.on(AmMegafaunaToggle::on, new EcosystemFearAvoidGoal(self, 10.0D, 1.1D, 1.4D)));
     }
 
     // ================================================================
@@ -244,6 +247,10 @@ public abstract class AMBlueJayBridgeMixin extends Animal implements GeoEntity, 
         remap = false, at = @At("HEAD"), cancellable = true
     )
     private void buildingbridges$handleInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
+        // Master switch off: fall straight through to Alex's Mobs' own interaction.
+        if (!AmMegafaunaToggle.on()) {
+            return;
+        }
         ItemStack item = player.getItemInHand(hand);
         EntityBlueJay self = (EntityBlueJay) (Object) this;
 
@@ -320,7 +327,7 @@ public abstract class AMBlueJayBridgeMixin extends Animal implements GeoEntity, 
 
     @Inject(method = {"tick()V", "m_8119_()V"}, remap = false, at = @At("TAIL"))
     private void buildingbridges$teamTick(CallbackInfo ci) {
-        if (this.level().isClientSide()) {
+        if (this.level().isClientSide() || !AmMegafaunaToggle.on()) {
             return;
         }
         EntityBlueJay self = (EntityBlueJay) (Object) this;

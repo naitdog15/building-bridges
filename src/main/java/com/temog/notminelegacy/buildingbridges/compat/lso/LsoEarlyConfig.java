@@ -4,6 +4,7 @@ import com.electronwill.nightconfig.core.CommentedConfig;
 import com.electronwill.nightconfig.core.UnmodifiableConfig;
 import com.electronwill.nightconfig.toml.TomlParser;
 import com.mojang.logging.LogUtils;
+import com.temog.notminelegacy.buildingbridges.configui.BridgeLatches;
 
 import net.minecraftforge.fml.loading.FMLPaths;
 
@@ -61,6 +62,13 @@ public final class LsoEarlyConfig {
     /** Mirrors the section pushed by {@code LsoBridgeConfig}'s sixth block. */
     private static final String SECTION = "lsoconfig";
 
+    /** Mirrors the {@code master} section pushed first by {@code LsoBridgeConfig}. */
+    private static final String MASTER_SECTION = "master";
+    private static final String KEY_MASTER_ENABLED = "enabled";
+    /** The bridge's canonical id; the latch lets the settings screen show configured versus effective. */
+    private static final String LATCH_ID = "legendary-survival-overhaul-advisories";
+    private static final boolean DEFAULT_MASTER_ENABLED = true;
+
     private static final String KEY_FIX_IN_WATER_DISTANCE_KEY   = "fixInWaterDistanceKey";
     private static final String KEY_OVERRIDE_PERFORMANCE_DEFAULTS = "overridePerformanceDefaults";
     private static final String KEY_FIX_INVALID_LIST_DEFAULTS   = "fixInvalidListDefaults";
@@ -80,7 +88,8 @@ public final class LsoEarlyConfig {
             DEFAULT_FIX_IN_WATER_DISTANCE_KEY,
             DEFAULT_OVERRIDE_PERFORMANCE_DEFAULTS,
             DEFAULT_FIX_INVALID_LIST_DEFAULTS,
-            DEFAULT_RELAX_IDENTIFIER_VALIDATORS);
+            DEFAULT_RELAX_IDENTIFIER_VALIDATORS,
+            DEFAULT_MASTER_ENABLED);
 
     private static final Object LOCK = new Object();
     private static volatile Snapshot cached;
@@ -131,6 +140,7 @@ public final class LsoEarlyConfig {
             if (local == null) {
                 local = load();
                 cached = local;
+                recordLatch(local.masterEnabled);
             }
             return local;
         }
@@ -158,17 +168,25 @@ public final class LsoEarlyConfig {
                 root = new TomlParser().parse(reader);
             }
 
+            // Bridge master: off forces all four repairs off (LSO's own declarations stay untouched).
+            boolean master = DEFAULT_MASTER_ENABLED;
+            Object rawMaster = root.get(MASTER_SECTION);
+            if (rawMaster instanceof UnmodifiableConfig masterSection) {
+                master = booleanValue(masterSection, KEY_MASTER_ENABLED, DEFAULT_MASTER_ENABLED);
+            }
+
             Object rawSection = root.get(SECTION);
             if (!(rawSection instanceof UnmodifiableConfig section)) {
                 // Pre-existing file written before this section was added. Defaults are correct.
-                return DEFAULTS;
+                return master ? DEFAULTS : allOff();
             }
 
             return new Snapshot(
-                    booleanValue(section, KEY_FIX_IN_WATER_DISTANCE_KEY, DEFAULT_FIX_IN_WATER_DISTANCE_KEY),
-                    booleanValue(section, KEY_OVERRIDE_PERFORMANCE_DEFAULTS, DEFAULT_OVERRIDE_PERFORMANCE_DEFAULTS),
-                    booleanValue(section, KEY_FIX_INVALID_LIST_DEFAULTS, DEFAULT_FIX_INVALID_LIST_DEFAULTS),
-                    booleanValue(section, KEY_RELAX_IDENTIFIER_VALIDATORS, DEFAULT_RELAX_IDENTIFIER_VALIDATORS));
+                    master && booleanValue(section, KEY_FIX_IN_WATER_DISTANCE_KEY, DEFAULT_FIX_IN_WATER_DISTANCE_KEY),
+                    master && booleanValue(section, KEY_OVERRIDE_PERFORMANCE_DEFAULTS, DEFAULT_OVERRIDE_PERFORMANCE_DEFAULTS),
+                    master && booleanValue(section, KEY_FIX_INVALID_LIST_DEFAULTS, DEFAULT_FIX_INVALID_LIST_DEFAULTS),
+                    master && booleanValue(section, KEY_RELAX_IDENTIFIER_VALIDATORS, DEFAULT_RELAX_IDENTIFIER_VALIDATORS),
+                    master);
         } catch (Throwable t) {
             warnOnce("could not read", file, t);
             return DEFAULTS;
@@ -226,9 +244,23 @@ public final class LsoEarlyConfig {
         }
     }
 
+    private static Snapshot allOff() {
+        return new Snapshot(false, false, false, false, false);
+    }
+
+    /** Never throws: reports the effective master once so the settings screen can show it. */
+    private static void recordLatch(boolean active) {
+        try {
+            BridgeLatches.record(LATCH_ID, active);
+        } catch (Throwable ignored) {
+            // Runs at mixin time; even a missing helper class must not be able to take startup down.
+        }
+    }
+
     private record Snapshot(boolean fixInWaterDistanceKey,
                             boolean overridePerformanceDefaults,
                             boolean fixInvalidListDefaults,
-                            boolean relaxIdentifierValidators) {
+                            boolean relaxIdentifierValidators,
+                            boolean masterEnabled) {
     }
 }

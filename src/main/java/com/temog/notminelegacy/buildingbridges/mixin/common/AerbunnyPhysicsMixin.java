@@ -1,6 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.common;
 
 import com.temog.notminelegacy.buildingbridges.client.VariantSoundRegistry;
+import com.temog.notminelegacy.buildingbridges.config.toggle.AerbunnyOverhaulToggle;
 import com.temog.notminelegacy.noaddedsugar.config.NoAddedSugarConfig;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageSource;
@@ -47,6 +48,7 @@ public abstract class AerbunnyPhysicsMixin {
             CallbackInfoReturnable<Boolean> cir) {
         if (!NoAddedSugarConfig.AERBUNNY_ENHANCEMENTS_ENABLED.get()) return;
         if (!buildingbridges$isAerbunny()) return;
+        if (!AerbunnyOverhaulToggle.onShared()) return;
         cir.setReturnValue(false);
     }
 
@@ -54,6 +56,7 @@ public abstract class AerbunnyPhysicsMixin {
     private void buildingbridges$aerbunnyJumpBoost(CallbackInfo ci) {
         if (!NoAddedSugarConfig.AERBUNNY_ENHANCEMENTS_ENABLED.get()) return;
         if (!buildingbridges$isAerbunny()) return;
+        if (!AerbunnyOverhaulToggle.onShared()) return;
         LivingEntity self = (LivingEntity)(Object)this;
         Vec3 d = self.getDeltaMovement();
         float mult = self.isBaby() ? 1.15F : 1.4F;
@@ -73,11 +76,15 @@ public abstract class AerbunnyPhysicsMixin {
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void buildingbridges$aerbunnyBabySpeed(CallbackInfo ci) {
-        if (!NoAddedSugarConfig.AERBUNNY_ENHANCEMENTS_ENABLED.get()) return;
         if (!buildingbridges$isAerbunny()) return;
         LivingEntity self = (LivingEntity)(Object)this;
         AttributeInstance attr = self.getAttribute(Attributes.MOVEMENT_SPEED);
         if (attr == null) return;
+        if (!NoAddedSugarConfig.AERBUNNY_ENHANCEMENTS_ENABLED.get() || !AerbunnyOverhaulToggle.onShared()) {
+            // Bridge switched off: clear the leftover baby slowdown so the original speed returns.
+            if (attr.getModifier(BB_BABY_AERBUNNY_SPEED) != null) attr.removeModifier(BB_BABY_AERBUNNY_SPEED);
+            return;
+        }
         boolean isBaby      = self.isBaby();
         boolean hasModifier = attr.getModifier(BB_BABY_AERBUNNY_SPEED) != null;
         if (isBaby && !hasModifier) {
@@ -93,6 +100,7 @@ public abstract class AerbunnyPhysicsMixin {
     private void buildingbridges$aerbunnyFloat(Vec3 travelVector, CallbackInfo ci) {
         if (!NoAddedSugarConfig.AERBUNNY_ENHANCEMENTS_ENABLED.get()) return;
         if (!buildingbridges$isAerbunny()) return;
+        if (!AerbunnyOverhaulToggle.onShared()) return;
         LivingEntity self = (LivingEntity)(Object)this;
         Vec3 d = self.getDeltaMovement();
         if (d.y < -0.08) {

@@ -34,6 +34,7 @@ public final class SilverfishBottleSuppression {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onEntityInteractSpecific(PlayerInteractEvent.EntityInteractSpecific event) {
+        if (!com.temog.notminelegacy.buildingbridges.config.toggle.BottleJarSuppressionToggle.onShared()) return;
         if (!FireflyBridgeCompat.isSupplementariesLoaded()) return;
 
         ItemStack held = event.getItemStack();

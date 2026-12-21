@@ -11,6 +11,14 @@ import java.util.UUID;
  * Applied to Naturalist Bear via mixin, exposing taming and temper state to goal classes.
  */
 public interface IBearTameCompanion extends IPlayerTrustBridge {
+    /**
+     * Whether this bear takes part in the bear bridge. Latched once per entity at construction
+     * ({@code registerGoals}) from {@code BearConfig.bridgeEnabled()}, so a bear's goals, timers and
+     * events always agree for its whole lifetime. Server side only: the field is never set on the
+     * client, where this stays {@code true}. Non-bear mobs report {@code true}.
+     */
+    default boolean buildingbridges$participating() { return true; }
+
     boolean buildingbridges$isTame();
     boolean buildingbridges$isOrderedToSit();
     UUID buildingbridges$getOwnerUUID();

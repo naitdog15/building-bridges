@@ -279,6 +279,16 @@ public abstract class NaturalistBearTamingMixin extends LivingEntity implements 
      */
     @Unique private BlockPos buildingbridges$homePos = null;
     /** Set in finalizeSpawn; cleared on first aiStep so the scan runs outside worldgen context. */
+    /**
+     * Latched at construction (registerGoals TAIL): true when the bear bridge was switched off then.
+     * Deliberately has NO initializer, because registerGoals runs inside Mob's constructor, before
+     * mixin field initializers would run, and an initializer would reset the latch.
+     */
+    @Unique private boolean buildingbridges$nonParticipating;
+
+    @Override
+    public boolean buildingbridges$participating() { return !buildingbridges$nonParticipating; }
+
     @Unique private boolean buildingbridges$needsDenScan = false;
     /**
      * Whether the den hierarchy is allowed to DISCARD this bear when no cave is found.
@@ -425,8 +435,10 @@ public abstract class NaturalistBearTamingMixin extends LivingEntity implements 
         }
         // Re-apply restrictTo from homePos (vanilla never saves restriction state to NBT).
         if (buildingbridges$homePos != null) {
-            int radius = this.isBaby() ? 20 : BearConfig.HOME_RADIUS.get();
-            this.restrictTo(buildingbridges$homePos, radius);
+            if (BearConfig.bridgeEnabled()) {
+                int radius = this.isBaby() ? 20 : BearConfig.HOME_RADIUS.get();
+                this.restrictTo(buildingbridges$homePos, radius);
+            }
         } else if (!this.entityData.get(buildingbridges$IS_TAME) && !this.isBaby()) {
             // Legacy bear with no saved home (pre-dates this feature) — scan on next tick.
             buildingbridges$needsDenScan = true;
@@ -481,6 +493,7 @@ public abstract class NaturalistBearTamingMixin extends LivingEntity implements 
             MobSpawnType spawnType, SpawnGroupData groupData, CompoundTag dataTag,
             CallbackInfoReturnable<SpawnGroupData> cir) {
         if (!(((Object) this) instanceof com.starfish_studios.naturalist.common.entity.Bear)) return;
+        if (buildingbridges$nonParticipating) return;
         if (levelAccessor.getLevel().isClientSide()) return;
         if (buildingbridges$isTame()) return;
 
@@ -549,6 +562,11 @@ public abstract class NaturalistBearTamingMixin extends LivingEntity implements 
     @Unique
     private BlockPos buildingbridges$resolveDenHome(ServerLevel level) {
         BlockPos pos = ((Entity)(Object) this).blockPosition();
+        // Bridge switched off after this bear was created: never carve caves or discard it.
+        if (!BearConfig.bridgeEnabled()) {
+            buildingbridges$lastResolveWasDen = false;
+            return pos;
+        }
         if (!BearDenFeature.isDenBiome(level, pos)) {
             buildingbridges$lastResolveWasDen = false;
             return pos; // denless roamer — home = spawn pos
@@ -598,6 +616,10 @@ public abstract class NaturalistBearTamingMixin extends LivingEntity implements 
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void buildingbridges$addTameGoals(CallbackInfo ci) {
         if (!(((Object) this) instanceof com.starfish_studios.naturalist.common.entity.Bear)) return;
+        // Latch the master switch once for this entity. registerGoals only runs server side, so the
+        // client never sets the latch. Off: install no BuildingBridges goals and remove no native goals.
+        buildingbridges$nonParticipating = !BearConfig.bridgeEnabled();
+        if (buildingbridges$nonParticipating) return;
         PathfinderMob self = (PathfinderMob)(Object) this;
         // Replace Naturalist's native Bear$BearFloatGoal with one that stands down while the
         // fish-hunt goal is diving — the native float jump is the ONLY thing pinning the bear to
@@ -729,6 +751,8 @@ public abstract class NaturalistBearTamingMixin extends LivingEntity implements 
             }
             return;
         }
+        // Latched off at construction: no timers, temper decay or den scan for this bear.
+        if (buildingbridges$nonParticipating) return;
 
         // Deferred den-assignment hierarchy (flagged in finalizeSpawn, run here on the server
         // thread where chunk access is safe). Runs once per wild bear on its first tick.

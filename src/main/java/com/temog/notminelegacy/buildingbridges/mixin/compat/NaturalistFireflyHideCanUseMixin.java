@@ -109,6 +109,9 @@ public abstract class NaturalistFireflyHideCanUseMixin {
         if (level.isDay()) {
             return; // not night, leave as-is
         }
+        if (!FireflyConfig.bridgeEnabled()) {
+            return;
+        }
         double chance = FireflyConfig.NIGHT_HIDE_CHANCE.get();
         if (chance <= 0.0D) {
             return;

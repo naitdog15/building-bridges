@@ -1,0 +1,41 @@
+{
+ "mod": "deeperdarker",
+ "sets": [
+  {
+   "set": "deeperdarker:resonarium",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 3.0,
+   "pieces": {
+    "deeperdarker:resonarium_helmet": 0.5,
+    "deeperdarker:resonarium_chestplate": 1.0,
+    "deeperdarker:resonarium_leggings": 1.0,
+    "deeperdarker:resonarium_boots": 0.5
+   },
+   "items": [
+    "deeperdarker:resonarium_helmet",
+    "deeperdarker:resonarium_chestplate",
+    "deeperdarker:resonarium_leggings",
+    "deeperdarker:resonarium_boots"
+   ]
+  },
+  {
+   "set": "deeperdarker:warden",
+   "lean": "warm",
+   "class": "themed",
+   "protection": 4.0,
+   "pieces": {
+    "deeperdarker:warden_helmet": 1.0,
+    "deeperdarker:warden_chestplate": 1.5,
+    "deeperdarker:warden_leggings": 1.0,
+    "deeperdarker:warden_boots": 0.5
+   },
+   "items": [
+    "deeperdarker:warden_helmet",
+    "deeperdarker:warden_chestplate",
+    "deeperdarker:warden_leggings",
+    "deeperdarker:warden_boots"
+   ]
+  }
+ ]
+}

@@ -93,7 +93,7 @@ public final class NaturalistFireflyGoopSeeder {
 
     @SubscribeEvent
     public static void onEntityJoin(EntityJoinLevelEvent event) {
-        if (!isActive()) {
+        if (!isActive() || !FireflyConfig.bridgeEnabled()) {
             return;
         }
         if (event.getLevel().isClientSide) {
@@ -112,7 +112,7 @@ public final class NaturalistFireflyGoopSeeder {
 
     @SubscribeEvent
     public static void onLivingTick(LivingEvent.LivingTickEvent event) {
-        if (!isActive() || !FireflyConfig.SEEDER_ENABLED.get()) {
+        if (!isActive() || !FireflyConfig.bridgeEnabled() || !FireflyConfig.SEEDER_ENABLED.get()) {
             return;
         }
         LivingEntity entity = event.getEntity();

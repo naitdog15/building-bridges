@@ -34,6 +34,7 @@ public final class SilverfishBottleCreativeHide {
 
     @SubscribeEvent
     public static void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
+        if (!com.temog.notminelegacy.buildingbridges.config.toggle.BottleJarSuppressionToggle.onShared()) return;
         if (!FireflyBridgeCompat.isSupplementariesLoaded()) return;
         if (!FireflyBridgeCompat.isBuzzierBeesLoaded()) return;
 

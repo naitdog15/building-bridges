@@ -27,9 +27,11 @@ public final class ReachMergeConfig {
                 .push("reach_merge");
 
         ENABLED = BUILDER
-                .comment("Master switch for the worn-gloves side of Reach: the block reach Reach gives on",
-                        "Aether gloves, and the combined tool + gloves cap below. Off removes both again",
-                        "within half a second. Deep Aether's own Gloves Block Reach keeps working either way.")
+                .comment("Master switch for the whole bridge: the block reach Reach gives on Aether gloves,",
+                        "the combined tool + gloves cap below, and the loot-book swap. Off removes the reach",
+                        "and the cap within half a second and stops the loot swap at once. Deep Aether's own",
+                        "Gloves Block Reach keeps working either way. Overdue Overhauls' glove targeting is",
+                        "registered at launch, so that part follows this value after a restart.")
                 .define("enabled", true);
 
         MAX_COMBINED_REACH_BONUS = BUILDER

@@ -100,6 +100,15 @@ public class EcosystemFearAvoidGoal extends AvoidEntityGoal<LivingEntity> {
 
     @Override
     public boolean canContinueToUse() {
-        return !EcosystemTameGuard.mustNotAct(this.mob) && super.canContinueToUse();
+        // Loader returns null when the engine master switch is off, so an active flee ends promptly.
+        return !EcosystemTameGuard.mustNotAct(this.mob)
+                && mobTypeId != null && EcosystemLoader.get(mobTypeId) != null
+                && super.canContinueToUse();
+    }
+
+    @Override
+    public void stop() {
+        super.stop();
+        this.mob.getNavigation().stop();
     }
 }

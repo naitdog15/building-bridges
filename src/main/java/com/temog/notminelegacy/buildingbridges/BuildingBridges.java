@@ -224,6 +224,33 @@ public class BuildingBridges {
             // Tells ONMM to drop its own Veyrite Poison floor when the weave's fallout replaces it.
             modEventBus.addListener(com.temog.notminelegacy.buildingbridges.compat.nuclear.weave.VeyriteFallout::sendExposureImc);
         }
+        // Mediumcore x Baubley Heart Canisters: yellow and green hearts also restore Mediumcore-lost max health.
+        // The config exists always (the HUD preview reads it); the handler only with Mediumcore loaded.
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                com.temog.notminelegacy.buildingbridges.config.MediumcoreHeartConfig.SPEC,
+                "buildingbridges/mediumcore-&-baubley-heart-canisters.toml");
+        if (ModList.get().isLoaded("mediumcore")) {
+            MinecraftForge.EVENT_BUS.register(
+                    new com.temog.notminelegacy.buildingbridges.compat.mediumcore.MediumcoreHeartBridge());
+        }
+        // Tinkers' sky slime islands in the Aether: fixed open-sky height band. Config, startup check and mixin only with both mods.
+        if (com.temog.notminelegacy.buildingbridges.compat.tconstruct.islands.AetherIslandHeight.modsPresent()) {
+            ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                    com.temog.notminelegacy.buildingbridges.config.AetherSlimeIslandConfig.SPEC,
+                    "buildingbridges/tinkers-construct-&-aether-slime-islands.toml");
+            modEventBus.addListener(com.temog.notminelegacy.buildingbridges.compat.tconstruct.islands.AetherIslandHeight::onCommonSetup);
+            MinecraftForge.EVENT_BUS.addListener(com.temog.notminelegacy.buildingbridges.compat.tconstruct.islands.AetherIslandHeight::onServerStarted);
+        }
+        // Wildscapes Illusionist Necklace: escalating durability drain. Config and handlers only with Wildscapes loaded;
+        // no Wildscapes class is referenced (the necklace is found by registry id).
+        if (ModList.get().isLoaded("wildscapes")) {
+            ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
+                    com.temog.notminelegacy.buildingbridges.config.NecklaceDrainConfig.SPEC,
+                    "buildingbridges/wildscapes-illusionist-necklace.toml");
+            MinecraftForge.EVENT_BUS.register(
+                    new com.temog.notminelegacy.buildingbridges.compat.wildscapes.NecklaceDrainBridge());
+            com.temog.notminelegacy.buildingbridges.compat.wildscapes.NecklaceSelfTest.register();
+        }
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
                 BearConfig.SPEC, "buildingbridges/alex-mobs-&-naturalist-bears.toml");
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
@@ -321,6 +348,13 @@ public class BuildingBridges {
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT,
                 com.temog.notminelegacy.buildingbridges.config.AmNatSleepClientConfig.SPEC,
                 "buildingbridges/alex-mobs-&-naturalist-sleep-animations-client.toml");
+        // CLIENT: Mediumcore heart-restore preview on the health bar (toggle, default on); not synced.
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT,
+                com.temog.notminelegacy.buildingbridges.config.HeartPreviewConfig.SPEC,
+                "buildingbridges/heart-preview-client.toml");
+        // In-game config menu: registers the per-bridge master switch specs that the catalog parts declare
+        // (config/buildingbridges/toggles/<bridge>.toml). Registration only; no value is read here.
+        com.temog.notminelegacy.buildingbridges.configui.ConfigUiBootstrap.onModConstruct(modEventBus);
         if (ModList.get().isLoaded("quark") && ModList.get().isLoaded("vanillabackport")) {
             ShibaWolfArmorHandler.register();
             if (ModList.get().isLoaded("overdueoverhauls")) {
@@ -411,8 +445,10 @@ public class BuildingBridges {
         SpawnConfigGates.register("skreecher.applyDeclarativeRemoval", SkreecherBridgeConfig.APPLY_DECLARATIVE_REMOVAL::get);
         SpawnConfigGates.register("skreecher.applyRuntimeLock", SkreecherBridgeConfig.APPLY_RUNTIME_LOCK::get);
         SpawnConfigGates.register("skreecher.addOvercastColumnsSpawn", SkreecherBridgeConfig.ADD_OVERCAST_COLUMNS_SPAWN::get);
-        SpawnConfigGates.register("critters.supersedeSnailSpawns", CrittersBridgeConfig.SUPERSEDE_SNAIL_SPAWNS::get);
-        SpawnConfigGates.register("critters.supersedeDragonflySpawns", CrittersBridgeConfig.SUPERSEDE_DRAGONFLY_SPAWNS::get);
+        SpawnConfigGates.register("critters.supersedeSnailSpawns",
+                () -> CrittersBridgeConfig.bridgeEnabled() && CrittersBridgeConfig.SUPERSEDE_SNAIL_SPAWNS.get());
+        SpawnConfigGates.register("critters.supersedeDragonflySpawns",
+                () -> CrittersBridgeConfig.bridgeEnabled() && CrittersBridgeConfig.SUPERSEDE_DRAGONFLY_SPAWNS.get());
         // Vanilla entity classes (net.minecraft.world.entity.*) are always on the classpath
         // regardless of which compat mods are installed, so this also registers unconditionally
         // — no ModList compat gate is needed, unlike the AM/Naturalist ecosystem behavior events.

@@ -40,6 +40,7 @@ public abstract class TwilightForestFireflyRenderShapeMixin extends BaseEntityBl
     public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
         int base = super.getLightEmission(state, level, pos);
         if (base == 0) return 0;
+        if (!FireflyConfig.bridgeEnabled()) return base;
         if (level instanceof LevelReader lr) {
             int skyLight = lr.getBrightness(LightLayer.SKY, pos);
             if (skyLight > FireflyConfig.GOO_GLOW_SKY_LIGHT_MAX.get()) return 0;

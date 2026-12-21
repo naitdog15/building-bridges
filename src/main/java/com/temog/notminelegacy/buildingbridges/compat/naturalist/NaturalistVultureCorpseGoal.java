@@ -484,7 +484,7 @@ public class NaturalistVultureCorpseGoal extends Goal {
     }
 
     private boolean canVultureRun() {
-        return vulture.isAlive() && !vulture.isRemoved() && !vulture.level().isClientSide;
+        return VultureConfig.bridgeEnabled() && vulture.isAlive() && !vulture.isRemoved() && !vulture.level().isClientSide;
     }
 
     /**

@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.mixin.common;
 
+import com.temog.notminelegacy.buildingbridges.config.CockroachConfig;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.CockroachOothecaHelper;
 
 import net.minecraft.server.level.ServerLevel;
@@ -22,7 +23,8 @@ public abstract class CockroachOothecaItemEntityMixin {
         // was wasted work, so retry every PLANT_RETRY_INTERVAL ticks, staggered by entity id.
         if ((item.tickCount + item.getId()) % PLANT_RETRY_INTERVAL != 0
                 || !(item.level() instanceof ServerLevel serverLevel)
-                || !CockroachOothecaHelper.isAlexsMobsOotheca(item.getItem())) {
+                || !CockroachOothecaHelper.isAlexsMobsOotheca(item.getItem())
+                || !CockroachConfig.bridgeEnabled()) {
             return;
         }
 

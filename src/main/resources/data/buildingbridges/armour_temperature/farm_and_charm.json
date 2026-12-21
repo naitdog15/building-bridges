@@ -1,0 +1,17 @@
+{
+ "mod": "farm_and_charm",
+ "sets": [
+  {
+   "set": "farm_and_charm:dungarees",
+   "lean": "warm",
+   "class": "themed",
+   "protection": 1.0,
+   "pieces": {
+    "farm_and_charm:dungarees": 1.0
+   },
+   "items": [
+    "farm_and_charm:dungarees"
+   ]
+  }
+ ]
+}

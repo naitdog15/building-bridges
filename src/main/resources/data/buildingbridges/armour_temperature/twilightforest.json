@@ -1,0 +1,141 @@
+{
+ "mod": "twilightforest",
+ "sets": [
+  {
+   "set": "twilightforest:yeti",
+   "lean": "warm",
+   "class": "themed",
+   "protection": 7.5,
+   "pieces": {
+    "twilightforest:yeti_helmet": 2.0,
+    "twilightforest:yeti_chestplate": 2.5,
+    "twilightforest:yeti_leggings": 2.0,
+    "twilightforest:yeti_boots": 1.0
+   },
+   "items": [
+    "twilightforest:yeti_helmet",
+    "twilightforest:yeti_chestplate",
+    "twilightforest:yeti_leggings",
+    "twilightforest:yeti_boots"
+   ]
+  },
+  {
+   "set": "twilightforest:arctic",
+   "lean": "warm",
+   "class": "themed",
+   "protection": 7.0,
+   "pieces": {
+    "twilightforest:arctic_helmet": 1.5,
+    "twilightforest:arctic_chestplate": 2.5,
+    "twilightforest:arctic_leggings": 2.0,
+    "twilightforest:arctic_boots": 1.0
+   },
+   "items": [
+    "twilightforest:arctic_helmet",
+    "twilightforest:arctic_chestplate",
+    "twilightforest:arctic_leggings",
+    "twilightforest:arctic_boots"
+   ]
+  },
+  {
+   "set": "twilightforest:fiery",
+   "lean": "warm",
+   "class": "themed",
+   "protection": 6.0,
+   "pieces": {
+    "twilightforest:fiery_helmet": 1.5,
+    "twilightforest:fiery_chestplate": 2.5,
+    "twilightforest:fiery_leggings": 1.5,
+    "twilightforest:fiery_boots": 0.5
+   },
+   "items": [
+    "twilightforest:fiery_helmet",
+    "twilightforest:fiery_chestplate",
+    "twilightforest:fiery_leggings",
+    "twilightforest:fiery_boots"
+   ]
+  },
+  {
+   "set": "twilightforest:knightmetal",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 3.0,
+   "pieces": {
+    "twilightforest:knightmetal_helmet": 0.5,
+    "twilightforest:knightmetal_chestplate": 1.0,
+    "twilightforest:knightmetal_leggings": 1.0,
+    "twilightforest:knightmetal_boots": 0.5
+   },
+   "items": [
+    "twilightforest:knightmetal_helmet",
+    "twilightforest:knightmetal_chestplate",
+    "twilightforest:knightmetal_leggings",
+    "twilightforest:knightmetal_boots"
+   ]
+  },
+  {
+   "set": "twilightforest:ironwood",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 2.0,
+   "pieces": {
+    "twilightforest:ironwood_helmet": 0.5,
+    "twilightforest:ironwood_chestplate": 0.5,
+    "twilightforest:ironwood_leggings": 0.5,
+    "twilightforest:ironwood_boots": 0.5
+   },
+   "items": [
+    "twilightforest:ironwood_helmet",
+    "twilightforest:ironwood_chestplate",
+    "twilightforest:ironwood_leggings",
+    "twilightforest:ironwood_boots"
+   ]
+  },
+  {
+   "set": "twilightforest:steeleaf",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 2.0,
+   "pieces": {
+    "twilightforest:steeleaf_helmet": 0.5,
+    "twilightforest:steeleaf_chestplate": 0.5,
+    "twilightforest:steeleaf_leggings": 0.5,
+    "twilightforest:steeleaf_boots": 0.5
+   },
+   "items": [
+    "twilightforest:steeleaf_helmet",
+    "twilightforest:steeleaf_chestplate",
+    "twilightforest:steeleaf_leggings",
+    "twilightforest:steeleaf_boots"
+   ]
+  },
+  {
+   "set": "twilightforest:naga",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 1.5,
+   "pieces": {
+    "twilightforest:naga_chestplate": 1.0,
+    "twilightforest:naga_leggings": 0.5
+   },
+   "items": [
+    "twilightforest:naga_chestplate",
+    "twilightforest:naga_leggings"
+   ]
+  },
+  {
+   "set": "twilightforest:phantom",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 1.5,
+   "pieces": {
+    "twilightforest:phantom_helmet": 0.5,
+    "twilightforest:phantom_chestplate": 1.0
+   },
+   "items": [
+    "twilightforest:phantom_helmet",
+    "twilightforest:phantom_chestplate"
+   ]
+  }
+ ]
+}

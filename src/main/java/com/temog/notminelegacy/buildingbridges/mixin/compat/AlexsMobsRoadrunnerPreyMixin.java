@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmNatPredationToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityRoadrunner;
 import com.starfish_studios.naturalist.common.entity.Caterpillar;
 import com.starfish_studios.naturalist.common.entity.Snail;
@@ -35,11 +37,11 @@ public abstract class AlexsMobsRoadrunnerPreyMixin {
         // Same numbers as native (interval 55, mustSee + mustReach), aimed at the
         // canonical naturalist:rattlesnake (rattlesnake only — never the other two
         // Snake-class variants).
-        self.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(self, Snake.class, 55, true, true,
-                entity -> BUILDINGBRIDGES_RATTLESNAKE_ID.equals(ForgeRegistries.ENTITY_TYPES.getKey(entity.getType()))));
-        self.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(self, Caterpillar.class, 5, true, false, null));
-        self.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(self, Snail.class, 5, true, false, null));
-        if (CritterPrey.cacLoaded()) self.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(self, Mob.class, 5, true, false,
-                e -> CritterPrey.isCritterSnail(e) && !EcosystemTameGuard.isProtectedPet(e)));
+        self.targetSelector.addGoal(1, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Snake.class, 55, true, true,
+                entity -> BUILDINGBRIDGES_RATTLESNAKE_ID.equals(ForgeRegistries.ENTITY_TYPES.getKey(entity.getType())))));
+        self.targetSelector.addGoal(3, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Caterpillar.class, 5, true, false, null)));
+        self.targetSelector.addGoal(4, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Snail.class, 5, true, false, null)));
+        if (CritterPrey.cacLoaded()) self.targetSelector.addGoal(4, SwitchedGoal.on(AmNatPredationToggle::on, new NearestAttackableTargetGoal<>(self, Mob.class, 5, true, false,
+                e -> CritterPrey.isCritterSnail(e) && !EcosystemTameGuard.isProtectedPet(e))));
     }
 }

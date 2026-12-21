@@ -73,7 +73,7 @@ public final class LsoBridge {
 
         LOGGER.info("[BuildingBridges] Legendary Survival Overhaul bridge active — {} detected, primary compat vehicle engaged", LSO_MODID);
 
-        if (LsoBridgeConfig.ADVISORIES_ENABLED.get()) {
+        if (LsoBridgeConfig.bridgeEnabled() && LsoBridgeConfig.ADVISORIES_ENABLED.get()) {
             logAdvisories();
         }
     }

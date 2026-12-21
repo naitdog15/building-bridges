@@ -1,5 +1,7 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.AmMegafaunaToggle;
+import com.temog.notminelegacy.buildingbridges.config.toggle.SwitchedGoal;
 import com.github.alexthe666.alexsmobs.entity.EntityBison;
 import com.temog.notminelegacy.buildingbridges.compat.alexsmobs.AMBisonCalfDefenseGoal;
 import net.minecraft.world.entity.Mob;
@@ -25,6 +27,6 @@ public abstract class AMBisonCalfDefenseMixin {
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void buildingbridges$addCalfDefense(CallbackInfo ci) {
         if (!(((Object) this) instanceof EntityBison self)) return;
-        self.targetSelector.addGoal(3, new AMBisonCalfDefenseGoal(self));
+        self.targetSelector.addGoal(3, SwitchedGoal.on(AmMegafaunaToggle::on, new AMBisonCalfDefenseGoal(self)));
     }
 }

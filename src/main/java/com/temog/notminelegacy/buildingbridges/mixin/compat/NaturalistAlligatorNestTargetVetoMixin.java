@@ -1,5 +1,6 @@
 package com.temog.notminelegacy.buildingbridges.mixin.compat;
 
+import com.temog.notminelegacy.buildingbridges.config.toggle.NaturalistAlligatorToggle;
 import com.starfish_studios.naturalist.common.entity.Alligator;
 import com.temog.notminelegacy.buildingbridges.compat.NestDefenseSupport;
 import com.temog.notminelegacy.buildingbridges.compat.naturalist.INaturalistAlligatorBridge;
@@ -32,6 +33,7 @@ public abstract class NaturalistAlligatorNestTargetVetoMixin {
     private void bb$vetoTarget(@Nullable LivingEntity target, CallbackInfo ci) {
         if (target == null) return;
         if (!(((Object) this) instanceof Alligator alligator)) return;
+        if (!NaturalistAlligatorToggle.on()) return;
 
         if (NestDefenseSupport.isExcludedFromNestAggro(target)) {
             ci.cancel();

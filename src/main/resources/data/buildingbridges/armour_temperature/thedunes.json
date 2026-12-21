@@ -1,0 +1,77 @@
+{
+ "mod": "thedunes",
+ "sets": [
+  {
+   "set": "thedunes:bronze",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 3.0,
+   "pieces": {
+    "thedunes:bronze_helmet": 0.5,
+    "thedunes:bronze_chestplate": 1.0,
+    "thedunes:bronze_leggings": 1.0,
+    "thedunes:bronze_boots": 0.5
+   },
+   "items": [
+    "thedunes:bronze_helmet",
+    "thedunes:bronze_chestplate",
+    "thedunes:bronze_leggings",
+    "thedunes:bronze_boots"
+   ]
+  },
+  {
+   "set": "thedunes:tin",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 3.0,
+   "pieces": {
+    "thedunes:tin_helmet": 0.5,
+    "thedunes:tin_chestplate": 1.0,
+    "thedunes:tin_leggings": 1.0,
+    "thedunes:tin_boots": 0.5
+   },
+   "items": [
+    "thedunes:tin_helmet",
+    "thedunes:tin_chestplate",
+    "thedunes:tin_leggings",
+    "thedunes:tin_boots"
+   ]
+  },
+  {
+   "set": "thedunes:silver",
+   "lean": "cool",
+   "class": "metal",
+   "protection": 3.0,
+   "pieces": {
+    "thedunes:silver_helmet": 0.5,
+    "thedunes:silver_chestplate": 1.0,
+    "thedunes:silver_leggings": 1.0,
+    "thedunes:silver_boots": 0.5
+   },
+   "items": [
+    "thedunes:silver_helmet",
+    "thedunes:silver_chestplate",
+    "thedunes:silver_leggings",
+    "thedunes:silver_boots"
+   ]
+  },
+  {
+   "set": "thedunes:electrum",
+   "lean": "warm",
+   "class": "themed",
+   "protection": 2.0,
+   "pieces": {
+    "thedunes:electrum_helmet": 0.5,
+    "thedunes:electrum_chestplate": 0.5,
+    "thedunes:electrum_leggings": 0.5,
+    "thedunes:electrum_boots": 0.5
+   },
+   "items": [
+    "thedunes:electrum_helmet",
+    "thedunes:electrum_chestplate",
+    "thedunes:electrum_leggings",
+    "thedunes:electrum_boots"
+   ]
+  }
+ ]
+}

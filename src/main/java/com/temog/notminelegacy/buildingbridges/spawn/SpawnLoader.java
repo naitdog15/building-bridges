@@ -194,7 +194,14 @@ public final class SpawnLoader extends SimpleJsonResourceReloadListener {
 
         Map<ResourceLocation, SpawnSpec> loaded = new HashMap<>();
 
-        for (Map.Entry<ResourceLocation, JsonElement> entry : data.entrySet()) {
+        // Whole-bridge master switch: off publishes empty views below (SPECS, DECLARATIVE, INDEX, hash), so the
+        // guard stays disarmed and the drift bookkeeping stays coherent. Read at reload time, never earlier.
+        boolean bridgeOn = SpawnFrameworkConfig.bridgeEnabled();
+        if (!bridgeOn) {
+            LOGGER.debug("[BuildingBridges/Spawn] master.enabled=false - loading no spawn specs");
+        }
+
+        for (Map.Entry<ResourceLocation, JsonElement> entry : (bridgeOn ? data : Map.<ResourceLocation, JsonElement>of()).entrySet()) {
             ResourceLocation fileId = entry.getKey();
             try {
                 JsonObject json = entry.getValue().getAsJsonObject();
